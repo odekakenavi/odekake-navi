@@ -23,15 +23,15 @@
   /* ハンバーガーメニューに「おみくじ」を追加（12/26〜成人の日だけ。トップのみ） */
   function leftNow(){var ids=['family'];try{var ks=JSON.parse(localStorage.getItem('odekakeNaviChildrenV1')||'[]');if(Array.isArray(ks))ids=ids.concat(ks.filter(function(c){return c&&typeof c.id==='string'&&c.id}).slice(0,10).map(function(c){return c.id}))}catch(e){}
     return ids.filter(function(id){return!get(T.y+(id==='family'?'':':'+id))}).length}
-  if(POPUP){var mt=0,miv=setInterval(function(){mt++;
-    if(typeof DRAWER_MORE_ITEMS!=='undefined'&&typeof buildDrawerMoreMenu==='function'){clearInterval(miv);
-      try{if(!DRAWER_MORE_ITEMS.some(function(i){return i.label==='おみくじ'})){
-        var ix=-1;DRAWER_MORE_ITEMS.forEach(function(i,k){if(i.label==='おでかけまとめ')ix=k});
-        var it={group:'save',icon:'🎍',label:'おみくじ',enabled:true,
-          badge:function(){return phase==='pre'?'1/1〜':(leftNow()>0?'NEW':null)},onSelect:function(){location.href=URL_O}};
-        if(ix>-1)DRAWER_MORE_ITEMS.splice(ix+1,0,it);else DRAWER_MORE_ITEMS.push(it);
-        buildDrawerMoreMenu()}}catch(e){}}
-    else if(mt>50)clearInterval(miv)},200)}
+  /* ハンバーガーメニューに「おみくじ」を出す：「みんなのおでかけ」の直下（保存・記録の6個には入れない）。12/26〜成人の日だけ。トップのみ */
+  if(POPUP){ready(function(){try{
+    var mw=document.querySelector('.drawer-minna-wrap');if(!mw||document.getElementById('drawerOmikujiBtn'))return;
+    var nw=leftNow(),bd=phase==='pre'?'1/1〜':(nw>0?'NEW':''),sub=phase==='pre'?'1月1日から引けます':(nw>0?'1月'+SJ+'日まで引けます':'引いた結果を見る');
+    var w=document.createElement('div');w.className='drawer-omikuji-wrap';
+    w.innerHTML='<button type="button" class="drawer-omikuji-btn" id="drawerOmikujiBtn"><span class="dmi-icon">🎍</span><span class="dmi-label">新春おでかけおみくじ<small>'+sub+'</small></span>'+(bd?'<span class="dmi-bd">'+bd+'</span>':'')+'<span class="dmi-arrow">›</span></button>';
+    mw.parentNode.insertBefore(w,mw.nextSibling);
+    w.firstChild.onclick=function(){var c=document.getElementById('drawerCloseBtn');if(c)c.click();location.href=URL_O}
+  }catch(e){}})}
   function get(k){try{return localStorage.getItem(PFX+k)}catch(e){return null}}
   function set(k,v){try{localStorage.setItem(PFX+k,v)}catch(e){}}
   /* うちの子設定のお子さまごとに1回ずつ（未設定なら1回） */
@@ -56,6 +56,9 @@
    '@keyframes okf{from{opacity:0}}@keyframes okp{from{transform:scale(.7);opacity:0}}'+
    'html[data-theme="dark"] .okb{background:linear-gradient(135deg,#5a1f1a,#7a2a1c);color:#f3ecdc;border-color:#8a6a1c}html[data-theme="dark"] .okb-s{color:#ffd98a}'+
    'html[data-theme="dark"] .okp>div{background:#2a241c;color:#f3ecdc}'+
+   '.drawer-omikuji-wrap{margin:8px 12px 4px}.drawer-omikuji-btn{display:flex;align-items:center;gap:8px;box-sizing:border-box;width:100%;min-height:52px;padding:8px 14px;border:1px solid #F4B740;border-radius:14px;background:linear-gradient(135deg,#FFF6D8 0%,#FFE3C9 100%);color:#B5342B;font:inherit;font-size:14.5px;font-weight:900;text-align:left;cursor:pointer}'+
+   '.drawer-omikuji-btn .dmi-icon{font-size:20px}.drawer-omikuji-btn .dmi-label{flex:1}.drawer-omikuji-btn small{display:block;font-size:11px;font-weight:700;color:#6b6259}.drawer-omikuji-btn .dmi-bd{background:#d9472b;color:#fff;border-radius:99px;padding:2px 8px;font-size:11px;font-weight:900}.drawer-omikuji-btn .dmi-arrow{font-size:16px}'+
+   'html[data-theme="dark"] .drawer-omikuji-btn{border-color:#8a6a1c;background:linear-gradient(135deg,#3a2a14 0%,#4a2a1c 100%);color:#ffd98a}html[data-theme="dark"] .drawer-omikuji-btn small{color:#cdbfa8}'+
    '@media (prefers-reduced-motion:reduce){.okp,.okp>div{animation:none}}';
   document.head.appendChild(css);
 
