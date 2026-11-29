@@ -624,7 +624,8 @@
       "sourceUrl": "https://www.legolanddiscoverycenter.com/tokyo/plan/information/faqs/facility/"
     },
     "stationEst": "お台場海浜公園",
-    "walkMinutesEst": 4
+    "walkMinutesEst": 4,
+    "address": "東京都港区台場1-6-1 デックス東京ビーチ アイランドモール3階"
   },
   {
     "region": "東京",
@@ -2028,7 +2029,8 @@
     },
     "kidsToiletNote": "サービスセンター内女子トイレ・園内7号トイレにベビーチェアあり",
     "stationEst": "光が丘",
-    "walkMinutesEst": 14
+    "walkMinutesEst": 14,
+    "address": "東京都練馬区光が丘4-1-1他"
   },
   {
     "region": "東京",
@@ -2151,7 +2153,8 @@
     },
     "closedDays": [
       "無休"
-    ]
+    ],
+    "address": "東京都足立区舎人公園・西伊興町ほか"
   },
   {
     "region": "埼玉",
@@ -3474,7 +3477,8 @@
     "walkMinutesEst": 5,
     "closedDays": [
       "無休"
-    ]
+    ],
+    "address": "神奈川県横浜市中区山下町279"
   },
   {
     "region": "千葉",
@@ -7300,7 +7304,8 @@
       "sourceUrl": "https://www.tokyo-park.or.jp/park/kiba/facility/"
     },
     "stationEst": "木場",
-    "walkMinutesEst": 6
+    "walkMinutesEst": 6,
+    "address": "東京都江東区平野4-6-1 木場公園サービスセンター"
   },
   {
     "region": "東京",
@@ -13476,7 +13481,8 @@
     },
     "closedDays": [
       "無休"
-    ]
+    ],
+    "address": "神奈川県横浜市中区根岸台"
   },
   {
     "region": "神奈川",
@@ -14340,7 +14346,8 @@
     "businessHoursNote": "公式に開園時間の記載なし。常時開放と推定。駐車場は季節により営業時間が異なる",
     "closedDays": [
       "無休"
-    ]
+    ],
+    "address": "神奈川県横須賀市長井6丁目"
   },
   {
     "region": "神奈川",
@@ -16700,7 +16707,8 @@
         }
       }
     ],
-    "verifiedAt": "2026年11月19日"
+    "verifiedAt": "2026年11月19日",
+    "address": "神奈川県横須賀市稲岡町82"
   },
   {
     "region": "東京",
@@ -22360,7 +22368,8 @@
     "holidays": [
       "年末年始"
     ],
-    "walkMinutesEst": null
+    "walkMinutesEst": null,
+    "address": "神奈川県横須賀市長井4丁目"
   },
   {
     "region": "神奈川",
@@ -26284,7 +26293,8 @@
       "sourceLabel": "茨城県公式観光サイト",
       "checkedAt": "2026-11-14"
     },
-    "walkMinutesEst": null
+    "walkMinutesEst": null,
+    "address": "茨城県牛久市久野町2083"
   },
   {
     "region": "茨城",
@@ -26475,7 +26485,8 @@
     },
     "closedDays": [
       "無休"
-    ]
+    ],
+    "address": "茨城県鹿嶋市宮中2306-1"
   },
   {
     "region": "茨城",
@@ -28984,7 +28995,8 @@
     "closedDays": [
       "月曜日（祝日の場合は翌日）",
       "年末年始"
-    ]
+    ],
+    "address": "神奈川県横須賀市根岸町3丁目17-1"
   },
   {
     "region": "神奈川",
@@ -30501,7 +30513,8 @@
       "checkedAt": "2026-11-14"
     },
     "stationEst": "市ケ谷",
-    "walkMinutesEst": 2
+    "walkMinutesEst": 2,
+    "address": "東京都新宿区市谷本村町10-5 JICA市ヶ谷ビル内"
   },
   {
     "region": "東京",
@@ -30918,7 +30931,8 @@
       "status": "ok",
       "checkedAt": "2026年11月25日",
       "sourceUrl": "https://kidslandus.com/shop/tokyo-asakusa/"
-    }
+    },
+    "address": "東京都台東区花川戸1-4-1 浅草エキミセ4F"
   },
   {
     "region": "東京",
@@ -31038,7 +31052,8 @@
         "note": "対象年齢は0歳〜12歳。保護者（20歳以上、または親権者）の同伴が必須。3歳以下専用のこぎつねコーナーあり（お台場店）"
       }
     ],
-    "rideLimitsCheckedAt": "2026-11-23"
+    "rideLimitsCheckedAt": "2026-11-23",
+    "address": "東京都港区台場1-6-1 デックス東京ビーチ内"
   },
   {
     "region": "東京",
@@ -40295,7 +40310,8 @@
       "source": "food.nearbyLunch"
     },
     "stationEst": "国際展示場",
-    "walkMinutesEst": 3
+    "walkMinutesEst": 3,
+    "address": "東京都江東区有明3-5-1"
   },
   {
     "region": "神奈川",
@@ -45397,7 +45413,8 @@
       "sat": "09:00-18:00",
       "sun": "09:00-18:00",
       "holiday": "09:00-18:00"
-    }
+    },
+    "address": "静岡県田方郡函南町塚本887-1"
   },
   {
     "region": "静岡",
@@ -51270,7 +51287,8 @@
       "checkedAt": "2026年11月10日",
       "sourceUrl": "https://www.city.saku.nagano.jp/shisetsu/koen/saku/hiraoyama.html"
     },
-    "walkMinutesEst": null
+    "walkMinutesEst": null,
+    "address": "長野県佐久市下平尾2681"
   },
   {
     "region": "長野",
@@ -51820,7 +51838,8 @@
           "holiday": "10:00-16:00"
         }
       }
-    ]
+    ],
+    "address": "長野県北佐久郡軽井沢町長倉217"
   },
   {
     "region": "長野",
@@ -53290,7 +53309,8 @@
           "holiday": "05:30-18:00"
         }
       }
-    ]
+    ],
+    "address": "茨城県東茨城郡大洗町磯浜町6890"
   },
   {
     "region": "茨城",
@@ -53480,7 +53500,8 @@
       "checkedAt": "2026年11月10日"
     },
     "kidsToiletNote": "車いす対応トイレあり。おむつ交換台・授乳スペースあり",
-    "walkMinutesEst": null
+    "walkMinutesEst": null,
+    "address": "茨城県笠間市笠間1"
   },
   {
     "region": "茨城",
@@ -56196,7 +56217,8 @@
       "sourceUrl": "http://www.harada-nouen.com/",
       "checkedAt": "2026-11-16"
     },
-    "walkMinutesEst": null
+    "walkMinutesEst": null,
+    "address": "群馬県沼田市横塚町1294"
   },
   {
     "region": "栃木",
@@ -60554,7 +60576,8 @@
         "note": "対象年齢は6か月〜12歳まで（0歳は6か月から）。保護者（扶養者または20歳以上の方）の同伴が必須。13歳以上のみ・子どものみの入場は不可。身長制限の記載なし"
       }
     ],
-    "rideLimitsCheckedAt": "2026-11-23"
+    "rideLimitsCheckedAt": "2026-11-23",
+    "address": "埼玉県さいたま市大宮区吉敷町4丁目263-1 コクーン2 3階"
   },
   {
     "region": "千葉",
@@ -66580,7 +66603,8 @@
       "checkedAt": "2026年11月15日",
       "sourceUrl": "https://zama.aeonmall.jp/kids"
     },
-    "walkMinutesEst": null
+    "walkMinutesEst": null,
+    "address": "神奈川県座間市広野台2丁目10-4 イオンモール座間内"
   },
   {
     "region": "千葉",
@@ -66673,7 +66697,8 @@
       "sourceUrl": "https://makuharishintoshin.aeonmall.jp/guide/equipment"
     },
     "stationEst": "京成幕張本郷",
-    "walkMinutesEst": 16
+    "walkMinutesEst": 16,
+    "address": "千葉県千葉市美浜区豊砂1-1 イオンモール幕張新都心内"
   },
   {
     "region": "千葉",
@@ -66745,7 +66770,8 @@
       "checkedAt": "2026-11-14"
     },
     "stationEst": "木更津",
-    "walkMinutesEst": 13
+    "walkMinutesEst": 13,
+    "address": "千葉県木更津市築地1-4 イオンモール木更津内"
   },
   {
     "region": "東京",
@@ -66860,7 +66886,8 @@
       "sourceUrl": "https://gbp.minamimachida-grandberrypark.com/faq/"
     },
     "stationEst": "南町田グランベリーパーク",
-    "walkMinutesEst": 6
+    "walkMinutesEst": 6,
+    "address": "東京都町田市鶴間3-4-1 南町田グランベリーパーク内"
   },
   {
     "region": "神奈川",
@@ -67085,7 +67112,8 @@
         "note": "0歳〜2歳専用のエリア"
       }
     ],
-    "rideLimitsCheckedAt": "2026-11-23"
+    "rideLimitsCheckedAt": "2026-11-23",
+    "address": "埼玉県羽生市川崎2丁目281-3 イオンモール羽生内"
   },
   {
     "region": "神奈川",
@@ -67411,7 +67439,8 @@
         "note": "対象年齢は0歳〜12歳。保護者の同伴が必須（中学生は保護者がいれば入場可との掲載あり）。3歳以下専用のミルキッズエリアあり"
       }
     ],
-    "rideLimitsCheckedAt": "2026-11-23"
+    "rideLimitsCheckedAt": "2026-11-23",
+    "address": "千葉県船橋市浜町2-1-1 ららぽーとTOKYO-BAY内"
   },
   {
     "region": "埼玉",
@@ -67631,7 +67660,8 @@
       "sourceUrl": "https://www.litpla.com/space/litpla_divercity_tokyo/"
     },
     "stationEst": "台場",
-    "walkMinutesEst": 6
+    "walkMinutesEst": 6,
+    "address": "東京都江東区青海1-1-10 ダイバーシティ東京 プラザ内"
   },
   {
     "region": "東京",
@@ -67825,7 +67855,8 @@
       "status": "ok",
       "checkedAt": "2026年11月25日",
       "sourceUrl": "https://kidokid.bornelund.co.jp/markis-minatomirai/"
-    }
+    },
+    "address": "神奈川県横浜市西区みなとみらい3-5-1 MARK IS みなとみらい内"
   },
   {
     "region": "神奈川",
@@ -68058,7 +68089,8 @@
         "note": "対象年齢は6か月〜12歳まで（0歳は6か月から）。保護者（扶養者または20歳以上の方）の同伴が必須。13歳以上のみ・子どものみの入場は不可。身長制限の記載なし"
       }
     ],
-    "rideLimitsCheckedAt": "2026-11-23"
+    "rideLimitsCheckedAt": "2026-11-23",
+    "address": "神奈川県横浜市青葉区美しが丘1-1-2 たまプラーザテラス ゲートプラザ ウィンドゲート1F"
   },
   {
     "region": "神奈川",
@@ -68175,7 +68207,8 @@
       "status": "ok",
       "checkedAt": "2026年11月25日",
       "sourceUrl": "https://kidokid.bornelund.co.jp/terracemall-shonan/blog/5814/"
-    }
+    },
+    "address": "神奈川県藤沢市辻堂神台1-3-1 テラスモール湘南 3階"
   },
   {
     "region": "埼玉",
@@ -74783,7 +74816,8 @@
       "status": "ok",
       "checkedAt": "2026年11月25日",
       "sourceUrl": "https://www.fantasy.co.jp/chikyunoniwa/makuharishintoshin/"
-    }
+    },
+    "address": "千葉県千葉市美浜区豊砂1-1 イオンモール幕張新都心内"
   },
   {
     "region": "千葉",
@@ -74904,7 +74938,8 @@
         "note": "3歳以上で身長120cm以下が対象"
       }
     ],
-    "rideLimitsCheckedAt": "2026-11-23"
+    "rideLimitsCheckedAt": "2026-11-23",
+    "address": "千葉県千葉市美浜区豊砂1-1 イオンモール幕張新都心内"
   },
   {
     "region": "千葉",
@@ -74994,7 +75029,8 @@
       "sat": "10:00-21:00",
       "sun": "10:00-21:00",
       "holiday": "10:00-21:00"
-    }
+    },
+    "address": "千葉県千葉市美浜区豊砂1-1 イオンモール幕張新都心内"
   },
   {
     "region": "神奈川",
@@ -77386,7 +77422,8 @@
         "note": "対象は6か月から（0歳は6か月以上）。上限年齢・身長制限は確認できず。公式で要確認"
       }
     ],
-    "rideLimitsCheckedAt": "2026-11-23"
+    "rideLimitsCheckedAt": "2026-11-23",
+    "address": "神奈川県小田原市中里208 ダイナシティウエスト3階"
   },
   {
     "region": "埼玉",
@@ -85422,7 +85459,8 @@
       "sourceLabel": "小諸市観光局公式",
       "checkedAt": "2026-11-14"
     },
-    "walkMinutesEst": null
+    "walkMinutesEst": null,
+    "address": "長野県小諸市甲4385"
   },
   {
     "region": "長野",
@@ -85616,7 +85654,8 @@
       "checkedAt": "2026-11-14"
     },
     "stationEst": "北須坂",
-    "walkMinutesEst": 16
+    "walkMinutesEst": 16,
+    "address": "長野県須坂市小河原3750"
   },
   {
     "region": "長野",
