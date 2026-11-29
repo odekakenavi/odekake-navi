@@ -61,6 +61,7 @@
   function ready(f){if(document.readyState!=='loading')f();else document.addEventListener('DOMContentLoaded',f)}
 
   if(POPUP){
+  (function(){
     if(phase!=='open'||left===0||act)return;                       /* 年始だけ・まだ引いていない人にだけ */
     var dk='popup:'+T.y+'-'+T.m+'-'+T.d;if(get(dk))return; /* 「あとで」を押した日は出さない */
     ready(function(){setTimeout(function(){
@@ -76,6 +77,9 @@
       document.body.appendChild(o);o.querySelector('#okpGo').focus();
     },700)});
     return;
+  })();
+  /* トップは、#omikujiBanner（特集の並びの先頭）がある時だけバナーも出す */
+  if(!document.getElementById('omikujiBanner'))return;
   }
 
   /* 特集ページ最上部のバナー */
