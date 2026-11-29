@@ -21,8 +21,13 @@ h1,.lucky,.hint,.ttl{text-wrap:balance}
 .hd .hl{display:block;height:100%}
 .hd img{position:absolute;top:env(safe-area-inset-top,0px);left:0;width:100%;height:56px;object-fit:cover;object-position:center;display:block}
 .hd .hb,.hd .hx{position:absolute;top:calc(env(safe-area-inset-top,0px) + 12px);z-index:2;width:32px;height:32px;display:grid;place-items:center;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);font-size:15px;line-height:1;text-decoration:none;box-shadow:0 1px 4px rgba(43,38,32,.18)}
-.hd .hb{left:10px}.hd .hx{right:44px}
+.hd button.hb{left:10px;padding:0;font-family:inherit;cursor:pointer}.hd .hx{right:44px}
 @media(min-width:768px){.hd{background:linear-gradient(90deg,#bee4fb calc(50% - 159px),#f9e4a7 calc(50% + 159px))}.hd img{left:50%;width:auto;max-width:none;transform:translateX(-50%);object-fit:contain}}
+.mo{position:fixed;inset:0;z-index:99;background:rgba(30,20,10,.25)}
+.mn{position:fixed;left:8px;top:calc(62px + env(safe-area-inset-top,0px));z-index:101;min-width:230px;max-width:calc(100% - 16px);padding:6px;background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 24px rgba(43,38,32,.25)}
+.mn a{display:block;padding:12px 14px;border-radius:10px;color:var(--ink);font-weight:700;font-size:15px;text-decoration:none;font-family:"Zen Maru Gothic",sans-serif}
+.mn a[aria-current]{background:#fdf0cf}
+.mn a:active{background:var(--cream)}
 main{max-width:520px;margin:0 auto;padding:16px 16px 40px}
 .card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px 16px;box-shadow:0 2px 8px rgba(43,38,32,.07);text-align:center;margin-bottom:14px}
 h1{font-size:22px;line-height:1.45;margin:0 0 8px}
@@ -60,7 +65,14 @@ select{font:inherit;padding:8px 12px;border-radius:12px;border:2px solid var(--t
 </style>
 </head>
 <body>
-<header class="hd"><a class="hb" href="../" aria-label="おでかけナビのトップ（メニュー）">☰</a><a class="hl" href="../" aria-label="おでかけナビのトップへ"><img src="../img/header.webp" alt="おでかけナビ 今日は、子どもとどこ行く？"></a><a class="hx" id="hx" href="../" aria-label="閉じる">×</a></header>
+<header class="hd"><button class="hb" id="hb" type="button" aria-label="メニュー" aria-expanded="false" aria-controls="mn">☰</button><a class="hl" href="../" aria-label="おでかけナビのトップへ"><img src="../img/header.webp" alt="おでかけナビ 今日は、子どもとどこ行く？"></a><a class="hx" id="hx" href="../" aria-label="閉じる">×</a></header>
+<div class="mo" id="mo" hidden></div>
+<nav class="mn" id="mn" aria-label="メニュー" hidden>
+  <a href="./" aria-current="page">🎍 新春おでかけおみくじ</a>
+  <a href="../">🏠 トップへ</a>
+  <a href="../?summary=1">🏅 おでかけまとめ</a>
+  <a href="../?kids=1">👶 うちの子設定</a>
+</nav>
 <main>
   <div class="ttl">🎍 新春おでかけおみくじ</div>
   <div class="card" id="msg"></div>
@@ -202,6 +214,46 @@ if(phase==='pre'){
     (function go(){tabs(rs.map(function(o){return{em:o.s.em,name:o.s.name,done:true}}),k,function(j){k=j;go()},'');show(y,rs[k].r,rs[k].s)})();chips(y)}).catch(function(){})}
 }
 if(!KIDS.length&&(phase==='pre'||phase==='open')){$('kg').hidden=false;$('kgGo').href=BASE+'?kids=1'}
+
+(function(){var hb=$('hb'),mn=$('mn'),mo=$('mo');
+  function setM(o){mn.hidden=!o;mo.hidden=!o;hb.setAttribute('aria-expanded',o?'true':'false')}
+  hb.addEventListener('click',function(){setM(mn.hidden)});
+  mo.addEventListener('click',function(){setM(false)});
+  mn.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('a[aria-current]')){e.preventDefault();setM(false)}});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')setM(false)});
+  addEventListener('pageshow',function(){setM(false)})
+})();
+/* 折り返した行が2文字以下になるときは、文字を少しだけ小さくして1行前に収める */
+(function(){
+  var SEL='main h1,main p,main .lucky,main .stick',busy=false,timer=0;
+  function lines(el){
+    var tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),n,r=document.createRange(),out=[],lh=0,c0=null;
+    var cs=getComputedStyle(el);lh=parseFloat(cs.lineHeight);if(!(lh>0))lh=parseFloat(cs.fontSize)*1.6;
+    while((n=tw.nextNode())){var t=n.nodeValue;
+      for(var i=0;i<t.length;i++){if(/\s/.test(t.charAt(i)))continue;
+        r.setStart(n,i);r.setEnd(n,i+1);var rc=r.getClientRects();if(!rc.length)continue;
+        var cy=(rc[0].top+rc[0].bottom)/2;
+        if(c0===null||cy>c0+lh*.6){out.push(0);c0=cy}
+        out[out.length-1]++}}
+    return out}
+  function orphan(a){for(var i=1;i<a.length;i++)if(a[i]<=2)return true;return false}
+  function fix(el){
+    if(el.offsetParent===null&&getComputedStyle(el).position!=='fixed')return;
+    var cs=getComputedStyle(el);if(cs.whiteSpace==='nowrap')return;
+    var key=el.textContent.length+':'+el.clientWidth;if(el.dataset.fitKey===key)return;
+    el.style.fontSize='';var a=lines(el);
+    if(a.length>1&&orphan(a)){
+      var base=parseFloat(getComputedStyle(el).fontSize),f=base,ok=false;
+      while(f>base*.86){f-=.5;el.style.fontSize=f+'px';if(!orphan(lines(el))){ok=true;break}}
+      if(!ok)el.style.fontSize=''}
+    el.dataset.fitKey=key}
+  function run(){if(busy)return;busy=true;try{[].forEach.call(document.querySelectorAll(SEL),fix)}catch(e){}busy=false}
+  function later(){clearTimeout(timer);timer=setTimeout(run,60)}
+  new MutationObserver(later).observe(document.querySelector('main'),{childList:true,subtree:true,characterData:true});
+  addEventListener('resize',function(){document.querySelectorAll(SEL).forEach(function(e){delete e.dataset.fitKey});later()});
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(later);
+  later()
+})();
 $('hx').addEventListener('click',function(e){if(history.length>1&&document.referrer&&document.referrer.indexOf(location.origin)===0){e.preventDefault();history.back()}});
 addEventListener('pageshow',function(e){if(e.persisted)location.reload()});
 })();
