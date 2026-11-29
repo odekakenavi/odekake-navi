@@ -7,68 +7,74 @@
 <title>新春おでかけおみくじ｜おでかけナビ</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap">
 <style>
-:root{--blue:#3E8FB0;--navy:#1f5670;--red:#d9472b;--cream:#fff8ec;--ink:#3b2f2a;--gold:#e8a317;color-scheme:light}
-*{box-sizing:border-box}
+:root{--teal:#3E8FB0;--navy:#1f5670;--coral:#E2603A;--cream:#FBF7EF;--paper:#FFFDF8;--ink:#2B2620;--ink-soft:#6b6259;--line:#E7DFCF;--yellow:#F4B740;color-scheme:light}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;font-family:"Noto Sans JP",sans-serif;color:var(--ink);background:var(--cream);line-height:1.7;-webkit-font-smoothing:antialiased;
-  padding:calc(57px + env(safe-area-inset-top,0px)) 0 env(safe-area-inset-bottom,0px)}
-h1,.btn,.fortune,.stamp,.lucky,.stick,.chip,.ttl,.spot b,select{font-family:"Zen Maru Gothic",sans-serif}
-.ttl{text-align:center;font-weight:900;font-size:18px;color:var(--navy);margin:0 0 12px}
-.hd{position:fixed;top:0;left:0;right:0;z-index:100;height:calc(56px + env(safe-area-inset-top,0px));background:linear-gradient(90deg,#bee4fb 40%,#f9e4a7 60%);border-bottom:1px solid #E7DFCF;overflow:hidden}
-.hd a{display:block;height:100%}
+  word-break:auto-phrase;line-break:strict;overflow-wrap:break-word;padding:calc(57px + env(safe-area-inset-top,0px)) 0 env(safe-area-inset-bottom,0px)}
+h1,.btn,.fortune,.stamp,.lucky,.stick,.chip,.ttl,.spot b,.tab,select{font-family:"Zen Maru Gothic",sans-serif}
+.nb{display:inline-block}
+h1,.lucky,.hint,.ttl{text-wrap:balance}
+.ttl{text-align:center;font-weight:900;font-size:18px;color:var(--ink);margin:0 0 12px}
+.hd{position:fixed;top:0;left:0;right:0;z-index:100;height:calc(56px + env(safe-area-inset-top,0px));background:linear-gradient(90deg,#bee4fb 40%,#f9e4a7 60%);border-bottom:1px solid var(--line);overflow:hidden}
+.hd .hl{display:block;height:100%}
 .hd img{position:absolute;top:env(safe-area-inset-top,0px);left:0;width:100%;height:56px;object-fit:cover;object-position:center;display:block}
+.hd .hb,.hd .hx{position:absolute;top:calc(env(safe-area-inset-top,0px) + 12px);z-index:2;width:32px;height:32px;display:grid;place-items:center;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);font-size:15px;line-height:1;text-decoration:none;box-shadow:0 1px 4px rgba(43,38,32,.18)}
+.hd .hb{left:10px}.hd .hx{right:44px}
+@media(min-width:768px){.hd{background:linear-gradient(90deg,#bee4fb calc(50% - 159px),#f9e4a7 calc(50% + 159px))}.hd img{left:50%;width:auto;max-width:none;transform:translateX(-50%);object-fit:contain}}
 main{max-width:520px;margin:0 auto;padding:16px 16px 40px}
-.card{background:#fff;border-radius:20px;padding:20px 18px;box-shadow:0 4px 0 rgba(62,143,176,.18);text-align:center;margin-bottom:16px}
-h1{font-size:22px;margin:0 0 6px}
-.note{font-size:12px;opacity:.75}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px 16px;box-shadow:0 2px 8px rgba(43,38,32,.07);text-align:center;margin-bottom:14px}
+h1{font-size:22px;line-height:1.45;margin:0 0 8px}
+.card p{margin:8px 0}
+.note{font-size:12px;color:var(--ink-soft)}
 .big{font-size:42px;line-height:1.2}
-.btn{display:inline-block;border:0;border-radius:99px;padding:14px 26px;font:inherit;font-weight:900;font-size:18px;color:#fff;background:var(--red);box-shadow:0 4px 0 #9c2f1a;cursor:pointer;text-decoration:none}
-.btn.sub{background:var(--blue);box-shadow:0 4px 0 var(--navy);font-size:14px;padding:10px 18px}
+.btn{display:inline-block;border:0;border-radius:99px;padding:14px 26px;font:inherit;font-weight:900;font-size:18px;color:#fff;background:var(--coral);box-shadow:0 4px 0 #b84a28;cursor:pointer;text-decoration:none}
+.btn.sub{background:var(--teal);box-shadow:0 4px 0 var(--navy);font-size:14px;padding:10px 18px}
 .btn:active{transform:translateY(3px);box-shadow:none}
-select{font:inherit;padding:8px 12px;border-radius:12px;border:2px solid var(--blue);background:#fff;margin:10px 0 14px}
+select{font:inherit;padding:8px 12px;border-radius:12px;border:2px solid var(--teal);background:var(--paper);color:var(--ink);margin:10px 0 14px}
 #box{font-size:96px;display:none;margin:10px 0}
 #box.shake{display:block;animation:sh .18s linear 8}
 @keyframes sh{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(12deg)}}
-.stick{display:none;font-size:20px;font-weight:900;margin:14px auto;padding:10px 20px;border:3px solid var(--gold);border-radius:8px;width:max-content;background:#fff3c4;animation:up .6s ease-out}
+.stick{display:none;font-size:20px;font-weight:900;margin:14px auto;padding:10px 20px;border:3px solid var(--yellow);border-radius:8px;width:max-content;background:#fdf0cf;animation:up .6s ease-out}
 @keyframes up{from{transform:translateY(40px);opacity:0}}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:12px}.tabs p{width:100%;text-align:center;margin:0}
-.tab{font:inherit;font-family:"Zen Maru Gothic",sans-serif;font-weight:900;padding:8px 14px;border-radius:99px;border:2px solid var(--blue);background:#fff;color:var(--navy);cursor:pointer}.tab.on{background:var(--blue);color:#fff}
-.stamp{display:inline-block;border:3px solid var(--red);color:var(--red);border-radius:10px;padding:2px 12px;font-weight:900;transform:rotate(-4deg);animation:st .5s cubic-bezier(.3,1.6,.5,1) both}
+.tab{font:inherit;font-family:"Zen Maru Gothic",sans-serif;font-weight:900;padding:8px 14px;border-radius:99px;border:2px solid var(--teal);background:var(--paper);color:var(--navy);cursor:pointer}.tab.on{background:var(--teal);color:#fff}
+.stamp{display:inline-block;border:3px solid var(--coral);color:var(--coral);border-radius:10px;padding:2px 12px;font-weight:900;transform:rotate(-4deg);animation:st .5s cubic-bezier(.3,1.6,.5,1) both}
 @keyframes st{from{transform:scale(2.4) rotate(-20deg);opacity:0}}
 .fortune{width:150px;height:150px;border-radius:50%;margin:12px auto;display:grid;place-items:center;font-size:44px;font-weight:900;color:#fff;box-shadow:0 6px 0 rgba(0,0,0,.2);animation:pop .7s cubic-bezier(.3,1.5,.5,1) both}
 @keyframes pop{from{transform:scale(.2) rotate(-90deg);opacity:0}}
-.lucky{background:#fff3c4;border-radius:14px;padding:8px 12px;font-weight:900;margin:10px 0}
-.spot{text-align:left;border:2px solid #e3eef3;border-radius:16px;padding:12px 14px;margin:10px 0}
-.spot b{font-size:16px}.spot small{display:block;opacity:.75}
+.hint{font-size:16px;font-weight:700}
+.lucky{background:#fdf0cf;border-radius:14px;padding:8px 12px;font-weight:900;margin:10px 0}
+.next{margin:14px 0 8px;padding:14px 12px;border-radius:16px;background:#e9f3f8;border:1px solid #cfe3ec}
+.next p{margin:0 0 10px;font-size:14px;font-weight:700;color:var(--navy)}
+.spot{text-align:left;border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:10px 0;background:#fff}
+.spot b{font-size:16px;line-height:1.5;display:block}.spot small{display:block;color:var(--ink-soft)}
 .spot p{margin:4px 0 8px;font-size:13px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:8px}
-.chip{background:#fff;border:2px solid var(--blue);border-radius:99px;padding:2px 12px;font-weight:700;font-size:13px}
+.chip{background:var(--paper);border:2px solid var(--teal);border-radius:99px;padding:2px 12px;font-weight:700;font-size:13px}
 .cf{position:fixed;top:-20px;font-size:22px;pointer-events:none;animation:fall linear forwards;z-index:9}
 @keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
 @media (prefers-reduced-motion:reduce){#box.shake,.stamp,.fortune,.stick{animation:none}.cf{display:none}}
 </style>
 </head>
 <body>
-<header class="hd"><a href="../" aria-label="おでかけナビのトップへ"><img src="../img/header.webp" alt="おでかけナビ 今日は、子どもとどこ行く？"></a></header>
+<header class="hd"><a class="hb" href="../" aria-label="おでかけナビのトップ（メニュー）">☰</a><a class="hl" href="../" aria-label="おでかけナビのトップへ"><img src="../img/header.webp" alt="おでかけナビ 今日は、子どもとどこ行く？"></a><a class="hx" id="hx" href="../" aria-label="閉じる">×</a></header>
 <main>
   <div class="ttl">🎍 新春おでかけおみくじ</div>
   <div class="card" id="msg"></div>
   <div class="tabs" id="tabs" hidden></div>
   <div class="card" id="draw" hidden>
     <h1 id="dtitle"></h1>
-    <p class="note">1年に1回だけ引けます（この端末に保存されます）</p>
-    <div>
-      <label>行きたい地域：<select id="reg"><option value="">どこでも</option><option>東京</option><option>神奈川</option><option>埼玉</option><option>千葉</option><option>茨城</option><option>栃木</option><option>群馬</option><option>山梨</option><option>静岡</option><option>長野</option><option>福島</option></select></label>
-    </div>
+    <p class="note"><span class="nb">1年に1回だけ引けます</span><span class="nb">（この端末に保存されます）</span></p>
     <div id="box" aria-hidden="true">🎋</div>
     <div class="stick" id="stick"></div>
     <button class="btn" id="go">おみくじを引く</button>
   </div>
   <div class="card" id="result" hidden></div>
-  <div class="card" id="kg" hidden><p><b>👶 年始にお子さまの分も引きたい方へ</b></p>
-    <p class="note" style="opacity:1;font-size:13px">「うちの子設定」でお子さまを登録すると、「もう一回引く」で、お子さまごとに1回ずつ引けます。</p>
-    <a class="btn sub" id="kgGo" href="#">うちの子を登録する ›</a><p class="note">登録したら、このページに戻ってきてください。</p></div>
+  <div class="card" id="kg" hidden><p><b><span class="nb">👶 年始にお子さまの分も</span><span class="nb">引きたい方へ</span></b></p>
+    <p class="note" style="font-size:13px"><span class="nb">「うちの子設定」でお子さまを登録すると、</span><span class="nb">「もう一回引く」で、</span><span class="nb">お子さまごとに1回ずつ引けます。</span></p>
+    <a class="btn sub" id="kgGo" href="#">うちの子を登録する ›</a><p class="note"><span class="nb">登録したら、</span><span class="nb">このページに戻ってきてください。</span></p></div>
   <div class="card" id="hist" hidden><b>これまでのおみくじ</b><div class="chips" id="chips"></div></div>
-  <p class="note">※年始は休園・短縮営業の施設があります。お出かけ前に必ず公式サイトで最新の情報をご確認ください。</p>
+  <p class="note" style="text-align:center"><span class="nb">※年始は休園・短縮営業の施設があります。</span><span class="nb">お出かけ前に必ず公式サイトで</span><span class="nb">最新の情報をご確認ください。</span></p>
 </main>
 <script>
 (function(){
@@ -113,6 +119,7 @@ function fetchAny(i){if(i>=SRC.length)return Promise.reject();
   return fetch(SRC[i]).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){return fetchAny(i+1)})}
 function spots(){return SP?Promise.resolve(SP):fetchAny(0).then(function(d){
   SP=d.filter(usable).map(function(x){return{n:x.name,s:x.slug,g:x.genre,a:x.area||'',r:x.region,d:(x.desc||'').split('。')[0].slice(0,70)}});return SP})}
+function ph(s){return(String(s).match(/[^、。]+[、。]?/g)||[String(s)]).map(function(t){return'<span class="nb">'+esc(t)+'</span>'}).join('')}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 
 function lot(region){
@@ -126,8 +133,8 @@ function lot(region){
 function show(y,rec,sl){
   var f=F.filter(function(x){return x.n===rec.f})[0],by={};SP.forEach(function(x){by[x.s]=x});
   var list=rec.sp.map(function(s){return by[s]}).filter(Boolean);
-  var h='<span class="stamp">'+(sl&&sl.name?esc(sl.name)+'の ':'')+y+'年のおみくじ</span><div class="fortune" style="background:'+f.c+'">'+f.n+'</div><p><b>'+esc(f.h[rec.h])+'</b></p>'+
-   '<div class="lucky">今年のラッキーおでかけ先：'+(EM[rec.g]||'📍')+' '+esc(rec.g)+'</div>';
+  var h='<span class="stamp">'+(sl&&sl.name?esc(sl.name)+'の ':'')+y+'年のおみくじ</span><div class="fortune" style="background:'+f.c+'">'+f.n+'</div><p class="hint">'+ph(f.h[rec.h])+'</p>'+
+   '<div class="lucky"><span class="nb">今年のラッキー</span><span class="nb">おでかけ先：</span><span class="nb">'+(EM[rec.g]||'📍')+' '+esc(rec.g)+'</span></div><div id="nxtSlot"></div>';
   list.forEach(function(x){h+='<div class="spot"><b>'+esc(x.n)+'</b><small>'+esc(x.r)+'・'+esc(x.a)+'</small><p>'+esc(x.d)+'</p><a class="btn sub" href="'+BASE+x.s+'/">くわしく見る ›</a></div>'});
   h+='<p><a class="btn sub" href="'+BASE+'purpose/'+(PG[rec.g]||'other')+'/">'+esc(rec.g)+'をもっと見る ›</a></p>'+
      '<p><button class="btn sub" id="shr">📷 画像を保存・共有</button></p>';
@@ -141,7 +148,7 @@ function share(y,f,rec,list,sl){
   x.fillStyle='#fff8ec';x.fillRect(0,0,1080,1350);x.fillStyle='#3E8FB0';x.fillRect(0,0,1080,150);
   x.fillStyle='#fff';x.font='900 56px '+ff;x.textAlign='center';x.fillText('🎍 '+(sl&&sl.name?sl.name+'の ':'')+y+'年 おでかけおみくじ',540,98,980);
   x.fillStyle=f.c;x.beginPath();x.arc(540,420,200,0,7);x.fill();x.fillStyle='#fff';x.font='900 150px '+ff;x.fillText(f.n,540,470);
-  x.fillStyle='#3b2f2a';x.font='700 44px '+ff;var t=f.h[rec.h],ln=[];for(var i=0;i<t.length;i+=16)ln.push(t.slice(i,i+16));ln.forEach(function(s,i){x.fillText(s,540,740+i*60)});
+  x.fillStyle='#3b2f2a';x.font='700 44px '+ff;var ln=[],cu='';(f.h[rec.h].match(/[^、。]+[、。]?/g)||[]).forEach(function(p){if(cu&&(cu+p).length>16){ln.push(cu);cu=p}else cu+=p});if(cu)ln.push(cu);ln.forEach(function(s,i){x.fillText(s,540,740+i*60)});
   x.font='900 48px '+ff;x.fillStyle='#d9472b';x.fillText('ラッキー：'+rec.g,540,900);
   x.fillStyle='#3b2f2a';x.font='700 44px '+ff;list.forEach(function(s,i){x.fillText('・'+s.n,540,1000+i*70)});
   x.font='500 34px '+ff;x.fillStyle='#3E8FB0';x.fillText('おでかけナビ  odekakenavi.github.io/odekake-navi',540,1290);
@@ -156,39 +163,42 @@ function tabs(list,i,pick,note){var t=$('tabs');if(list.length<2){t.hidden=true;
   [].forEach.call(t.querySelectorAll('button'),function(b){b.onclick=function(){pick(+b.dataset.i)}})}
 
 var msg=$('msg'),cur=0;
-function openTabs(y){tabs(SLOTS.map(function(o){return{em:o.em,name:o.name,done:!!load(y,o.id)}}),cur,function(j){cur=j;view(y)},KIDS.length?'まずはみんなで1回。お子さまは「もう一回引く」で、1人ずつ引けます':'')}
-function addNext(y){for(var j=0;j<SLOTS.length;j++){if(!load(y,SLOTS[j].id)){var n=SLOTS[j].name||'みんな';
-  $('result').insertAdjacentHTML('beforeend','<p><button class="btn" id="nxt" type="button">もう一回引く（'+esc(n)+'）</button></p>');
-  $('nxt').onclick=function(){cur=j;view(y);window.scrollTo(0,0)};return}}}
+function openTabs(y){tabs(SLOTS.map(function(o){return{em:o.em,name:o.name,done:!!load(y,o.id)}}),cur,function(j){cur=j;view(y)},KIDS.length?ph('まずはみんなで1回。お子さまは「もう一回引く」で、1人ずつ引けます'):'')}
+function addNext(y){var slot=$('nxtSlot');if(!slot)return;
+  for(var j=0;j<SLOTS.length;j++){if(!load(y,SLOTS[j].id)){var n=SLOTS[j].name||'みんな';
+    slot.innerHTML='<div class="next"><p>'+SLOTS[j].em+' <span class="nb">つぎは'+esc(n)+'の番です</span></p><button class="btn" id="nxt" type="button">もう一回引く（'+esc(n)+'）</button></div>';
+    $('nxt').onclick=function(){cur=j;view(y);window.scrollTo(0,0)};return}}
+  if(KIDS.length)slot.innerHTML='<p class="note">🎉 みんなの分を引き終わりました</p>'}
 function view(y){
   var sl=SLOTS[cur],rec=load(y,sl.id);openTabs(y);$('result').hidden=true;$('draw').hidden=true;
   if(rec){show(y,rec,sl);addNext(y);return}
   $('dtitle').textContent=(sl.name?sl.name+'の':'')+y+'年のおみくじ';
-  $('go').hidden=false;$('reg').disabled=false;$('box').className='';$('stick').style.display='none';$('draw').hidden=false;
+  $('go').hidden=false;$('box').className='';$('stick').style.display='none';$('draw').hidden=false;
   $('go').onclick=function(){
-    $('go').hidden=true;$('reg').disabled=true;var b=$('box');b.classList.add('shake');var r=lot($('reg').value);
+    $('go').hidden=true;var b=$('box');b.classList.add('shake');var r=lot('');
     setTimeout(function(){b.classList.remove('shake');var st=$('stick');st.textContent='第'+r.no+'番';st.style.display='block'},1500);
     setTimeout(function(){save(y,sl.id,r);$('draw').hidden=true;show(y,r,sl);openTabs(y);addNext(y);chips(y);if(r.f==='大吉'||r.f==='中吉')confetti()},2600);
   };
 }
 if(phase==='pre'){
   var days=Math.round((Date.UTC(T.y+1,0,1)-Date.UTC(T.y,11,T.d))/864e5);
-  msg.innerHTML='<div class="big">🎍</div><h1>今年も、おでかけナビを<br>ありがとうございました</h1><p>来年も、家族のおでかけをお手伝いします。<br>どうぞよろしくお願いします。</p>'+
-   '<div class="lucky">'+(T.y+1)+'年1月1日から、おみくじが引けます！<br><small>（成人の日の1月'+seijin(T.y+1)+'日まで・'+(KIDS.length?'みんなで1回＋お子さまごとに1回ずつ':'1回だけ')+'）</small></div><p class="note">'+(days>0?'あと'+days+'日':'')+'</p>';
+  msg.innerHTML='<div class="big">🎍</div><h1>今年も、おでかけナビを<br>ありがとうございました</h1><p>'+ph('来年も、家族のおでかけをお手伝いします。')+'<br>'+ph('どうぞよろしくお願いします。')+'</p>'+
+   '<div class="lucky"><span class="nb">'+(T.y+1)+'年1月1日から、</span><span class="nb">おみくじが引けます！</span><br><small><span class="nb">（成人の日の1月'+seijin(T.y+1)+'日まで・</span><span class="nb">'+(KIDS.length?'みんなで1回＋お子さまごとに1回ずつ':'1回だけ')+'）</span></small></div><p class="note">'+(days>0?'あと'+days+'日':'')+'</p>';
   chips(0);
 }else if(phase==='open'){
-  msg.innerHTML='<div class="big">🎍</div><h1>あけまして<br>おめでとうございます</h1><p>今年もおでかけナビをよろしくお願いします。</p>';
+  msg.innerHTML='<div class="big">🎍</div><h1>あけまして<br>おめでとうございます</h1><p>'+ph('今年もおでかけナビをよろしくお願いします。')+'</p>';
   spots().catch(function(){msg.insertAdjacentHTML('beforeend','<p class="note">施設データを読み込めませんでした。時間をおいて開き直してください。</p>')}).then(function(){
     if(!SP)return;cur=0;for(var i=0;i<SLOTS.length;i++){if(!load(T.y,SLOTS[i].id)){cur=i;break}}
     view(T.y);chips(T.y);
   });
 }else{
   var ys=years();
-  msg.innerHTML='<div class="big">🎍</div><h1>おみくじは期間限定です</h1><p>毎年、1月1日から成人の日までの特別企画です。<br><b>次回は'+(T.y+1)+'年！</b></p>';
+  msg.innerHTML='<div class="big">🎍</div><h1>おみくじは期間限定です</h1><p><span class="nb">毎年、</span><span class="nb">1月1日から</span><span class="nb">成人の日までの</span><span class="nb">特別企画です。</span><br><b>次回は'+(T.y+1)+'年！</b></p>';
   if(ys.length){spots().then(function(){var y=ys[0],rs=recsOf(y),k=0;
     (function go(){tabs(rs.map(function(o){return{em:o.s.em,name:o.s.name,done:true}}),k,function(j){k=j;go()},'');show(y,rs[k].r,rs[k].s)})();chips(y)}).catch(function(){})}
 }
 if(!KIDS.length&&(phase==='pre'||phase==='open')){$('kg').hidden=false;$('kgGo').href=BASE+'?kids=1'}
+$('hx').addEventListener('click',function(e){if(history.length>1&&document.referrer&&document.referrer.indexOf(location.origin)===0){e.preventDefault();history.back()}});
 addEventListener('pageshow',function(e){if(e.persisted)location.reload()});
 })();
 </script>
