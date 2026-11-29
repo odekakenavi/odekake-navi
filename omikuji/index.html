@@ -27,6 +27,7 @@ main{max-width:520px;margin:0 auto;padding:16px 16px 40px}
 .card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px 16px;box-shadow:0 2px 8px rgba(43,38,32,.07);text-align:center;margin-bottom:14px}
 h1{font-size:22px;line-height:1.45;margin:0 0 8px}
 .card p{margin:8px 0}
+.greet{padding:12px 10px}.greet h1{font-size:clamp(14px,4.6vw,19px);white-space:nowrap;margin:0 0 4px}.greet h1.s{font-size:clamp(11px,3.5vw,16px)}.greet .lucky{font-size:clamp(11px,3.4vw,15px);margin:8px 0 2px;padding:6px 8px;white-space:nowrap}.greet .lucky small{display:block;white-space:normal;font-size:11px;font-weight:700;line-height:1.5;color:var(--ink-soft)}.greet p.g{margin:0;font-size:clamp(10.5px,3.3vw,13px);white-space:nowrap;color:var(--ink-soft)}
 .note{font-size:12px;color:var(--ink-soft)}
 .big{font-size:42px;line-height:1.2}
 .btn{display:inline-block;border:0;border-radius:99px;padding:14px 26px;font:inherit;font-weight:900;font-size:18px;color:#fff;background:var(--coral);box-shadow:0 4px 0 #b84a28;cursor:pointer;text-decoration:none}
@@ -184,18 +185,19 @@ function view(y){
 }
 if(phase==='pre'){
   var days=Math.round((Date.UTC(T.y+1,0,1)-Date.UTC(T.y,11,T.d))/864e5);
-  msg.innerHTML='<div class="big">🎍</div><h1>今年も、おでかけナビを<br>ありがとうございました</h1><p>'+ph('来年も、家族のおでかけをお手伝いします。')+'<br>'+ph('どうぞよろしくお願いします。')+'</p>'+
-   '<div class="lucky"><span class="nb">'+(T.y+1)+'年1月1日から、</span><span class="nb">おみくじが引けます！</span><br><small><span class="nb">（成人の日の1月'+seijin(T.y+1)+'日まで・</span><span class="nb">'+(KIDS.length?'みんなで1回＋お子さまごとに1回ずつ':'1回だけ')+'）</span></small></div><p class="note">'+(days>0?'あと'+days+'日':'')+'</p>';
+  msg.className+=' greet';
+  msg.innerHTML='<h1 class="s">🎍 今年もおでかけナビをありがとうございました</h1><p class="g">来年も、家族のおでかけをお手伝いします。<br>どうぞよろしくお願いします。</p>'+
+   '<div class="lucky">'+(T.y+1)+'年1月1日から、おみくじが引けます！<small><span class="nb">（成人の日の1月'+seijin(T.y+1)+'日まで・</span><span class="nb">'+(KIDS.length?'みんなで1回＋お子さまごとに1回ずつ':'1回だけ')+'）</span></small></div>'+(days>0?'<p class="note" style="margin:4px 0 0">あと'+days+'日</p>':'');
   chips(0);
 }else if(phase==='open'){
-  msg.innerHTML='<div class="big">🎍</div><h1>あけまして<br>おめでとうございます</h1><p>'+ph('今年もおでかけナビをよろしくお願いします。')+'</p>';
+  msg.className+=' greet';msg.innerHTML='<h1>🎍 あけましておめでとうございます</h1><p class="g">今年もおでかけナビをよろしくお願いします。</p>';
   spots().catch(function(){msg.insertAdjacentHTML('beforeend','<p class="note">施設データを読み込めませんでした。時間をおいて開き直してください。</p>')}).then(function(){
     if(!SP)return;cur=0;for(var i=0;i<SLOTS.length;i++){if(!load(T.y,SLOTS[i].id)){cur=i;break}}
     view(T.y);chips(T.y);
   });
 }else{
   var ys=years();
-  msg.innerHTML='<div class="big">🎍</div><h1>おみくじは期間限定です</h1><p><span class="nb">毎年、</span><span class="nb">1月1日から</span><span class="nb">成人の日までの</span><span class="nb">特別企画です。</span><br><b>次回は'+(T.y+1)+'年！</b></p>';
+  msg.className+=' greet';msg.innerHTML='<h1>🎍 おみくじは期間限定です</h1><p class="g">毎年、1月1日から成人の日までの特別企画です。<br><b>次回は'+(T.y+1)+'年！</b></p>';
   if(ys.length){spots().then(function(){var y=ys[0],rs=recsOf(y),k=0;
     (function go(){tabs(rs.map(function(o){return{em:o.s.em,name:o.s.name,done:true}}),k,function(j){k=j;go()},'');show(y,rs[k].r,rs[k].s)})();chips(y)}).catch(function(){})}
 }
