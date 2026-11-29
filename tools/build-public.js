@@ -38,10 +38,11 @@ if (OUT === ROOT || OUT === path.join(ROOT, 'site')) { console.error('✗ 出力
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
 
-// 1) ルートの index.html / data / photo
+// 1) ルートの index.html / data / photo / omikuji
 if (exists(path.join(ROOT, 'index.html'))) put(path.join(ROOT, 'index.html'), 'index.html'); else errors.push('index.html がルートにありません');
 if (exists(path.join(ROOT, 'data'))) put(path.join(ROOT, 'data'), 'data');
 if (exists(path.join(ROOT, 'photo'))) put(path.join(ROOT, 'photo'), 'img');
+if (exists(path.join(ROOT, 'omikuji'))) put(path.join(ROOT, 'omikuji'), 'omikuji'); // 新春おみくじ（omikuji/index.html と banner.js）
 
 // 2) site/ の中
 const SITE = path.join(ROOT, 'site');
