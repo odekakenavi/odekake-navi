@@ -6,36 +6,60 @@
 
 ## フォルダ構成
 
+`odekake-navi` リポジトリの実際の構成です（公開URLとの対応は、次の「リポジトリと公開URLの対応」を参照）。
+
 ```
 /
+├─ .github/workflows/     公開の自動化（pages.yml）
 ├─ index.html             アプリ本体（データは data/ から読み込み）
-├─ service-worker.js      キャッシュ制御（ルート固定）
-├─ site-ui.js             特集ページ共通の翻訳ボタンなど（ルート固定・/odekake-navi/site-ui.js で読まれる）
-├─ manifest.webmanifest   PWA設定
-├─ sitemap.xml / robots.txt / llms.txt   検索・AI向け
-├─ BingSiteAuth.xml, google….html        検索エンジンの所有権確認用（消さない）
-├─ 画像                    header.webp, operator.webp, og-image.png, icon-192.png, pwa-*.png
+├─ README.md / LICENSE / .gitignore
+│
+├─ data/                  施設・ホテル・イベントのデータ
+│   ├─ spots.json           施設データ
+│   ├─ hotels.json          ホテルデータ
+│   ├─ transit_table.json   電車の所要時間表（ターミナル100駅→各施設）
+│   └─ event-data.json      イベント特集用データ（merge-event-data.js で spots.json に反映）
+│
+├─ photo/                 画像（公開時は /img/ になる）
+│   ├─ spots/               施設の写真（→ /img/spots/）
+│   ├─ cat-*.webp           ジャンル別の代替画像
+│   ├─ hero.webp / header.webp / operator.webp
+│   └─ howto-*.webp         使い方の説明用画像
 │
 ├─ omikuji/               新春おでかけおみくじ（12/26〜成人の日だけ）
 │   ├─ index.html           おみくじ本体（/odekake-navi/omikuji/）
 │   └─ banner.js            トップ・特集ページに出すバナー／ポップアップ／☰メニューの項目
 │
-├─ data/                  施設・ホテル・イベントのデータ
-│   ├─ spots.json           施設データ
-│   ├─ hotels.json          ホテルデータ
-│   ├─ transit_table.json   電車の所要時間表（ターミナル100駅→各施設。tools/build_transit_table.py で作成）
-│   └─ event-data.json      イベント特集用データ（merge-event-data.js で spots.json に反映）
+├─ site/                  公開の組み立て元（build-public.js が _public/ に配置）
+│   ├─ root-files/          公開URLの直下（/odekake-navi/ 直下）に置くファイル
+│   │   ├─ service-worker.js / site-ui.js / manifest.webmanifest
+│   │   ├─ sitemap.xml（ひな形。公開時に自動で作り直される）/ robots.txt / llms.txt / 404.html
+│   │   ├─ 画像: icon-192.png, pwa-*.png, favicon-*.png, apple-touch-icon.png, og-image.png, header.webp, operator.webp
+│   │   ├─ 検索エンジン認証・通知: BingSiteAuth.xml, google….html, IndexNow のキーファイル（消さない）
+│   │   ├─ _slug_manifest.json
+│   │   └─ minna/
+│   ├─ area/                エリア特集（フォルダのみ）
+│   ├─ feature/             目的別などの特集（フォルダのみ）
+│   ├─ event/ season/ age/  イベント・季節・年齢の特集ページ
+│   └─ img/spots/           旧い画像置き場（公開されない。足りない分だけ補完）
 │
-├─ tools/                 ページ生成・チェック用スクリプト（PCで実行）
+├─ tools/                 ページ生成・チェック用スクリプト
+│   ├─ build-public.js         公開用フォルダ（_public/）の組み立て
+│   ├─ refresh-static-pages.js 施設・地域・季節ページと sitemap.xml の自動生成
+│   ├─ check-site.js           公開前チェック（sitemapとページの対応・noindex・canonical・リンク切れ）
+│   ├─ layout.js               公開URLの対応表
 │   ├─ build-static-pages.js   施設ページ・地域ページの生成
 │   ├─ build-area-pages.js     複数市区町村をまとめたエリア特集の生成
 │   ├─ build-event-pages.js    イベント特集（/event/…）の生成
 │   ├─ build-holiday-pages.js  年末年始・冬休み特集（/event/fuyuyasumi/）の生成
 │   ├─ build-feature-pages.js  目的別（/purpose/…）・雨の日・無料・赤ちゃん向けの特集の生成
-│   ├─ site-header.js          静的ページ共通のヘッダー・☰メニュー・イベントの並び順（上の build-*.js が読み込む。同じ tools/ に置く）
+│   ├─ site-header.js          静的ページ共通のヘッダー・☰メニュー・イベントの並び順
 │   ├─ merge-event-data.js     event-data.json を spots.json に反映
 │   ├─ check-data-blocks.js    データ整合チェック（ファイルは書き換えない）
-│   ├─ build_transit_table.py  電車の所要時間表の生成（Python3。駅データ.jp のCSVが必要）
+│   ├─ calc-station-walk.js    最寄駅・徒歩分の照合（stations.csv を使用）
+│   ├─ stations.csv            駅データ（calc-station-walk.js と Actions のチェックは tools/data/stations.csv を探す。置き場所に注意）
+│   ├─ apply-photos.js / find-commons-photos.js / check-asoview-links.js / check-urls.js
+│   ├─ omikuji-banner.js / place-build.js / facility-rollout-list.json
 │   └─ archive/                一回きりの作業ファイル
 │
 ├─ backend/               サイトからは読まれない運用用コード
@@ -45,11 +69,52 @@
 │
 ├─ docs/                  仕様メモ（experiences.md ＝「実際に行ったよ」の設計メモ）
 │
-└─ chiba/ tokyo/ kanagawa/ …   公開ページ（都道府県・市区町村・施設）
-   event/ season/ purpose/ free/ rainy-day/   特集ページ
+└─ spot/                  確認用の作業ファイル（candidates.json / photo-choices.json / review.html）。build-public.js の対象外のため公開されない
 ```
 
+公開される chiba/ tokyo/ kanagawa/ … や event/ season/ purpose/ free/ rainy-day/ などのページは、リポジトリには置かず、公開のたびに Actions が自動で作ります。
+
 公開URLになるフォルダは、フォルダ名を変えると検索結果・シェアされたURLが切れるため移動しないでください。
+
+## リポジトリと公開URLの対応
+
+リポジトリは2つあり、公開されるURLが異なります。
+
+### A. `odekakenavi/odekakenavi.github.io`（ルート用・手動管理）
+
+GitHub Pages が `https://odekakenavi.github.io/` として公開します。自動生成の対象外で、置いたファイルがそのまま公開されます。
+
+```
+odekakenavi.github.io（リポジトリ）      公開URL
+├─ index.html                           https://odekakenavi.github.io/              転送ページ（サイト名用・消さない）
+├─ robots.txt                           https://odekakenavi.github.io/robots.txt    Googleが読む唯一の robots.txt
+└─ sitemap.xml                          https://odekakenavi.github.io/sitemap.xml   ルートURLのみ
+```
+
+### B. `odekakenavi/odekake-navi`（アプリ本体・GitHub Actionsで自動公開）
+
+`tools/build-public.js` が `_public/` に組み立て、`https://odekakenavi.github.io/odekake-navi/` として公開します。
+
+```
+odekake-navi（リポジトリ）                公開URL（/odekake-navi/ 以下）
+├─ index.html                           /                          アプリ本体
+├─ data/                                /data/
+├─ photo/                               /img/                      （photo/spots/ → /img/spots/）
+├─ omikuji/                             /omikuji/
+├─ site/
+│   ├─ root-files/ の中身                / 直下                      robots.txt・sitemap.xml（ひな形）・404.html・
+│   │                                                               manifest・画像・検索エンジン認証ファイルなど
+│   ├─ area/ の中身                      / 直下                      chiba/ など（フォルダのみ）
+│   ├─ feature/ の中身                   / 直下                      purpose/ free/ など（フォルダのみ）
+│   ├─ event/ season/ age/               /event/ /season/ /age/
+│   └─ img/spots/                       公開されない               旧い画像置き場（足りない分だけ補完）
+├─ tools/ backend/ docs/ .github/       公開されない
+└─ _public/                             Actions が毎回作る一時フォルダ（コミットしない）
+```
+
+- `site/` 直下に上記以外のフォルダを置くと、公開の組み立てでエラーになります（公開されません）。
+- Google が読む `robots.txt` は A の1つだけです。B の `site/root-files/robots.txt` は `/odekake-navi/robots.txt` として公開されますが、クローラーには読まれません。
+- 検索結果のサイト名は、ルート（A の `index.html`）と、B の `index.html` に入れた WebSite データ（name: おでかけナビ、url: `https://odekakenavi.github.io/`）で決まります。反映には数日〜数週間かかります。
 
 ## 公開の流れ（自動）
 
@@ -166,13 +231,17 @@ ChatGPT検索（OAI-SearchBot）などのAI検索や、Bingに見つけてもら
 - このサイトのURLは `/odekake-navi/` 配下（GitHub Pagesのプロジェクトページ）のため、このリポジトリの `robots.txt` はクローラーに読まれません。
 - 実際に効くのは、別リポジトリ `odekakenavi/odekakenavi.github.io` のルートに置いた `robots.txt` です（`https://odekakenavi.github.io/robots.txt` で表示できることを確認済み）。
 - robots.txt を変更するときは **そちらのリポジトリを編集**し、このリポジトリのファイルとも内容を揃えます。
-- `odekakenavi.github.io` リポジトリには robots.txt だけを置きます。`index.html` を置くとドメイン直下にそのページが公開されてしまうため置かないでください。
+- `odekakenavi.github.io` リポジトリには `robots.txt`・`index.html`・`sitemap.xml` の3つを置きます（役割は下の「リポジトリと公開URLの対応」を参照）。
+  - `index.html` は、検索結果のサイト名を「おでかけナビ」にするための転送ページです（WebSite の構造化データ入り）。**消さないでください**。
+  - ルート側の `robots.txt` にだけ、`Sitemap: https://odekakenavi.github.io/sitemap.xml` の行があります（このリポジトリのものは `/odekake-navi/sitemap.xml` のみ）。それ以外の内容は揃えます。
 - OAI-SearchBot・ChatGPT-User・GPTBot・PerplexityBot・Claude系などは `Allow: /` で許可しています。
 
 **sitemap.xml**
 
 - Google Search Console と Bing Webmaster Tools に登録済みです。
-- sitemap.xml は公開の流れ（自動）で毎回作り直されます。
+- `/odekake-navi/sitemap.xml` は公開の流れ（自動）で毎回作り直されます。リポジトリ内の `site/root-files/sitemap.xml` は元のひな形なので、日付は変わりません（正常）。
+- ルートの `https://odekakenavi.github.io/sitemap.xml` は、ルートURL（`https://odekakenavi.github.io/`）だけを載せた別ファイルで、`odekakenavi.github.io` リポジトリで手動管理します（自動生成ではありません）。
+- Search Console には、`/odekake-navi/sitemap.xml` と、ルートの `sitemap.xml` の両方を送信します。
 
 **IndexNow（Bingへの更新通知）**
 
