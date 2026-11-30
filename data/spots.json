@@ -1664,7 +1664,8 @@
       "sourceUrl": "https://www.railway-museum.jp/news/pdf/20250904_1.pdf"
     },
     "stationEst": "鉄道博物館",
-    "walkMinutesEst": 1
+    "walkMinutesEst": 1,
+    "address": "埼玉県さいたま市大宮区大成町3-47"
   },
   {
     "region": "東京",
@@ -1894,11 +1895,13 @@
       "note": "有料。詳細料金は公式案内で追加確認が必要",
       "sourceUrl": "https://www.tokyo-park.or.jp/park/yoyogi/",
       "sourceLabel": "東京都公園協会公式",
-      "checkedAt": "2026-11-14"
+      "checkedAt": "2026-11-14",
+      "priceLabel": "有料"
     },
     "kidsToiletNote": "公式マップにベビーベッド・ベビーチェアの表示あり。子ども用便器の記載は確認できず",
     "stationEst": "代々木公園",
-    "walkMinutesEst": 8
+    "walkMinutesEst": 8,
+    "address": "東京都渋谷区代々木神園町2-1"
   },
   {
     "region": "東京",
@@ -2288,7 +2291,8 @@
       "checkedAt": "2026年11月15日",
       "sourceUrl": "https://www.saitama-support.jp/map/search/detail/31362"
     },
-    "walkMinutesEst": null
+    "walkMinutesEst": null,
+    "address": "埼玉県比企郡滑川町山田1920"
   },
   {
     "region": "埼玉",
@@ -6126,7 +6130,10 @@
     },
     "stationEst": "四谷三丁目",
     "walkMinutesEst": 4,
-    "address": "東京都新宿区四谷4-20 四谷ひろば内"
+    "address": "東京都新宿区四谷4-20 四谷ひろば内",
+    "closedDays": [
+      "木曜日"
+    ]
   },
   {
     "region": "東京",
@@ -7513,7 +7520,7 @@
     "parking": "no",
     "access": "都営三田線「板橋本町」駅から徒歩13分",
     "baby": "おむつ替えあり",
-    "officialUrl": null,
+    "officialUrl": "https://www.city.itabashi.tokyo.jp/bousai/kouen/kouen/doubutsuen/1006627.html",
     "desc": "モルモットやウサギとのふれあいが中心の無料の小さな動物園。乳幼児連れにちょうど良い規模。",
     "tip": "ふれあいコーナーは時間帯が決まっていることがあるため確認を。",
     "familyPrice": {
@@ -7662,7 +7669,8 @@
     },
     "closedDays": [
       "年末年始（サービスセンター・恒春園区域）"
-    ]
+    ],
+    "address": "東京都世田谷区粕谷1-20-1"
   },
   {
     "region": "東京",
@@ -8627,7 +8635,7 @@
     "parking": "yes",
     "access": "小田急線「向ケ丘遊園」駅から徒歩13分",
     "baby": "おむつ替えあり",
-    "officialUrl": null,
+    "officialUrl": "https://www.ikutaryokuti.jp/access.html",
     "desc": "川崎市最大の都市公園で、入園無料。園内の「かわさき宙と緑の科学館」は展示が無料で、プラネタリウムも中学生以下は無料。古民家が並ぶ日本民家園（中学生以下無料）や岡本太郎美術館、SLの屋外展示もあり、1日遊べる。",
     "tip": "科学館は月曜休館（祝日の場合は開館）。駐車場は東口・西口とも有料。向ヶ丘遊園駅から徒歩約15分。",
     "familyPrice": {
@@ -8999,7 +9007,14 @@
       "祝日",
       "当館の定める休館日"
     ],
-    "businessHoursNote": "二次情報による。公式サイトで直接確認できていないため、訪問前に公式サイトで確認推奨"
+    "businessHoursNote": "二次情報による。公式サイトで直接確認できていないため、訪問前に公式サイトで確認推奨",
+    "temporaryClosures": [
+      {
+        "start": "2024-06-29",
+        "end": "2099-12-31",
+        "reason": "一般公開は2024年6月29日で終了（東芝の公式発表）。現在は事業顧客・パートナー向けの見学のみ"
+      }
+    ]
   },
   {
     "region": "神奈川",
@@ -9446,7 +9461,7 @@
     "businessHoursNote": "常時開放（入園自由）",
     "verifiedAt": "2026年11月19日",
     "baby": "おむつ替えトイレあり／ベビーカーOK（公式の明記なし・屋外公園）",
-    "officialUrl": null,
+    "officialUrl": "https://www.seibu-la.co.jp/makuhari/access.html",
     "desc": "JR海浜幕張駅から海まで、公園の中を歩いてたどれる広い県立公園（A〜Gの7ブロック、約68ha）。広々とした大芝生広場や、池のある日本庭園「見浜園」があり、ピクニックに向く。海側には桜や松の林と人工海浜が続く。",
     "tip": "海側の人工海浜「幕張の浜」は遊泳禁止で、突堤付近には水深の深い場所があるので、子連れは水際に注意。見浜園は月曜休園（祝日の場合は翌火曜）。海浜幕張駅から徒歩約7分。",
     "familyPrice": {
@@ -9525,7 +9540,8 @@
     },
     "closedDays": [
       "無休"
-    ]
+    ],
+    "address": "千葉県千葉市美浜区ひび野2-116"
   },
   {
     "region": "千葉",
@@ -9558,7 +9574,7 @@
     "businessHoursNote": "常時開放（入園自由）",
     "verifiedAt": "2026年9月16日",
     "baby": "おむつ替えあり",
-    "officialUrl": null,
+    "officialUrl": "https://www.cue-net.or.jp/kouen/futtsu/index.html",
     "overnightRecommended": true,
     "hotelArea": "boso",
     "desc": "東京湾に突き出た富津岬にある県立公園で、入園自由。岬の先端の「明治百年記念展望塔」（無料）からは、東京湾越しに三浦半島と富士山が見える。広い緑地や遊具広場があり、夏は流水プールやスライダープールなど5つのプールがある「ジャンボプール」（有料）が開く。",
@@ -9805,7 +9821,9 @@
       "note": "駐車場の料金・台数・利用時間について、今回確認できた公式資料では詳細未確認。袖ケ浦公園の駐車場情報とは別施設のため混同しない",
       "sourceUrl": "https://www.city.sodegaura.lg.jp/soshiki/toshi/kaihinkouen.html",
       "sourceLabel": "袖ケ浦市公式",
-      "checkedAt": "2026-11-14"
+      "checkedAt": "2026-11-14",
+      "priceLabel": "無料",
+      "capacity": "250台"
     },
     "walkMinutesEst": null,
     "businessHours": {
@@ -11042,7 +11060,8 @@
     "closedDays": [
       "公園部分は無休",
       "プール等の施設は月曜（祝日の場合は翌日）・年末年始"
-    ]
+    ],
+    "address": "埼玉県川越市大字池辺880"
   },
   {
     "region": "茨城",
@@ -11175,7 +11194,7 @@
     "parking": "yes",
     "access": "JR「日立」駅からバス10分",
     "baby": "授乳室は入園口すぐのふれあいプラザかみね1階と、同じ建物の2階（エレファントカフェ内）の2か所。ベビーカーは入園口ゲートで1回200円で貸出。無料のコインロッカーはふれあいプラザ2階。トイレ内におむつ替え用ベビーベッドあり。スロープ・エレベーターもあり。",
-    "officialUrl": null,
+    "officialUrl": "https://www.city.hitachi.lg.jp/zoo/1004402.html",
     "desc": "太平洋を見渡せる丘の上の動物園で、アジアゾウやトラ、ライオンなど約100種の動物に会える。ふれあいコーナーやエサやりタイムがあり、2018年には爬虫類の展示施設「はちゅウるい館」もオープン。隣には入園無料の遊園地もある。",
     "tip": "かみね公園の駐車場は無料（800台）。月曜休園（祝日の場合は翌日、春・夏休みと4・5月は無休）。遊園地の乗り物は1回ごとに料金がかかる。",
     "bookingLinks": {
@@ -11706,7 +11725,7 @@
     "parking": "yes",
     "access": "JR「宇都宮」駅からバス20分",
     "baby": "案内所の裏に「赤ちゃんルーム」があり、仕切りのある授乳スペースがある。正面入口の男女トイレにおむつ換え台あり。ベビーカーは案内所で無料貸出（B型10台のみ・7か月〜3歳位向け、新生児は不可）。0〜2歳の乳児が乗れる乗り物はメリーゴーランド、大観覧車、豆汽車、空！とちまる号の4種（大人の付き添いが必要）。",
-    "officialUrl": null,
+    "officialUrl": "https://www.park-tochigi.com/tochinoki/information/fee",
     "desc": "栃木県総合運動公園の中にある入園無料の遊園地。メリーゴーランドや豆汽車、大観覧車など小さな子どもでも乗れる乗り物がそろい、一番人気は新幹線E5系はやぶさ型のジェットコースター。池ではボート遊びもできる。",
     "tip": "乗り物ごとに料金がかかる方式。駐車場は2時間まで無料。東武宇都宮線の西川田駅から徒歩約15分。火曜休園（祝日の場合は翌日）。",
     "bookingLinks": {
@@ -11844,7 +11863,7 @@
     "parking": "yes",
     "access": "東武伊勢崎線「治良門橋」駅から徒歩20分",
     "baby": "おむつ替えあり",
-    "officialUrl": null,
+    "officialUrl": "https://gunma-kodomonokuni.jp/guide/",
     "desc": "入園無料の大型児童公園で、23種の遊具があるダイナミック広場、幼児向けの遊具がそろう幼児広場、かくれんぼの丘、サイクル広場、サマーボブスレーなどがあり、1日遊べる。児童会館にはプラネタリウムもある。",
     "tip": "駐車場は無料（約600台）。ダイナミック広場は対象6〜12歳だが、保護者の付き添いがあれば未就学児も遊べる。プラネタリウムは中学生以下無料。有料遊具は月曜運休（祝日の場合は翌日）。",
     "verifiedAt": "2026年10月13日",
@@ -11949,7 +11968,7 @@
     "parking": "yes",
     "access": "JR「桐生」駅からバス10分",
     "baby": "動物園は入園無料。動物園管理事務所前の「赤ちゃんの駅」に、鍵のかかる授乳室・調乳用の熱湯・おむつ替えベッドあり。動物園内専用のベビーカーを無料で貸出（北門を下った先のレンタルコーナー）。（貸出は公式未確認）",
-    "officialUrl": null,
+    "officialUrl": "https://www.city.kiryu.lg.jp/shisetsu/kouen/1005242.html",
     "desc": "無料の動物園と小さな遊園地が隣接するコンパクトな施設。地元で長く愛される定番スポット。",
     "tip": "乗り物料金が非常に安く、コスパの良い遊び場として人気。",
     "bookingLinks": {
@@ -13866,7 +13885,7 @@
     "parking": "yes",
     "access": "横浜市営地下鉄「三ツ沢上町」駅から徒歩約12分",
     "baby": "おむつ替えトイレあり／ベビーカーOK（公式の明記なし・屋外公園）。授乳室なし（2026年11月15日確認）。",
-    "officialUrl": null,
+    "officialUrl": "https://www.hama-midorinokyokai.or.jp/park/parking/mitsuzawa/mituzawa3/",
     "desc": "競技場を中心に緑豊かな高台の公園。散歩やピクニックなど、その日の気分に合わせて過ごし方を選べる。",
     "tip": "入園無料なので予定に組み込みやすい、駐車場もあるため車での立ち寄りもしやすい、屋外中心の公園なので晴れた日に訪れるのがおすすめ。",
     "familyPrice": {
@@ -13937,7 +13956,8 @@
       "sourceUrl": "https://www.hama-midorinokyokai.or.jp/park/mitsuzawa/faq.php"
     },
     "stationEst": "三ツ沢上町",
-    "walkMinutesEst": 11
+    "walkMinutesEst": 11,
+    "address": "神奈川県横浜市神奈川区三ツ沢西町3-1"
   },
   {
     "region": "神奈川",
@@ -14274,7 +14294,7 @@
     "parking": "yes",
     "access": "京急線「三崎口」駅からバス",
     "baby": "おむつ替えトイレあり／ベビーカーは公式の明記なし（要確認）",
-    "officialUrl": null,
+    "officialUrl": "https://www.city.yokosuka.kanagawa.jp/5560/sisetu/fc00000433.html",
     "desc": "岩場の磯遊びができる自然豊かな海岸公園。ベンチや広場も整っていて、ちょっとした息抜きに立ち寄りやすい。",
     "tip": "入園無料なので予定に組み込みやすい、駐車場もあるため車での立ち寄りもしやすい、屋外中心の公園なので晴れた日に訪れるのがおすすめ。",
     "familyPrice": {
@@ -14373,7 +14393,7 @@
     "parking": "yes",
     "access": "小田急線「相模大野」駅からバス",
     "baby": "おむつ替えトイレあり／ベビーカーOK（公式の明記なし・屋外公園）。ミルク用のお湯あり（2026年11月15日確認）。",
-    "officialUrl": null,
+    "officialUrl": "https://www.kanagawa-park.or.jp/sagamihara/",
     "desc": "四季の花と大きな噴水広場が楽しめる公園。自然を感じながらのんびり過ごせる、地域に親しまれた公園。",
     "tip": "入園無料なので予定に組み込みやすい、駐車場もあるため車での立ち寄りもしやすい、屋外中心の公園なので晴れた日に訪れるのがおすすめ。",
     "verifiedAt": "2026年10月5日",
@@ -14457,7 +14477,8 @@
       "sourceUrl": "https://www.pref.kanagawa.jp/docs/m8u/sagamihara250316_inclusiveamusementpark.html"
     },
     "stationEst": "原当麻",
-    "walkMinutesEst": 18
+    "walkMinutesEst": 18,
+    "address": "神奈川県相模原市南区下溝3277"
   },
   {
     "region": "神奈川",
@@ -15289,7 +15310,7 @@
     "parking": "yes",
     "access": "JR「大船」駅西口から徒歩約16分、またはバス「岡本」下車徒歩約2〜3分",
     "baby": "おむつ替えあり／ベビーカーは公式の明記なし（要確認）",
-    "officialUrl": null,
+    "officialUrl": "https://www.fcofuna-kanagawa.jp/access/",
     "overnightRecommended": true,
     "hotelArea": "kamakura",
     "desc": "大きな花時計が目印の植物園で、しゃくやく園やばら園、うめ園、水連池、和風庭園など季節の花を一年中楽しめる。芝生広場ではピクニックもでき、温室「グリーンハウス」は雨の日でも楽しめる。秋は10月にハロウィンの装飾、11月に菊花大会がある。",
@@ -15358,7 +15379,8 @@
       "checkedAt": "2026-11-14"
     },
     "stationEst": "富士見町",
-    "walkMinutesEst": 15
+    "walkMinutesEst": 15,
+    "address": "神奈川県鎌倉市岡本1018"
   },
   {
     "region": "神奈川",
@@ -15995,7 +16017,8 @@
     "closedDays": [
       "年末年始"
     ],
-    "verifiedAt": "2026年11月19日"
+    "verifiedAt": "2026年11月19日",
+    "address": "神奈川県中郡大磯町国府本郷551-1"
   },
   {
     "region": "神奈川",
@@ -16021,7 +16044,7 @@
     "parking": "yes",
     "access": "JR「川崎」駅から徒歩15分",
     "baby": "おむつ替えトイレあり／ベビーカーOK（公式の明記なし・屋外公園）。授乳室あり、ミルク用のお湯あり（2026年11月15日確認）。",
-    "officialUrl": null,
+    "officialUrl": "https://www.fujimi-park.com/guide/parking.php",
     "desc": "市街地にある競技場併設の公園。アクセスが良い。遊具エリアもあるので、体を動かしたい日のお出かけ先にもなる。",
     "tip": "入園無料なので予定に組み込みやすい、駐車場もあるため車での立ち寄りもしやすい、屋外中心の公園なので晴れた日に訪れるのがおすすめ。",
     "familyPrice": {
@@ -16129,7 +16152,7 @@
     "parking": "yes",
     "access": "相鉄線「和田町」駅から徒歩15分",
     "baby": "おむつ替えトイレあり／ベビーカーOK",
-    "officialUrl": null,
+    "officialUrl": "https://www.kanagawa-park.or.jp/hodogaya/access.html",
     "desc": "大きな遊具広場とスポーツ施設が揃う公園。遊具や芝生の広場もあり、小さな子ども連れの散歩コースにも向いている。",
     "tip": "入園無料なので予定に組み込みやすい、駐車場もあるため車での立ち寄りもしやすい、屋外中心の公園なので晴れた日に訪れるのがおすすめ。",
     "verifiedAt": "2026年10月5日",
@@ -16197,7 +16220,8 @@
       "sourceUrl": "https://www.kanagawa-park.or.jp/hodogaya/about.html"
     },
     "stationEst": "和田町",
-    "walkMinutesEst": 17
+    "walkMinutesEst": 17,
+    "address": "神奈川県横浜市保土ケ谷区花見台4-2"
   },
   {
     "region": "神奈川",
@@ -16608,7 +16632,7 @@
     "parking": "yes",
     "access": "京急線「横須賀中央」駅から徒歩15分",
     "baby": "おむつ替えトイレあり／ベビーカーは場所による",
-    "officialUrl": null,
+    "officialUrl": "https://www.city.yokosuka.kanagawa.jp/5560/sisetu/fc00000436.html",
     "desc": "海に面した公園で記念艦三笠の見学もできる。ベンチや広場も整っていて、ちょっとした息抜きに立ち寄りやすい。",
     "tip": "入園無料なので予定に組み込みやすい、駐車場もあるため車での立ち寄りもしやすい、屋外中心の公園なので晴れた日に訪れるのがおすすめ。",
     "familyPrice": {
@@ -16958,7 +16982,7 @@
     "parking": "no",
     "access": "JR「駒込」駅から徒歩7分",
     "baby": "おむつ替えトイレあり",
-    "officialUrl": null,
+    "officialUrl": "https://www.tokyo-park.or.jp/park/rikugien/",
     "desc": "回遊式の日本庭園。四季の景観をゆったり楽しめる。ベンチや広場も整っていて、ちょっとした息抜きに立ち寄りやすい。",
     "tip": "入園無料なので予定に組み込みやすい、駐車場もあるため車での立ち寄りもしやすい、屋外中心の公園なので晴れた日に訪れるのがおすすめ。",
     "familyPrice": {
@@ -17075,7 +17099,7 @@
     "parking": "no",
     "access": "JR「水道橋」駅から徒歩8分",
     "baby": "おむつ替えトイレあり／ベビーカーは場所による",
-    "officialUrl": null,
+    "officialUrl": "https://www.tokyo-park.or.jp/park/koishikawakorakuen/",
     "desc": "都心にある歴史ある日本庭園。散策向きの広さ。ベンチや広場も整っていて、ちょっとした息抜きに立ち寄りやすい。",
     "tip": "入園無料なので予定に組み込みやすい、駐車場もあるため車での立ち寄りもしやすい、屋外中心の公園なので晴れた日に訪れるのがおすすめ。",
     "familyPrice": {
@@ -17157,7 +17181,8 @@
     },
     "kidsToiletNote": "公式バリアフリーマップにベビーベッド・ベビーチェアの表示あり",
     "stationEst": "後楽園",
-    "walkMinutesEst": 6
+    "walkMinutesEst": 6,
+    "address": "東京都文京区後楽1-6-6"
   },
   {
     "region": "東京",
@@ -17301,7 +17326,7 @@
     "parking": "yes",
     "access": "ゆりかもめ「有明」駅から徒歩7分",
     "baby": "おむつ替えトイレあり／ベビーカーOK",
-    "officialUrl": null,
+    "officialUrl": "https://www.tptc.co.jp/park/02_07/access",
     "desc": "静かな入り江で磯遊びのような体験ができる。自然を感じながらのんびり過ごせる、地域に親しまれた公園。",
     "tip": "入園無料なので予定に組み込みやすい、駐車場もあるため車での立ち寄りもしやすい、屋外中心の公園なので晴れた日に訪れるのがおすすめ。",
     "familyPrice": {
@@ -17504,7 +17529,7 @@
     "parking": "no",
     "access": "JR「西荻窪」駅からバス",
     "baby": "おむつ替えトイレあり／ベビーカーOK（公式の明記なし・屋外公園）",
-    "officialUrl": null,
+    "officialUrl": "https://www.tokyo-park.or.jp/park/zenpukuji/",
     "desc": "池のある静かな公園で散策やピクニックに向く。遊具や芝生の広場もあり、小さな子ども連れの散歩コースにも向いている。",
     "tip": "入園無料なので予定に組み込みやすい、駐車場もあるため車での立ち寄りもしやすい、屋外中心の公園なので晴れた日に訪れるのがおすすめ。",
     "familyPrice": {
@@ -17707,7 +17732,7 @@
     "parking": "yes",
     "access": "京王線「調布」駅からバス",
     "baby": "おむつ替えトイレあり／ベビーカーOK",
-    "officialUrl": null,
+    "officialUrl": "https://www.tokyo-park.or.jp/park/nogawa/",
     "desc": "広い芝生と自然観察園がある落ち着いた公園。散歩やピクニックなど、その日の気分に合わせて過ごし方を選べる。",
     "tip": "入園無料なので予定に組み込みやすい、駐車場もあるため車での立ち寄りもしやすい、屋外中心の公園なので晴れた日に訪れるのがおすすめ。",
     "familyPrice": {
@@ -17797,7 +17822,7 @@
     "parking": "yes",
     "access": "JR「北赤羽」駅から徒歩10分",
     "baby": "おむつ替えトイレあり／ベビーカーOK（公式の明記なし・屋外公園）",
-    "officialUrl": null,
+    "officialUrl": "https://www.tokyo-park.or.jp/park/ukima/",
     "desc": "池のある比較的静かな区立公園。自然を感じながらのんびり過ごせる、地域に親しまれた公園。",
     "tip": "入園無料なので予定に組み込みやすい、駐車場もあるため車での立ち寄りもしやすい、屋外中心の公園なので晴れた日に訪れるのがおすすめ。",
     "familyPrice": {
@@ -18309,7 +18334,7 @@
     "parking": "yes",
     "access": "JR「北戸田」駅から徒歩15分",
     "baby": "おむつ替えトイレあり／ベビーカーOK（公式の明記なし・屋外公園）。授乳室なし（2026年11月15日確認）。",
-    "officialUrl": null,
+    "officialUrl": "https://www.toda-kousha.com/park/saikodoman/",
     "desc": "広い芝生広場とサイクリングコースが人気。遊具や芝生の広場もあり、小さな子ども連れの散歩コースにも向いている。",
     "tip": "入園無料なので予定に組み込みやすい、駐車場もあるため車での立ち寄りもしやすい、屋外中心の公園なので晴れた日に訪れるのがおすすめ。",
     "verifiedAt": "2026年11月19日",
@@ -18435,7 +18460,7 @@
     "parking": "yes",
     "access": "東武伊勢崎線「加須」駅からバス",
     "baby": "おむつ替えトイレあり／ベビーカーOK（公式の明記なし・屋外公園）。授乳室あり（2026年11月15日確認）。",
-    "officialUrl": null,
+    "officialUrl": "https://www.parks.or.jp/kazohanasaki/guide/001/001278.html",
     "desc": "大型遊具のある比較的新しい公園。自然を感じながらのんびり過ごせる、地域に親しまれた公園。",
     "tip": "入園無料なので予定に組み込みやすい、駐車場もあるため車での立ち寄りもしやすい、屋外中心の公園なので晴れた日に訪れるのがおすすめ。",
     "verifiedAt": "2026年11月19日",
@@ -18648,7 +18673,7 @@
     "parking": "yes",
     "access": "東武伊勢崎線「羽生」駅からバス",
     "baby": "おむつ替えトイレあり／ベビーカーOK（公式の明記なし・屋外公園）。授乳室あり、ミルク用のお湯あり（2026年11月15日確認）。",
-    "officialUrl": null,
+    "officialUrl": "https://www.parks.or.jp/suizokukan/faq/001/001314.html",
     "desc": "水郷風景の中で遊べる広い公園。散歩やピクニックなど、その日の気分に合わせて過ごし方を選べる。",
     "tip": "入園無料なので予定に組み込みやすい、駐車場もあるため車での立ち寄りもしやすい、屋外中心の公園なので晴れた日に訪れるのがおすすめ。",
     "verifiedAt": "2026年11月19日",
@@ -18734,7 +18759,8 @@
     },
     "closedDays": [
       "無休"
-    ]
+    ],
+    "address": "埼玉県羽生市三田ヶ谷751-1"
   },
   {
     "region": "埼玉",
@@ -18866,7 +18892,7 @@
     "parking": "yes",
     "access": "JR「千葉みなと」駅から徒歩10分",
     "baby": "おむつ替えトイレあり／ベビーカーOK（公式の明記なし・屋外公園）",
-    "officialUrl": null,
+    "officialUrl": "https://www.chibaport-park.com/",
     "desc": "千葉ポートタワーに隣接する海沿いの公園。遊具や芝生の広場もあり、小さな子ども連れの散歩コースにも向いている。",
     "tip": "入園無料なので予定に組み込みやすい、駐車場もあるため車での立ち寄りもしやすい、屋外中心の公園なので晴れた日に訪れるのがおすすめ。",
     "familyPrice": {
@@ -18969,7 +18995,7 @@
     "parking": "yes",
     "access": "JR「稲毛海岸」駅からバス",
     "baby": "おむつ替えトイレあり／ベビーカーOK（公式の明記なし・屋外公園）",
-    "officialUrl": null,
+    "officialUrl": "https://sunsetbeachpark.jp/access/",
     "desc": "人工海浜での水遊びができる公園。遊具エリアもあるので、体を動かしたい日のお出かけ先にもなる。",
     "tip": "入園無料なので予定に組み込みやすい、駐車場もあるため車での立ち寄りもしやすい、屋外中心の公園なので晴れた日に訪れるのがおすすめ。",
     "events": [
@@ -19056,7 +19082,8 @@
     "closedDays": [
       "無休"
     ],
-    "verifiedAt": "2026年11月19日"
+    "verifiedAt": "2026年11月19日",
+    "address": "千葉県千葉市美浜区高浜7-2-1"
   },
   {
     "region": "千葉",
@@ -19297,7 +19324,7 @@
     "parking": "yes",
     "access": "銚子電鉄「犬吠」駅から徒歩5分",
     "baby": "おむつ替えトイレあり／ベビーカーは公式の明記なし（要確認）",
-    "officialUrl": null,
+    "officialUrl": "https://www.city.choshi.chiba.jp/kanko/page110005.html",
     "desc": "太平洋を望む岬。灯台や磯遊びも楽しめる。散歩やピクニックなど、その日の気分に合わせて過ごし方を選べる。",
     "tip": "入園無料なので予定に組み込みやすい、駐車場もあるため車での立ち寄りもしやすい、屋外中心の公園なので晴れた日に訪れるのがおすすめ。",
     "familyPrice": {
@@ -19583,7 +19610,7 @@
     "parking": "yes",
     "access": "JR「偕楽園」駅（臨時）またはバス",
     "baby": "おむつ替えあり",
-    "officialUrl": null,
+    "officialUrl": "https://ibaraki-kairakuen.jp/",
     "desc": "金沢の兼六園、岡山の後楽園と並ぶ日本三名園のひとつ。約3,000本の梅が咲く「水戸の梅まつり」（2〜3月）で有名で、春の桜、初夏のつつじ、秋の萩やもみじと、一年を通して花や景色を楽しめる。園内には徳川斉昭が設計した別邸「好文亭」もある。",
     "tip": "梅まつり期間中は入園料がかかる（大人320円、小・中学生160円）。駐車場は梅まつり期間はすべて有料で、混みやすい。JR水戸駅からバスで約20分「偕楽園・常磐神社前」下車、徒歩約3分。",
     "familyPrice": {
@@ -19707,7 +19734,7 @@
     "parking": "yes",
     "access": "JR「水戸」駅から徒歩15分",
     "baby": "おむつ替えトイレあり／ベビーカーOK（公式の明記なし・屋外公園）",
-    "officialUrl": null,
+    "officialUrl": "https://www.city.mito.lg.jp/site/senbako/4710.html",
     "desc": "大きな池を囲む広い公園。白鳥や噴水も見られる。自然を感じながらのんびり過ごせる、地域に親しまれた公園。",
     "tip": "入園無料なので予定に組み込みやすい、駐車場もあるため車での立ち寄りもしやすい、屋外中心の公園なので晴れた日に訪れるのがおすすめ。",
     "verifiedAt": "2026年11月19日",
@@ -20446,7 +20473,7 @@
     "parking": "yes",
     "access": "JR「宝積寺」駅からバス",
     "baby": "おむつ替えトイレあり",
-    "officialUrl": null,
+    "officialUrl": "https://www.park-tochigi.com/igashira/overview",
     "desc": "池を中心にした広い公園で動物とのふれあいコーナーもある。自然を感じながらのんびり過ごせる、地域に親しまれた公園。夏季は「一万人プール」も開設。",
     "tip": "入園無料なので予定に組み込みやすい、駐車場もあるため車での立ち寄りもしやすい、屋外中心の公園なので晴れた日に訪れるのがおすすめ。夏はプールも人気で混み合う。",
     "verifiedAt": "2026年11月19日",
@@ -20550,7 +20577,7 @@
     "parking": "yes",
     "access": "東武バス「中禅寺温泉」下車",
     "baby": "おむつ替えあり／遊歩道は一部坂道",
-    "officialUrl": null,
+    "officialUrl": "https://www.nikko-nsm.co.jp/access.html",
     "overnightRecommended": true,
     "hotelArea": "nikko",
     "desc": "中禅寺湖から流れ出た水が、高さ97mの絶壁を一気に落ちる日本三名瀑のひとつ。有料のエレベーターで約1分、100m下がった観瀑台から、滝壺を正面で見られる。滝の周りは10月上旬〜下旬が紅葉の見頃になる。",
@@ -20964,7 +20991,7 @@
     "parking": "yes",
     "access": "JR「前橋」駅からバス",
     "baby": "おむつ替えトイレあり／ベビーカーOK（公式の明記なし・屋外公園）。授乳室あり（2026年11月15日確認）。",
-    "officialUrl": null,
+    "officialUrl": "https://shikishima-park.org/access/",
     "desc": "バラ園とスポーツ施設がそろう緑豊かな公園。遊具や芝生の広場もあり、小さな子ども連れの散歩コースにも向いている。",
     "tip": "入園無料なので予定に組み込みやすい、駐車場もあるため車での立ち寄りもしやすい、屋外中心の公園なので晴れた日に訪れるのがおすすめ。",
     "verifiedAt": "2026年11月19日",
@@ -21180,7 +21207,7 @@
     "parking": "yes",
     "access": "JR「王子」駅から徒歩3分",
     "baby": "おむつ替えトイレあり／ベビーカーOK",
-    "officialUrl": null,
+    "officialUrl": "https://www.city.kita.lg.jp/parks/list/1009531.html",
     "desc": "都電やミニSLの実物展示があり、電車好きの子どもに人気。散歩やピクニックなど、その日の気分に合わせて過ごし方を選べる。",
     "tip": "入園無料なので予定に組み込みやすい、駐車場もあるため車での立ち寄りもしやすい、屋外中心の公園なので晴れた日に訪れるのがおすすめ。",
     "familyPrice": {
@@ -21400,7 +21427,7 @@
     "parking": "yes",
     "access": "JR「武蔵小金井」駅からバス",
     "baby": "おむつ替えトイレあり／ベビーカーOK（公式の明記なし・屋外公園）",
-    "officialUrl": null,
+    "officialUrl": "https://www.tokyo-park.or.jp/park/koganei/",
     "desc": "江戸東京たてもの園に隣接する広い公園。広場が開けていて、ボール遊びや追いかけっこもしやすい。",
     "tip": "入園無料なので予定に組み込みやすい、駐車場もあるため車での立ち寄りもしやすい、屋外中心の公園なので晴れた日に訪れるのがおすすめ。",
     "heat": {
@@ -21485,7 +21512,8 @@
     },
     "closedDays": [
       "無休"
-    ]
+    ],
+    "address": "東京都小金井市関野町1-13-1"
   },
   {
     "region": "東京",
@@ -21509,7 +21537,7 @@
     "parking": "yes",
     "access": "JR「大井町」駅からバス",
     "baby": "おむつ替えトイレあり／ベビーカーは場所による",
-    "officialUrl": null,
+    "officialUrl": "https://www.tptc.co.jp/park/03_08",
     "desc": "干潟や池で野鳥観察ができる自然豊かな公園。自然を感じながらのんびり過ごせる、地域に親しまれた公園。",
     "tip": "入園無料なので予定に組み込みやすい、駐車場もあるため車での立ち寄りもしやすい、屋外中心の公園なので晴れた日に訪れるのがおすすめ。正式名称は「東京港野鳥公園」。",
     "familyPrice": {
@@ -21875,7 +21903,7 @@
     "parking": "no",
     "access": "JR「目黒」駅から徒歩8分",
     "baby": "おむつ替えあり／一部未舗装路あり",
-    "officialUrl": null,
+    "officialUrl": "https://ins.kahaku.go.jp/riyou/access.html",
     "desc": "都心に残る貴重な森で、四季折々の植物や鳥、虫などを身近に観察しながら散策できる。入口の教育管理棟には、園内の生き物や鳥の鳴き声を紹介する展示もある。秋はイロハモミジの紅葉も見どころ。",
     "tip": "高校生以下は無料。月曜休園（祝日の場合は翌日）。白金台駅から徒歩7分、目黒駅から徒歩9分。",
     "familyPrice": {
@@ -22395,7 +22423,7 @@
     "parking": "yes",
     "access": "京急大師線「川崎大師」駅から徒歩10分",
     "baby": "おむつ替えトイレあり／ベビーカーは公式の明記なし（要確認）",
-    "officialUrl": null,
+    "officialUrl": "https://daishi-park.com/access/",
     "desc": "参拝と合わせて立ち寄りやすい公園。散歩やピクニックなど、その日の気分に合わせて過ごし方を選べる。",
     "tip": "入園無料なので予定に組み込みやすい、駐車場もあるため車での立ち寄りもしやすい、屋外中心の公園なので晴れた日に訪れるのがおすすめ。",
     "familyPrice": {
@@ -23361,7 +23389,7 @@
     "parking": "yes",
     "access": "小田急線「座間」駅から徒歩15分",
     "baby": "おむつ替えトイレあり／ベビーカーは場所による",
-    "officialUrl": null,
+    "officialUrl": "https://www.city.zama.kanagawa.jp/bunkasports/kouen/kouen/1003345.html",
     "desc": "起伏のある地形を生かした自然豊かな公園。遊具エリアもあるので、体を動かしたい日のお出かけ先にもなる。",
     "tip": "入園無料なので予定に組み込みやすい、駐車場もあるため車での立ち寄りもしやすい、屋外中心の公園なので晴れた日に訪れるのがおすすめ。",
     "verifiedAt": "2026年11月19日",
@@ -23820,7 +23848,7 @@
     "parking": "yes",
     "access": "東武日光線「幸手」駅からバス",
     "baby": "おむつ替えトイレあり／ベビーカーは場所による",
-    "officialUrl": null,
+    "officialUrl": "https://gongendo.jp/",
     "desc": "桜と紫陽花の名所として知られる堤防沿いの公園。広場が開けていて、ボール遊びや追いかけっこもしやすい。",
     "tip": "入園無料なので予定に組み込みやすい、駐車場もあるため車での立ち寄りもしやすい、屋外中心の公園なので晴れた日に訪れるのがおすすめ。",
     "events": [
@@ -24430,7 +24458,7 @@
     "parking": "yes",
     "access": "JR「上尾」駅からバス",
     "baby": "おむつ替えトイレあり／ベビーカーOK（公式の明記なし・屋外公園）",
-    "officialUrl": null,
+    "officialUrl": "https://www.city.ageo.lg.jp/page/46-maruyama.html",
     "desc": "ボート池と動物ふれあいコーナーがある公園。ベンチや広場も整っていて、ちょっとした息抜きに立ち寄りやすい。",
     "tip": "入園無料なので予定に組み込みやすい、駐車場もあるため車での立ち寄りもしやすい、屋外中心の公園なので晴れた日に訪れるのがおすすめ。",
     "familyPrice": {
@@ -24776,7 +24804,7 @@
     "parking": "yes",
     "access": "JR「与野」駅から徒歩10分",
     "baby": "おむつ替えトイレあり／ベビーカーOK（公式の明記なし・屋外公園）。授乳室なし（2026年11月15日確認）。",
-    "officialUrl": null,
+    "officialUrl": "https://yono-park.com/access",
     "desc": "桜の名所として知られる市街地の公園。散歩やピクニックなど、その日の気分に合わせて過ごし方を選べる。",
     "tip": "入園無料なので予定に組み込みやすい、駐車場もあるため車での立ち寄りもしやすい、屋外中心の公園なので晴れた日に訪れるのがおすすめ。",
     "verifiedAt": "2026年11月19日",
@@ -25310,7 +25338,7 @@
     "parking": "yes",
     "access": "JR「上総中野」駅からタクシー",
     "baby": "おむつ替えトイレあり／ベビーカーは公式の明記なし（要確認）",
-    "officialUrl": null,
+    "officialUrl": "https://www.city.kimitsu.lg.jp/soshiki/24/2123.html",
     "desc": "洞窟から差し込む光が幻想的な人気の景観スポット。遊具エリアもあるので、体を動かしたい日のお出かけ先にもなる。",
     "tip": "入園無料なので予定に組み込みやすい、駐車場もあるため車での立ち寄りもしやすい、屋外中心の公園なので晴れた日に訪れるのがおすすめ。",
     "familyPrice": {
@@ -25964,7 +25992,7 @@
     "parking": "yes",
     "access": "つくばエクスプレス「つくば」駅からバス",
     "baby": "おむつ替えトイレあり／ベビーカーOK（公式の明記なし・屋外公園）",
-    "officialUrl": null,
+    "officialUrl": "https://www.city.tsukuba.lg.jp/shisetsu/kouensports/kouen/1002827.html",
     "desc": "池を中心にした広い運動公園。遊具や芝生の広場もあり、小さな子ども連れの散歩コースにも向いている。",
     "tip": "入園無料なので予定に組み込みやすい、駐車場もあるため車での立ち寄りもしやすい、屋外中心の公園なので晴れた日に訪れるのがおすすめ。",
     "verifiedAt": "2026年11月19日",
@@ -26066,7 +26094,7 @@
     "parking": "yes",
     "access": "JR「土浦」駅からバス",
     "baby": "おむつ替えあり／ベビーカーは公式の明記なし（要確認）",
-    "officialUrl": null,
+    "officialUrl": "https://www.city.tsuchiura.lg.jp/kamitakatsukaizuka/news/page023002.html",
     "desc": "縄文時代後〜晩期の貝塚で、国指定史跡。復元住居や貝塚の断面を見られる遺跡公園と、ガイダンス施設の考古資料館がある。夏休みなどには、縄文土器や鈴、勾玉づくりといった体験講座も開かれる。",
     "tip": "考古資料館の入館料は、一般150円で、高校生以下は無料。体験講座は事前の申込みが必要なことが多く、材料費がかかる。開館は9:00〜16:30で、祝日を除く月曜、祝日の翌平日、年末年始は休み。土浦駅からバスで行き、終点から徒歩約20分。",
     "familyPrice": {
@@ -26114,7 +26142,12 @@
         "reason": "長寿命化改良工事・展示リニューアルのため臨時休館予定（2028年4月末頃まで）。考古資料館・駐車場・広場も全面閉鎖"
       }
     ],
-    "verifiedAt": "2026年11月19日"
+    "verifiedAt": "2026年11月19日",
+    "closedDays": [
+      "月曜日（祝日を除く）",
+      "祝日の翌平日",
+      "年末年始"
+    ]
   },
   {
     "region": "茨城",
@@ -26186,7 +26219,8 @@
       "type": "施設駐車場",
       "location": "施設敷地内",
       "note": "料金・台数・利用時間の公式記載を確認できず",
-      "checkedAt": "2026-11-14"
+      "checkedAt": "2026-11-14",
+      "priceLabel": "無料"
     },
     "strollerDetail": {
       "useNote": "公式サイトに明記はないが、屋外の公園のため通行制限は通常ない（当サイトの判断）",
@@ -26410,7 +26444,7 @@
     "parking": "yes",
     "access": "JR「鹿島神宮」駅から徒歩10分",
     "baby": "おむつ替えあり／ベビーカーは場所による",
-    "officialUrl": null,
+    "officialUrl": "https://kashimajingu.jp/info/%E3%82%A2%E3%82%AF%E3%82%BB%E3%82%B9%E3%83%BB%E9%A7%90%E8%BB%8A%E5%A0%B4/",
     "desc": "全国に約600社ある鹿島神社の総本宮で、広い杜に囲まれた古社。朱塗りの楼門や、徳川家ゆかりの社殿、奥参道の杜、地震を鎮めるとされる要石、湧き水の「御手洗池」、境内の鹿園など、森の中を散策しながら見てまわれる。拝観は無料。",
     "tip": "すべて回ると、移動を含めて1時間半前後。境内は広く、ペット（犬）は連れて入れない。駐車場は、本殿に近い第1駐車場（60台・普通車300円）、徒歩約5分の第2駐車場（通常は無料・土日祝や繁忙期は有料の場合あり）などがある。JR鹿島神宮駅から徒歩約7〜10分。",
     "familyPrice": {
@@ -26600,7 +26634,7 @@
     "parking": "yes",
     "access": "JR「高萩」駅からバス",
     "baby": "おむつ替えトイレあり／ベビーカーは場所による",
-    "officialUrl": null,
+    "officialUrl": "https://www.city.takahagi.ibaraki.jp/kankou/news/page008436.html",
     "desc": "紅葉と吊り橋で知られる自然豊かな渓谷。散策路が整備され、自然の中でのんびり過ごせる。",
     "tip": "入園無料なので予定に組み込みやすい、駐車場もあるため車での立ち寄りもしやすい、屋外中心の公園なので晴れた日に訪れるのがおすすめ。",
     "familyPrice": {
@@ -26891,7 +26925,7 @@
     "parking": "yes",
     "access": "JR「西那須野」駅からバス",
     "baby": "おむつ替えあり。授乳室あり、ミルク用のお湯あり（2026年11月15日確認）。",
-    "officialUrl": null,
+    "officialUrl": "https://www.senbonmatsu.com/info/",
     "verifiedAt": "2026年11月19日",
     "bookingLinks": {
       "asoview": "https://www.asoview.com/spot/09409cb3520079862/"
@@ -27026,7 +27060,7 @@
     "parking": "yes",
     "access": "東武佐野線「岩舟」駅から徒歩10分",
     "baby": "おむつ替えトイレあり／ベビーカーは場所による",
-    "officialUrl": null,
+    "officialUrl": "https://www.park-tochigi.com/mikamo/overview",
     "desc": "大型アスレチックすべり台が人気の県立公園。ベンチや広場も整っていて、ちょっとした息抜きに立ち寄りやすい。",
     "tip": "入園無料なので予定に組み込みやすい、駐車場もあるため車での立ち寄りもしやすい、屋外中心の公園なので晴れた日に訪れるのがおすすめ。",
     "verifiedAt": "2026年10月13日",
@@ -27119,7 +27153,7 @@
     "parking": "yes",
     "access": "JR「小山」駅からバス",
     "baby": "おむつ替えトイレあり／ベビーカーは場所による",
-    "officialUrl": null,
+    "officialUrl": "https://www.city.oyama.tochigi.jp/shisei/shisetsu/kinkyuuhinan/page003167.html",
     "desc": "スポーツ施設と遊具広場がそろう総合公園。ベンチや広場も整っていて、ちょっとした息抜きに立ち寄りやすい。",
     "tip": "入園無料なので予定に組み込みやすい、駐車場もあるため車での立ち寄りもしやすい、屋外中心の公園なので晴れた日に訪れるのがおすすめ。",
     "verifiedAt": "2026年11月20日",
@@ -27503,7 +27537,7 @@
     "parking": "yes",
     "access": "JR「黒磯」駅からバス",
     "baby": "おむつ替えあり／ベビーカーは場所による",
-    "officialUrl": null,
+    "officialUrl": "https://minamigaoka.co.jp/qa/",
     "verifiedAt": "2026年9月16日",
     "bookingLinks": {
       "asoview": "https://www.asoview.com/spot/spot0000040382/"
@@ -27588,7 +27622,10 @@
       "checkedAt": "2026-11-16"
     },
     "walkMinutesEst": null,
-    "address": "栃木県那須郡那須町湯本579"
+    "address": "栃木県那須郡那須町湯本579",
+    "closedDays": [
+      "年中無休"
+    ]
   },
   {
     "region": "栃木",
@@ -27680,7 +27717,7 @@
     "parking": "yes",
     "access": "JR「黒磯」駅からバス",
     "baby": "おむつ替えトイレあり",
-    "officialUrl": null,
+    "officialUrl": "https://nasuheisei-f.jp/access",
     "overnightRecommended": true,
     "hotelArea": "nasu",
     "desc": "皇室ゆかりの森を一般開放した自然体験フィールド。ベンチや広場も整っていて、ちょっとした息抜きに立ち寄りやすい。",
@@ -28633,7 +28670,7 @@
     "parking": "yes",
     "access": "JR「桐生」駅から徒歩20分",
     "baby": "おむつ替えトイレあり／ベビーカーは公式の明記なし（要確認）",
-    "officialUrl": null,
+    "officialUrl": "https://www.city.kiryu.lg.jp/shisetsu/kouen/1007115.html",
     "desc": "標高217mの雷電山（水道山）一帯を整備した公園で、山頂の展望広場から桐生の市街地を一望でき、夜景の名所にもなっている。約400本のソメイヨシノは4月上旬に花見でにぎわい、秋は紅葉も楽しめる。隣の吾妻公園とは散策コースでつながっていて、吾妻山の登山口もある。",
     "tip": "駐車場は山頂と中腹の2か所あり、夜景を見るなら山頂の駐車場へ。",
     "familyPrice": {
@@ -29098,7 +29135,10 @@
       "sourceUrl": "https://www.hama-midorinokyokai.or.jp/zoo/kanazawa/"
     },
     "walkMinutesEst": null,
-    "businessHoursNote": "動物園は9:30～16:30（入園は16:00まで）、休園日は月曜日（祝日の場合は翌日）・年末年始。これは動物園の時間であり、公園全体の開園時間ではない。"
+    "businessHoursNote": "動物園は9:30～16:30（入園は16:00まで）、休園日は月曜日（祝日の場合は翌日）・年末年始。これは動物園の時間であり、公園全体の開園時間ではない。",
+    "closedDays": [
+      "月曜日（祝日の場合は翌日）※動物園"
+    ]
   },
   {
     "region": "神奈川",
@@ -29284,7 +29324,8 @@
       "type": "公園駐車場",
       "location": "公園内複数エリア",
       "note": "駐車場ごとの料金・台数・営業時間は公式情報で未確認",
-      "checkedAt": "2026-11-14"
+      "checkedAt": "2026-11-14",
+      "priceLabel": "有料"
     },
     "kidsToiletNote": "一部トイレにベビーチェア・おむつ交換台あり（2019年調査の情報）",
     "stationEst": "大井競馬場前",
@@ -29539,7 +29580,7 @@
     "parking": "yes",
     "access": "都営三田線「西高島平」駅から徒歩15分",
     "baby": "おむつ替えトイレあり／ベビーカーは場所による",
-    "officialUrl": null,
+    "officialUrl": "https://www.tokyo-park.or.jp/park/akatsuka/",
     "desc": "都営三田線の高島平駅から徒歩約10分の都立公園で、入園無料。中央地区には遊具エリアや、夏にじゃぶじゃぶ池になる噴水広場、バーベキュー広場があり、サービスセンターには授乳室と談話室がある。首都高の反対側には、武蔵野崖線に沿って約2km続く林があり、ニリンソウの群生地や野鳥観察も楽しめる。",
     "tip": "じゃぶじゃぶ池は、実施を見合わせた年があるので、行く前に確認を。林のエリアは散策が中心で、遊具は辻山地区に1か所ある。",
     "familyPrice": {
@@ -29641,7 +29682,7 @@
     "parking": "yes",
     "access": "東急線「二子玉川」駅から徒歩12分",
     "baby": "おむつ替えトイレあり／ベビーカーOK",
-    "officialUrl": null,
+    "officialUrl": "https://futako-tamagawa-park.ces-net.jp/",
     "desc": "国分寺崖線の緑と多摩川の水辺に囲まれた約6.3haの区立公園で、入園自由。幼児向けの「遊具の遊び場」（手押し式で水が出る水遊び場つき）と、傾斜を活かした大きなすべり台のある「みどりの遊び場」、ボール遊びができる「子ども広場」がある。眺望広場からは富士山や丹沢の山並みも見える。",
     "tip": "ビジターセンターにはおむつ替えのベビーベッドがある。園内は完全バリアフリーでベビーカーで回りやすい。駐車場は23台と少ないので、電車が便利（二子玉川駅から徒歩約9分）。日本庭園「帰真園」は火曜休園。",
     "verifiedAt": "2026年10月5日",
@@ -29981,7 +30022,8 @@
       "note": "利用時間・台数・料金は公式情報で未確認",
       "sourceUrl": "https://www.parks.or.jp/oomiya2-3/",
       "sourceLabel": "施設管理者公式（詳細未確認）",
-      "checkedAt": "2026-11-14"
+      "checkedAt": "2026-11-14",
+      "priceLabel": "無料"
     },
     "strollerDetail": {
       "useNote": "公式サイトに明記はないが、屋外の公園のため通行制限は通常ない（当サイトの判断）",
@@ -30045,7 +30087,7 @@
     "parking": "yes",
     "access": "JR「新浦安」駅から徒歩15分",
     "baby": "おむつ替えトイレあり／ベビーカーは場所による",
-    "officialUrl": null,
+    "officialUrl": "https://www.city.urayasu.lg.jp/shisetsu/kouen/1005634.html",
     "desc": "境川河口の海沿いにある、入場無料の海浜公園。見渡す限りの芝生広場と、海を一望できる展望台があり、幼児向けの「海がモチーフの複合遊具・スプリング遊具」の広場と、アスレチック風遊具やローラーすべり台のある児童向けの広場に分かれている。パークゴルフ場もある。",
     "tip": "駐車場は有料（入庫後30分無料、以降60分ごとに100円）。海岸のテトラポットでは、キスやハゼなどの釣りをする人もいる。",
     "familyPrice": {
@@ -30146,7 +30188,7 @@
     "parking": "yes",
     "access": "JR総武線「市川」駅からバス",
     "baby": "おむつ替えトイレあり／ベビーカーOK（公式の明記なし・屋外公園）",
-    "officialUrl": null,
+    "officialUrl": "https://www.city.ichikawa.lg.jp/page/4330.html",
     "desc": "工場跡地に2004年に開園した、災害時の一時避難場所も兼ねる市川市の公園。多目的広場やピクニック広場、中央広場のほか、水の流れや池があり、市民まつりなどのイベント会場にもなっている。",
     "tip": "駐車場あり。JR市川駅南口から本八幡駅行きのバスで「大洲防災公園」下車。",
     "events": [
@@ -30349,8 +30391,8 @@
     "name": "警察博物館",
     "slug": "tokyo/shinagawa/welcome",
     "area": "品川区・西五反田",
-    "lat": 35.675108,
-    "lng": 139.769542,
+    "lat": 35.621938,
+    "lng": 139.719063,
     "ages": [
       "2-3歳",
       "4-6歳",
@@ -31548,7 +31590,11 @@
       "checkedAt": "2026-11-16"
     },
     "stationEst": "野田市",
-    "walkMinutesEst": 4
+    "walkMinutesEst": 4,
+    "closedDays": [
+      "土日祝日",
+      "第4月曜日"
+    ]
   },
   {
     "region": "栃木",
@@ -34971,7 +35017,8 @@
       "checkedAt": "2026-11-16"
     },
     "stationEst": "新整備場",
-    "walkMinutesEst": 4
+    "walkMinutesEst": 4,
+    "address": "東京都大田区羽田空港3-5-1 JALメインテナンスセンター1"
   },
   {
     "region": "神奈川",
@@ -35041,7 +35088,8 @@
     },
     "kidsToiletNote": "ベビーチェア・おむつ交換台あり",
     "stationEst": "生麦",
-    "walkMinutesEst": 10
+    "walkMinutesEst": 10,
+    "address": "神奈川県横浜市鶴見区生麦1-17-1"
   },
   {
     "region": "神奈川",
@@ -35115,7 +35163,8 @@
       "日曜日",
       "毎月末",
       "年末年始"
-    ]
+    ],
+    "address": "神奈川県横浜市都筑区川向町675-1"
   },
   {
     "region": "神奈川",
@@ -35194,7 +35243,8 @@
       "祝日",
       "年末年始",
       "工場指定定休日"
-    ]
+    ],
+    "address": "神奈川県横浜市鶴見区下末吉2-1-1"
   },
   {
     "region": "埼玉",
@@ -35370,7 +35420,9 @@
       "土曜日",
       "日曜日",
       "工場指定休日"
-    ]
+    ],
+    "businessHoursNote": "見学は月〜金曜の1日3回（9:40／11:30／14:00開始・所要約80分）。完全予約制（明治公式サイト）",
+    "address": "埼玉県坂戸市千代田5-3-1 明治 坂戸工場内"
   },
   {
     "region": "埼玉",
@@ -35610,7 +35662,8 @@
       "available": true,
       "sourceUrl": "https://www.kirin.co.jp/experience/factory/toride/access/",
       "sourceLabel": "公式",
-      "checkedAt": "2026-11-14"
+      "checkedAt": "2026-11-14",
+      "capacity": "13台・大型バス3台（るるぶ掲載）"
     },
     "congestion": {
       "weekdayAM": "○ 普通",
@@ -35624,7 +35677,11 @@
       "sourceUrl": "https://www.kirin.co.jp/experience/factory/toride/",
       "checkedAt": "2026-11-16"
     },
-    "walkMinutesEst": null
+    "walkMinutesEst": null,
+    "closedDays": [
+      "月曜日・火曜日（祝日の場合は営業）"
+    ],
+    "businessHoursNote": "見学受付10:00〜15:00（ツアー開始10:00／11:00／13:30／14:30）。要予約（ナビタイム・ウォーカープラス掲載）"
   },
   {
     "region": "茨城",
@@ -35645,7 +35702,7 @@
       "半日"
     ],
     "price": "見学無料（要予約、20歳未満は保護者同伴）",
-    "parking": "unknown",
+    "parking": "yes",
     "access": "つくばエクスプレス「守谷」駅からバス約15分",
     "baby": "おむつ替えトイレあり／ベビーカーは公式の明記なし（要確認）",
     "officialUrl": "https://www.asahibeer.co.jp/brewery/ibaraki/",
@@ -35698,7 +35755,24 @@
     "walkMinutesEst": null,
     "closedDays": [
       "不定休（公式サイトで月ごとに告知）"
-    ]
+    ],
+    "address": "茨城県守谷市緑1丁目1-1",
+    "businessHoursNote": "ツアー開始10:00／11:00／13:00／14:00／15:00（約60分）。要予約・見学希望日の前日正午まで（ウォーカープラス掲載）",
+    "parkingDetail": {
+      "priceLabel": "無料",
+      "type": "施設駐車場",
+      "note": "台数に限りがあるため送迎バスの利用を推奨（守谷駅から予約制の無料送迎バス）。ウォーカープラスの掲載で、公式での確認は未了",
+      "available": true,
+      "checkedAt": "2026-11-28"
+    },
+    "babyFacility": {
+      "nursingRoom": "yes",
+      "diaperChange": "yes",
+      "basis": "観光情報サイト（ウォーカープラス）掲載・公式未確認",
+      "note": "授乳室・おむつ交換台ありとの掲載。公式での確認は未了です。",
+      "status": "partial",
+      "checkedAt": "2026年11月28日"
+    }
   },
   {
     "region": "茨城",
@@ -41032,7 +41106,10 @@
       "sourceUrl": "https://www.city.sakura.lg.jp/soshiki/sakuranomiryoku/330/roketi/5590.html"
     },
     "walkMinutesEst": null,
-    "businessHoursNote": "管理棟「佐蘭花」は9:00〜17:00（11〜2月は9:00〜16:00）、年末年始休業。2028年度末までリニューアル工事予定"
+    "businessHoursNote": "管理棟「佐蘭花」は9:00〜17:00（11〜2月は9:00〜16:00）、年末年始休業。2028年度末までリニューアル工事予定",
+    "closedDays": [
+      "年末年始"
+    ]
   },
   {
     "region": "埼玉",
@@ -50631,7 +50708,7 @@
     "parking": "yes",
     "access": "草津温泉バスターミナルから徒歩約16分。天狗山第一駐車場（無料）を利用可",
     "baby": "混浴ではなく男女別浴槽。乳幼児の入浴は保護者同伴で要相談",
-    "officialUrl": null,
+    "officialUrl": "https://onsen-kusatsu.com/sainokawara/access/",
     "overnightRecommended": true,
     "hotelArea": "kusatsu",
     "desc": "雑木林に囲まれた約500平方メートルの大露天風呂で、草津随一の湯量を誇る万代鉱源泉を使用。四季折々の自然に包まれながら開放的に入浴でき、家族での立ち寄り湯にも人気。",
@@ -50698,7 +50775,8 @@
       "sourceLabel": "施設公式",
       "checkedAt": "2026-11-14"
     },
-    "walkMinutesEst": null
+    "walkMinutesEst": null,
+    "address": "群馬県吾妻郡草津町草津521-3"
   },
   {
     "region": "群馬",
@@ -50808,7 +50886,7 @@
     "parking": "yes",
     "access": "草津温泉バスターミナルから徒歩約15分",
     "baby": "合わせ湯形式の浴槽があり温度に段階あり／乳幼児は保護者同伴で要相談",
-    "officialUrl": null,
+    "officialUrl": "https://onsen-kusatsu.com/ohtakinoyu/access/",
     "overnightRecommended": true,
     "hotelArea": "kusatsu",
     "desc": "温度の異なる4つの湯船を低温から高温へ順に浸かる「合わせ湯」が体験できる日帰り温泉施設。草津の高温源泉に段階的に慣らせるため、熱い湯が苦手な子どもにも比較的挑戦しやすい。",
@@ -51093,7 +51171,7 @@
     "parking": "yes",
     "access": "上信越道碓氷軽井沢ICから車で約40分",
     "baby": "溶岩地帯は舗装されていない箇所が多くベビーカー不向き",
-    "officialUrl": null,
+    "officialUrl": "https://www.princehotels.co.jp/amuse/onioshidashi/",
     "desc": "天明3年(1783)の浅間山大噴火で流れ出た溶岩でできた奇観が広がる自然公園。ゴツゴツとした溶岩の遊歩道を歩きながら、浅間山観音堂などを巡る。標高1300mを超える高原で、夏でも涼しい。",
     "tip": "足場が悪い溶岩地帯なので歩きやすい靴で。未就学児は抱っこ紐があると安心。",
     "bookingLinks": {
@@ -51867,7 +51945,7 @@
     "parking": "yes",
     "access": "JR「軽井沢」駅から草軽交通バスで約23分「白糸の滝」下車すぐ",
     "baby": "滝周辺の遊歩道は短くベビーカーは公式の明記なし（要確認）",
-    "officialUrl": null,
+    "officialUrl": "https://www.town.karuizawa.lg.jp/page/1193.html",
     "overnightRecommended": true,
     "hotelArea": "karuizawa",
     "desc": "幅約70mの岩壁から、無数の細い糸のような水が流れ落ちる名瀑。地下水を水源とするため水が濁りにくく、いつでも美しい姿を楽しめる。滝までの遊歩道は短く、小さな子ども連れでも歩きやすい。夏の夜にはライトアップイベントも。",
@@ -52346,7 +52424,7 @@
     "parking": "no",
     "access": "JR「軽井沢」駅から町内循環バスで約5分「六本辻・雲場池」下車、徒歩約3分",
     "baby": "池を周回する遊歩道はベビーカーは公式の明記なし（要確認）（一部未舗装）",
-    "officialUrl": null,
+    "officialUrl": "https://www.town.karuizawa.lg.jp/page/1194.html",
     "overnightRecommended": true,
     "hotelArea": "karuizawa",
     "desc": "「スワンレイク」の愛称で親しまれる、軽井沢を代表する散策スポット。池を1周する遊歩道は徒歩20分ほどで、新緑や紅葉が水面に映る景色が特に美しい。混雑する軽井沢の中でも比較的静かに過ごせる。",
@@ -52426,7 +52504,7 @@
     "parking": "yes",
     "access": "JR・東武「日光」駅から東武バスで約10分「日光田母沢御用邸記念公園」下車すぐ",
     "baby": "建物内は畳・段差が多くベビーカー不向き",
-    "officialUrl": null,
+    "officialUrl": "https://www.park-tochigi.com/tamozawa/faq",
     "overnightRecommended": true,
     "hotelArea": "nikko",
     "desc": "明治・大正・昭和の三時代にわたり使用された皇室ゆかりの御用邸を公園化した施設。江戸・明治・大正それぞれの時代の建築様式が一つの建物に同居する珍しい構成で、国の重要文化財にも指定されている。庭園の紅葉も見応えあり。",
@@ -52948,7 +53026,7 @@
     "parking": "yes",
     "access": "JR「西那須野」駅からバスで塩原温泉郷へ",
     "baby": "裸足で歩く足湯のためベビーカーは周辺のみ",
-    "officialUrl": null,
+    "officialUrl": "https://yupponosato.com/",
     "overnightRecommended": true,
     "hotelArea": "nasu",
     "desc": "塩原温泉郷にある屋外型の足湯散策スポット。裸足で歩ける足湯の小道が整備され、靴を脱いでふらっと立ち寄れる気軽さが魅力。塩原温泉観光の合間の休憩にちょうどよい。",
@@ -53049,7 +53127,7 @@
     "parking": "yes",
     "access": "東武宇都宮線「西川田」駅から徒歩約20分。東北道鹿沼ICから車で約15分",
     "baby": "おむつ替え・授乳室あり／ベビーカーは公式の明記なし（要確認）",
-    "officialUrl": "",
+    "officialUrl": "https://t-csm.jp/access",
     "desc": "2025年10月にリニューアルオープンした体験型科学館。宇宙・人体・エネルギーなど7つのゾーンに約160点の展示があり、最新鋭のプラネタリウムも完備。屋外にはロケット模型やミニ機関車もあり、雨の日でも一日楽しめる。",
     "tip": "月曜定休（祝日を除く）。隣接するとちのきファミリーランドと合わせて1日プランにするのもおすすめ。",
     "familyPrice": {
@@ -53443,7 +53521,7 @@
     "parking": "yes",
     "access": "JR水戸線「笠間」駅から徒歩約20分。北関東道友部ICから車で約15分",
     "baby": "境内は平坦な部分が多くベビーカーは公式の明記なし（要確認）",
-    "officialUrl": null,
+    "officialUrl": "https://www.kasama.or.jp/access/",
     "desc": "651年創建と伝わる日本三大稲荷の一つ。重要文化財の本殿や樹齢400年の藤棚があり、10月中旬〜11月下旬の「菊まつり」は関東有数の規模。門前の仲見世通りでは名物のいなり寿司や胡桃まんじゅうが味わえる。",
     "tip": "笠間焼の窯元めぐりや笠間工芸の丘とあわせて、ものづくり体験を含めた1日観光にもしやすいエリア。",
     "verifiedAt": "2026年10月5日",
@@ -54091,7 +54169,8 @@
     },
     "kidsToiletNote": "みんなのトイレにおむつ交換台・ベビーキープシートあり。授乳スペースあり",
     "stationEst": "元加治",
-    "walkMinutesEst": 17
+    "walkMinutesEst": 17,
+    "address": "埼玉県飯能市阿須893-1"
   },
   {
     "region": "埼玉",
@@ -54984,7 +55063,8 @@
       "sun": "07:00-24:00",
       "holiday": "07:00-24:00"
     },
-    "verifiedAt": "2026年11月19日"
+    "verifiedAt": "2026年11月19日",
+    "address": "千葉県千葉市稲毛区園生町380-1 オーツーパーク内"
   },
   {
     "region": "千葉",
@@ -55062,14 +55142,18 @@
       "available": true,
       "sourceUrl": "https://chi-hotelsresorts.com/access/",
       "sourceLabel": "施設公式",
-      "checkedAt": "2026-11-14"
+      "checkedAt": "2026-11-14",
+      "priceLabel": "無料"
     },
     "strollerDetail": {
       "useNote": "館内でのベビーカー利用は遠慮するよう公式案内あり",
       "checkedAt": "2026年11月14日",
       "sourceUrl": "https://chi-hotelsresorts.com/yurakujo/guide/"
     },
-    "walkMinutesEst": null
+    "walkMinutesEst": null,
+    "closedDays": [
+      "月曜日"
+    ]
   },
   {
     "region": "千葉",
@@ -55259,7 +55343,8 @@
       "sat": "10:00-24:00",
       "sun": "10:00-24:00",
       "holiday": "10:00-24:00"
-    }
+    },
+    "address": "埼玉県さいたま市北区大成町4-179-3"
   },
   {
     "region": "千葉",
@@ -57630,7 +57715,8 @@
       "available": true,
       "sourceUrl": "https://navelpark.com/",
       "sourceLabel": "施設公式（確認できた範囲）",
-      "checkedAt": "2026-11-14"
+      "checkedAt": "2026-11-14",
+      "priceLabel": "無料"
     },
     "walkMinutesEst": null,
     "businessHours": {
@@ -58019,7 +58105,7 @@
       "秋"
     ],
     "price": "ぶどう狩り：1kgあたり2,600〜3,500円。収穫分の量り売り。品種・時期により単価が異なる。梨・みかん等は別途確認",
-    "parking": "unknown",
+    "parking": "yes",
     "access": "横浜新道「戸塚IC」から車で約10〜15分／JR「戸塚」駅からバス「影取」下車徒歩2〜3分",
     "baby": "授乳室・おむつ替えあり／ベビーカーは公式の明記なし（要確認）",
     "officialUrl": "https://www.s-kajuen.com/",
@@ -58080,7 +58166,12 @@
       "note": null,
       "source": null
     },
-    "walkMinutesEst": null
+    "walkMinutesEst": null,
+    "parkingDetail": {
+      "capacity": "約50台",
+      "available": true,
+      "note": "説明文の既存記載から転記（公式での再確認は未了）"
+    }
   },
   {
     "region": "埼玉",
@@ -59447,7 +59538,10 @@
       "sourceUrl": "https://foret-aventure.jp/park/fa-tarzania/",
       "checkedAt": "2026-11-16"
     },
-    "walkMinutesEst": null
+    "walkMinutesEst": null,
+    "closedDays": [
+      "原則木曜日（時期により異なる）"
+    ]
   },
   {
     "region": "埼玉",
@@ -59710,7 +59804,10 @@
       "note": null,
       "source": null
     },
-    "walkMinutesEst": null
+    "walkMinutesEst": null,
+    "closedDays": [
+      "毎週水曜・木曜（7・8月、祝日を除く）"
+    ]
   },
   {
     "region": "神奈川",
@@ -59913,7 +60010,11 @@
         "note": "潮干狩りは2026年は3/20〜7/5の営業（例年3月下旬〜7月ごろ）。潮見表で「不適」の日は休み。2027年の期間・料金はお出かけ前に公式サイトで確認を。"
       }
     },
-    "walkMinutesEst": null
+    "walkMinutesEst": null,
+    "parkingDetail": {
+      "priceLabel": "無料",
+      "note": "説明文の既存記載から転記（公式での再確認は未了）"
+    }
   },
   {
     "region": "群馬",
@@ -61396,7 +61497,7 @@
     "parking": "yes",
     "access": "中央自動車道「長坂IC」または「須玉IC」から車で約20分",
     "baby": "授乳室・おむつ替えは公式情報なし（未確認）",
-    "officialUrl": null,
+    "officialUrl": "https://kiyosato-auberge.com/shop/pony-farm/",
     "overnightRecommended": true,
     "hotelArea": "kiyosato",
     "bookingLinks": {
@@ -62179,7 +62280,7 @@
       "夏"
     ],
     "price": "入場無料",
-    "parking": "unknown",
+    "parking": "yes",
     "access": "小田急線「相武台前」駅または「座間」駅から徒歩約20分（開花期は臨時駐車場あり・協力金300円程度）",
     "baby": "畑の中は砂利道・砂地のためベビーカーは通行しづらい箇所あり",
     "officialUrl": null,
@@ -62226,7 +62327,11 @@
       "useNote": "畑の畝・未舗装路があるため、ベビーカーでの移動は現地状況に注意"
     },
     "stationEst": "相武台下",
-    "walkMinutesEst": 15
+    "walkMinutesEst": 15,
+    "parkingDetail": {
+      "priceLabel": "協力金300円程度（開花期の臨時駐車場）",
+      "note": "説明文の既存記載から転記（公式での再確認は未了）"
+    }
   },
   {
     "region": "埼玉",
@@ -62439,7 +62544,7 @@
     "parking": "yes",
     "access": "中央自動車道「河口湖IC」から車で約20分／富士急行線「河口湖」駅から河口湖周遊バスで約20分",
     "baby": "おむつ替えは要問合せ／園路は舗装されベビーカーは公式の明記なし（要確認）",
-    "officialUrl": null,
+    "officialUrl": "https://www.town.fujikawaguchiko.lg.jp/relation/info.php?if_id=2346&rt_id=2336",
     "stayTime": {
       "minMinutes": 60,
       "maxMinutes": 90
@@ -63558,7 +63663,8 @@
       "sat": "06:00-24:00",
       "sun": "06:00-24:00",
       "holiday": "06:00-24:00"
-    }
+    },
+    "address": "埼玉県草加市谷塚上町476"
   },
   {
     "region": "茨城",
@@ -63727,7 +63833,8 @@
       "sat": "00:00-24:00",
       "sun": "00:00-24:00",
       "holiday": "00:00-24:00"
-    }
+    },
+    "address": "東京都江東区豊洲6-5-1"
   },
   {
     "region": "神奈川",
@@ -63837,7 +63944,8 @@
       "sourceUrl": "https://www.welcome.city.yokohama.jp/accessibility/spot/details.php?sid=609"
     },
     "stationEst": "みなとみらい",
-    "walkMinutesEst": 9
+    "walkMinutesEst": 9,
+    "address": "神奈川県横浜市中区新港2-7-1"
   },
   {
     "region": "神奈川",
@@ -67466,7 +67574,7 @@
     "parking": "yes",
     "access": "川口中央ICから車で約8分（埼玉高速鉄道「鳩ヶ谷」駅からバス約10分）",
     "baby": "おむつ交換台あり／人工芝で裸足OK",
-    "officialUrl": null,
+    "officialUrl": "https://litpla.com/space/litpla_aeonmall_kawaguchi/",
     "verifiedAt": "2026年10月13日",
     "desc": "イオンモール川口3階にある、デジタル技術と遊びを組み合わせた屋内型テーマパーク。AR技術を使った砂遊びや、光と音が連動するボールプール、自分で描いた絵が動き出す「お絵かきレーシング」などが揃う。フリーパスなら再入場もできる。",
     "tip": "全天候型なので雨の日でも快適。買い物と合わせて1日過ごしやすい。",
@@ -68937,7 +69045,7 @@
     "parking": "unknown",
     "access": "JR「勝沼ぶどう郷」駅から甲州市市民バスで約19分「等々力公民館前」下車、徒歩数分",
     "baby": "休憩所完備／ベビーカーは畑の通路幅により要確認",
-    "officialUrl": null,
+    "officialUrl": "https://www.katsunuma.ne.jp/~tsujihogyokuen/",
     "verifiedAt": "2026年11月19日",
     "desc": "7月中旬から11月上旬にかけて、15種類ものぶどう狩りが楽しめる観光農園。園内には休憩所が完備されているので、小さな子ども連れでも一息つきながらゆっくり過ごせる。",
     "tip": "シーズンが長く、訪れる時期によって異なる品種を楽しめるのが魅力。",
@@ -70266,7 +70374,7 @@
     "parking": "unknown",
     "access": "詳細は区役所HPで要確認",
     "baby": "幼児は保護者同伴で利用可",
-    "officialUrl": null,
+    "officialUrl": "https://www.kana-sisetu.jp/log/guide/log-guide.html",
     "verifiedAt": "2026年11月19日",
     "desc": "神奈川区の公園内にある無料のこどもログハウス。木造の遊具や工作・読書コーナーなどを備え、地域の子どもたちが天候を気にせず遊べる屋内公園施設として親しまれている。",
     "tip": "詳しい開館日・イベント情報は神奈川区の公式サイトで確認するのがおすすめ。",
@@ -70599,7 +70707,7 @@
     "parking": "unknown",
     "access": "JR根岸線「洋光台」駅から徒歩圏内",
     "baby": "幼児は保護者同伴で利用可",
-    "officialUrl": null,
+    "officialUrl": "https://www.isogo-sk.com/house/",
     "verifiedAt": "2026年10月13日",
     "desc": "磯子区の洋光台駅前公園内にある無料のこどもログハウス。駅から近く、電車でのお出かけにも便利。木造の遊具や工作コーナーがあり、雨の日でも遊べる屋内公園施設。",
     "tip": "駅前立地のため電車移動の家族にも利用しやすい。近くのはまぎんこども宇宙科学館と合わせて訪れるのもおすすめ。",
@@ -71279,7 +71387,7 @@
     "parking": "yes",
     "access": "小田急線「長後」駅または「湘南台」駅からバスで「御所見中学校前」下車、徒歩10分",
     "baby": "ベビーカーは砂利道・自然路が多いため要注意",
-    "officialUrl": null,
+    "officialUrl": "https://f-mirai.jp/youth/mori",
     "verifiedAt": "2026年11月19日",
     "desc": "1980年の国際児童年記念事業として開設された、自然豊かな青少年野外活動施設。緑あふれる園内には木製遊具のあるアスレチックコースがあり、じゃぶじゃぶ池では夏の水遊びも楽しめる。野鳥や昆虫が息づく里山の環境で、キャンプ場や宿泊研修施設も備え、自然体験を思う存分楽しめる穴場スポット。",
     "tip": "隣接する「遠藤笹窪谷公園」と合わせて訪れるのもおすすめ。虫捕りやホタル観賞ができる時期もある。",
@@ -71569,7 +71677,7 @@
     "parking": "yes",
     "access": "JR「茅ケ崎」駅南口からバスで「海水浴場前」下車すぐ",
     "baby": "バリアフリービーチとしてベビーカー対応のマットや無料貸出しの水陸両用車イスあり",
-    "officialUrl": null,
+    "officialUrl": "https://southernbeachchigasaki.com/",
     "verifiedAt": "2026年9月21日",
     "desc": "正面に「えぼし岩」、左に江の島、右に富士山を望む湘南を代表するビーチ。遠浅で波が穏やかなため、小さな子ども連れでも安心して楽しめる。夏（7月上旬〜8月末）は海水浴場として開設され、シャワーや監視・救護所も完備。バリアフリービーチとしてベビーカーや車椅子でも移動しやすいマットが敷かれ、水陸両用車イスの無料貸出しもある。",
     "tip": "隣接して2025年開業の「道の駅 湘南ちがさき」があるので、ビーチ遊びの前後に立ち寄るのがおすすめ。",
@@ -71653,7 +71761,7 @@
     "parking": "yes",
     "access": "新湘南バイパス「茅ヶ崎海岸IC」すぐ。JR「茅ケ崎」駅南口からバス便あり",
     "baby": "2階にキッズスペースあり／ベビーカーは公式の明記なし（要確認）",
-    "officialUrl": null,
+    "officialUrl": "https://m-shonanchigasaki.com/",
     "verifiedAt": "2026年11月19日",
     "desc": "2025年7月にオープンした湘南エリア初の道の駅。姉妹都市ハワイ・ホノルルの雰囲気を取り入れた内装で、地元ブランド「Choice! CHIGASAKI」の商品や、しらすを使った土産物が並ぶ。2階にはフードコートとキッズスペースがあり、子ども連れでも過ごしやすい。屋外には小型犬用ドッグランも。すぐそばの「サザンビーチちがさき」とセットで訪れやすい立地。",
     "tip": "海水浴シーズンはビーチ利用者で駐車場が混み合うため、早めの時間の来店がおすすめ。",
@@ -71745,7 +71853,7 @@
     "parking": "yes",
     "access": "小田急線「厚木」駅または相鉄線「海老名」駅からバス便あり",
     "baby": "ベビーカーOK（公式の明記なし・屋外公園）",
-    "officialUrl": null,
+    "officialUrl": "https://www.kanagawa-park.or.jp/sagamisansen/access.html",
     "verifiedAt": "2026年9月21日",
     "desc": "相模川・中津川・小鮎川の三つの川が合流する地点に広がる河川敷公園。全9ホールのパークゴルフ場が人気で、専用クラブとボールを無料で借りられるため手ぶらで気軽に楽しめる。広々とした芝生広場や自然豊かな環境で、川沿いの散策やサイクリングも楽しめる、海老名運動公園とはひと味違う開放的なスポット。",
     "tip": "パークゴルフは無料だが用具の貸出数に限りがあるため、混雑する休日は早めの来園がおすすめ。",
@@ -72318,7 +72426,7 @@
     "parking": "yes",
     "access": "西武秩父線「西武秩父」駅から久那循環バス「キッズパーク」下車徒歩約1分（車の場合は秩父市役所から約2km）",
     "baby": "キッズハウス1・2階の多機能トイレに乳幼児専用おむつ交換台。授乳室情報は二次情報のみ。／ベビーカーは公式の明記なし（要確認）",
-    "officialUrl": null,
+    "officialUrl": "https://www.city.chichibu.lg.jp/1855.html",
     "desc": "無料で利用できる秩父市の子ども向けの公園。アスレチック系の遊具で体を動かして遊べ、秩父観光や日帰り温泉の合間に立ち寄りやすい。",
     "tip": "開園時間は9:00〜17:00（4〜9月）、9:00〜16:30（10〜3月）が目安。無料駐車場は約50台。",
     "verifiedAt": "2026年11月19日",
@@ -72420,7 +72528,7 @@
     "parking": "yes",
     "access": "JR両毛線「伊勢崎」駅から徒歩約20分、または市営バス「華蔵寺公園東」下車すぐ（無料駐車場約1,200台）",
     "baby": "遊園地内に授乳室（赤ちゃん休憩室）とおむつ交換台あり。無料のベビーカー貸出の記載も（口コミ・情報サイト・公式未確認）",
-    "officialUrl": null,
+    "officialUrl": "https://kezoujiyuenchi.com/access/",
     "verifiedAt": "2026年10月13日",
     "desc": "伊勢崎市の華蔵寺公園に隣接する遊園地（愛称「Auto Mirai 華蔵寺遊園地」）。入園は無料で、観覧車やジェットコースターなどを乗り物ごとの料金で気軽に楽しめる。桜やツツジの名所として知られる華蔵寺公園の花見とあわせて過ごせる。",
     "tip": "定休日は火曜（祝日の場合は開園）、営業時間は9:00〜17:00（12〜2月は9:30〜16:30）が目安（TEL 0270-25-4478）。花まつりの時期（3〜5月）は夜間営業もあるが混雑し、駐車場が早く満車になるためバスの利用が安心。",
@@ -72579,7 +72687,7 @@
     "parking": "yes",
     "access": "東武東上線「朝霞」駅・「朝霞台」駅から徒歩またはバス（専用駐車場の有無・詳細は要確認）",
     "baby": "授乳室・おむつ替えは公式情報なし（未確認）",
-    "officialUrl": null,
+    "officialUrl": "https://www.city.asaka.lg.jp/soshiki/41/aobadaisibafu.html",
     "desc": "夏場に水遊びができる朝霞市の都市公園。噴水を中心にしたじゃぶじゃぶ池と浅いせせらぎがあり、小さな子どもも水に親しめる。ザイルクライミングなどの遊具、テニスコート、野球場のある芝生広場、ウォーキングコースが揃い、桜や紅葉など四季の景色も楽しめる。",
     "tip": "じゃぶじゃぶ池の噴水は夏季のみで、冬は止まっている。近くの「ラウンドワンスタジアム朝霞店」（膝折町）と組み合わせるのもおすすめ。",
     "verifiedAt": "2026年10月5日",
@@ -72745,7 +72853,10 @@
       "sourceUrl": "https://www.city.asaka.lg.jp/soshiki/41/mizonumapool.html"
     },
     "stationEst": "志木",
-    "walkMinutesEst": 16
+    "walkMinutesEst": 16,
+    "closedDays": [
+      "営業期間（7月第2土曜〜9月第1日曜）中は無休"
+    ]
   },
   {
     "region": "埼玉",
@@ -72833,7 +72944,10 @@
       "checkedAt": "2026-11-14"
     },
     "stationEst": "朝霞台",
-    "walkMinutesEst": 13
+    "walkMinutesEst": 13,
+    "closedDays": [
+      "年中無休"
+    ]
   },
   {
     "region": "埼玉",
@@ -73416,7 +73530,7 @@
     "parking": "yes",
     "access": "京急線「県立大学」駅から徒歩約15分",
     "baby": "おむつ替えの設備は要確認",
-    "officialUrl": null,
+    "officialUrl": "https://www.kanagawaparks.com/umikaze/facility.html",
     "verifiedAt": "2026年11月19日",
     "desc": "目の前に猿島が浮かぶ横須賀市の海浜公園。2024年4月に新しくなった複合遊具と、年齢に合わせて選べる3コースの芝すべりがある遊具広場、夏は無料で遊べる「水の丘噴水」（7〜9月・水深0〜20cm）、テントやタープを張れる芝生広場、磯の生き物を観察できる親水護岸、スケートボードエリアやマウンテンバイクコースなどが揃う。",
     "tip": "普通車の駐車場は173台で、休日は混み合いやすい。バーベキューはゴミ・炭の持ち帰りが必須。オートバイ・自転車の乗り入れと、硬式・軟式ボールのキャッチボールは不可。TEL 046-826-2899（管理事務所）。",
@@ -73726,7 +73840,7 @@
     "parking": "unknown",
     "access": "JR御殿場線「長泉なめり」駅から徒歩約8分／新東名高速「長泉沼津」ICから車約5分",
     "baby": "ウェルピアながいずみが町のベビーステーション認定施設。設備内容も掲載。",
-    "officialUrl": null,
+    "officialUrl": "https://shisetsu.mizuno.jp/m-7621/guide",
     "verifiedAt": "2026年11月19日",
     "desc": "長泉町の健康づくりの拠点となっている公園（敷地約44,800平方メートル）。中央グラウンドやミニ運動場のほか、温水プール・アリーナ・マシンルームを備えた健康づくりセンター「ウェルピアながいずみ」が隣接している。",
     "tip": "健康づくりセンターの営業時間は8:30〜21:30（休館は毎月第3月曜日と年末年始）。公園内の遊具の有無や利用ルールは、長泉町健康増進課（TEL 055-989-5575）などで事前に確認を。",
@@ -74842,7 +74956,7 @@
     "parking": "yes",
     "access": "JR「幕張豊砂」駅から徒歩約19分、または路線バスで約9分",
     "baby": "身長110cm未満向けの「キッズエリア」あり。0〜2歳は無料で利用できる。",
-    "officialUrl": "",
+    "officialUrl": "https://bandainamco-am.co.jp/others/tondemi/makuhari/",
     "verifiedAt": "2026年9月22日",
     "bookingLinks": {
       "asoview": "https://www.asoview.com/base/159464/"
@@ -75445,7 +75559,9 @@
       "available": true,
       "sourceUrl": "http://yotsu-foundation.or.jp/sougou/",
       "sourceLabel": "公式情報未確認",
-      "checkedAt": "2026-11-14"
+      "checkedAt": "2026-11-14",
+      "priceLabel": "無料",
+      "capacity": "235台"
     },
     "strollerDetail": {
       "terrainNote": "複合遊具・ブランコ・スプリング遊具・バリアフリー遊具のある「幼児広場」あり",
@@ -75628,7 +75744,9 @@
       "available": true,
       "sourceUrl": "https://www.city.kamisu.ibaraki.jp/kanko_sports/ss_facility/1002393/1002401/1002402.html",
       "sourceLabel": "神栖市公式",
-      "checkedAt": "2026-11-14"
+      "checkedAt": "2026-11-14",
+      "priceLabel": "無料",
+      "capacity": "924台"
     },
     "strollerDetail": {
       "terrainNote": "大型コンビネーション遊具のある「子ども広場」はゴムチップ舗装で転んでも痛くない設計",
@@ -76004,7 +76122,8 @@
       "available": true,
       "sourceUrl": "https://www.pref.ibaraki.lg.jp/doboku/kogai/kikaku/geimori_park.html",
       "sourceLabel": "茨城県公式",
-      "checkedAt": "2026-11-14"
+      "checkedAt": "2026-11-14",
+      "priceLabel": "無料（イベント時を除く）"
     },
     "stationEst": "笠間",
     "walkMinutesEst": 13,
@@ -76155,7 +76274,8 @@
       "sat": "00:00-24:00",
       "sun": "00:00-24:00",
       "holiday": "00:00-24:00"
-    }
+    },
+    "address": "千葉県千葉市緑区土気町34"
   },
   {
     "region": "千葉",
@@ -76250,7 +76370,9 @@
       "available": true,
       "sourceUrl": "https://www.city.sammu.lg.jp/faq.php?c=20&code=117&lc=4&mode=detail",
       "sourceLabel": "山武市公式",
-      "checkedAt": "2026-11-14"
+      "checkedAt": "2026-11-14",
+      "priceLabel": "無料",
+      "capacity": "270台"
     },
     "walkMinutesEst": null,
     "businessHours": {
@@ -76346,7 +76468,8 @@
       "available": true,
       "sourceUrl": "https://www.city.narita.chiba.jp/shisetsu/page000195.html",
       "sourceLabel": "成田市公式",
-      "checkedAt": "2026-11-14"
+      "checkedAt": "2026-11-14",
+      "priceLabel": "無料"
     },
     "walkMinutesEst": null,
     "businessHours": {
@@ -78133,7 +78256,14 @@
     },
     "stationEst": "葛西臨海公園",
     "walkMinutesEst": 1,
-    "address": "東京都江戸川区臨海町6-2-3"
+    "address": "東京都江戸川区臨海町6-2-3",
+    "temporaryClosures": [
+      {
+        "start": "2026-01-01",
+        "end": "2028-12-31",
+        "reason": "改築工事のため休園中（東京都が2028年の開園を目指してリニューアル中）"
+      }
+    ]
   },
   {
     "region": "千葉",
@@ -78711,7 +78841,8 @@
       "sat": "10:00-24:00",
       "sun": "10:00-24:00",
       "holiday": "10:00-24:00"
-    }
+    },
+    "address": "埼玉県熊谷市久保島939"
   },
   {
     "region": "埼玉",
@@ -80306,7 +80437,7 @@
       "無休"
     ],
     "baby": "地下ホームまで486段の階段があり、ベビーカーでの利用は不可。抱っこ紐や子どもが自力で階段を上り下りできる年齢向け",
-    "officialUrl": "",
+    "officialUrl": "https://www.jreast.co.jp/estation/stations/1035.html",
     "verifiedAt": "2026年10月5日",
     "desc": "地上との標高差約70m、486段の階段で結ばれた「日本一のモグラ駅」として知られるJR上越線の無人駅。地下深くにある下り線ホームは薄暗いトンネル内にあり、独特な雰囲気から観光客や鉄道ファンに人気。駅舎内にはグランピング施設「DOAI VILLAGE」やカフェも併設。",
     "tip": "地下ホームでは実際にクラフトビールの貯蔵・熟成も行われているユニークなスポット。列車の運行本数が非常に少ないため、見学だけなら車でのアクセスがおすすめ。階段の上り下りは大人でも息が切れるほどなので、小さな子ども連れは体力に応じて計画を。",
@@ -81727,7 +81858,9 @@
       "available": true,
       "sourceUrl": "https://fantasyresort.jp/",
       "sourceLabel": "施設・商業施設公式",
-      "checkedAt": "2026-11-14"
+      "checkedAt": "2026-11-14",
+      "priceLabel": "無料",
+      "capacity": "850台"
     },
     "strollerDetail": {
       "storage": "東京都公式子育て情報でベビーカー入店可能、店内に置き場あり",
@@ -84999,7 +85132,8 @@
       "available": true,
       "sourceUrl": "https://www.town.ichikawamisato.yamanashi.jp/shinmei/shinmei_fireworks/parking.html",
       "sourceLabel": "市川三郷町公式",
-      "checkedAt": "2026-11-14"
+      "checkedAt": "2026-11-14",
+      "priceLabel": "無料"
     },
     "strollerDetail": {
       "useNote": "公式サイトに明記はないが、屋外の公園のため通行制限は通常ない（当サイトの判断）",
@@ -85091,7 +85225,9 @@
       "available": true,
       "sourceUrl": "https://nirasaki-yamanashi.com/nirasakishichuokoen/",
       "sourceLabel": "施設公式",
-      "checkedAt": "2026-11-14"
+      "checkedAt": "2026-11-14",
+      "priceLabel": "無料",
+      "capacity": "300台"
     },
     "strollerDetail": {
       "useNote": "公式サイトに明記はないが、屋外の公園のため通行制限は通常ない（当サイトの判断）",
@@ -85884,7 +86020,7 @@
       "秋"
     ],
     "price": "入園料：大人500円・小学生400円・幼児300円／収穫した栗1kg1,100円。2026年の栗拾い料金。予約不要。拾える栗がなくなり次第終了",
-    "parking": "unknown",
+    "parking": "yes",
     "access": "常磐自動車道「千代田石岡IC」から車で約5分／JR常磐線「神立」駅から車で約15分（駐車場約20台）",
     "baby": "授乳室・おむつ替えは公式情報なし（未確認）",
     "officialUrl": "https://yamatokurien.jp/",
@@ -85942,7 +86078,12 @@
       "note": null,
       "source": null
     },
-    "walkMinutesEst": null
+    "walkMinutesEst": null,
+    "parkingDetail": {
+      "capacity": "約20台",
+      "available": true,
+      "note": "説明文の既存記載から転記（公式での再確認は未了）"
+    }
   },
   {
     "region": "静岡",
@@ -86338,7 +86479,7 @@
       "秋"
     ],
     "price": "入園無料（試食あり）／もいだ梨は持ち帰りのみ1kg800〜1,000円（1グループ3kg以上の収穫）",
-    "parking": "unknown",
+    "parking": "yes",
     "access": "JR「市川大野」駅から徒歩約20分（バス「下大町」下車、徒歩約5分）／京葉道路「原木IC」から約8km（駐車場8台）",
     "baby": "授乳室・おむつ替えは公式情報なし（未確認）",
     "officialUrl": "https://www.itou-en.com/",
@@ -86394,6 +86535,11 @@
       "sat": "10:00-16:00",
       "sun": "10:00-16:00",
       "holiday": "10:00-16:00"
+    },
+    "parkingDetail": {
+      "capacity": "8台",
+      "available": true,
+      "note": "説明文の既存記載から転記（公式での再確認は未了）"
     }
   },
   {
@@ -86421,7 +86567,7 @@
       "秋"
     ],
     "price": "梨狩り2時間以内食べ放題：小学生以上1,400円／幼児（3歳〜未就学児）700円（もぎ取りのみ不可・食べきれない分の持ち帰りは有料1kg1,000円〜）",
-    "parking": "unknown",
+    "parking": "yes",
     "access": "新京成線「鎌ケ谷大仏」駅から徒歩約10分／京葉道路「花輪IC」から約8km（駐車場30台・土日祝は混雑）",
     "baby": "授乳室・おむつ替えは公式情報なし（未確認）",
     "officialUrl": "",
@@ -86479,7 +86625,12 @@
       "source": null
     },
     "stationEst": "鎌ヶ谷大仏",
-    "walkMinutesEst": 12
+    "walkMinutesEst": 12,
+    "parkingDetail": {
+      "capacity": "30台",
+      "available": true,
+      "note": "説明文の既存記載から転記（公式での再確認は未了）"
+    }
   },
   {
     "region": "千葉",
@@ -86506,7 +86657,7 @@
       "秋"
     ],
     "price": "入園1人400円＋栗拾いは持ち帰りのみ1kg1,200円（駐車場は1台400円）",
-    "parking": "unknown",
+    "parking": "yes",
     "access": "JR「成田」駅からバス約20分「十余三共栄」下車、徒歩約3分／東関東道「成田IC」から約5km（駐車場100台）",
     "baby": "授乳室・おむつ替えは公式情報なし（未確認）",
     "officialUrl": "http://www.koyama.noen.biz/",
@@ -86552,7 +86703,12 @@
       "note": null,
       "source": null
     },
-    "walkMinutesEst": null
+    "walkMinutesEst": null,
+    "parkingDetail": {
+      "capacity": "100台",
+      "available": true,
+      "note": "説明文の既存記載から転記（公式での再確認は未了）"
+    }
   },
   {
     "region": "千葉",
@@ -86693,7 +86849,7 @@
       "秋"
     ],
     "price": "栗拾いは持ち帰りのみ1kg800円前後（2024年の例。2026年は要確認）",
-    "parking": "unknown",
+    "parking": "yes",
     "access": "JR中央本線「藤野」駅から徒歩約20分／中央道「相模湖IC」から国道20号経由約4km（駐車場2か所で50台）",
     "baby": "授乳室・おむつ替えは公式情報なし（未確認）",
     "officialUrl": "http://info-fujino.com",
@@ -86749,7 +86905,12 @@
       "source": null
     },
     "stationEst": "藤野",
-    "walkMinutesEst": 10
+    "walkMinutesEst": 10,
+    "parkingDetail": {
+      "capacity": "2か所・計50台",
+      "available": true,
+      "note": "説明文の既存記載から転記（公式での再確認は未了）"
+    }
   },
   {
     "region": "神奈川",
@@ -86780,7 +86941,7 @@
     "parking": "yes",
     "access": "小田急線「新松田」駅から徒歩約23分／東名「大井松田IC」から国道255号経由約3km（西平畑公園駐車場80台）",
     "baby": "平地が多く、子連れや車椅子でも回りやすい。授乳室・おむつ替えは公式情報なし（未確認）。",
-    "officialUrl": null,
+    "officialUrl": "https://naitouen.com/access/access_mikan1/",
     "businessHoursNote": "例年10月上旬〜12月中旬。極早生は土日祝のみ（2024年の例）、青島みかんは11月中旬〜12月中旬で月曜休園。9:30〜16:00。2026年の開始日・曜日は未確認のため、TEL 0465-82-1423で確認を。",
     "closedDays": [
       "要問合せ（月曜休園の時期あり）"
@@ -86872,7 +87033,7 @@
       "秋"
     ],
     "price": "栗拾い：大人・小学生・3歳以上各300円／持ち帰り1kg1,000円。栗拾いは量り売り。シャインマスカット狩り40分食べ放題は大人3,000円・小学生2,000円・幼児1,500円。種なしぶどう狩り1時間食べ放題は大人2,000円・小学生1,500円・幼児1,000円",
-    "parking": "unknown",
+    "parking": "yes",
     "access": "常磐道「千代田石岡IC」から約1km（車で約1分）／JR常磐線「神立」駅から車約15分（駐車場30台）",
     "baby": "授乳室・おむつ替えは公式情報なし（未確認）",
     "officialUrl": null,
@@ -86926,6 +87087,11 @@
       "sat": "09:00-17:00",
       "sun": "09:00-17:00",
       "holiday": "09:00-17:00"
+    },
+    "parkingDetail": {
+      "capacity": "30台",
+      "available": true,
+      "note": "説明文の既存記載から転記（公式での再確認は未了）"
     }
   },
   {
@@ -87009,7 +87175,9 @@
       "available": true,
       "sourceUrl": "https://www.pref.saitama.lg.jp/greentourism/shisetsu/108060.html",
       "sourceLabel": "埼玉県公式",
-      "checkedAt": "2026-11-14"
+      "checkedAt": "2026-11-14",
+      "priceLabel": "無料",
+      "capacity": "15台"
     },
     "strollerDetail": {
       "terrainNote": "みかん畑は急斜面で足元が悪いため、ベビーカーは不向き",
@@ -87225,7 +87393,8 @@
       "available": true,
       "sourceUrl": "https://www7b.biglobe.ne.jp/kinokoen/",
       "sourceLabel": "施設公式",
-      "checkedAt": "2026-11-14"
+      "checkedAt": "2026-11-14",
+      "priceLabel": "無料"
     },
     "strollerDetail": {
       "terrainNote": "斜面があるため、ベビーカーは要確認",
@@ -88166,7 +88335,7 @@
     "parking": "yes",
     "access": "東武日光線「東武金崎」駅からタクシーで約5分／東北道「都賀西方スマートIC」から約10分。駐車場30台",
     "baby": "高設栽培。車椅子での入園は不可。",
-    "officialUrl": null,
+    "officialUrl": "https://www.berryzfun.jp/",
     "businessHoursNote": "2025年12月下旬〜2026年5月上旬。10:00〜12:00（最終受付11:30）、13:00〜15:00（最終受付14:30）、不定休。2027年の日程は未確認。／いちご狩りシーズン（例年12月下旬〜5月上旬）のみ営業。時期により変動し、今シーズンの確定情報は更新予定",
     "closedDays": [
       "不定休"
@@ -88585,7 +88754,7 @@
     "parking": "no",
     "access": "JR・東急・京急・相鉄・市営地下鉄「横浜」駅きた西口から徒歩約8分／京急「神奈川」駅から徒歩約4分／東急東横線「反町」駅から徒歩約5分",
     "baby": "対象は小学生以上が目安（リストの値）。",
-    "officialUrl": null,
+    "officialUrl": "https://fakefoodfarm.com/access/",
     "bookingLinks": {
       "jalan": "https://www.jalan.net/kankou/spt_guide000000208093/"
     },
@@ -89027,7 +89196,7 @@
       "春"
     ],
     "price": "要確認",
-    "parking": "unknown",
+    "parking": "no",
     "access": "相鉄線「ゆめが丘」駅から徒歩約7分／市営地下鉄「下飯田」駅から徒歩約15分／横浜新道・川上ICから約8.5km（約20分）",
     "baby": "授乳室・おむつ替えは公式情報なし（未確認）",
     "food": {
@@ -89829,7 +89998,7 @@
       "春"
     ],
     "price": "要確認",
-    "parking": "unknown",
+    "parking": "yes",
     "access": "要確認",
     "baby": "授乳室・おむつ替えは公式情報なし（未確認）",
     "food": {
@@ -89901,6 +90070,11 @@
       "sat": "09:00-16:00",
       "sun": "09:00-16:00",
       "holiday": "09:00-16:00"
+    },
+    "parkingDetail": {
+      "capacity": "150台（大型バス可）",
+      "available": true,
+      "note": "説明文の既存記載から転記（公式での再確認は未了）"
     }
   },
   {
@@ -90049,7 +90223,7 @@
       "checkedAt": "2026年11月10日",
       "sourceUrl": "https://saika-f-n.amebaownd.com/"
     },
-    "officialUrl": null,
+    "officialUrl": "https://saika-f-n.amebaownd.com/",
     "bookingLinks": null,
     "businessHoursNote": "営業時間：冬季1〜5月10:00〜15:00／夏季6〜9月の金土日10:00〜15:00。いちご狩り・直売は売り切れ次第終了。夏季は週末営業",
     "closedDays": [
@@ -90226,7 +90400,7 @@
       "春"
     ],
     "price": "要確認",
-    "parking": "unknown",
+    "parking": "yes",
     "access": "要確認",
     "baby": "授乳室・おむつ替えは公式情報なし（未確認）",
     "food": {
@@ -90290,6 +90464,11 @@
       "useNote": "ベビーカーでハウス内を移動できる",
       "checkedAt": "2026年11月2日",
       "sourceUrl": "https://www.fuefuki-kanko.jp/detail/194/index.html"
+    },
+    "parkingDetail": {
+      "capacity": "20台",
+      "available": true,
+      "note": "説明文の既存記載から転記（公式での再確認は未了）"
     }
   },
   {
@@ -90428,7 +90607,7 @@
     "parking": "yes",
     "access": "小田急線「鶴巻温泉」駅からバス（大59経由 伊勢原駅北口行）「坪ノ内」下車徒歩約5分／東名高速・秦野中井ICから約10分（新東名は大山伊勢原IC）",
     "baby": "授乳室・おむつ替えは公式情報なし（未確認）",
-    "officialUrl": "",
+    "officialUrl": "https://www.mitake-en.jp/about",
     "bookingLinks": {
       "jalan": "https://www.jalan.net/kankou/spt_guide183273/"
     },
@@ -90872,7 +91051,7 @@
       "source": "official",
       "checkedAt": "2026年11月10日"
     },
-    "officialUrl": null,
+    "officialUrl": "https://i-ikuseikai.or.jp/",
     "bookingLinks": null,
     "businessHoursNote": "公式営業時間・定休日を確認できず",
     "closedDays": null,
@@ -91537,7 +91716,7 @@
       "checkedAt": "2026年11月10日",
       "sourceUrl": "https://shimamurakaju.wixsite.com/home/services"
     },
-    "officialUrl": null,
+    "officialUrl": "https://shimamurakaju.wixsite.com/home/contact",
     "bookingLinks": null,
     "businessHoursNote": "みかん狩りは10月中旬〜12月中旬、柿狩りは10月中旬〜12月上旬が目安。個人は予約不要",
     "closedDays": null,
@@ -91786,7 +91965,7 @@
       "checkedAt": "2026年11月10日",
       "sourceUrl": "https://www.kaikoen.jp/"
     },
-    "officialUrl": null,
+    "officialUrl": "https://www.kaikoen.jp/",
     "bookingLinks": null,
     "businessHoursNote": "公式営業時間・定休日を確認できず／果物狩りは季節営業（2026年度の営業は終了）。商品がなくなり次第終了。最終受付16:00",
     "closedDays": null,
@@ -91994,7 +92173,9 @@
     "officialUrl": null,
     "bookingLinks": null,
     "businessHoursNote": "公式営業時間・定休日を確認できず",
-    "closedDays": null,
+    "closedDays": [
+      "味覚狩りの期間中は無休"
+    ],
     "verifiedAt": "2026年11月10日",
     "stayTime": {
       "minMinutes": 60,
@@ -92453,7 +92634,8 @@
       "note": "大型車は道の駅駐車場を利用",
       "sourceUrl": "https://r-farm.biz/",
       "sourceLabel": "農園公式",
-      "checkedAt": "2026-11-14"
+      "checkedAt": "2026-11-14",
+      "priceLabel": "無料"
     }
   },
   {
@@ -92485,7 +92667,7 @@
     "parking": "yes",
     "access": "森林公園駅からバス「滑川中学校」下車徒歩約10〜15分／熊谷駅からバス「観音前」下車徒歩約2分",
     "baby": "授乳室・おむつ替えは公式情報なし（未確認）",
-    "officialUrl": null,
+    "officialUrl": "https://budougadaisuki.wixsite.com/kuransa",
     "bookingLinks": {
       "jalan": "https://www.jalan.net/kankou/spt_guide222090/"
     },
@@ -92669,7 +92851,7 @@
     "parking": "yes",
     "access": "西武池袋線「武蔵藤沢」駅東口から徒歩約15分／西武新宿線「入曽」駅西口から徒歩約18分／圏央道・入間ICから約20分",
     "baby": "公式FAQでベビーベッド・授乳室の設備なしと明記。多目的トイレはあるが、おむつ交換台の設置は確認できず。",
-    "officialUrl": null,
+    "officialUrl": "https://miyashin.com/",
     "bookingLinks": null,
     "businessHoursNote": "ぶどう狩り：例年9月上旬〜中旬。2026年の営業は終了。受付16:30まで",
     "closedDays": [
@@ -92772,7 +92954,7 @@
     "parking": "yes",
     "access": "西武バス・東武バスウエスト「霞ケ関中学校」下車徒歩約10分",
     "baby": "授乳室・おむつ替えは公式情報なし（未確認）",
-    "officialUrl": null,
+    "officialUrl": "https://numataen.com/info",
     "bookingLinks": {
       "jalan": "https://www.jalan.net/kankou/spt_guide193885/"
     },
@@ -92860,7 +93042,7 @@
     "parking": "yes",
     "access": "大宮駅東口または浦和美園駅西口からバス「三崎台」下車徒歩約7分／東北道・浦和ICから約15分／首都高・さいたま見沼出入口から約10分",
     "baby": "授乳室・おむつ替えは公式情報なし（未確認）",
-    "officialUrl": null,
+    "officialUrl": "https://budou.fulltime-farm.co.jp/",
     "bookingLinks": null,
     "businessHoursNote": "ぶどう狩り：夏〜秋の季節営業。2026年シーズンは終了。電話問い合わせは平日10:00〜17:00",
     "closedDays": null,
@@ -93107,7 +93289,7 @@
       "checkedAt": "2026年11月10日",
       "sourceUrl": "https://www.fukuda-grapemarche.com/"
     },
-    "officialUrl": null,
+    "officialUrl": "https://www.fukuda-grapemarche.com/",
     "bookingLinks": null,
     "businessHoursNote": "営業時間：9月〜10月初旬9:00〜17:00（平日16:00まで）。ぶどう狩りは季節営業。2026年は10月19日更新時点で終了／ぶどう狩りは例年9月上旬〜10月初旬のみ（2026年の開園は終了）。土日祝は混雑するため予約推奨",
     "closedDays": null,
@@ -93516,7 +93698,7 @@
       "checkedAt": "2026年11月10日",
       "sourceUrl": "https://fugakuen.com/"
     },
-    "officialUrl": null,
+    "officialUrl": "https://fugakuen.com/",
     "bookingLinks": {
       "jalan": "https://www.jalan.net/kankou/spt_guide191336/"
     },
@@ -93966,7 +94148,7 @@
     "parking": "no",
     "access": "JR石川町駅・元町口から徒歩約5分／元町・中華街駅・5番出口から徒歩約8分／首都高横羽線・横浜公園ICから約2km",
     "baby": "授乳室・おむつ替えは公式情報なし（未確認）",
-    "officialUrl": null,
+    "officialUrl": "https://www.elegant-glass.com/sp1/access.html",
     "bookingLinks": {
       "jalan": "https://www.jalan.net/kankou/spt_guide182863/"
     },
@@ -94141,7 +94323,7 @@
     "parking": "unknown",
     "access": "要確認",
     "baby": "授乳室・おむつ替えは公式情報なし（未確認）",
-    "officialUrl": null,
+    "officialUrl": "https://uetacraft.live-web.jp/",
     "bookingLinks": {
       "jalan": "https://www.jalan.net/kankou/spt_guide180680/"
     },
@@ -94513,7 +94695,7 @@
     "parking": "yes",
     "access": "葉山大道経由のバスで「一色小学校前」下車徒歩約2分（逗子・葉山駅または逗子駅からバス）",
     "baby": "授乳室・おむつ替えは公式情報なし（未確認）",
-    "officialUrl": null,
+    "officialUrl": "https://toukoubou-owl.crayonsite.com/",
     "bookingLinks": {
       "jalan": "https://www.jalan.net/kankou/spt_guide217442/"
     },
@@ -94786,7 +94968,7 @@
     "parking": "no",
     "access": "東急田園都市線「田奈」駅から徒歩約3分",
     "baby": "授乳室・おむつ替えは公式情報なし（未確認）",
-    "officialUrl": null,
+    "officialUrl": "https://ceramic-art-qum.wixsite.com/ceramic-studio-qum/tougeikyoushitsu-access",
     "bookingLinks": {
       "jalan": "https://www.jalan.net/kankou/spt_guide184613/"
     },
@@ -94967,7 +95149,7 @@
       "checkedAt": "2026年11月10日",
       "sourceUrl": "https://taigaglass.com/"
     },
-    "officialUrl": null,
+    "officialUrl": "https://taigaglass.com/",
     "bookingLinks": {
       "jalan": "https://www.jalan.net/kankou/spt_guide183009/"
     },
@@ -95050,7 +95232,7 @@
     "parking": "yes",
     "access": "千葉都市モノレール「千城台北」駅から徒歩約20分／京葉道路・貝塚ICから車で約20分",
     "baby": "授乳室・おむつ替えは公式情報なし（未確認）",
-    "officialUrl": null,
+    "officialUrl": "https://www.sunaasobi.com/access",
     "bookingLinks": {
       "jalan": "https://www.jalan.net/kankou/spt_guide184861/"
     },
@@ -95117,7 +95299,8 @@
       "note": "来訪前に事前連絡。台数は公式サイト内で3台・4台の記載に差異あり",
       "sourceUrl": "https://www.sunaasobi.com/access",
       "sourceLabel": "施設公式",
-      "checkedAt": "2026-11-14"
+      "checkedAt": "2026-11-14",
+      "priceLabel": "無料"
     }
   },
   {
@@ -95479,7 +95662,9 @@
       "note": "競馬開催日と非開催日で利用条件が異なる。場内駐車場の位置と非開催日無料を確認。台数・開催日の料金は未確認",
       "sourceUrl": "https://www.kawasaki-keiba.jp/guide/park/family/",
       "sourceLabel": "競馬場公式",
-      "checkedAt": "2026-11-14"
+      "checkedAt": "2026-11-14",
+      "priceLabel": "有料（開門1時間前から）",
+      "capacity": "700台"
     },
     "strollerDetail": {
       "useNote": "ベビーカーは持ち込み禁止の車輪付き器具から除外されている",
@@ -95905,7 +96090,9 @@
       "location": "施設敷地内",
       "sourceUrl": "https://www.pref.shizuoka.jp/kurashikankyo/shizenkankyo/sakura/1057743/1058411/1058420.html",
       "sourceLabel": "静岡県公式",
-      "checkedAt": "2026-11-14"
+      "checkedAt": "2026-11-14",
+      "priceLabel": "無料",
+      "note": "説明文の既存記載から転記（公式での再確認は未了）"
     },
     "strollerDetail": {
       "terrainNote": "静岡県公式案内で園内・坑道・展示スペースは段差のない構造で、ベビーカーで見学可能",
@@ -96696,7 +96883,8 @@
       "note": "活性化施設の利用時間は9:00〜17:00。駐車場の利用時間とは別。駐車料金の公式記載なし（公園利用は無料）",
       "sourceUrl": "https://chocotabi-saitama.jp/spot/19214/",
       "sourceLabel": "自治体関連観光公式",
-      "checkedAt": "2026-11-14"
+      "checkedAt": "2026-11-14",
+      "priceLabel": "無料"
     },
     "businessHours": {
       "mon": "00:00-24:00",
@@ -98719,7 +98907,11 @@
         "note": "対象年齢は0歳〜10歳（小学4年生）まで（miniブランド）。0歳は無料。保護者（18歳以上）の同伴が必須"
       }
     ],
-    "rideLimitsCheckedAt": "2026-11-23"
+    "rideLimitsCheckedAt": "2026-11-23",
+    "parkingDetail": {
+      "priceLabel": "有料（2,000円以上の買い物で2時間無料）",
+      "note": "説明文の既存記載から転記（公式での再確認は未了）"
+    }
   },
   {
     "region": "東京",
@@ -99728,7 +99920,9 @@
       "note": "大型車不可。高さ2.3m・長さ5m等の車両制限情報あり。料金・台数・時間は公式未掲載。民間駐車場情報では15分100円・51台（うち身障者用2台）、入庫8:00〜20:30・出庫21:30まで",
       "sourceUrl": "https://www.city.shinagawa.tokyo.jp/",
       "sourceLabel": "公式情報未確認（駐車場情報は民間）",
-      "checkedAt": "2026-11-14"
+      "checkedAt": "2026-11-14",
+      "priceLabel": "15分100円",
+      "capacity": "50台"
     },
     "strollerDetail": {
       "terrainNote": "品川区公式案内で園内設備・バリアフリー整備",
@@ -100439,7 +100633,7 @@
     "parking": "unknown",
     "access": "要確認",
     "baby": "授乳室・おむつ替えは公式情報なし（未確認）",
-    "officialUrl": null,
+    "officialUrl": "https://www.saien.club/",
     "bookingLinks": {
       "jalan": "https://www.jalan.net/kankou/spt_guide000000221796/activity/l00005BDD9/"
     },
@@ -102364,7 +102558,8 @@
         "note": "小学生以上が対象。小学生未満はアクティビティを体験できない（20歳以上の保護者同伴なら入場のみ可）。アクティビティごとに身長・体重の制限あり（店舗の公式ページで要確認）"
       }
     ],
-    "rideLimitsCheckedAt": "2026-11-23"
+    "rideLimitsCheckedAt": "2026-11-23",
+    "officialUrl": "https://bandainamco-am.co.jp/others/vspark/yokohama/"
   },
   {
     "region": "神奈川",
@@ -102458,7 +102653,11 @@
       "useNote": "指定のベビーカー置き場に置いて入場。フロア移動は階段が基本だが、スタッフに申し出ればエレベーター案内あり"
     },
     "stationEst": "高島町",
-    "walkMinutesEst": 3
+    "walkMinutesEst": 3,
+    "closedDays": [
+      "火曜日"
+    ],
+    "officialUrl": "https://tutankhamen.jp/faq/"
   },
   {
     "region": "神奈川",
@@ -102561,7 +102760,8 @@
     "walkMinutesEst": 7,
     "closedDays": [
       "毎月第1水曜日"
-    ]
+    ],
+    "officialUrl": "https://www.sportsoasis.co.jp/coco/"
   },
   {
     "region": "埼玉",
@@ -103995,7 +104195,8 @@
       "sat": "08:30-16:30",
       "sun": "08:30-16:30",
       "holiday": "08:30-16:30"
-    }
+    },
+    "address": "長野県佐久市下平尾2681"
   },
   {
     "region": "長野",
@@ -104551,7 +104752,8 @@
       "sat": "08:30-16:30",
       "sun": "08:30-16:30",
       "holiday": "08:30-16:30"
-    }
+    },
+    "address": "長野県上田市菅平高原1223-146"
   },
   {
     "region": "群馬",
@@ -105062,7 +105264,8 @@
       "useNote": "会場へは大つり橋を渡る必要あり。ベビーカーでの橋・雪上移動は要確認",
       "checkedAt": "2026年11月14日"
     },
-    "walkMinutesEst": null
+    "walkMinutesEst": null,
+    "officialUrl": "https://yunishigawa-mizunosato.jp/"
   },
   {
     "region": "栃木",
@@ -105401,7 +105604,8 @@
       "sat": "08:30-16:30",
       "sun": "08:30-16:30",
       "holiday": "08:30-16:30"
-    }
+    },
+    "address": "福島県耶麻郡猪苗代町葉山7105"
   },
   {
     "region": "福島",
@@ -105512,7 +105716,8 @@
       "sat": "08:30-16:00",
       "sun": "08:30-16:00",
       "holiday": "08:30-16:00"
-    }
+    },
+    "address": "福島県耶麻郡北塩原村桧原荒砂沢山"
   },
   {
     "region": "福島",
@@ -105606,7 +105811,8 @@
       "sourceUrl": "https://www.listel-inawashiro.jp/",
       "checkedAt": "2026-11-16"
     },
-    "walkMinutesEst": null
+    "walkMinutesEst": null,
+    "address": "福島県耶麻郡猪苗代町川桁リステルパーク"
   },
   {
     "region": "福島",
@@ -105691,7 +105897,8 @@
       "sourceUrl": "https://www.urabandai-ski.jp/",
       "checkedAt": "2026-11-16"
     },
-    "walkMinutesEst": null
+    "walkMinutesEst": null,
+    "address": "福島県耶麻郡北塩原村桧原大府平山1170"
   },
   {
     "region": "福島",
@@ -106228,7 +106435,7 @@
     "parking": "yes",
     "access": "要確認（駐車場420台・無料）",
     "baby": "授乳室・おむつ替えは公式情報なし（未確認）",
-    "officialUrl": null,
+    "officialUrl": "https://www.city.mishima.shizuoka.jp/page/18709.html",
     "verifiedAt": "2026年11月7日",
     "desc": "2026年4月25日にリニューアルオープンした三島市の公園。閉園した長伏プールの跡地に大型複合遊具の広場ができた。中心の「絵本のまちの湧くわくタワー」は高さ約10mから滑り降りる全長約40mのロングローラースライダー。20mのターザンロープや、虹をモチーフにした幼児向け遊具広場「とびだす絵本広場」もあり、年齢に合わせて遊べる。",
     "tip": "幼児向けの「とびだす絵本広場」と大きい子向けのローラースライダー・ターザンロープで遊び分けられる。駐車場は420台（無料）。利用ルールや設備の詳細は、三島市みどりと水のまちづくり課（TEL 055-983-2643）などで事前に確認を。",
@@ -106285,7 +106492,8 @@
       "note": "臨時駐車場は土日祝のみ。複数駐車場の合計は約420台。駐車料金の公式記載なし（公園駐車場として案内）",
       "sourceUrl": "https://www.city.mishima.shizuoka.jp/page/18709.html",
       "sourceLabel": "公式（三島市）",
-      "checkedAt": "2026-11-14"
+      "checkedAt": "2026-11-14",
+      "priceLabel": "無料"
     },
     "walkMinutesEst": null,
     "businessHours": {
@@ -106325,7 +106533,7 @@
     "access": "要確認（駐車場約40台・無料、開放時間9:00〜18:00）",
     "baby": "公園内の建物に授乳室・おむつ替え・赤ちゃんコーナーがあるとの情報。施設管理者による設備案内では未確認。",
     "businessHoursNote": "休憩施設「鮎壺テラス」は9:00〜17:30（12/29〜1/3休館）。公園は常時利用可。駐車場は9:00〜18:00／公式に開園時間の記載なし。常時開放と推定。駐車場は9:00〜18:00、鮎壺テラスは9:00〜17:30（12/29〜1/3休館）",
-    "officialUrl": null,
+    "officialUrl": "https://www.town.nagaizumi.lg.jp/soshiki/kouji/park/5143.html",
     "verifiedAt": "2026年11月19日",
     "desc": "2025年3月にリニューアルした長泉町の多目的公園。大型複合遊具のある「こども広場」、広い芝生広場、水遊び場、砂場があり、休憩施設「鮎壺テラス」では本を自由に読める。隣接する名勝「鮎壺の滝」や、世界かんがい施設遺産の「本宿用水」も近くで見られる。",
     "tip": "遊んだあとは鮎壺テラスで読書の時間を。隣の鮎壺の滝までは散歩がてら。水遊び場の利用期間や開放時間は、長泉町工事管理課（TEL 055-989-5518）などで事前に確認を。",
@@ -106383,7 +106591,8 @@
       "note": "時間外の出入り不可。指定場所以外への駐車禁止。駐車料金の公式記載なし",
       "sourceUrl": "https://www.town.nagaizumi.lg.jp/soshiki/kouji/park/5143.html",
       "sourceLabel": "公式（長泉町）",
-      "checkedAt": "2026-11-14"
+      "checkedAt": "2026-11-14",
+      "priceLabel": "無料"
     },
     "strollerDetail": {
       "terrainNote": "長泉町公式サイトで公園・芝生広場・遊具・休憩施設",
@@ -112637,7 +112846,11 @@
     "closedDays": [
       "無休"
     ],
-    "businessHoursNote": "公式観光案内に定休日なし・無料と記載。開園時間の記載はなく常時開放と推定。園内の体育施設等は別途利用条件あり"
+    "businessHoursNote": "公式観光案内に定休日なし・無料と記載。開園時間の記載はなく常時開放と推定。園内の体育施設等は別途利用条件あり",
+    "parkingDetail": {
+      "priceLabel": "無料",
+      "note": "説明文の既存記載から転記（公式での再確認は未了）"
+    }
   },
   {
     "region": "埼玉",
@@ -113717,7 +113930,7 @@
       "公園（屋外）は休館日も利用可"
     ],
     "baby": "まゆドームに授乳室・おむつ交換台あり／ベビーカー・車椅子は園内OK（自転車の乗り入れ不可）",
-    "officialUrl": null,
+    "officialUrl": "https://www.dan-b.com/park_kodomori/",
     "verifiedAt": "2026年11月18日",
     "desc": "洞窟やつり橋、クライミングネット、滑り台がある岩山風の大型遊具「ぼうけん山」と、芝生広場、夏に水遊びができる小川などがある無料の公園。繭（まゆ）をかたどった3階建ての「まゆドーム」では昆虫観察や体験学習、小さな子向けのプレイルームが利用でき、雨の日も遊べる。",
     "tip": "まゆドームは火曜と祝日の翌日が休館（休館日は第一駐車場も閉まるので第二駐車場へ）。園内ではペット・自転車・テントは利用不可。伝承広場のバーベキューは無料で、利用の3日前までに予約が必要（3〜11月・要確認）。",
