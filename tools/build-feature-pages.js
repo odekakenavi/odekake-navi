@@ -225,6 +225,95 @@ ${footer}
 `;
 }
 
+// ------------------------------------------------------------------ 検索テーマ特集（地域×悩みの5ページ）
+// /purpose/<slug>/ に作る。施設データ（spots.json）にある項目だけを表示し、無い項目は出さない（推測で補わない）。
+// 「車で1時間」の所要時間は、アプリ（index.html）の deriveCarMinutes をそのまま読み込んで計算する（アプリと同じ結果になる）。
+const THEME_CSS = `.spot-meta{font-size:11.5px;color:var(--ink-soft);margin-top:3px;line-height:1.7}
+.spot-why{font-size:12px;color:var(--ink);margin-top:4px;line-height:1.7}
+.spot-tag{display:inline-block;font-size:10.5px;font-weight:700;color:var(--green);background:#EAF3E6;border-radius:999px;padding:1px 8px;margin-right:6px}
+.intro h2{font-family:"Zen Maru Gothic",sans-serif;font-size:15px;margin:18px 0 6px}
+.intro p{font-size:13px;line-height:1.8;margin:0 0 6px}
+.group-note{font-size:12px;color:var(--ink-soft);margin:2px 0 6px}`;
+const fmtMin = m => (m < 60 ? `${m}分` : (m % 60 === 0 ? `${m / 60}時間` : `${Math.floor(m / 60)}時間${m % 60}分`));
+const stayText = s => { const t = s.stayTime; return (t && typeof t.minMinutes === 'number' && typeof t.maxMinutes === 'number') ? `滞在の目安 ${fmtMin(t.minMinutes)}〜${fmtMin(t.maxMinutes)}` : null; };
+const parkText = s => ({ yes: '駐車場あり', no: '駐車場なし', ask: '駐車場は要問い合わせ' })[s.parking] || null;
+const agesText = s => (s.ages && s.ages.length ? `対象年齢 ${s.ages.join('・')}` : null);
+const priceText = s => (s.price ? `料金 ${s.price.length > 46 ? s.price.slice(0, 46) + '…' : s.price}` : null);
+const accessText = s => (s.access ? `アクセス ${s.access}` : null);
+const babyText = s => (s.baby ? `赤ちゃん連れ ${s.baby.length > 70 ? s.baby.slice(0, 70) + '…' : s.baby}` : null);
+const nameCmp = (a, b) => (a.row.spot.name < b.row.spot.name ? -1 : a.row.spot.name > b.row.spot.name ? 1 : 0);
+const isYokohamaRow = r => /^yokohama/.test(r.slug.split('/')[1] || '');
+
+// アプリ（index.html）の「家からの所要時間」と同じ計算を取り出す。取り出せなければ null（④のページは作らない）
+function loadCarMinutes() {
+  try {
+    const ii = argv.indexOf('--index');
+    const cands = [ii >= 0 ? argv[ii + 1] : null, path.resolve(__dirname, '..', 'index.html'), path.resolve('index.html'), path.resolve('_public', 'index.html')].filter(Boolean);
+    const f = cands.find(p => fs.existsSync(p));
+    if (!f) return null;
+    const h = fs.readFileSync(f, 'utf8');
+    const a = h.indexOf('function haversineKm'), aEnd = h.indexOf('function formatDistance', a);
+    const b = h.indexOf('const AQUA_KMH='), bEnd = h.indexOf('let TRANSIT_TABLE=null', b);
+    if (a < 0 || aEnd < 0 || b < 0 || bEnd < 0) return null;
+    const vm = require('vm');
+    const ctx = { state: { homeLoc: { lat: 35.4658, lng: 139.6216 } }, Math }; // 横浜駅（アプリの出発地候補と同じ座標）
+    vm.createContext(ctx);
+    vm.runInContext(h.slice(a, aEnd) + '\n' + h.slice(b, bEnd) + '\nthis.__car = function (s) { return deriveCarMinutes(s, haversineKm(state.homeLoc.lat, state.homeLoc.lng, s.lat, s.lng)); };', ctx);
+    return ctx.__car;
+  } catch (e) { return null; }
+}
+
+// テーマ特集ページ1枚。groups: [{ id, title, note, items: [{ row, why, tag, meta: [..] }] }]
+function themePage({ path: pagePath, title, description, h1, lead, intro, notes, crumbs, groups, relatedHtml }) {
+  const url = SITE + pagePath;
+  const all = groups.flatMap(g => g.items);
+  const itemLd = ld({ '@context': 'https://schema.org', '@type': 'ItemList', name: h1.replace(/^\S+\s/, ''), numberOfItems: all.length,
+    itemListElement: all.map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it.row.spot.name, url: SITE + it.row.slug + '/' })) });
+  const crumbHtml = crumbs.map((c, i) => (i < crumbs.length - 1 ? `<a href="${c[1]}">${esc(c[0])}</a>` : esc(c[0]))).join(' ／ ');
+  const chips = groups.length > 1 ? `<nav class="quick-links">\n${groups.map(g => `<a href="#${g.id}">${esc(g.title)}（${g.items.length}）</a>`).join('\n')}\n</nav>` : '';
+  const sections = groups.map(g => `<section class="region-section" id="${g.id}">
+<h2 class="region-section-title">${esc(g.title)}<span class="cnt">${g.items.length}件</span></h2>
+${g.note ? `<p class="group-note">${esc(g.note)}</p>` : ''}
+<ul class="spot-list">
+${g.items.map(it => `<li>
+<a href="${SITE}${it.row.slug}/">${esc(it.row.spot.name)}</a>
+<div class="area">${esc((it.areaPrefix || '') + it.row.spot.area)}${it.row.genre ? `｜${esc(it.row.genre)}` : ''}</div>
+${(it.why || it.tag) ? `<div class="spot-why">${it.tag ? `<span class="spot-tag">${esc(it.tag)}</span>` : ''}${esc(it.why || '')}</div>` : ''}
+<div class="spot-meta">${it.meta.filter(Boolean).map(esc).join('／')}</div>
+</li>`).join('\n')}
+</ul>
+</section>`).join('\n');
+  const introHtml = `<div class="intro">\n${intro.map(x => `<h2>${esc(x.h)}</h2>\n<p>${x.html}</p>`).join('\n')}\n</div>`;
+  const searchCta = `<div class="cta-box">
+<div class="t">🔎 条件を絞って探したいとき</div>
+<div class="d">出発地・子どもの年齢・天気・所要時間などで、おでかけナビの検索から絞り込めます</div>
+<a class="btn" href="${SITE}">おでかけナビで検索する</a>
+</div>`;
+  return head({ title, description, url }).replace('</style>', THEME_CSS + '\n</style>') + `<body>
+${SITE_HEADER}
+<nav class="breadcrumb">
+${crumbHtml}</nav>
+${breadcrumbLd(crumbs.map((c, i) => [c[0], i < crumbs.length - 1 ? c[1] : undefined]))}
+<main>
+<span class="count-badge">掲載スポット数：${all.length}件</span>
+<h1>${esc(h1)}</h1>
+<p class="lead">${esc(lead)}</p>
+${introHtml}
+${notes.map(n => `<div class="disclaimer">${esc(n)}</div>`).join('\n')}
+${chips}
+${sections}
+${searchCta}
+${cta}
+${relatedHtml}
+${itemLd}
+${footer}
+</main>
+<script src="/odekake-navi/site-ui.js" defer></script>
+</body>
+</html>
+`;
+}
+
 // ------------------------------------------------------------------ 本体
 const { rows } = main();
 const files = new Map();
@@ -304,7 +393,175 @@ files.set('baby/index.html', listPage({
   lead: `対象年齢に0〜1歳が含まれ、小さな赤ちゃん連れでも出かけやすいスポットをまとめました。現在${baby.length}件を掲載。授乳室・おむつ替え・ベビーカーの情報は、各施設のページでご確認ください。`,
   crumbs: [TOP, ['赤ちゃん向け特集', null]], rows: baby }));
 
+
+// ------------------------------------------------------------------ 検索テーマ特集の生成（5ページ）
+const T = { rainy: 'purpose/kanagawa-rainy-day/', indoor: 'purpose/kanagawa-indoor-play/', cold: 'purpose/kanagawa-cold-day/', drive: 'purpose/yokohama-drive-1h/', sib: 'purpose/kanagawa-siblings/' };
+const T_LABEL = { rainy: '☔ 横浜・神奈川の雨の日', indoor: '🧸 横浜・神奈川の室内遊び場', cold: '🧣 神奈川の寒い日のお出かけ', drive: '🚗 横浜から車で1時間以内', sib: '👧👦 兄弟・年齢差のあるお出かけ' };
+const themeDefs = [];
+const kRows = rows.filter(r => r.prefSlug === 'kanagawa');
+const has = (s, a) => (s.ages || []).includes(a);
+const PREF_NAME = new Map(PREFS);
+function orderedGroups(items, keyFn, order, noteFn, fallbackTitle) {
+  const m = new Map();
+  items.forEach(it => { const k = keyFn(it); if (!m.has(k)) m.set(k, []); m.get(k).push(it); });
+  const keys = [...m.keys()].sort((a, b) => { const ia = order.indexOf(a), ib = order.indexOf(b); return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib) || (m.get(b).length - m.get(a).length); });
+  return keys.map((k, i) => ({ id: 'g' + (i + 1), title: k || fallbackTitle, note: noteFn ? noteFn(k) : '', items: m.get(k).sort(nameCmp) }));
+}
+
+// ① 雨の日
+{
+  const list = kRows.filter(r => (r.spot.weather || []).includes('雨'));
+  if (!list.length) warnings.push('テーマ特集「神奈川の雨の日」は、該当する施設が0件のため作りませんでした');
+  else {
+    const items = list.map(r => { const rainOnly = !(r.spot.weather || []).includes('晴れ'); return { row: r, tag: isYokohamaRow(r) ? '横浜市内' : '', why: rainOnly ? '雨の日向けの施設として登録されています。' : '', meta: [parkText(r.spot), accessText(r.spot), stayText(r.spot), priceText(r.spot)] }; });
+    const yk = items.filter(it => isYokohamaRow(it.row)).sort(nameCmp), ot = items.filter(it => !isYokohamaRow(it.row)).sort(nameCmp);
+    themeDefs.push({ key: 'rainy', path: T.rainy, n: items.length,
+      title: `横浜・神奈川の雨の日お出かけ｜雨でも楽しめる子連れスポット${items.length}選｜おでかけナビ`,
+      description: `雨でも予定を変えずに出かけられる神奈川県の子連れスポットを${items.length}件掲載。横浜市内とそれ以外に分けて、駐車場・アクセス・滞在の目安・料金を比べられます。`,
+      h1: '☔ 横浜・神奈川の雨の日の子連れお出かけ',
+      lead: `雨でも予定を変えずに出かけたい日のために、神奈川県の子連れ向けスポットを${items.length}件まとめました。おでかけナビの天候情報で「雨の日でも楽しめる」とされている施設を、横浜市内とそれ以外に分けて並べています。`,
+      intro: [
+        { h: '雨の日は「着いてからの動き」で選ぶ', html: '雨の日は、駐車場から入口までの距離や、最寄駅からの道のりが負担になりがちです。各施設に、駐車場の有無・最寄駅までのアクセス・滞在の目安・料金を載せているので、出かける前に当日の動きを思い描けます。' },
+        { h: '屋内の施設は混む日があります', html: '雨の日は屋内の施設に人が集まりやすくなります。混雑の目安は各施設のページで見られるので、近いところで2〜3か所を比べておくと、当日に行き先を変えやすくなります。' },
+        { h: '遊び方で選びたいときは', html: `遊具・展示・ものづくりなど、遊び方と対象年齢を中心に選びたいときは<a href="${SITE}${T.indoor}">横浜・神奈川の室内遊び場</a>のページが向いています。全国の雨の日向け施設は<a href="${SITE}rainy-day/">雨の日特集</a>にあります。` },
+      ],
+      notes: ['雨の日に向くかどうかは、おでかけナビに登録された天候情報にもとづきます。営業状況や雨天時の対応は、訪問前に公式サイトでご確認ください。'],
+      crumbs: [TOP, PURPOSE_TOP, ['横浜・神奈川の雨の日', null]],
+      groups: [{ id: 'g1', title: '横浜市内', note: '横浜市の各区にある施設です。', items: yk }, { id: 'g2', title: '横浜市以外の神奈川県', note: '川崎・相模原・湘南・県西・三浦半島などの施設です。', items: ot }].filter(g => g.items.length) });
+  }
+}
+
+// ② 室内遊び場
+{
+  const IND = ['室内遊び場', '博物館・科学館', 'ものづくり体験'];
+  const list = kRows.filter(r => IND.includes(r.genre));
+  if (!list.length) warnings.push('テーマ特集「神奈川の室内遊び場」は、該当する施設が0件のため作りませんでした');
+  else {
+    const items = list.map(r => ({ row: r, tag: isYokohamaRow(r) ? '横浜市内' : '', why: '', meta: [agesText(r.spot), stayText(r.spot), priceText(r.spot), babyText(r.spot)] }));
+    themeDefs.push({ key: 'indoor', path: T.indoor, n: items.length,
+      title: `横浜・神奈川の室内遊び場｜子連れで遊べる屋内施設${items.length}選｜おでかけナビ`,
+      description: `体を動かす室内遊び場、学べる科学館・博物館、作れるものづくり体験。神奈川県の屋内で遊べる施設${items.length}件を、対象年齢・滞在の目安・料金・赤ちゃん連れの設備つきで掲載。`,
+      h1: '🧸 横浜・神奈川の室内遊び場',
+      lead: `体を動かして遊ぶ室内遊び場、展示から学べる科学館・博物館、作って持ち帰れるものづくり体験。屋内で過ごせる神奈川県の施設${items.length}件を、遊び方のタイプ別に並べました。`,
+      intro: [
+        { h: '3つのタイプから選ぶ', html: '室内遊び場は遊具で思いきり動きたい日、科学館・博物館は展示や体験で興味を広げたい日、ものづくり体験は完成品が手元に残る体験をしたい日に向いています。' },
+        { h: '年齢と設備を先に確認', html: '遊べる年齢や滞在の目安は、施設によって大きく違います。各施設に、対象年齢・滞在の目安・料金と、登録されている赤ちゃん連れ向けの設備（おむつ替え・授乳室など）を載せました。' },
+        { h: '天気で迷っているときは', html: `雨の日の動きやすさ（駐車場・アクセス）から選ぶなら<a href="${SITE}${T.rainy}">雨の日のページ</a>、寒さを避けたいなら<a href="${SITE}${T.cold}">寒い日のページ</a>が参考になります。` },
+      ],
+      notes: ['対象年齢・料金・滞在の目安は、おでかけナビに登録された情報です。最新の内容は公式サイトでご確認ください。'],
+      crumbs: [TOP, PURPOSE_TOP, ['横浜・神奈川の室内遊び場', null]],
+      groups: orderedGroups(items, it => it.row.genre, IND, g => ({ '室内遊び場': '遊具・アスレチック・ボール遊びなどで体を動かせる施設', '博物館・科学館': '展示・体験・プラネタリウムなどで学べる施設', 'ものづくり体験': '工作・料理・クラフトなどの体験ができる施設' })[g] || '') });
+  }
+}
+
+// ③ 寒い日（comfort は推定値。source/confidence を見て、信頼度が「低」のものは載せない）
+{
+  const ORDER = ['温泉・スパ', '水族館', '工場見学', '果物狩り・収穫体験', '室内遊び場', '博物館・科学館', 'ものづくり体験'];
+  const list = kRows.filter(r => r.spot.comfort && typeof r.spot.comfort.cold === 'number' && r.spot.comfort.cold >= 4 && r.spot.comfort.confidence !== '低');
+  if (!list.length) warnings.push('テーマ特集「神奈川の寒い日」は、comfort（寒さの目安）のある施設が0件のため作りませんでした（data/spots.json に comfort が必要です）');
+  else {
+    const items = list.map(r => { const c = r.spot.comfort; return { row: r, tag: isYokohamaRow(r) ? '横浜市内' : '', why: `寒い日の過ごしやすさ：${c.cold >= 5 ? 'とても高い' : '高い'}（目安）。${(c.basis && c.basis.length) ? '根拠：' + c.basis.join('・') : ''}`, meta: [priceText(r.spot), stayText(r.spot), parkText(r.spot), accessText(r.spot)], _c: c.cold }; });
+    const groups = orderedGroups(items, it => ORDER.includes(it.row.genre) ? it.row.genre : 'その他の施設', ORDER, g => ({ '温泉・スパ': '体を温めながら過ごせる施設です。湯冷めに気をつけて、上着と着替えを多めに。', '水族館': '館内で長く過ごしやすい施設です。', '工場見学': '屋内の見学が中心の施設です。', '果物狩り・収穫体験': 'ハウスなど屋内で楽しめる体験が中心の施設です。', '室内遊び場': '屋内で体を動かせる施設です。', '博物館・科学館': '館内で展示や体験を楽しめる施設です。', 'ものづくり体験': '屋内で作る体験ができる施設です。' })[g] || '');
+    groups.forEach(g => g.items.sort((a, b) => (b._c - a._c) || nameCmp(a, b)));
+    themeDefs.push({ key: 'cold', path: T.cold, n: items.length,
+      title: `神奈川の寒い日お出かけ｜冬でも子連れで過ごしやすいスポット${items.length}選｜おでかけナビ`,
+      description: `冬や寒い日でも子連れで過ごしやすい神奈川県の施設を${items.length}件掲載。温泉・水族館・工場見学・室内遊び場などを、寒い日の過ごしやすさの目安つきで紹介します。`,
+      h1: '🧣 神奈川の寒い日でも楽しめる子連れお出かけスポット',
+      lead: `冷たい風の日や冬休みでも、親子で長く過ごしやすい神奈川県の施設を${items.length}件選びました。屋内中心の施設に加え、温泉や水族館、工場見学など、冬ならではの選び方ができる施設から順に並べています。`,
+      intro: [
+        { h: '寒い日は「外にいる時間」が短いほど楽', html: '外遊びが中心の施設は、寒い日には滞在が短くなりがちです。ここでは、屋内エリアがある・全面屋根・温水プールや足湯があるといった登録情報から、寒い日でも長く過ごせそうな施設を選んでいます。' },
+        { h: '体を温められる場所と着替え', html: '温泉・スパや足湯、温水プールのある施設は、体を温めながら過ごせます。汗冷えや湯冷めを防ぐため、上着と着替えは多めに持っていくと安心です。' },
+        { h: '室内遊び場の一覧との違い', html: `遊び方や対象年齢から選ぶなら<a href="${SITE}${T.indoor}">室内遊び場のページ</a>です。このページは寒い日の過ごしやすさで選んでいるので、温泉・水族館・工場見学・果物狩りなども含めています。` },
+      ],
+      notes: ['「過ごしやすさ」は、施設のジャンル・屋内エリア・屋根の有無などの登録情報から出した推定の目安です。館内の暖房や実際の寒さを保証するものではありません。今後、精度を上げていきます。', '営業状況や休業日は、訪問前に公式サイトでご確認ください。'],
+      crumbs: [TOP, PURPOSE_TOP, ['神奈川の寒い日のお出かけ', null]], groups });
+  }
+}
+
+// ④ 横浜から車で1時間以内（アプリの deriveCarMinutes と同じ計算。出発地＝横浜駅）
+{
+  const car = loadCarMinutes();
+  if (!car) warnings.push('テーマ特集「横浜から車で1時間以内」は、アプリ（index.html）の所要時間の計算を読み込めなかったため作りませんでした');
+  else {
+    const items = [];
+    rows.forEach(r => { const s = r.spot; if (typeof s.lat !== 'number' || typeof s.lng !== 'number') return; const m = car(s); if (typeof m === 'number' && m <= 60) items.push({ row: r, m, areaPrefix: (PREF_NAME.get(r.prefSlug) || '') + '・', why: m <= 3 ? '横浜駅のごく近くです（おでかけナビの推定）' : `横浜駅から車で約${m}分（おでかけナビの推定）`, meta: [parkText(s), priceText(s), stayText(s), accessText(s)] }); });
+    if (!items.length) warnings.push('テーマ特集「横浜から車で1時間以内」は、該当する施設が0件のため作りませんでした');
+    else {
+      const band = it => (it.m <= 30 ? '車で30分以内' : it.m <= 45 ? '車で31〜45分' : '車で46〜60分');
+      const groups = orderedGroups(items, band, ['車で30分以内', '車で31〜45分', '車で46〜60分'], () => '横浜駅から出発した場合の推定です。').map(g => { g.items.sort((a, b) => (a.m - b.m) || nameCmp(a, b)); return g; });
+      themeDefs.push({ key: 'drive', path: T.drive, n: items.length,
+        title: `横浜から車で1時間以内の子連れお出かけスポット${items.length}件｜日帰りドライブ｜おでかけナビ`,
+        description: `横浜駅から車でおおむね1時間以内（推定）の子連れスポットを${items.length}件掲載。車で30分以内・45分以内・60分以内に分けて、駐車場の有無や料金・滞在の目安も比べられます。`,
+        h1: '🚗 横浜から車で1時間以内の子連れお出かけスポット',
+        lead: `横浜駅を出発地にして、車でおおむね1時間以内に行ける施設を${items.length}件まとめました。所要時間は、おでかけナビのアプリで出発地を決めたときと同じ推定方法で計算した目安です。日帰りのドライブ先選びにどうぞ。`,
+        intro: [
+          { h: '所要時間の目安の出し方', html: '施設までの直線距離から道路の距離を推定し、距離に応じた平均速度で時間を計算しています。東京湾の対岸（千葉方面）は、アクアラインを通る場合の時間も考慮しています。' },
+          { h: '駐車場の有無も確認を', html: '各施設に駐車場の有無を載せました。「駐車場なし」の施設は、近くのコインパーキングや電車での移動も検討してください。' },
+          { h: '出発地を変えて探したいとき', html: `横浜駅以外から出かけるなら、おでかけナビで出発地を設定すると、お住まいの場所からの所要時間で絞り込めます。神奈川県の施設をエリアで見るなら<a href="${SITE}kanagawa/">神奈川県の一覧</a>が便利です。` },
+        ],
+        notes: ['所要時間は直線距離から推定した目安で、実際の道路・渋滞・時間帯・高速道路の利用によって変わります。実際には1時間を超える場合があるので、出発前に地図アプリなどでご確認ください。', '位置情報（座標）が未登録の施設は所要時間を計算できないため、このページには含まれていません。'],
+        crumbs: [TOP, PURPOSE_TOP, ['横浜から車で1時間以内', null]], groups });
+    }
+  }
+}
+
+// ⑤ 兄弟・年齢差（対象年齢に「2-3歳」と「高学年」の両方が登録されている施設）
+{
+  const list = kRows.filter(r => has(r.spot, '2-3歳') && has(r.spot, '高学年'));
+  if (!list.length) warnings.push('テーマ特集「兄弟・年齢差」は、該当する施設が0件のため作りませんでした');
+  else {
+    const items = list.map(r => { const lim = Array.isArray(r.spot.rideLimits) && r.spot.rideLimits.length; return { row: r, tag: isYokohamaRow(r) ? '横浜市内' : '', why: lim ? '年齢・身長などの制限がある設備があります。内容は施設のページで確認できます。' : '', meta: [agesText(r.spot), stayText(r.spot), priceText(r.spot), parkText(r.spot)] }; });
+    const ORDER = ['公園', '果物狩り・収穫体験', '博物館・科学館', 'おでかけスポット', '花の名所', 'プール・海', '室内遊び場', 'ものづくり体験'];
+    themeDefs.push({ key: 'sib', path: T.sib, n: items.length,
+      title: `兄弟・年齢差のあるお出かけ｜幼児と小学生が一緒に楽しめる神奈川${items.length}選｜おでかけナビ`,
+      description: `3歳くらいの下の子と小学校高学年の上の子が一緒に行ける神奈川県の施設を${items.length}件掲載。対象年齢に2〜3歳と高学年の両方がある施設を、料金・滞在の目安つきで紹介します。`,
+      h1: '👧👦 兄弟・年齢差のある子どもと行く神奈川のお出かけスポット',
+      lead: `3歳くらいの下の子と、小学校高学年の上の子。年齢の離れた兄弟が一緒に出かけられる神奈川県の施設を${items.length}件まとめました。対象年齢に「2-3歳」と「高学年」の両方が登録されている施設だけを載せています。`,
+      intro: [
+        { h: '年齢差のある兄弟のお出かけで困ること', html: '年齢が離れていると、下の子の体力や待ち時間に合わせると上の子が物足りず、上の子に合わせると下の子が疲れてしまうことがあります。ここでは、登録データで両方の年齢が対象に入っている施設だけを選びました。' },
+        { h: '年齢・身長の制限に注意', html: '乗り物や遊具に年齢・身長の制限がある施設は、その旨を示しています。制限の内容は各施設のページで確認できます。' },
+        { h: '天気が悪い日・寒い日は', html: `<a href="${SITE}${T.indoor}">室内遊び場のページ</a>や<a href="${SITE}${T.rainy}">雨の日のページ</a>から、屋内で過ごせる施設も探せます。` },
+      ],
+      notes: ['対象年齢はおでかけナビに登録された情報です。実際に遊べる範囲や制限は、訪問前に公式サイトでご確認ください。'],
+      crumbs: [TOP, PURPOSE_TOP, ['兄弟・年齢差のあるお出かけ', null]],
+      groups: orderedGroups(items, it => it.row.genre, ORDER, () => '') });
+  }
+}
+
+// 関連リンク（作ったテーマ同士・エリア・既存の特集）を付けて出力
+{
+  const built = new Set(themeDefs.map(d => d.key));
+  const EXTRA = { rainy: [['rainy-day/', '☔ 雨の日特集（全国）'], ['purpose/indoor/', '🧸 室内遊び場特集']], indoor: [['purpose/indoor/', '🧸 室内遊び場特集'], ['purpose/museum/', '🔬 博物館・科学館特集'], ['purpose/craft/', '🎨 ものづくり体験特集']], cold: [['purpose/onsen/', '♨️ 温泉・スパ特集'], ['purpose/aquarium/', '🐠 水族館特集'], ['purpose/factory/', '🏭 工場見学特集']], drive: [['tokyo/', '東京都の施設一覧'], ['purpose/park/', '🌳 公園特集']], sib: [['purpose/park/', '🌳 公園特集'], ['purpose/fruit-picking/', '🍓 果物狩り・収穫体験特集']] };
+  themeDefs.forEach(d => {
+    const others = Object.keys(T).filter(k => k !== d.key && built.has(k)).map(k => `<a href="${SITE}${T[k]}">${T_LABEL[k]}</a>`);
+    const extra = (EXTRA[d.key] || []).filter(([p]) => !/^purpose\/(.+)\/$/.test(p) || counts.some(([pp]) => `purpose/${pp.slug}/` === p) || !p.startsWith('purpose/')).map(([p, l]) => `<a href="${SITE}${p}">${l}</a>`);
+    const relatedHtml = `<div class="related">
+<div class="related-title">🧭 あわせて見たいテーマ別ページ</div>
+<div class="quick-links">
+${others.join('\n')}
+</div>
+</div>
+<div class="related">
+<div class="related-title">📍 エリア・目的から探す</div>
+<div class="quick-links">
+<a href="${SITE}kanagawa/">神奈川県の施設一覧</a>
+<a href="${SITE}purpose/">🎯 目的から探す</a>
+${extra.join('\n')}
+</div>
+</div>`;
+    files.set(`${d.path}index.html`, themePage(Object.assign({}, d, { relatedHtml })));
+  });
+  // 既存の「目的から探す」「雨の日」から、新しい5ページへ内部リンクを張る
+  if (themeDefs.length) {
+    const block = `<div class="related">\n<div class="related-title">📍 地域×お悩みから探す（横浜・神奈川）</div>\n<div class="quick-links">\n${themeDefs.map(d => `<a href="${SITE}${d.path}">${T_LABEL[d.key]}</a>`).join('\n')}\n</div>\n</div>\n`;
+    const pi = files.get('purpose/index.html'), mark = '<div class="related">\n<div class="related-title">条件から探す</div>';
+    if (pi && pi.includes(mark)) files.set('purpose/index.html', pi.replace(mark, block + mark)); else warnings.push('「目的から探す」ページに新しい特集へのリンクを入れられませんでした（ひな形が変わった？）');
+    const ri = files.get('rainy-day/index.html'), rd = themeDefs.find(d => d.key === 'rainy');
+    if (rd && ri && ri.includes('<div class="cta-box">')) files.set('rainy-day/index.html', ri.replace('<div class="cta-box">', `<nav class="quick-links">\n<a href="${SITE}${rd.path}">${T_LABEL.rainy}（神奈川に絞った特集）</a>\n</nav>\n<div class="cta-box">`));
+  }
+}
+
 fs.rmSync(OUT, { recursive: true, force: true });
 for (const [rel, body] of files) { const p = path.join(OUT, rel); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, body); }
 warnings.forEach(w => console.error('注意: ' + w));
-console.log(`${files.size} ファイルを ${path.relative(process.cwd(), OUT) || OUT}/ に生成しました（目的別 ${counts.length}／雨の日 ${rain.length}件／無料 ${free.length}件／赤ちゃん ${baby.length}件）`);
+console.log(`${files.size} ファイルを ${path.relative(process.cwd(), OUT) || OUT}/ に生成しました（目的別 ${counts.length}／雨の日 ${rain.length}件／無料 ${free.length}件／赤ちゃん ${baby.length}件／テーマ特集 ${themeDefs.length}ページ）`);
