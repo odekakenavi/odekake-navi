@@ -424,7 +424,7 @@ function orderedGroups(items, keyFn, order, noteFn, fallbackTitle) {
       intro: [
         { h: '雨の日は「着いてからの動き」で選ぶ', html: '雨の日は、駐車場から入口までの距離や、最寄駅からの道のりが負担になりがちです。各施設に、駐車場の有無・最寄駅までのアクセス・滞在の目安・料金を載せているので、出かける前に当日の動きを思い描けます。' },
         { h: '屋内の施設は混む日があります', html: '雨の日は屋内の施設に人が集まりやすくなります。混雑の目安は各施設のページで見られるので、近いところで2〜3か所を比べておくと、当日に行き先を変えやすくなります。' },
-        { h: '遊び方で選びたいときは', html: `遊具・展示・ものづくりなど、遊び方と対象年齢を中心に選びたいときは<a href="${SITE}${T.indoor}">横浜・神奈川の室内遊び場</a>のページが向いています。全国の雨の日向け施設は<a href="${SITE}rainy-day/">雨の日特集</a>にあります。` },
+        { h: '遊び方で選びたいときは', html: `遊具・展示・ものづくりなど、遊び方と対象年齢を中心に選びたいときは<a href="${SITE}${T.indoor}">横浜・神奈川の室内遊び場</a>のページが向いています。関東・近県の雨の日向け施設は<a href="${SITE}rainy-day/">雨の日特集</a>にあります。` },
       ],
       notes: ['雨の日に向くかどうかは、おでかけナビに登録された天候情報にもとづきます。営業状況や雨天時の対応は、訪問前に公式サイトでご確認ください。'],
       crumbs: [TOP, PURPOSE_TOP, ['横浜・神奈川の雨の日', null]],
@@ -532,7 +532,7 @@ function orderedGroups(items, keyFn, order, noteFn, fallbackTitle) {
 // 関連リンク（作ったテーマ同士・エリア・既存の特集）を付けて出力
 {
   const built = new Set(themeDefs.map(d => d.key));
-  const EXTRA = { rainy: [['rainy-day/', '☔ 雨の日特集（全国）'], ['purpose/indoor/', '🧸 室内遊び場特集']], indoor: [['purpose/indoor/', '🧸 室内遊び場特集'], ['purpose/museum/', '🔬 博物館・科学館特集'], ['purpose/craft/', '🎨 ものづくり体験特集']], cold: [['purpose/onsen/', '♨️ 温泉・スパ特集'], ['purpose/aquarium/', '🐠 水族館特集'], ['purpose/factory/', '🏭 工場見学特集']], drive: [['tokyo/', '東京都の施設一覧'], ['purpose/park/', '🌳 公園特集']], sib: [['purpose/park/', '🌳 公園特集'], ['purpose/fruit-picking/', '🍓 果物狩り・収穫体験特集']] };
+  const EXTRA = { rainy: [['rainy-day/', '☔ 雨の日特集'], ['purpose/indoor/', '🧸 室内遊び場特集']], indoor: [['purpose/indoor/', '🧸 室内遊び場特集'], ['purpose/museum/', '🔬 博物館・科学館特集'], ['purpose/craft/', '🎨 ものづくり体験特集']], cold: [['purpose/onsen/', '♨️ 温泉・スパ特集'], ['purpose/aquarium/', '🐠 水族館特集'], ['purpose/factory/', '🏭 工場見学特集']], drive: [['tokyo/', '東京都の施設一覧'], ['purpose/park/', '🌳 公園特集']], sib: [['purpose/park/', '🌳 公園特集'], ['purpose/fruit-picking/', '🍓 果物狩り・収穫体験特集']] };
   themeDefs.forEach(d => {
     const others = Object.keys(T).filter(k => k !== d.key && built.has(k)).map(k => `<a href="${SITE}${T[k]}">${T_LABEL[k]}</a>`);
     const extra = (EXTRA[d.key] || []).filter(([p]) => !/^purpose\/(.+)\/$/.test(p) || counts.some(([pp]) => `purpose/${pp.slug}/` === p) || !p.startsWith('purpose/')).map(([p, l]) => `<a href="${SITE}${p}">${l}</a>`);
