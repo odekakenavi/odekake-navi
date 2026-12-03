@@ -40,7 +40,7 @@ const EVENT_NAV = [
   ['christmas', '🎄 クリスマス'], ['illumination', '✨ イルミネーション'], ['fuyuyasumi', '🎍 年末年始・冬休み'],
 ];
 const SITE_HEADER_LINKS = [
-// 並び・名称は、アプリの☰メニューとトップ下のリンク欄（index.html）と同じ。変えるときは3か所そろえる。
+// 並び・名称は、アプリの☰メニュー（index.html の ODK_NAV / ODK_EVENT_NAV）・絞り込みシート・施設画面の「この施設が載っている特集」・トップ下のリンク欄と同じ。変えるときはそろえる。
   ['📍 都道府県から探す', [['東京都', 'tokyo/'], ['神奈川県', 'kanagawa/'], ['埼玉県', 'saitama/'], ['千葉県', 'chiba/'], ['茨城県', 'ibaraki/'], ['栃木県', 'tochigi/'], ['群馬県', 'gunma/'], ['山梨県', 'yamanashi/'], ['静岡県', 'shizuoka/'], ['長野県', 'nagano/'], ['福島県', 'fukushima/']]],
   ['🎯 目的から探す', [['🐼 動物園', 'purpose/zoo/'], ['🐮 牧場', 'purpose/ranch/'], ['🐠 水族館', 'purpose/aquarium/'], ['🔬 博物館・科学館', 'purpose/museum/'], ['🎡 遊園地', 'purpose/amusement/'], ['🌳 公園', 'purpose/park/'], ['♨️ 温泉', 'purpose/onsen/'], ['🧸 室内遊び場', 'purpose/indoor/'], ['🏊 プール・海', 'purpose/pool/'], ['🌲 アスレチック', 'purpose/athletic/'], ['🍓 果物狩り', 'purpose/fruit-picking/'], ['🎨 ものづくり', 'purpose/craft/'], ['🌼 花の名所', 'purpose/flower/'], ['🏭 工場見学', 'purpose/factory/'], ['⛄ 雪・スケート', 'purpose/snow/'], ['📍 その他', 'purpose/other/']]],
   ['🌸 季節から探す', [['🌸 春のお出かけ', 'season/spring/'], ['☀️ 夏のお出かけ', 'season/summer/'], ['🍁 秋のお出かけ', 'season/autumn/'], ['❄️ 冬のお出かけ', 'season/winter/']]],
