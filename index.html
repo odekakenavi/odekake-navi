@@ -10,7 +10,7 @@
   style-src 'self' 'unsafe-inline' https://www.gstatic.com https://translate.googleapis.com https://fonts.googleapis.com;
   font-src 'self' https://fonts.gstatic.com https://www.gstatic.com;
   connect-src 'self' https://odekake-vote2.odekakenavi2026.workers.dev https://odekake-push.odekakenavi2026.workers.dev https://script.google.com https://script.googleusercontent.com https://weather-proxy.odekakenavi2026.workers.dev https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com https://aml.valuecommerce.com https://ck.jp.ap.valuecommerce.com https://translate.googleapis.com https://translate-pa.googleapis.com;
-  img-src 'self' data: https://lh3.googleusercontent.com https://drive.google.com https://*.cdninstagram.com https://*.fbcdn.net https://cyberjapandata.gsi.go.jp https://www.gstatic.com https://fonts.gstatic.com https://translate.google.com https://translate.googleapis.com https://www.google.com;
+  img-src 'self' data: blob: https://lh3.googleusercontent.com https://drive.google.com https://*.cdninstagram.com https://*.fbcdn.net https://cyberjapandata.gsi.go.jp https://www.gstatic.com https://fonts.gstatic.com https://translate.google.com https://translate.googleapis.com https://www.google.com;
   frame-src https://translate.google.com;
   object-src 'none';
   base-uri 'self';
@@ -2198,7 +2198,8 @@ body.odk-wallpaper-on{background-color:var(--cream);background-image:var(--odk-w
 .odk-wallpaper-action.primary{background:var(--sun);border-color:var(--sun);color:#fff}
 @media(min-width:560px){.odk-wallpaper-overlay{align-items:center;padding:18px}.odk-wallpaper-sheet{border-radius:18px;max-height:85vh}}
 </style>
-<script src="https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js"></script>\n<script id="odk-wallpaper-js">
+<script src="https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js"></script>
+<script id="odk-wallpaper-js">
 (function(){
 "use strict";
 var KEY="odekakeWallpaperV1";
