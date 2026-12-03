@@ -2174,5 +2174,91 @@ html .plan-item-move-btn.plan-item-remove{opacity:.55;font-size:10px;font-weight
 .odk-time-in{width:auto!important;min-width:7.5em;max-width:10em;display:block}select.odk-time-sel{-webkit-appearance:menulist;appearance:auto;height:40px;cursor:pointer}.odk-now-sec{font-size:17px;font-weight:900;margin:22px 0 10px;padding:6px 0 6px 10px;border-left:5px solid var(--coral);border-bottom:2px solid var(--coral);background:var(--paper);border-radius:4px 4px 0 0}
 </style>
 <script src="omikuji/banner.js" data-popup defer></script>
+
+<style id="odk-wallpaper-style">
+body.odk-wallpaper-on{background-color:var(--cream);background-image:var(--odk-wallpaper,none);background-attachment:scroll;background-size:cover;background-position:center;background-repeat:repeat}
+.odk-wallpaper-entry{margin:8px 12px 4px}
+.odk-wallpaper-entry button{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);font:inherit;font-size:13px;font-weight:700;text-align:left;cursor:pointer}
+.odk-wallpaper-entry button .dmi-label{flex:1}
+.odk-wallpaper-entry small{display:block;font-size:10.5px;font-weight:500;color:var(--ink-soft);margin-top:1px}
+.odk-wallpaper-overlay{position:fixed;inset:0;z-index:10020;background:rgba(25,20,15,.48);display:none;align-items:flex-end;justify-content:center;padding:0}
+.odk-wallpaper-overlay.open{display:flex}
+.odk-wallpaper-sheet{width:100%;max-width:560px;max-height:88vh;overflow:auto;background:var(--paper);color:var(--ink);border-radius:18px 18px 0 0;padding:18px 16px calc(20px + env(safe-area-inset-bottom));box-shadow:0 -4px 24px rgba(0,0,0,.18)}
+.odk-wallpaper-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.odk-wallpaper-title{font-size:17px;font-weight:900}
+.odk-wallpaper-close{width:40px;height:40px;border:0;border-radius:50%;background:var(--cream);color:var(--ink);font-size:24px;cursor:pointer}
+.odk-wallpaper-note{font-size:12px;line-height:1.6;color:var(--ink-soft);margin:0 0 12px}
+.odk-wallpaper-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.odk-wallpaper-choice{min-width:0;border:2px solid var(--line);border-radius:12px;padding:5px;background:var(--paper);color:var(--ink);font:inherit;font-size:11.5px;font-weight:700;cursor:pointer}
+.odk-wallpaper-choice[aria-pressed=true]{border-color:var(--sun);box-shadow:0 0 0 1px var(--sun)}
+.odk-wallpaper-swatch{display:block;width:100%;aspect-ratio:1.35;border-radius:7px;margin-bottom:5px;background-size:cover;background-position:center}
+.odk-wallpaper-section{font-size:13px;font-weight:900;margin:16px 0 8px}
+.odk-wallpaper-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.odk-wallpaper-action{min-height:42px;padding:8px 13px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+.odk-wallpaper-action.primary{background:var(--sun);border-color:var(--sun);color:#fff}
+@media(min-width:560px){.odk-wallpaper-overlay{align-items:center;padding:18px}.odk-wallpaper-sheet{border-radius:18px;max-height:85vh}}
+</style>
+<script id="odk-wallpaper-js">
+(function(){
+"use strict";
+var KEY="odekakeWallpaperV1";
+var designs=[
+["ミルクベージュ","linear-gradient(135deg,#fffaf0,#eee2ce)"],
+["さくら","radial-gradient(circle at 20% 25%,#f8c9dc 0 5%,transparent 5.5%),radial-gradient(circle at 70% 70%,#f8d8e5 0 4%,transparent 4.5%),#fff4f8"],
+["そらと雲","radial-gradient(ellipse at 20% 20%,#fff 0 12%,transparent 13%),radial-gradient(ellipse at 75% 55%,#fff 0 15%,transparent 16%),#dff3fc"],
+["ミント","radial-gradient(circle at 25% 25%,#d4ead8 0 6%,transparent 6.5%),radial-gradient(circle at 75% 75%,#e4f0df 0 7%,transparent 7.5%),#f3faf1"],
+["ラベンダー","radial-gradient(circle at 25% 25%,#e6d9f5 0 6%,transparent 6.5%),radial-gradient(circle at 75% 75%,#eee5fa 0 7%,transparent 7.5%),#faf7ff"],
+["レモン","radial-gradient(circle at 25% 25%,#fff0b8 0 6%,transparent 6.5%),radial-gradient(circle at 75% 75%,#fff5d3 0 7%,transparent 7.5%),#fffdf0"],
+["小花","radial-gradient(circle,#f2b9c9 0 2px,transparent 3px),radial-gradient(circle,#e8c8a4 0 2px,transparent 3px),#fffaf5"],
+["星空","radial-gradient(circle,#fff4c7 0 2px,transparent 3px),#e9effb"],
+["絵本の森","radial-gradient(ellipse at 20% 90%,#d9e8c9 0 18%,transparent 19%),radial-gradient(ellipse at 80% 100%,#e5edda 0 22%,transparent 23%),#f7f8ed"],
+["おでかけブルー","linear-gradient(135deg,#e7f5fb,#fff5d9)"],
+["春の桜","radial-gradient(circle at 15% 25%,#f4b9d0 0 5%,transparent 5.5%),radial-gradient(circle at 70% 65%,#f9d4e3 0 7%,transparent 7.5%),#fff5f8"],
+["夏の海","linear-gradient(160deg,#e1f7ff 0 45%,#c4e9f4 46% 60%,#f7fcff 61%)"],
+["ひまわり","radial-gradient(circle at 25% 25%,#ffd66e 0 6%,transparent 6.5%),radial-gradient(circle at 75% 70%,#ffe7a3 0 7%,transparent 7.5%),#fffbea"],
+["夏の夜空","radial-gradient(circle,#fff3b0 0 2px,transparent 3px),#dce9f8"],
+["秋の紅葉","radial-gradient(ellipse at 20% 25%,#e9a35f 0 6%,transparent 6.5%),radial-gradient(ellipse at 75% 70%,#d77e58 0 7%,transparent 7.5%),#fff3e2"],
+["ハロウィン","radial-gradient(circle at 25% 25%,#f2b56a 0 6%,transparent 6.5%),#f3e8fb"],
+["どんぐり","radial-gradient(ellipse at 25% 25%,#b98b61 0 5%,transparent 5.5%),radial-gradient(ellipse at 75% 70%,#d8b68b 0 6%,transparent 6.5%),#f8f0e3"],
+["雪の結晶","radial-gradient(circle,#fff 0 3px,transparent 4px),#eaf3fc"],
+["クリスマス","radial-gradient(circle at 20% 25%,#d7e9d1 0 6%,transparent 6.5%),radial-gradient(circle at 75% 70%,#e9c6c6 0 7%,transparent 7.5%),#fff5ed"],
+["冬のあたたかみ","linear-gradient(135deg,#f4e6d7,#fff9f1)"]
+];
+var DB_NAME="odekakeWallpaperDB",DB_STORE="images",customUrl=null;
+function get(){try{return JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){return null}}
+function set(v){try{localStorage.setItem(KEY,JSON.stringify(v));return true}catch(e){alert("設定を保存できませんでした。");return false}}
+function openDB(){return new Promise(function(resolve,reject){if(!window.indexedDB){reject(new Error("IndexedDB unavailable"));return}var req=indexedDB.open(DB_NAME,2);req.onupgradeneeded=function(){if(!req.result.objectStoreNames.contains(DB_STORE))req.result.createObjectStore(DB_STORE)};req.onsuccess=function(){resolve(req.result)};req.onerror=function(){reject(req.error)}})}
+function storeImage(blob){return openDB().then(function(db){return new Promise(function(resolve,reject){var tx=db.transaction(DB_STORE,"readwrite");tx.objectStore(DB_STORE).put(blob,"custom");tx.oncomplete=function(){db.close();resolve()};tx.onerror=function(){db.close();reject(tx.error||new Error("IndexedDB write failed"))};tx.onabort=function(){db.close();reject(tx.error||new Error("IndexedDB write aborted"))}})})}
+function loadImage(){return openDB().then(function(db){return new Promise(function(resolve,reject){var req=db.transaction(DB_STORE,"readonly").objectStore(DB_STORE).get("custom");req.onsuccess=function(){db.close();resolve(req.result||null)};req.onerror=function(){db.close();reject(req.error)}})})}
+function removeImage(){return openDB().then(function(db){return new Promise(function(resolve,reject){var tx=db.transaction(DB_STORE,"readwrite");tx.objectStore(DB_STORE).delete("custom");tx.oncomplete=function(){db.close();resolve()};tx.onerror=function(){db.close();reject(tx.error||new Error("IndexedDB write failed"))};tx.onabort=function(){db.close();reject(tx.error||new Error("IndexedDB write aborted"))}})})}
+function compressImage(file){return new Promise(function(resolve,reject){var img=new Image(),url=URL.createObjectURL(file);img.onload=function(){var scale=Math.min(1,2560/Math.max(img.naturalWidth,img.naturalHeight)),canvas=document.createElement("canvas");canvas.width=Math.max(1,Math.round(img.naturalWidth*scale));canvas.height=Math.max(1,Math.round(img.naturalHeight*scale));var ctx=canvas.getContext("2d");ctx.drawImage(img,0,0,canvas.width,canvas.height);URL.revokeObjectURL(url);canvas.toBlob(function(blob){if(blob)resolve(blob);else reject(new Error("compression failed"));},"image/jpeg",.84)};img.onerror=function(){URL.revokeObjectURL(url);reject(new Error("この画像形式はブラウザで読み込めません。JPEGまたはPNGに変換してお試しください"))};img.src=url})}
+function apply(v){var body=document.body;body.classList.add("odk-wallpaper-on");if(v&&v.custom){if(customUrl)body.style.setProperty("--odk-wallpaper",'url("'+customUrl+'")');body.style.backgroundSize="cover";body.style.backgroundRepeat="no-repeat";body.style.backgroundPosition="center"}else{var d=designs[v&&Number.isInteger(v.index)?v.index:9]||designs[9];body.style.setProperty("--odk-wallpaper",d[1]);body.style.backgroundSize="220px 220px";body.style.backgroundRepeat="repeat";body.style.backgroundPosition="center"}}
+function init(){
+var saved=get();if(saved)apply(saved);if(saved&&saved.custom)loadImage().then(function(blob){if(blob){if(customUrl)URL.revokeObjectURL(customUrl);customUrl=URL.createObjectURL(blob);apply(saved)}}).catch(function(){});
+var drawer=document.getElementById("drawerPanel");if(!drawer)return;
+var entry=document.createElement("div");entry.className="odk-wallpaper-entry";
+entry.innerHTML='<button type="button" id="odkWallpaperOpen"><span aria-hidden="true">🎨</span><span class="dmi-label">背景を着せ替える<small>画面の背景を自分好みに</small></span><span class="dmi-arrow">›</span></button>';
+var anchor=document.getElementById("drawerMyList");if(anchor&&anchor.parentNode)anchor.parentNode.insertBefore(entry,anchor.nextSibling);else drawer.appendChild(entry);
+var overlay=document.createElement("div");overlay.className="odk-wallpaper-overlay";overlay.id="odkWallpaperOverlay";
+overlay.innerHTML='<section class="odk-wallpaper-sheet" role="dialog" aria-modal="true" aria-label="背景を着せ替える"><div class="odk-wallpaper-head"><div class="odk-wallpaper-title">🎨 背景を着せ替える</div><button type="button" class="odk-wallpaper-close" id="odkWallpaperClose" aria-label="閉じる">×</button></div><p class="odk-wallpaper-note">背景だけを変更します。検索ボタンやスポットカード、季節の演出はそのままです。</p><div class="odk-wallpaper-section">いつもの背景</div><div class="odk-wallpaper-grid" id="odkWallpaperDefault"></div><div class="odk-wallpaper-section">季節の背景</div><div class="odk-wallpaper-grid" id="odkWallpaperSeason"></div><div class="odk-wallpaper-section">自分の画像</div><p class="odk-wallpaper-note">30MBまで選択できます。背景用に自動縮小して、この端末のブラウザ内に保存します。写真は文字が見やすいものがおすすめです。</p><input type="file" id="odkWallpaperFile" accept="image/*" style="display:none"><div class="odk-wallpaper-actions"><button type="button" class="odk-wallpaper-action primary" id="odkWallpaperUpload">画像を選ぶ</button><button type="button" class="odk-wallpaper-action" id="odkWallpaperReset">初期背景に戻す</button></div></section>';
+document.body.appendChild(overlay);
+var current=get()||{index:9};
+function render(){
+["odkWallpaperDefault","odkWallpaperSeason"].forEach(function(id,group){var el=document.getElementById(id);el.innerHTML="";designs.slice(group?10:0,group?20:10).forEach(function(d,j){var index=j+(group?10:0),b=document.createElement("button");b.type="button";b.className="odk-wallpaper-choice";b.setAttribute("aria-pressed",!current.custom&&current.index===index?"true":"false");var sw=document.createElement("span");sw.className="odk-wallpaper-swatch";sw.style.backgroundImage=d[1];var label=document.createElement("span");label.textContent=d[0];b.append(sw,label);b.onclick=function(){current={index:index};set(current);apply(current);render()};el.appendChild(b)})})
+}
+render();
+function open(){overlay.classList.add("open");if(typeof closeDrawer==="function"){closeDrawer()}else{document.getElementById("drawerPanel").classList.remove("open");document.getElementById("drawerOverlay").classList.remove("open")}}
+function close(){overlay.classList.remove("open")}
+document.getElementById("odkWallpaperOpen").onclick=open;
+document.getElementById("odkWallpaperClose").onclick=close;
+overlay.addEventListener("click",function(e){if(e.target===overlay)close()});
+document.getElementById("odkWallpaperUpload").onclick=function(){document.getElementById("odkWallpaperFile").click()};
+document.getElementById("odkWallpaperFile").onchange=function(e){var f=e.target.files&&e.target.files[0];if(!f)return;if(f.type&&!f.type.startsWith("image/")){alert("画像ファイルを選んでください。");return}if(f.size>30*1024*1024){alert("画像は30MB以下にしてください。");return}compressImage(f).then(function(blob){return storeImage(blob)}).then(function(){if(customUrl)URL.revokeObjectURL(customUrl);return loadImage()}).then(function(blob){customUrl=URL.createObjectURL(blob);current={custom:true};if(set(current)){apply(current);render()}}).catch(function(err){console.error("Wallpaper image save failed",err);alert("画像を保存できませんでした。原因："+(err&&err.message?err.message:"不明")+"。JPEGまたはPNGの画像でもお試しください。")});e.target.value=""};
+document.getElementById("odkWallpaperReset").onclick=function(){current={index:9};set(current);removeImage().catch(function(){});if(customUrl){URL.revokeObjectURL(customUrl);customUrl=null}apply(current);render()};
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+})();
+</script>
+
 </body>
 </html>
