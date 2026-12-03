@@ -241,6 +241,7 @@ const agesText = s => (s.ages && s.ages.length ? `対象年齢 ${s.ages.join('�
 const priceText = s => (s.price ? `料金 ${s.price.length > 46 ? s.price.slice(0, 46) + '…' : s.price}` : null);
 const accessText = s => (s.access ? `アクセス ${s.access}` : null);
 const babyText = s => (s.baby ? `赤ちゃん連れ ${s.baby.length > 70 ? s.baby.slice(0, 70) + '…' : s.baby}` : null);
+const coldBasis = c => (c.basis || []).filter(t => !/暑|日陰|日よけ|冷房|夏季|夏は|涼し/.test(t));
 const nameCmp = (a, b) => (a.row.spot.name < b.row.spot.name ? -1 : a.row.spot.name > b.row.spot.name ? 1 : 0);
 const isYokohamaRow = r => /^yokohama/.test(r.slug.split('/')[1] || '');
 
@@ -460,7 +461,7 @@ function orderedGroups(items, keyFn, order, noteFn, fallbackTitle) {
   const list = kRows.filter(r => r.spot.comfort && typeof r.spot.comfort.cold === 'number' && r.spot.comfort.cold >= 4 && r.spot.comfort.confidence !== '低');
   if (!list.length) warnings.push('テーマ特集「神奈川の寒い日」は、comfort（寒さの目安）のある施設が0件のため作りませんでした（data/spots.json に comfort が必要です）');
   else {
-    const items = list.map(r => { const c = r.spot.comfort; return { row: r, tag: isYokohamaRow(r) ? '横浜市内' : '', why: `寒い日の過ごしやすさ：${c.cold >= 5 ? 'とても高い' : '高い'}（目安）。${(c.basis && c.basis.length) ? '根拠：' + c.basis.join('・') : ''}`, meta: [priceText(r.spot), stayText(r.spot), parkText(r.spot), accessText(r.spot)], _c: c.cold }; });
+    const items = list.map(r => { const c = r.spot.comfort; return { row: r, tag: isYokohamaRow(r) ? '横浜市内' : '', why: `寒い日の過ごしやすさ：${c.cold >= 5 ? 'とても高い' : '高い'}（目安）。${coldBasis(c).length ? '根拠：' + coldBasis(c).join('・') : ''}`, meta: [priceText(r.spot), stayText(r.spot), parkText(r.spot), accessText(r.spot)], _c: c.cold }; });
     const groups = orderedGroups(items, it => ORDER.includes(it.row.genre) ? it.row.genre : 'その他の施設', ORDER, g => ({ '温泉・スパ': '体を温めながら過ごせる施設です。湯冷めに気をつけて、上着と着替えを多めに。', '水族館': '館内で長く過ごしやすい施設です。', '工場見学': '屋内の見学が中心の施設です。', '果物狩り・収穫体験': 'ハウスなど屋内で楽しめる体験が中心の施設です。', '室内遊び場': '屋内で体を動かせる施設です。', '博物館・科学館': '館内で展示や体験を楽しめる施設です。', 'ものづくり体験': '屋内で作る体験ができる施設です。' })[g] || '');
     groups.forEach(g => g.items.sort((a, b) => (b._c - a._c) || nameCmp(a, b)));
     themeDefs.push({ key: 'cold', path: T.cold, n: items.length,
