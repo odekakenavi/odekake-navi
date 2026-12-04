@@ -143434,5 +143434,1213 @@
         "高原・内陸で涼しい"
       ]
     }
+  },
+  {
+    "region": "東京",
+    "name": "汐入公園",
+    "slug": "tokyo/arakawa/shioiri-park",
+    "area": "荒川区南千住",
+    "address": "東京都荒川区南千住8-13-1",
+    "lat": 35.736562,
+    "lng": 139.809687,
+    "genre": "公園",
+    "ages": [
+      "0-1歳",
+      "2-3歳",
+      "4-6歳",
+      "低学年",
+      "高学年"
+    ],
+    "weather": [
+      "晴れ"
+    ],
+    "duration": [
+      "半日"
+    ],
+    "price": "入園無料",
+    "parking": "yes",
+    "access": "JR常磐線・東京メトロ日比谷線・つくばエクスプレス「南千住」駅から徒歩約12分",
+    "officialUrl": "https://www.tokyo-park.or.jp/",
+    "verifiedAt": "2026年12月4日",
+    "baby": "おむつ替え台あり（いこーよ情報）。授乳室は要確認。",
+    "desc": "隅田川沿いに広がる約12.9haの都立公園。大型複合遊具「ツインタワー」のある遊具広場、芝生の広場、噴水などがあり、乳幼児から小学生まで遊べる。",
+    "tip": "遊具広場は2025年5月〜2026年3月に改修工事の予定だった（遊具広場内の芝生は2026年5月下旬まで封鎖予定）。リニューアル後の状況は公式で確認すると安心。",
+    "stayTime": {
+      "minMinutes": 90,
+      "maxMinutes": 180
+    },
+    "strollerOk": "ok",
+    "babyFacility": {
+      "nursingRoom": "ask",
+      "diaperChange": "yes",
+      "basis": "いこーよ掲載情報",
+      "note": "授乳室の有無は公式で未確認",
+      "status": "partial",
+      "checkedAt": "2026年12月4日",
+      "sourceUrl": "https://iko-yo.net/facilities/15"
+    },
+    "parkingDetail": {
+      "priceLabel": "1時間まで200円、以後30分ごとに100円",
+      "priceShort": "200円〜",
+      "capacity": "北駐車場27台・南駐車場43台（各・障がい者用2台含む）。臨時駐車場あり",
+      "hours": "24時間",
+      "type": "公園駐車場",
+      "location": "第一：公園南側サービスセンター近く／第二：遊具広場のすぐ隣",
+      "note": "車の乗り入れは駐車場まで。花火大会など混雑日は満車になりやすい",
+      "sourceUrl": "https://iko-yo.net/facilities/15",
+      "sourceLabel": "いこーよ（汐入公園サービスセンター情報）",
+      "checkedAt": "2026-12-04"
+    },
+    "familyPrice": {
+      "yen": 0,
+      "type": "free",
+      "note": "入園無料"
+    },
+    "comfort": {
+      "basis": [
+        "公園",
+        "屋外中心の記載"
+      ],
+      "cold": 3,
+      "confidence": "中",
+      "hot": 2,
+      "source": "estimate"
+    },
+    "food": {
+      "lunch": "園内の売店・飲食店は確認できず。ピクニック広場・芝生広場でお弁当を広げる使い方が向く。",
+      "bento": "ok",
+      "bentoNote": "いこーよで「食事持込OK」。簡易テントは園内草地（BBQ広場を除く）で9:00〜17:00に利用可。",
+      "source": "web",
+      "sourceUrl": "https://iko-yo.net/facilities/15",
+      "checkedAt": "2026年12月4日"
+    },
+    "shop": {
+      "status": "unknown",
+      "note": "園内の売店は確認できず",
+      "source": "web",
+      "checkedAt": "2026年12月4日"
+    },
+    "restaurant": {
+      "status": "unknown",
+      "note": "園内の飲食店は確認できず",
+      "source": "web",
+      "checkedAt": "2026年12月4日"
+    },
+    "strollerDetail": {
+      "rental": null,
+      "rentalNote": null,
+      "useNote": "ベビーカーOK（いこーよ）。園路は舗装・ゴムチップ舗装で歩きやすい",
+      "checkedAt": "2026年12月4日",
+      "sourceUrl": "https://iko-yo.net/facilities/15"
+    },
+    "stationEst": "南千住",
+    "walkMinutesEst": 12
+  },
+  {
+    "region": "東京",
+    "name": "新宿中央公園",
+    "slug": "tokyo/shinjuku/shinjuku-chuo-park",
+    "area": "新宿区西新宿",
+    "address": "東京都新宿区西新宿2-11",
+    "lat": 35.689312,
+    "lng": 139.689938,
+    "genre": "公園",
+    "ages": [
+      "0-1歳",
+      "2-3歳",
+      "4-6歳",
+      "低学年"
+    ],
+    "weather": [
+      "晴れ"
+    ],
+    "duration": [
+      "半日"
+    ],
+    "price": "入園無料",
+    "parking": "no",
+    "access": "都営大江戸線「都庁前」駅から徒歩1分／JR「新宿」駅西口から徒歩約10分",
+    "businessHours": {
+      "mon": "24時間",
+      "tue": "24時間",
+      "wed": "24時間",
+      "thu": "24時間",
+      "fri": "24時間",
+      "sat": "24時間",
+      "sun": "24時間",
+      "holiday": "24時間"
+    },
+    "businessHoursNote": "公園は24時間。管理事務所は9:00〜17:00。",
+    "closedDays": [
+      "なし（管理事務所のみ年末年始休み）"
+    ],
+    "officialUrl": "https://www.city.shinjuku.lg.jp/seikatsu/file15_02_00001.html",
+    "verifiedAt": "2026年12月4日",
+    "baby": "ちびっこ広場に「ちびっこ休憩室」（授乳室・調乳設備・おむつ替え台・ユニバーサルシート）あり。幼児用トイレもあり。",
+    "desc": "高層ビル群の中にある区立最大級の公園（約8.8ha）。西エリアの「ちびっこ広場」には大型複合遊具・大型すべり台、乳幼児専用の遊び場、インクルーシブ遊具があり、夏はジャブジャブ池（7月中旬〜9月上旬）も開設される。名物の「新宿ナイアガラの滝」や、2026年2月オープンの「花のもり」もある。",
+    "tip": "公園内に駐車場はないので電車か近隣のコインパーキングを。ちびっこ休憩室は冬期（10〜3月）は16:00までなので、寒い時期は早めの時間帯に。",
+    "stayTime": {
+      "minMinutes": 60,
+      "maxMinutes": 150
+    },
+    "strollerOk": "ok",
+    "babyFacility": {
+      "nursingRoom": "yes",
+      "diaperChange": "yes",
+      "basis": "新宿区公式",
+      "note": "ちびっこ休憩室の利用時間：4〜9月 9:00〜17:00／10〜3月 9:00〜16:00。調乳設備あり。園内6か所のトイレ（ちびっこ広場・事務所脇・芝生広場ほか）にもおむつ替え台あり（ウォーカープラス）",
+      "status": "ok",
+      "checkedAt": "2026年12月4日",
+      "sourceUrl": "https://www.city.shinjuku.lg.jp/seikatsu/file15_02_00001.html"
+    },
+    "parkingDetail": {
+      "priceLabel": "駐車場なし",
+      "priceShort": "なし",
+      "capacity": null,
+      "hours": null,
+      "type": "なし",
+      "location": null,
+      "note": "公園内に駐車場はない。周辺のコインパーキングを利用",
+      "available": false,
+      "sourceUrl": "https://www.city.shinjuku.lg.jp/seikatsu/file15_02_00001.html",
+      "sourceLabel": "新宿区公式",
+      "checkedAt": "2026-12-04"
+    },
+    "familyPrice": {
+      "yen": 0,
+      "type": "free",
+      "note": "入園無料"
+    },
+    "comfort": {
+      "basis": [
+        "公園",
+        "屋外中心の記載"
+      ],
+      "cold": 3,
+      "confidence": "中",
+      "hot": 2,
+      "source": "estimate"
+    },
+    "kidsToilet": "yes",
+    "kidsToiletNote": "ちびっこ広場に幼児用トイレあり（新宿区公式）",
+    "strollerDetail": {
+      "rental": null,
+      "rentalNote": null,
+      "useNote": "駅からは地上ルートがベビーカーで移動しやすい。地下は階段が多い（いこーよ）",
+      "checkedAt": "2026年12月4日",
+      "sourceUrl": "https://report.iko-yo.net/articles/13990"
+    },
+    "food": {
+      "lunch": "園内の「SHUKNOVA（シュクノバ）」にカフェ・レストランあり。芝生広場でお弁当も広げやすい。",
+      "bento": "ask",
+      "bentoNote": "芝生広場は日常的に利用できる空間とされるが、持ち込みの可否・ルールは公式に明記なし。",
+      "source": "official",
+      "sourceUrl": "https://www.city.shinjuku.lg.jp/seikatsu/file15_02_00001.html",
+      "checkedAt": "2026年12月4日"
+    },
+    "shop": {
+      "status": "unknown",
+      "note": "園内の売店は未確認（自動販売機はちびっこ広場付近にあり／口コミ）",
+      "source": "web",
+      "checkedAt": "2026年12月4日"
+    },
+    "restaurant": {
+      "status": "yes",
+      "note": "SHUKNOVA（カフェ・レストラン、アウトドアフィットネス併設）",
+      "source": "official",
+      "checkedAt": "2026年12月4日",
+      "sourceUrl": "https://www.city.shinjuku.lg.jp/seikatsu/file15_02_00001.html"
+    },
+    "stationEst": "都庁前",
+    "walkMinutesEst": 1
+  },
+  {
+    "region": "東京",
+    "name": "あかつき公園 冒険広場",
+    "slug": "tokyo/chuo/akatsuki-park-adventure-hiroba",
+    "area": "中央区築地",
+    "address": "東京都中央区築地7-19-1",
+    "lat": 35.666812,
+    "lng": 139.775062,
+    "genre": "公園",
+    "ages": [
+      "2-3歳",
+      "4-6歳",
+      "低学年",
+      "高学年"
+    ],
+    "weather": [
+      "晴れ"
+    ],
+    "duration": [
+      "半日"
+    ],
+    "price": "無料",
+    "parking": "no",
+    "access": "東京メトロ日比谷線「築地」駅から徒歩約5分",
+    "businessHours": {
+      "mon": "09:00-16:30",
+      "tue": "09:00-16:30",
+      "wed": "09:00-16:30",
+      "thu": "09:00-16:30",
+      "fri": "09:00-16:30",
+      "sat": "09:00-16:30",
+      "sun": "09:00-16:30",
+      "holiday": "09:00-16:30"
+    },
+    "businessHoursNote": "2026年11月1日から冒険広場の利用時間が変更：4/1〜9/30は9:00〜17:00、10/1〜3/31は9:00〜16:30。雨天等で使用できない場合あり。",
+    "closedDays": [
+      "年末年始（12月29日〜1月3日）",
+      "雨天等で使用不可の場合あり"
+    ],
+    "officialUrl": "https://www.city.chuo.lg.jp/sisetugaido/koento/bokenhiroba/akatuki.html",
+    "verifiedAt": "2026年12月4日",
+    "baby": "おむつ替え台・授乳室は公式で未確認。",
+    "desc": "築地のビル街にある中央区立の冒険広場。山型のすべり台、ターザンロープ、タイヤ・土管、ローラーすべり台、ブランコ、砂場などが揃う。隣接の築地川公園とあわせて遊べる。",
+    "tip": "冬期（10〜3月）は16:30まで。閉場時間をすぎると自転車の出し入れもできなくなるので早めの帰り支度を。",
+    "stayTime": {
+      "minMinutes": 60,
+      "maxMinutes": 120
+    },
+    "strollerOk": "ask",
+    "babyFacility": {
+      "nursingRoom": "ask",
+      "diaperChange": "ask",
+      "basis": "公式サイトに記載なし",
+      "note": "要確認",
+      "status": "ask",
+      "checkedAt": "2026年12月4日",
+      "sourceUrl": "https://www.city.chuo.lg.jp/sisetugaido/koento/bokenhiroba/akatuki.html"
+    },
+    "parkingDetail": {
+      "priceLabel": "専用駐車場なし",
+      "priceShort": "なし",
+      "capacity": null,
+      "hours": null,
+      "type": "なし",
+      "location": null,
+      "note": "公式に記載があるのは駐輪場のみ。車の場合は周辺のコインパーキングを利用",
+      "available": false,
+      "sourceUrl": "https://www.city.chuo.lg.jp/sisetugaido/koento/bokenhiroba/akatuki.html",
+      "sourceLabel": "中央区公式",
+      "checkedAt": "2026-12-04"
+    },
+    "familyPrice": {
+      "yen": 0,
+      "type": "free",
+      "note": "利用無料"
+    },
+    "comfort": {
+      "basis": [
+        "公園",
+        "屋外中心の記載"
+      ],
+      "cold": 3,
+      "confidence": "中",
+      "hot": 2,
+      "source": "estimate"
+    },
+    "stationEst": "築地",
+    "walkMinutesEst": 5
+  },
+  {
+    "region": "東京",
+    "name": "堤通公園内交通公園",
+    "slug": "tokyo/sumida/tsutsumidori-traffic-park",
+    "area": "墨田区堤通",
+    "address": "東京都墨田区堤通1-8-1",
+    "lat": 35.724562,
+    "lng": 139.810688,
+    "genre": "公園",
+    "ages": [
+      "2-3歳",
+      "4-6歳",
+      "低学年"
+    ],
+    "weather": [
+      "晴れ",
+      "雨"
+    ],
+    "duration": [
+      "半日"
+    ],
+    "price": "無料",
+    "parking": "unknown",
+    "access": "東京スカイツリー最寄りの押上駅から墨田区循環バス「地蔵坂」下車（徒歩分数は未確認）",
+    "businessHours": {
+      "mon": "09:00-20:00",
+      "tue": "09:00-20:00",
+      "wed": "09:00-20:00",
+      "thu": "09:00-20:00",
+      "fri": "09:00-20:00",
+      "sat": "09:00-20:00",
+      "sun": "09:00-20:00",
+      "holiday": "09:00-20:00"
+    },
+    "businessHoursNote": "乗り物の貸出は9:30〜17:00（受付16:30まで、1人1回30分まで）。",
+    "closedDays": [
+      "年末年始（12月29日〜1月3日）"
+    ],
+    "verifiedAt": "2026年12月4日",
+    "baby": "エアコン付きの休憩所あり。おむつ替え・授乳室は未確認。",
+    "desc": "首都高の高架下にある交通公園。信号や標識のあるコースで、小学生以下は自転車やペダル式ゴーカートを無料で借りられ、幼児は三輪車も使える。噴水型のじゃぶじゃぶ池や、エアコン付きの休憩所、ウォータークーラーもある。",
+    "tip": "高架下なので日差しや小雨を避けやすい。駐車場の有無は確認できなかったため、車で行く場合は事前に墨田区へ確認を。",
+    "stayTime": {
+      "minMinutes": 60,
+      "maxMinutes": 150
+    },
+    "strollerOk": "ask",
+    "babyFacility": {
+      "nursingRoom": "ask",
+      "diaperChange": "ask",
+      "basis": "情報なし",
+      "note": "休憩所（エアコン付き）はあるが授乳・おむつ替えの有無は未確認",
+      "status": "ask",
+      "checkedAt": "2026年12月4日",
+      "sourceUrl": "https://report.iko-yo.net/articles/13496"
+    },
+    "parkingDetail": {
+      "priceLabel": "不明",
+      "priceShort": "要確認",
+      "capacity": null,
+      "hours": null,
+      "type": "要確認",
+      "location": null,
+      "note": "公園の駐車場について確認できる情報が見つからず。周辺コインパーキングの利用も想定",
+      "available": null,
+      "sourceUrl": "https://report.iko-yo.net/articles/13496",
+      "sourceLabel": "いこーよレポート",
+      "checkedAt": "2026-12-04"
+    },
+    "familyPrice": {
+      "yen": 0,
+      "type": "free",
+      "note": "入園・乗り物とも無料"
+    },
+    "comfort": {
+      "basis": [
+        "公園",
+        "屋外中心の記載"
+      ],
+      "cold": 3,
+      "confidence": "中",
+      "hot": 2,
+      "source": "estimate"
+    },
+    "food": {
+      "lunch": "園内の飲食店・売店は未確認。エアコン付きの休憩所あり。",
+      "bento": "ask",
+      "bentoNote": "口コミにレジャーシートでお弁当を広げる家族がいたとの記載。公式のルールは未確認。",
+      "source": "web",
+      "sourceUrl": "https://report.iko-yo.net/articles/13496",
+      "checkedAt": "2026年12月4日"
+    },
+    "stationEst": "押上",
+    "walkMinutesEst": null
+  },
+  {
+    "region": "東京",
+    "name": "府中市立交通遊園",
+    "slug": "tokyo/fuchu/fuchu-traffic-park",
+    "area": "府中市矢崎町（郷土の森公園内）",
+    "address": "東京都府中市矢崎町5-5",
+    "lat": 35.656562,
+    "lng": 139.477812,
+    "genre": "公園",
+    "ages": [
+      "2-3歳",
+      "4-6歳",
+      "低学年"
+    ],
+    "weather": [
+      "晴れ"
+    ],
+    "duration": [
+      "半日"
+    ],
+    "price": "入園無料（ゴーカート・電気自動車は1回100円程度）",
+    "parking": "yes",
+    "access": "JR「府中本町」駅から徒歩約20分／JR・京王「分倍河原」駅からバス「郷土の森公園総合体育館」下車すぐ",
+    "businessHours": {
+      "mon": "10:00-16:30",
+      "tue": "定休日",
+      "wed": "10:00-16:30",
+      "thu": "10:00-16:30",
+      "fri": "10:00-16:30",
+      "sat": "10:00-16:30",
+      "sun": "10:00-16:30",
+      "holiday": "10:00-16:30"
+    },
+    "businessHoursNote": "夏休み期間は10:00〜17:00。ほかに「9:00〜17:00」とする紹介記事もあるので、行く前に公式で確認を。",
+    "closedDays": [
+      "火曜日（祝日の場合は翌日）",
+      "年末年始",
+      "荒天時"
+    ],
+    "officialUrl": "https://www.city.fuchu.tokyo.jp/",
+    "verifiedAt": "2026年12月4日",
+    "baby": "おむつ替え・授乳室は未確認。",
+    "desc": "府中市郷土の森公園の一角にある交通公園。信号や横断歩道のあるコースを足踏みカートが無料で走れるほか、ゴーカート、電気自動車、本物のSL（D51）や都電・バス・消防車の展示（一部は車内見学可）、複合遊具がある。",
+    "tip": "郷土の森公園の駐車場（約1,000台・無料）が使えるので車でも行きやすい。自転車など持ち込みの乗り物は使えない。",
+    "stayTime": {
+      "minMinutes": 60,
+      "maxMinutes": 150
+    },
+    "strollerOk": "ask",
+    "babyFacility": {
+      "nursingRoom": "ask",
+      "diaperChange": "ask",
+      "basis": "情報なし",
+      "note": "要確認",
+      "status": "ask",
+      "checkedAt": "2026年12月4日",
+      "sourceUrl": "https://www.walkerplus.com/spot/ar0313s77136/"
+    },
+    "parkingDetail": {
+      "priceLabel": "無料",
+      "priceShort": "無料",
+      "capacity": "郷土の森公園全体で約1,000台",
+      "hours": null,
+      "type": "公園駐車場",
+      "location": "府中市郷土の森公園の駐車場",
+      "note": "公園全体の駐車場台数。入口からの距離は現地で確認",
+      "available": true,
+      "sourceUrl": "https://www.walkerplus.com/spot/ar0313s77136/map.html",
+      "sourceLabel": "ウォーカープラス",
+      "checkedAt": "2026-12-04"
+    },
+    "familyPrice": {
+      "yen": 0,
+      "type": "free",
+      "note": "入園無料（乗り物は別途100円程度）"
+    },
+    "comfort": {
+      "basis": [
+        "公園",
+        "屋外中心の記載"
+      ],
+      "cold": 3,
+      "confidence": "中",
+      "hot": 2,
+      "source": "estimate"
+    },
+    "stationEst": "府中本町",
+    "walkMinutesEst": 20
+  },
+  {
+    "region": "東京",
+    "name": "港区立新浜公園",
+    "slug": "tokyo/minato/shinhama-park",
+    "area": "港区芝浦",
+    "address": "東京都港区芝浦1-1-10",
+    "lat": 35.652437,
+    "lng": 139.758688,
+    "genre": "公園",
+    "ages": [
+      "2-3歳",
+      "4-6歳",
+      "低学年"
+    ],
+    "weather": [
+      "晴れ"
+    ],
+    "duration": [
+      "半日"
+    ],
+    "price": "無料",
+    "parking": "unknown",
+    "access": "JR「浜松町」駅から歩ける距離（日の出桟橋の近く。徒歩分数は未確認）",
+    "officialUrl": "https://www.city.minato.tokyo.jp/shisetsu/koen/konan/01.html",
+    "verifiedAt": "2026年12月4日",
+    "baby": "公式ページにおむつ替え・授乳室の記載なし。",
+    "desc": "芝浦1丁目の再開発に伴い2025年3月5日に再整備された、約1,670㎡の区立公園。人工芝の広場に大きなネット遊具、ブランコ、回転遊具、光って音が出る遊具があり、運河側のウッドデッキと展望デッキ（古川を望める）、あずまやもある。昭和59年の開園以来のモヤイ像も残る。",
+    "tip": "小さな公園なので滞在は短め。公式ページにトイレ・駐車場の記載がないため、車やおむつ替えが必要な場合は近隣施設の利用も想定を。",
+    "stayTime": {
+      "minMinutes": 30,
+      "maxMinutes": 90
+    },
+    "strollerOk": "ask",
+    "babyFacility": {
+      "nursingRoom": "ask",
+      "diaperChange": "ask",
+      "basis": "公式ページに記載なし",
+      "note": "要確認",
+      "status": "ask",
+      "checkedAt": "2026年12月4日",
+      "sourceUrl": "https://www.city.minato.tokyo.jp/shisetsu/koen/konan/01.html"
+    },
+    "parkingDetail": {
+      "priceLabel": "不明",
+      "priceShort": "要確認",
+      "capacity": null,
+      "hours": null,
+      "type": "要確認",
+      "location": null,
+      "note": "公式ページに駐車場の記載なし。小規模公園のため周辺コインパーキングを想定",
+      "available": null,
+      "sourceUrl": "https://www.city.minato.tokyo.jp/shisetsu/koen/konan/01.html",
+      "sourceLabel": "港区公式",
+      "checkedAt": "2026-12-04"
+    },
+    "familyPrice": {
+      "yen": 0,
+      "type": "free",
+      "note": "利用無料"
+    },
+    "comfort": {
+      "basis": [
+        "公園",
+        "屋外中心の記載"
+      ],
+      "cold": 3,
+      "confidence": "中",
+      "hot": 2,
+      "source": "estimate"
+    },
+    "stationEst": "浜松町",
+    "walkMinutesEst": null
+  },
+  {
+    "region": "千葉",
+    "name": "浦安市郷土博物館",
+    "slug": "chiba/urayasu/urayasu-kyodo-museum",
+    "area": "浦安市猫実",
+    "address": "千葉県浦安市猫実1-2-7",
+    "lat": 35.655187,
+    "lng": 139.901062,
+    "genre": "博物館・科学館",
+    "ages": [
+      "2-3歳",
+      "4-6歳",
+      "低学年",
+      "高学年"
+    ],
+    "weather": [
+      "晴れ",
+      "雨"
+    ],
+    "duration": [
+      "半日"
+    ],
+    "price": "無料",
+    "parking": "ask",
+    "access": "東京メトロ東西線「浦安」駅からバス「市役所前」下車徒歩約2〜4分／おさんぽバス「健康センター郷土博物館」下車徒歩約2分",
+    "businessHours": {
+      "mon": "09:30-17:00",
+      "tue": "09:30-17:00",
+      "wed": "09:30-17:00",
+      "thu": "09:30-17:00",
+      "fri": "09:30-17:00",
+      "sat": "09:30-17:00",
+      "sun": "09:30-17:00",
+      "holiday": "09:30-17:00"
+    },
+    "businessHoursNote": "入館は16:30まで。",
+    "closedDays": [
+      "月曜日",
+      "祝日の翌日",
+      "年末年始",
+      "館内整理日（月末の平日ほか）"
+    ],
+    "officialUrl": "http://www.city.urayasu.lg.jp/kanko/kyodo/",
+    "verifiedAt": "2026年12月4日",
+    "baby": "エレベーター・多目的トイレあり。おむつ替え・授乳室の有無は未確認。",
+    "desc": "昭和27年ごろの漁師町を再現した屋外展示場「浦安のまち」、漁船を展示した「船の展示室」などがある無料の博物館。屋外展示場では竹馬やけん玉など昔遊びを体験できる。",
+    "tip": "専用駐車場はなく、浦安市役所の立体駐車場が利用可能とされる（料金・条件は要確認）。無料なので1時間ほどの立ち寄りにも向く。",
+    "stayTime": {
+      "minMinutes": 45,
+      "maxMinutes": 90
+    },
+    "strollerOk": "ask",
+    "babyFacility": {
+      "nursingRoom": "ask",
+      "diaperChange": "ask",
+      "basis": "まるごとちば（バリアフリー情報）",
+      "note": "エレベーター・多目的トイレあり。授乳室・おむつ替えは未確認",
+      "status": "partial",
+      "checkedAt": "2026年12月4日",
+      "sourceUrl": "https://maruchiba.jp/barrierfree/spot/detail_10046.html"
+    },
+    "parkingDetail": {
+      "priceLabel": "専用駐車場なし（市役所駐車場を利用可とする情報あり）",
+      "priceShort": "要確認",
+      "capacity": null,
+      "hours": null,
+      "type": "近隣施設駐車場",
+      "location": "浦安市役所・健康センターの立体／地下駐車場",
+      "note": "障がい者用の優先スペースは健康センター地下駐車場に3台。一般の料金・利用条件は公式で確認",
+      "available": null,
+      "sourceUrl": "https://maruchiba.jp/spot/detail_10046.html",
+      "sourceLabel": "まるごとちば",
+      "checkedAt": "2026-12-04"
+    },
+    "familyPrice": {
+      "yen": 0,
+      "type": "free",
+      "note": "入館無料"
+    },
+    "comfort": {
+      "basis": [
+        "博物館・科学館"
+      ],
+      "cold": 5,
+      "confidence": "高",
+      "hot": 5,
+      "source": "estimate"
+    },
+    "shop": {
+      "status": "yes",
+      "note": "売店・ミュージアムショップあり（まるごとちば／郷土博物館年報）",
+      "source": "web",
+      "checkedAt": "2026年12月4日",
+      "sourceUrl": "https://maruchiba.jp/corporate/material/detail_10046.html"
+    },
+    "restaurant": {
+      "status": "unknown",
+      "note": "「食事提供施設あり」との記載があるが館内かどうかは未確認",
+      "source": "web",
+      "checkedAt": "2026年12月4日",
+      "sourceUrl": "https://maruchiba.jp/corporate/material/detail_10046.html"
+    },
+    "food": {
+      "lunch": "ミュージアムショップあり。食事提供施設の記載はあるが、館内の飲食スペース・持ち込みの可否は未確認。",
+      "bento": "ask",
+      "bentoNote": "公式で確認が必要",
+      "source": "web",
+      "sourceUrl": "https://maruchiba.jp/corporate/material/detail_10046.html",
+      "checkedAt": "2026年12月4日"
+    },
+    "stationEst": "浦安",
+    "walkMinutesEst": null
+  },
+  {
+    "region": "東京",
+    "name": "京王れーるランド",
+    "slug": "tokyo/hino/keio-rail-land",
+    "area": "日野市程久保（多摩動物公園駅前）",
+    "address": "東京都日野市程久保3-36-39",
+    "lat": 35.648938,
+    "lng": 139.404562,
+    "genre": "鉄道・観光",
+    "ages": [
+      "0-1歳",
+      "2-3歳",
+      "4-6歳",
+      "低学年"
+    ],
+    "weather": [
+      "晴れ",
+      "雨"
+    ],
+    "duration": [
+      "半日"
+    ],
+    "price": "入場料400円（1歳以上）。運転体験300円、ジオラマ運転100円、ミニ電車100円など一部別料金",
+    "parking": "no",
+    "access": "京王動物園線「多摩動物公園」駅からすぐ",
+    "businessHours": {
+      "mon": "09:30-17:30",
+      "tue": "09:30-17:30",
+      "wed": "定休日",
+      "thu": "09:30-17:30",
+      "fri": "09:30-17:30",
+      "sat": "09:30-17:30",
+      "sun": "09:30-17:30",
+      "holiday": "09:30-17:30"
+    },
+    "businessHoursNote": "最終入館17:00。",
+    "closedDays": [
+      "水曜日（祝日の場合は翌日）",
+      "1月1日ほか"
+    ],
+    "officialUrl": "https://keio-rail-land.jp",
+    "verifiedAt": "2026年12月4日",
+    "baby": "屋内に乳幼児向けキッズスペースあり。授乳室・おむつ替えは公式で要確認。",
+    "desc": "京王電鉄の鉄道・バスがテーマの体験施設。運転シミュレーター、京王線沿線のジオラマ（HOゲージ）、実車展示、屋外のミニ電車、乳幼児向けの屋内キッズスペースがある。",
+    "tip": "専用駐車場はなく、近隣の有料駐車場（多摩動物公園の駐車場など）を利用。動物園と合わせる日は混みやすいので早めに。",
+    "stayTime": {
+      "minMinutes": 90,
+      "maxMinutes": 180
+    },
+    "strollerOk": "ask",
+    "babyFacility": {
+      "nursingRoom": "ask",
+      "diaperChange": "ask",
+      "basis": "キッズスペースの記載のみ確認",
+      "note": "授乳室・おむつ替えは未確認",
+      "status": "partial",
+      "checkedAt": "2026年12月4日",
+      "sourceUrl": "https://www.nap-camp.com/mag/spot/102680"
+    },
+    "parkingDetail": {
+      "priceLabel": "専用駐車場なし／近隣有料駐車場（口コミでは日帰り500〜800円の駐車場も）",
+      "priceShort": "近隣有料",
+      "capacity": null,
+      "hours": null,
+      "type": "近隣有料駐車場",
+      "location": "多摩動物公園の駐車場ほか",
+      "note": "提携駐車場・駐輪場はなし（京王れーるランド案内）。動物園もあわせる場合は早い時間の入庫がおすすめ（口コミ）",
+      "available": false,
+      "sourceUrl": "https://iko-yo.net/facilities/1654",
+      "sourceLabel": "いこーよ",
+      "checkedAt": "2026-12-04"
+    },
+    "comfort": {
+      "basis": [
+        "鉄道・観光",
+        "雨の日もOK"
+      ],
+      "cold": 4,
+      "confidence": "中",
+      "hot": 4,
+      "source": "estimate"
+    },
+    "stationEst": "多摩動物公園",
+    "walkMinutesEst": 1,
+    "familyPrice": {
+      "yen": 2000,
+      "type": "calc",
+      "note": "入館料400円×5人（大人2＋子3、いずれも1歳以上と仮定）。1歳未満は無料。運転体験300円・ジオラマ100円などは別料金"
+    }
+  },
+  {
+    "region": "東京",
+    "name": "東部交通公園",
+    "slug": "tokyo/edogawa/tobu-traffic-park",
+    "area": "江戸川区江戸川",
+    "address": "東京都江戸川区江戸川2-34-32",
+    "lat": 35.683687,
+    "lng": 139.900813,
+    "genre": "公園",
+    "ages": [
+      "0-1歳",
+      "2-3歳",
+      "4-6歳",
+      "低学年"
+    ],
+    "weather": [
+      "晴れ"
+    ],
+    "duration": [
+      "半日"
+    ],
+    "price": "入園無料（乗り物も無料）",
+    "parking": "yes",
+    "access": "都営新宿線「瑞江」駅から京成バス「江戸川清掃工場」下車徒歩4分",
+    "businessHours": {
+      "mon": "09:00-16:30",
+      "tue": "09:00-16:30",
+      "wed": "09:00-16:30",
+      "thu": "09:00-16:30",
+      "fri": "09:00-16:30",
+      "sat": "09:00-16:30",
+      "sun": "09:00-16:30",
+      "holiday": "09:00-16:30"
+    },
+    "businessHoursNote": "乗り物の貸出は9:00〜16:30（手洗所は8:30〜17:00）。雨天・強風時は貸出中止。台風等の警報レベル3発令時は閉園。",
+    "closedDays": [
+      "年末年始（12月29日〜1月3日）"
+    ],
+    "officialUrl": "https://www.city.edogawa.tokyo.jp/e066/kuseijoho/gaiyo/shisetsuguide/bunya/koendobutsuen/toubukoutuu.html",
+    "verifiedAt": "2026年12月4日",
+    "baby": "おむつ替え・授乳室は未確認（るるぶ＆more では「ベビーおすすめ」表記）。",
+    "desc": "約300mのコースを自転車や足踏み式ゴーカート（電動カートも導入）で走れる区内唯一の交通公園。ペダルレスバイクや三輪車の交通広場、すべり台などの遊具広場もあり、乗り物はすべて無料。",
+    "tip": "駐車場は20台と少なめ。土日は早めの到着がおすすめ。",
+    "stayTime": {
+      "minMinutes": 60,
+      "maxMinutes": 150
+    },
+    "strollerOk": "ask",
+    "babyFacility": {
+      "nursingRoom": "ask",
+      "diaperChange": "ask",
+      "basis": "公式で未確認",
+      "note": "江戸川区の「おむつ替えできる公園」一覧の確認範囲では記載を確認できず",
+      "status": "ask",
+      "checkedAt": "2026年12月4日",
+      "sourceUrl": "https://www.city.edogawa.tokyo.jp/e066/kuseijoho/gaiyo/shisetsuguide/bunya/koendobutsuen/omutugaenodekirukouen.html"
+    },
+    "parkingDetail": {
+      "priceLabel": "普通車：最初の1時間200円、以降1時間ごと100円（12時間最大1,000円）",
+      "priceShort": "200円〜",
+      "capacity": "20台（障がい者用2台含む）／大型バス1台",
+      "hours": null,
+      "type": "公園駐車場",
+      "location": "公園内",
+      "note": "バスで行く場合は事前に管理事務所へ連絡。バスの駐車は9:00〜17:00",
+      "available": true,
+      "sourceUrl": "https://www.city.edogawa.tokyo.jp/e066/kuseijoho/gaiyo/shisetsuguide/bunya/koendobutsuen/toubukoutuu.html",
+      "sourceLabel": "江戸川区公式",
+      "checkedAt": "2026-12-04"
+    },
+    "familyPrice": {
+      "yen": 0,
+      "type": "free",
+      "note": "入園・乗り物とも無料"
+    },
+    "comfort": {
+      "basis": [
+        "公園",
+        "屋外中心の記載"
+      ],
+      "cold": 3,
+      "confidence": "中",
+      "hot": 2,
+      "source": "estimate"
+    },
+    "food": {
+      "lunch": "園内の売店は未確認。区公式に「キッチンカー出店予定」のページがあるが、出店日は要確認。",
+      "bento": "ask",
+      "bentoNote": "持ち込みのルールは公式に明記なし",
+      "source": "official",
+      "sourceUrl": "https://www.city.edogawa.tokyo.jp/e066/kuseijoho/gaiyo/shisetsuguide/bunya/koendobutsuen/toubukoutuu.html",
+      "checkedAt": "2026年12月4日"
+    },
+    "stationEst": "瑞江",
+    "walkMinutesEst": 20
+  },
+  {
+    "region": "埼玉",
+    "name": "クレヨンしんちゃん オラの あそべるゆめぱ～く 富士見",
+    "slug": "saitama/fujimi/crayon-shinchan-yumepark-fujimi",
+    "area": "富士見市山室（ららぽーと富士見2F）",
+    "address": "埼玉県富士見市山室1-1313 ららぽーと富士見2F",
+    "lat": 35.861063,
+    "lng": 139.547438,
+    "genre": "室内遊び場",
+    "ages": [
+      "0-1歳",
+      "2-3歳",
+      "4-6歳",
+      "低学年"
+    ],
+    "weather": [
+      "雨",
+      "晴れ"
+    ],
+    "duration": [
+      "半日"
+    ],
+    "price": "6か月〜12歳：最初の30分660円・延長10分220円／大人：最初の30分660円（延長なし）／6か月未満は無料",
+    "parking": "yes",
+    "access": "東武東上線「鶴瀬」駅東口からバス「ららぽーと富士見」下車すぐ",
+    "businessHours": {
+      "mon": "10:00-21:00",
+      "tue": "10:00-21:00",
+      "wed": "10:00-21:00",
+      "thu": "10:00-21:00",
+      "fri": "10:00-21:00",
+      "sat": "10:00-21:00",
+      "sun": "10:00-21:00",
+      "holiday": "10:00-21:00"
+    },
+    "businessHoursNote": "最終受付19:00。ららぽーと富士見に準じる。",
+    "closedDays": [
+      "無休（ららぽーと富士見に準ずる）"
+    ],
+    "officialUrl": "https://www.bandainamco-am.co.jp/",
+    "verifiedAt": "2026年12月4日",
+    "baby": "ららぽーと富士見の館内にベビー休憩室・ベビーケアルーム「mamaro」・おむつ替え室・キッズトイレあり。館内ベビーカー貸出あり（台数限定）。",
+    "desc": "ららぽーと富士見2階にある、クレヨンしんちゃんがテーマの室内あそび場。6か月〜12歳が対象で、大型遊具やトランポリン、おままごと・ぬりえのスペースがある。",
+    "tip": "ららぽーとの駐車場（約5,100台）を利用できる。保護者の同伴が必須で、保護者も入場料が必要。",
+    "stayTime": {
+      "minMinutes": 60,
+      "maxMinutes": 120
+    },
+    "strollerOk": "ok",
+    "babyFacility": {
+      "nursingRoom": "yes",
+      "diaperChange": "yes",
+      "basis": "ららぽーと富士見公式サイトの施設案内一覧／来館者の口コミ",
+      "note": "あそび場の外（モール館内）の設備。あそび場内には設備なしの可能性があるため、利用前に済ませると安心",
+      "status": "ok",
+      "checkedAt": "2026年12月4日",
+      "sourceUrl": "https://mitsui-shopping-park.com/lalaport/fujimi/sitemap/"
+    },
+    "parkingDetail": {
+      "priceLabel": "無料（ららぽーと富士見の駐車場。条件は施設案内で確認）",
+      "priceShort": "無料",
+      "capacity": "約5,100台",
+      "hours": null,
+      "type": "商業施設共用駐車場",
+      "location": "ららぽーと富士見",
+      "note": "休日は混雑する可能性あり",
+      "available": true,
+      "sourceUrl": "https://rurubu.jp/andmore/spot/80132752",
+      "sourceLabel": "るるぶ&more",
+      "checkedAt": "2026-12-04"
+    },
+    "comfort": {
+      "basis": [
+        "室内遊び場"
+      ],
+      "cold": 5,
+      "confidence": "高",
+      "hot": 5,
+      "source": "estimate"
+    },
+    "kidsToilet": "yes",
+    "kidsToiletNote": "ららぽーと富士見の館内にキッズトイレあり（公式サイト案内一覧）",
+    "strollerRental": true,
+    "strollerDetail": {
+      "rental": true,
+      "rentalNote": "館内でベビーカー貸出あり。台数が少なく、土日は借りられないことも（口コミ）",
+      "useNote": "モール内はベビーカーで移動しやすい（口コミ：ベビーカーごと入れる個室トイレが多い）",
+      "checkedAt": "2026年12月4日",
+      "sourceUrl": "https://iko-yo.net/experiences/88470"
+    },
+    "food": {
+      "lunch": "ららぽーと富士見のフードコート・飲食店が多数。館内で買ったテイクアウトは屋外のフジミテラス（ドームテント）で食べられる。",
+      "bento": "ask",
+      "bentoNote": "あそび場内での飲食の可否は未確認。",
+      "source": "official",
+      "sourceUrl": "https://mitsui-shopping-park.com/lalaport/fujimi/iitokoro/",
+      "checkedAt": "2026年12月4日"
+    },
+    "shop": {
+      "status": "yes",
+      "note": "ららぽーと富士見の店舗多数／あそび場内にグッズコーナー",
+      "source": "official",
+      "checkedAt": "2026年12月4日",
+      "sourceUrl": "https://mitsui-shopping-park.com/gourmet/lalaport/fujimi/"
+    },
+    "restaurant": {
+      "status": "yes",
+      "note": "ららぽーと富士見のグルメガイドに多数掲載（フードコート含む）",
+      "source": "official",
+      "checkedAt": "2026年12月4日",
+      "sourceUrl": "https://mitsui-shopping-park.com/gourmet/lalaport/fujimi/"
+    },
+    "stationEst": "鶴瀬",
+    "walkMinutesEst": null,
+    "familyPrice": {
+      "yen": 3300,
+      "type": "calc",
+      "note": "最初の30分：子ども660円×3＋大人660円×2（6か月未満は無料）。延長は子ども10分220円（大人は延長料金なし）"
+    }
+  },
+  {
+    "region": "東京",
+    "name": "ICHIGO HOUSE.MITAKA",
+    "slug": "tokyo/mitaka/ichigo-house-mitaka",
+    "area": "三鷹市牟礼",
+    "address": "東京都三鷹市牟礼1-8-8（東八道路沿い）",
+    "lat": 35.684812,
+    "lng": 139.589438,
+    "genre": "果物狩り・収穫体験",
+    "ages": [
+      "2-3歳",
+      "4-6歳",
+      "低学年",
+      "高学年"
+    ],
+    "weather": [
+      "晴れ",
+      "雨"
+    ],
+    "duration": [
+      "半日"
+    ],
+    "seasons": [
+      "冬",
+      "春"
+    ],
+    "price": "量り売り（自分で摘み取り）：100g 480円（時期で変動）／時間制食べ比べ（食べ放題・60分）：小学生以上4,000円・3歳〜未就学児2,500円・2歳以下無料（日によりアソビューで予約が必要）",
+    "parking": "no",
+    "access": "京王井の頭線「久我山」駅から徒歩約13分／中央道「高井戸IC」から車約5分",
+    "businessHoursNote": "開催は12月〜5月ごろ。営業日・時間は公式カレンダーで確認（カレンダーは予定で、天候・生育で変更あり）。いちごはなくなり次第終了。",
+    "closedDays": [
+      "営業日は公式カレンダーで確認"
+    ],
+    "officialUrl": "https://mitaka.ichigohouse-wegro.com/",
+    "verifiedAt": "2026年12月4日",
+    "baby": "園内にお手洗いはありません（来園前に済ませる）。ベビーカーは園内に置き場あり。",
+    "desc": "三鷹市のいちご農園。腰に負担の少ない高設栽培と、小さな子どもが摘みやすい高さの土耕栽培の2種類のハウスがあり、東京で土耕の摘み取りができる貴重な農園。雨でも開催。",
+    "tip": "園内にトイレも駐車場もないので、出発前にトイレを済ませて電車かコインパーキングで。ハウス内は晴れた日は30℃近くになるので動きやすい服装で。お子さま用のハサミあり。",
+    "stayTime": {
+      "minMinutes": 45,
+      "maxMinutes": 90
+    },
+    "strollerOk": "partial",
+    "babyFacility": {
+      "nursingRoom": "no",
+      "diaperChange": "no",
+      "basis": "公式サイト",
+      "note": "園内トイレなし。授乳・おむつ替えは事前に済ませる必要あり",
+      "status": "no",
+      "checkedAt": "2026年12月4日",
+      "sourceUrl": "https://mitaka.ichigohouse-wegro.com/access/"
+    },
+    "parkingDetail": {
+      "priceLabel": "専用駐車場なし（近隣のコインパーキングを利用）",
+      "priceShort": "なし",
+      "capacity": null,
+      "hours": null,
+      "type": "なし",
+      "location": null,
+      "note": "土日祝は周辺も混みやすいため公共交通機関も検討",
+      "available": false,
+      "sourceUrl": "https://www.walkerplus.com/spot/ar0313s421092/data.html",
+      "sourceLabel": "ウォーカープラス",
+      "checkedAt": "2026-12-04"
+    },
+    "comfort": {
+      "basis": [
+        "果物狩り・収穫体験",
+        "夏季（暑い時期）は営業していない／見頃でないため、暑さは評価外"
+      ],
+      "cold": 3,
+      "confidence": "低",
+      "hot": null,
+      "source": "estimate"
+    },
+    "kidsToilet": false,
+    "kidsToiletNote": "園内にトイレなし（公式）",
+    "strollerDetail": {
+      "rental": false,
+      "rentalNote": null,
+      "useNote": "ベビーカーは園内の置き場に置く。ハウス内を押して回れるかは公式に記載なし",
+      "checkedAt": "2026年12月4日",
+      "sourceUrl": "https://mitaka.ichigohouse-wegro.com/access/"
+    },
+    "bookingLinks": {
+      "asoview": "https://www.asoview.com/item/activity/pln3000041625/"
+    },
+    "food": {
+      "lunch": "摘んだいちごは会計後に園内のテラスで食べられる（ハウス内は不可）。いちご大福（1個200円）もあり。",
+      "bento": "ng",
+      "bentoNote": "量り売りはハウス内で食べられない。持ち込みの可否は公式に明記なし。",
+      "source": "official",
+      "sourceUrl": "https://mitaka.ichigohouse-wegro.com/opening-information/",
+      "checkedAt": "2026年12月4日"
+    },
+    "shop": {
+      "status": "yes",
+      "note": "いちごの直売（24時間の自動販売機・現金のみ）、お土産用BOX（150円）",
+      "source": "official",
+      "checkedAt": "2026年12月4日",
+      "sourceUrl": "https://mitaka.ichigohouse-wegro.com/opening-information/"
+    },
+    "restaurant": {
+      "status": "no",
+      "note": "飲食店なし（テラスで摘んだいちごを食べられる）",
+      "source": "official",
+      "checkedAt": "2026年12月4日"
+    },
+    "stationEst": "久我山",
+    "walkMinutesEst": 13,
+    "familyPrice": {
+      "yen": 18500,
+      "type": "est",
+      "note": "時間制食べ比べ（60分）で算出：大人4,000円×2＋小学生4,000円×2＋3歳〜未就学児2,500円×1。量り売りは100g480円で、摘んだ量しだい。食べ放題は日により要予約"
+    }
+  },
+  {
+    "region": "東京",
+    "name": "西山美術館",
+    "slug": "tokyo/machida/nishiyama-museum",
+    "area": "町田市野津田町",
+    "address": "東京都町田市野津田町1000",
+    "lat": 35.589562,
+    "lng": 139.454563,
+    "genre": "博物館・科学館",
+    "ages": [
+      "4-6歳",
+      "低学年",
+      "高学年"
+    ],
+    "weather": [
+      "雨",
+      "晴れ"
+    ],
+    "duration": [
+      "半日"
+    ],
+    "price": "一般1,200円（15歳以下無料）",
+    "parking": "yes",
+    "access": "小田急線「鶴川」駅からバス（鶴川33番・町田53番系統）「綾部入口」下車徒歩2分",
+    "businessHours": {
+      "mon": "11:00-17:00",
+      "tue": "定休日",
+      "wed": "11:00-17:00",
+      "thu": "11:00-17:00",
+      "fri": "11:00-17:00",
+      "sat": "11:00-17:00",
+      "sun": "11:00-17:00",
+      "holiday": "11:00-17:00"
+    },
+    "closedDays": [
+      "月曜日・火曜日（祝日の場合は開館）"
+    ],
+    "officialUrl": "https://www.2480.jp/",
+    "verifiedAt": "2026年12月4日",
+    "baby": "授乳室・おむつ替えは公式で要確認。",
+    "desc": "多摩丘陵にある個人美術館。モーリス・ユトリロの絵画とオーギュスト・ロダンの彫刻（「考える人」など）、合わせて約130点を展示する。",
+    "tip": "落ち着いた雰囲気の美術館なので、未就学児連れは静かに見られる年齢向け。駐車場は17台と少なめ。",
+    "stayTime": {
+      "minMinutes": 45,
+      "maxMinutes": 90
+    },
+    "strollerOk": "ask",
+    "babyFacility": {
+      "nursingRoom": "ask",
+      "diaperChange": "ask",
+      "basis": "情報なし",
+      "note": "要確認",
+      "status": "ask",
+      "checkedAt": "2026年12月4日",
+      "sourceUrl": "https://www.museum.or.jp/museum/11506"
+    },
+    "parkingDetail": {
+      "priceLabel": "不明（料金は公式で要確認）",
+      "priceShort": "要確認",
+      "capacity": "17台",
+      "hours": null,
+      "type": "施設駐車場",
+      "location": null,
+      "note": "台数が少ないため、来館前に確認すると安心",
+      "available": true,
+      "sourceUrl": "https://www.nap-camp.com/mag/30425",
+      "sourceLabel": "キャンプ場検索・予約アプリ",
+      "checkedAt": "2026-12-04"
+    },
+    "comfort": {
+      "basis": [
+        "博物館・科学館"
+      ],
+      "cold": 5,
+      "confidence": "高",
+      "hot": 5,
+      "source": "estimate"
+    },
+    "businessHoursNote": "入館は閉館の30分前まで。年末年始休館あり（日程は公式のお知らせを確認）。",
+    "food": {
+      "lunch": "館内に喫茶室「サロン・ド・カフェ」あり。館内・庭園内での飲食（持ち込み）は不可。",
+      "bento": "ng",
+      "bentoNote": "館内および庭園内での飲食・喫煙はできません（museum.or.jp掲載情報）",
+      "source": "web",
+      "sourceUrl": "https://www.museum.or.jp/museum/11506",
+      "checkedAt": "2026年12月4日"
+    },
+    "restaurant": {
+      "status": "yes",
+      "note": "喫茶室「サロン・ド・カフェ」（2階）",
+      "source": "official",
+      "checkedAt": "2026年12月4日",
+      "sourceUrl": "https://www.2480.jp/"
+    },
+    "shop": {
+      "status": "unknown",
+      "note": "未確認",
+      "source": "web",
+      "checkedAt": "2026年12月4日"
+    },
+    "stationEst": "鶴川",
+    "walkMinutesEst": null,
+    "familyPrice": {
+      "yen": 2400,
+      "type": "calc",
+      "note": "大人1,200円×2＋15歳以下0円（無料）"
+    }
   }
 ]
