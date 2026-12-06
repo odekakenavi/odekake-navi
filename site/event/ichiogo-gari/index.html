@@ -48,10 +48,41 @@ h2 .cnt{font-size:11px;font-weight:400;color:var(--ink-soft);margin-left:8px;fon
 .price b{display:inline-block;margin-right:8px;padding:0 7px;border-radius:6px;background:var(--berry);color:#fff;font-size:10.5px;font-weight:700}
 .links{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px!important}.links a{font-size:12.5px;font-weight:700;color:var(--teal)}
 .bottom{margin-top:24px;text-align:center;font-size:12px;color:var(--ink-soft)}.bottom a{color:var(--teal)}
+
+.top5{background:var(--paper);border:1.5px solid var(--berry);border-radius:18px;padding:16px 14px;margin:0 0 18px}
+.top5 h2{margin:0 0 4px;font-size:19px;color:var(--berry)}
+.top5 .basis{margin:0 0 12px;font-size:11.5px;line-height:1.7;color:var(--ink-soft)}
+.top5 .pick{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.top5 .pick a{font-size:12px;font-weight:700;color:var(--ink);text-decoration:none;background:var(--cream);border:1px solid var(--line);border-radius:999px;padding:5px 11px}
+.top5 .pick b{color:var(--berry)}
+.top5 .it{position:relative;background:var(--cream);border:1px solid var(--line);border-radius:14px;padding:14px 13px 13px 13px;margin:0 0 12px;scroll-margin-top:64px}
+.top5 .hd{display:flex;gap:10px;align-items:center;margin:0 0 6px}
+.top5 .no{flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:var(--berry);color:#fff;font-size:16px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.top5 .it:nth-of-type(n+3) .no{opacity:.85}
+.top5 .hd h3{margin:0;font-size:16px;line-height:1.35}
+.top5 .hd h3 a{color:var(--ink);text-decoration:none}
+.top5 .ar{display:block;font-size:11px;font-weight:400;color:var(--ink-soft);margin-top:1px}
+.top5 .catch{margin:0 0 4px;font-size:14px;font-weight:800;line-height:1.5;color:var(--berry)}
+.top5 .tx{margin:0 0 8px;font-size:13px;line-height:1.75}
+.top5 .bd{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 9px}
+.top5 .bd span{font-size:11px;font-weight:700;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:2px 9px}
+.top5 .pr{margin:0 0 6px;padding:8px 10px;border-radius:10px;background:var(--paper);border:1px solid var(--line);font-size:12.5px}
+.top5 .pr div{display:flex;gap:8px;padding:1px 0}
+.top5 .pr .lb{flex:0 0 7.2em;color:var(--ink-soft);font-weight:700}
+.top5 .pr .yr{display:block;margin-top:3px;font-size:10.5px;color:var(--ink-soft)}
+.top5 .mt{margin:0 0 6px;font-size:12px;color:var(--ink-soft);line-height:1.65}
+.top5 .cau{margin:0 0 6px;font-size:12px;line-height:1.6;color:var(--ink)}
+.top5 .go{display:inline-block;margin-top:2px;font-size:12.5px;font-weight:800;color:var(--berry);text-decoration:none}
+.top5 .ft{margin:4px 0 0;font-size:10.5px;color:var(--ink-soft);line-height:1.6}
+.top{height:calc(56px + env(safe-area-inset-top));padding:env(safe-area-inset-top) 0 0;justify-content:center;gap:0;overflow:hidden;background:linear-gradient(90deg,#bee4fb calc(50% - 159px),#f9e4a7 calc(50% + 159px))}
+html[data-theme="dark"] .top{background:linear-gradient(90deg,#1d3544 calc(50% - 159px),#4d4221 calc(50% + 159px))}
+.top .logo{display:block;height:56px;line-height:0}
+.top .logo img{display:block;height:56px;width:auto;max-width:100%;object-fit:contain}
+html[data-theme="dark"] .top .logo img{filter:brightness(.82)}
 </style>
 </head>
 <body>
-<div class="top"><a href="/odekake-navi/">🏠 おでかけナビ</a></div>
+<div class="top"><a class="logo" href="/odekake-navi/"><img src="/odekake-navi/img/header.webp" alt="おでかけナビ 今日は、子どもとどこ行く？（トップページへ）"></a></div>
 <main class="wrap">
 <nav class="crumb" aria-label="パンくず"><a href="/odekake-navi/">ホーム</a> ＞ イベントから探す ＞ いちご狩り2027</nav>
 <section class="hero">
@@ -59,6 +90,59 @@ h2 .cnt{font-size:11px;font-weight:400;color:var(--ink-soft);margin-left:8px;fon
 <p>子連れで行ける関東のいちご農園・観光農園を38件集めました。年の初めから春まで、親子でいちご狩りを楽しもう。</p>
 </section>
 <a class="cta" href="/odekake-navi/?event=ichigo-gari">🍓 年齢・料金・行き方で絞り込んで探す</a>
+<section class="top5" aria-labelledby="top5-title">
+<h2 id="top5-title">🍓 子連れで行きたい！いちご狩りTOP5</h2>
+<p class="basis">選んだ基準は、ベビーカーで入れるか／小さい子の料金／設備／行きやすさ。口コミの順位ではなく、掲載データをもとにした目安です。</p>
+<div class="pick"><a href="#t5-2"><b>電車で行きたい</b> → ②</a><a href="#t5-3"><b>雨でも行きたい</b> → ③</a><a href="#t5-1"><b>食べ比べしたい</b> → ①④</a><a href="#t5-5"><b>時間を気にせず</b> → ⑤</a></div>
+<article class="it" id="t5-1">
+<div class="hd"><span class="no">1</span><h3><a href="/odekake-navi/kanagawa/ebina/sutoroberiihausuebina/">ストロベリーハウスEBINA</a><span class="ar">📍 海老名市</span></h3></div>
+<p class="catch">最大10品種。通路の左右で“味くらべ”</p>
+<p class="tx">神奈川一のいちご産地・海老名の農園。広い通路はベビーカーのまま入れて、広場では遊具の貸し出しも。食べ終わったあとも遊べるのが、小さい子連れにはうれしいところ。</p>
+<div class="bd"><span>ベビーカーOK</span><span>キッズスペース・遊具貸出</span><span>練乳無料</span><span>無料駐車場</span></div>
+<div class="pr"><div><span class="lb">2歳〜未就学児</span><span>1,500円〜（2歳未満は無料）</span></div><div><span class="lb">小学生以上</span><span>2,900円〜</span></div><span class="yr">2026年シーズンの実績。4月上旬から小学生以上2,500円・幼児1,400円、5月上旬から2,100円・1,300円に下がりました（2027年は要確認）</span></div>
+<p class="mt">⏰ 30分食べ放題／完全予約制（枠 9:30・11:00・12:30・14:00）／土日祝中心</p>
+<a class="go" href="/odekake-navi/kanagawa/ebina/sutoroberiihausuebina/">おでかけナビで詳しく見る →</a>
+</article>
+<article class="it" id="t5-2">
+<div class="hd"><span class="no">2</span><h3><a href="/odekake-navi/tokyo/fuchu/fuchu-ichigogari/">空飛ぶいちご東京</a><span class="ar">📍 府中市分梅町</span></h3></div>
+<p class="catch">しゃがまない、空に浮かぶいちご</p>
+<p class="tx">いちごが空中に吊るされているので、立ったまま、ベビーカーのままでも摘めます。駅から歩いて行ける、都内でめずらしい“電車で行けるいちご狩り”。ドリンクバーつきの90分で、のんびり過ごせます。</p>
+<div class="bd"><span>ベビーカーOK</span><span>電車で行ける</span><span>ドリンク飲み放題付き</span></div>
+<div class="pr"><div><span class="lb">3歳〜小学生未満</span><span>平日 無料／休日 1,700円</span></div><div><span class="lb">小学生以上</span><span>平日 1,700円／休日 2,000円</span></div><span class="yr">公式掲載の料金（90分・いちご200g＋ドリンクバー込み）</span></div>
+<p class="mt">⏰ 予約制（埋まりやすいので早めに）／西府駅から徒歩約7分</p>
+<p class="cau">⚠️ 駐車場はありません。車では行けません</p>
+<a class="go" href="/odekake-navi/tokyo/fuchu/fuchu-ichigogari/">おでかけナビで詳しく見る →</a>
+</article>
+<article class="it" id="t5-3">
+<div class="hd"><span class="no">3</span><h3><a href="/odekake-navi/ibaraki/joso/granberry-ichigo/">グランベリー大地</a><span class="ar">📍 常総市</span></h3></div>
+<p class="catch">棚が宙に浮いて上下する、国内最大級の空中いちご園</p>
+<p class="tx">リフト式の高設栽培で、通路が広くベビーカーのまま入れます。屋内中心なので雨の日も予定を変えずに行けて、併設カフェ「GRANBERRY」ではいちごスイーツも。常総ICから約2分です。</p>
+<div class="bd"><span>ベビーカーOK</span><span>雨でもOK</span><span>併設カフェ</span><span>ICから約2分</span></div>
+<div class="pr"><div><span class="lb">3歳以上</span><span>平日 1,500円／土日祝 1,800円（2歳以下は無料）</span></div><div><span class="lb">小学生</span><span>平日 2,000円／土日祝 2,300円</span></div><div><span class="lb">中学生以上</span><span>平日 2,700円／土日祝 3,000円</span></div><span class="yr">2026〜27年シーズン（〜4/4）の料金。4/5以降は値下がりします（金額は公式サイトで確認）</span></div>
+<p class="mt">⏰ 40分食べ放題／要予約／受付 9:30〜14:20</p>
+<a class="go" href="/odekake-navi/ibaraki/joso/granberry-ichigo/">おでかけナビで詳しく見る →</a>
+</article>
+<article class="it" id="t5-4">
+<div class="hd"><span class="no">4</span><h3><a href="/odekake-navi/saitama/koshigaya/越谷いちごみらい園/">越谷いちごみらい園</a><span class="ar">📍 越谷市</span></h3></div>
+<p class="catch">大人は上段、子どもは目線の下段で摘める</p>
+<p class="tx">2023年オープンの首都圏最大級。10種類前後のなかから、当日いちばんおいしい4〜7種を50分かけて食べ比べ。2段式の高設栽培で、通路が広くベビーカーのまま入れます。練乳かキャラメルソースも付きます。</p>
+<div class="bd"><span>ベビーカーOK</span><span>子どもは下段で摘める</span><span>4〜7種を食べ比べ</span><span>駐車場あり</span></div>
+<div class="pr"><div><span class="lb">小学生未満</span><span>1,100〜1,300円</span></div><div><span class="lb">大人</span><span>2,000〜2,500円</span></div><span class="yr">2026年シーズンの実績（時期により変動）</span></div>
+<p class="mt">⏰ 50分／完全予約制／平日10:00〜・土日祝9:00〜（1月は10:00〜）／月曜休園</p>
+<a class="go" href="/odekake-navi/saitama/koshigaya/越谷いちごみらい園/">おでかけナビで詳しく見る →</a>
+</article>
+<article class="it" id="t5-5">
+<div class="hd"><span class="no">5</span><h3><a href="/odekake-navi/yamanashi/fuefuki/山梨FUJIフルーツパーク/">山梨FUJIフルーツパーク</a><span class="ar">📍 笛吹市御坂町金川原</span></h3></div>
+<p class="catch">富士山と甲府盆地を眺めながら、時間を気にせず</p>
+<p class="tx">いちご狩り専用に育てたいちごを、時間無制限で食べ放題。完熟の状態で味わえます。お食事処の黒カレーやストロベリーソフトも人気。一宮御坂ICから3〜5分、駐車場は70台です。</p>
+<div class="bd"><span>時間無制限</span><span>富士山の眺め</span><span>お食事処あり</span><span>駐車場70台</span></div>
+<div class="pr"><div><span class="lb">幼児</span><span>550円〜（3歳未満は無料）</span></div><div><span class="lb">小人</span><span>990円〜</span></div><div><span class="lb">大人</span><span>1,100円〜</span></div><span class="yr">2025年1月時点の公式掲載価格。2027年は要確認</span></div>
+<p class="mt">⏰ いちご狩りは例年1〜5月／施設は 9:00〜17:00・年中無休</p>
+<p class="cau">⚠️ ハウスによりベビーカー不可（抱っこひも持参を）。お弁当の持ち込みは不可</p>
+<a class="go" href="/odekake-navi/yamanashi/fuefuki/山梨FUJIフルーツパーク/">おでかけナビで詳しく見る →</a>
+</article>
+<p class="ft">料金・日程は年や時期で変わります。2027年の最新情報は、お出かけ前に公式サイトでご確認ください。</p>
+</section>
 <section class="box">
 <b>シーズンの目安</b>
 <table class="season">
