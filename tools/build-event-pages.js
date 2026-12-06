@@ -125,6 +125,7 @@ const EVENTS = {
     groupChips: [],
     order: [],
     ctaText: '🧭 おでかけナビでいちご狩りスポットを探す', ctaParam: 'ichigo-gari',
+    top5: true, // 子連れTOP5（spots.json の ichigoRecommend.rank を持つ施設から作る）
   },
   // ------------------------------------------------------------ 来年用の例年枠（日程は未発表）。下書きに戻す時は draft: true を付ける。
   ohanami: {
@@ -286,6 +287,30 @@ const CSS = `
   .facility-list a .ev-warn{display:block; font-weight:700; font-size:12.5px; color:#8A2E12; background:#FDECE6; border:1px solid #F0B9A6; border-radius:8px; padding:6px 10px; margin-top:8px; line-height:1.6;}
   .notice{background:#FFF6EA; border:1px solid #F3C89B; border-radius:10px; padding:10px 12px; font-size:12.5px; color:#4a443c; margin:0 0 18px;}
   .cta{display:block; text-align:center; background:#3E8FB0; color:#fff !important; text-decoration:none; font-weight:700; padding:14px; border-radius:12px; margin:26px 0 10px;}
+  .top5{background:#fff; border:2px solid #E2603A; border-radius:14px; padding:14px 12px; margin:0 0 22px;}
+  .top5 h2{font-size:18px; margin:0 0 4px; color:#C2410C;}
+  .top5 .t5-basis{font-size:12px; color:#6b6258; margin:0 0 10px; line-height:1.7;}
+  .top5 .t5-pick{display:flex; flex-wrap:wrap; gap:6px; margin:0 0 12px;}
+  .top5 .t5-pick a{font-size:12px; font-weight:700; color:#2B2620; text-decoration:none; background:#FBF7EF; border:1px solid #eadfca; border-radius:20px; padding:5px 11px;}
+  .top5 .t5-pick b{color:#C2410C;}
+  .top5 .t5-item{background:#FBF7EF; border:1px solid #eadfca; border-radius:12px; padding:13px 12px; margin:0 0 10px; scroll-margin-top:70px;}
+  .top5 .t5-hd{display:flex; gap:10px; align-items:center; margin:0 0 6px;}
+  .top5 .t5-no{flex:0 0 auto; width:34px; height:34px; border-radius:50%; background:#E2603A; color:#fff; font-size:16px; font-weight:900; display:flex; align-items:center; justify-content:center;}
+  .top5 .t5-hd h3{margin:0; font-size:16px; line-height:1.35;}
+  .top5 .t5-hd h3 a{color:#2B2620; text-decoration:none;}
+  .top5 .t5-area{display:block; font-size:11.5px; font-weight:400; color:#928a7c; margin-top:1px;}
+  .top5 .t5-catch{margin:0 0 4px; font-size:14px; font-weight:800; line-height:1.5; color:#C2410C;}
+  .top5 .t5-body{margin:0 0 8px; font-size:13px; line-height:1.75; color:#2B2620;}
+  .top5 .t5-badges{display:flex; flex-wrap:wrap; gap:5px; margin:0 0 9px;}
+  .top5 .t5-badges span{font-size:11px; font-weight:700; background:#EAF3E0; color:#3d6b2a; border-radius:20px; padding:2px 9px;}
+  .top5 .t5-price{margin:0 0 6px; padding:8px 10px; border-radius:10px; background:#fff; border:1px solid #eadfca; font-size:12.5px;}
+  .top5 .t5-price div{display:flex; gap:8px; padding:1px 0;}
+  .top5 .t5-price .lb{flex:0 0 7.2em; color:#6b6258; font-weight:700;}
+  .top5 .t5-price .yr{display:block; margin-top:3px; font-size:10.5px; color:#6b6258;}
+  .top5 .t5-meta{margin:0 0 6px; font-size:12px; color:#6b6258; line-height:1.65;}
+  .top5 .t5-warn{margin:0 0 6px; font-size:12px; line-height:1.6; font-weight:700; color:#8A2E12; background:#FDECE6; border:1px solid #F0B9A6; border-radius:8px; padding:6px 10px;}
+  .top5 .t5-go{display:inline-block; font-size:12.5px; font-weight:800; color:#E2603A; text-decoration:none;}
+  .top5 .t5-foot{margin:4px 0 0; font-size:10.5px; color:#6b6258; line-height:1.6;}
   footer{font-size:12px; color:#928a7c; text-align:center; padding:24px 18px 40px;}
   footer a{color:#3E8FB0;}
 `;
@@ -308,6 +333,32 @@ const JS = `(function(){
 })();`;
 
 // ------------------------------------------------------------------ 1イベント分のページを作る
+// 子連れTOP5（cfg.top5 のとき）。spots.json の ichigoRecommend.rank を持つ施設を、順位順に並べる。
+// 表示内容は ichigoRecommend の catch / body / badges / prices / priceNote / meta / caution / pick から作る（足りない項目は出さない）。
+function top5Html(cfg, items) {
+  if (!cfg.top5) return '';
+  const rows = items.filter(r => r.spot.ichigoRecommend && r.spot.ichigoRecommend.rank)
+    .sort((a, b) => a.spot.ichigoRecommend.rank - b.spot.ichigoRecommend.rank).slice(0, 5);
+  if (!rows.length) return '';
+  const CIRCLED = ['①', '②', '③', '④', '⑤'];
+  const picks = new Map();
+  rows.forEach((r, k) => (r.spot.ichigoRecommend.pick || []).forEach(label => { if (!picks.has(label)) picks.set(label, []); picks.get(label).push(k); }));
+  const pickHtml = picks.size ? `<div class="t5-pick">${[...picks].map(([label, ks]) => `<a href="#t5-${ks[0] + 1}"><b>${esc(label)}</b> → ${ks.map(k => CIRCLED[k]).join('')}</a>`).join('')}</div>` : '';
+  const item = (r, k) => {
+    const rc = r.spot.ichigoRecommend, url = `${BASE}${r.slug}/`;
+    const badges = (rc.badges || []).length ? `<div class="t5-badges">${rc.badges.map(b => `<span>${esc(b)}</span>`).join('')}</div>` : '';
+    const price = (rc.prices || []).length ? `<div class="t5-price">${rc.prices.map(([l, t]) => `<div><span class="lb">${esc(l)}</span><span>${esc(t)}</span></div>`).join('')}${rc.priceNote ? `<span class="yr">${esc(rc.priceNote)}</span>` : ''}</div>` : '';
+    return `<article class="t5-item" id="t5-${k + 1}"><div class="t5-hd"><span class="t5-no">${k + 1}</span><h3><a href="${url}">${esc(r.spot.name)}</a><span class="t5-area">📍 ${esc(r.spot.area)}</span></h3></div>`
+      + (rc.catch ? `<p class="t5-catch">${esc(rc.catch)}</p>` : '') + (rc.body ? `<p class="t5-body">${esc(rc.body)}</p>` : '') + badges + price
+      + (rc.meta ? `<p class="t5-meta">⏰ ${esc(rc.meta)}</p>` : '') + (rc.caution ? `<p class="t5-warn">⚠️ ${esc(rc.caution)}</p>` : '')
+      + `<a class="t5-go" href="${url}">おでかけナビで詳しく見る →</a></article>`;
+  };
+  return `<section class="top5" aria-labelledby="top5-title"><h2 id="top5-title">🍓 子連れで行きたい！いちご狩りTOP5</h2>`
+    + `<p class="t5-basis">選んだ基準は、ベビーカーで入れるか／小さい子の料金／設備／行きやすさ。口コミの順位ではなく、掲載データをもとにした目安です。</p>`
+    + pickHtml + rows.map(item).join('')
+    + `<p class="t5-foot">料金・日程は年や時期で変わります。2027年の最新情報は、お出かけ前に公式サイトでご確認ください。</p></section>`;
+}
+
 function buildPage(cfg, spots, SLUGS) {
   let items = spots
     .filter(s => (s.events || []).includes(cfg.key) && s.eventInfo && s.eventInfo[cfg.key])
@@ -405,6 +456,7 @@ ${period ? `<div class="period-badge">${period}</div>` : ''}
 <p class="filter-empty" id="filterEmpty" hidden>この条件に合う施設は今のところありません。</p>
 </div>
 <div class="notice">${esc(cfg.notice)}${hasTentative ? '「日程は発表待ち」の施設は、発表され次第、更新します。' : ''}</div>
+${top5Html(cfg, items)}
 ${groupHtml}
 <a class="cta" href="${BASE}${cfg.ctaParam ? `?event=${cfg.ctaParam}` : ''}">${cfg.ctaText}</a>
 </div>
