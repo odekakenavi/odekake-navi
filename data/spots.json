@@ -55437,7 +55437,20 @@
         "沿岸で温暖"
       ]
     },
-    "address": "〒299-2416 千葉県南房総市富浦町青木123-1"
+    "address": "〒299-2416 千葉県南房総市富浦町青木123-1",
+    "ichigoSeason": {
+      "2026": {
+        "hours": "10:00〜15:00（最終受付）",
+        "closed": "木曜日",
+        "tel": "0470-33-4611",
+        "note": "いちご狩りの料金は今回確認できず"
+      },
+      "2027": null,
+      "checkedAt": "2026年12月6日",
+      "sourceUrls": [
+        "https://maruchiba.jp/spot/detail_15293.html"
+      ]
+    }
   },
   {
     "region": "千葉",
@@ -63135,6 +63148,22 @@
       ],
       "checkedAt": "2026年12月2日",
       "sourceUrl": "https://itigo.co.jp/"
+    },
+    "ichigoSeason": {
+      "2026": {
+        "period": "2025年11月25日〜2026年6月上旬",
+        "style": "40分食べ放題・完全予約制",
+        "prices": "小学生以上1,870〜2,420円／3歳以上1,210〜1,650円（曜日・時期で変動）",
+        "varieties": "スカイベリー、とちあいか、ミルキーベリー",
+        "booking": "0285-33-1070（8:30〜17:30）",
+        "parking": "無料 120台",
+        "closed": "無休"
+      },
+      "2027": null,
+      "checkedAt": "2026年12月6日",
+      "sourceUrls": [
+        "https://rurubu.jp/andmore/spot/80007047/ichigo"
+      ]
     }
   },
   {
@@ -64709,6 +64738,21 @@
       ],
       "checkedAt": "2026年12月2日",
       "sourceUrl": "https://www.fukasaku-ichigo.com/"
+    },
+    "ichigoRecommend": {
+      "label": "その他おすすめ",
+      "reason": "予約不要・時間無制限の食べ放題。0〜2歳無料",
+      "checkedAt": "2026年12月6日"
+    },
+    "ichigoSeason": {
+      "2026": {
+        "period": "1月中旬〜5月初旬（2026年シーズンは終了）",
+        "style": "予約不要・時間無制限食べ放題",
+        "prices": "大人1,700円〜・小学生1,400円〜・幼児800円〜・0〜2歳無料（時期・曜日・コースで変動）",
+        "hours": "直売所9:00〜17:00"
+      },
+      "2027": null,
+      "checkedAt": "2026年12月6日"
     }
   },
   {
@@ -64826,6 +64870,12 @@
         "夏季（暑い時期）は営業していない／見頃でないため、暑さは評価外",
         "屋内施設があるだけで冷暖房が確認できないため、最高4に抑える（方針）"
       ]
+    },
+    "ichigoRecommend": {
+      "label": "子連れTOP5",
+      "reason": "リフト式高設で通路が広くベビーカー可。雨でも屋内中心、常総ICから約2分。2歳以下無料",
+      "checkedAt": "2026年12月6日",
+      "rank": 3
     }
   },
   {
@@ -71001,6 +71051,12 @@
       ],
       "checkedAt": "2026年12月2日",
       "sourceUrl": "https://dragonfarm-chiba.com/"
+    },
+    "ichigoRecommend": {
+      "label": "子連れTOP5",
+      "reason": "子ども用の椅子・テーブルと車椅子対応トイレあり。2歳〜小学生1,600円、1歳以下無料",
+      "checkedAt": "2026年12月6日",
+      "rank": 4
     }
   },
   {
@@ -72332,6 +72388,11 @@
         "夏季（暑い時期）は営業していない／見頃でないため、暑さは評価外",
         "屋内施設があるだけで冷暖房が確認できないため、最高4に抑える（方針）"
       ]
+    },
+    "ichigoRecommend": {
+      "label": "次点",
+      "reason": "全面バリアフリーの高設栽培でベビーカー可。都心からは遠め",
+      "checkedAt": "2026年12月6日"
     }
   },
   {
@@ -73793,6 +73854,20 @@
         "夏季（暑い時期）は営業していない／見頃でないため、暑さは評価外"
       ],
       "checkedAt": "2026年12月2日"
+    },
+    "ichigoRecommend": {
+      "label": "次点",
+      "reason": "2027年の料金・日程が確定済み。3歳以下無料",
+      "checkedAt": "2026年12月6日"
+    },
+    "ichigoSeason": {
+      "2026": null,
+      "2027": {
+        "period": "2027年1月9日〜5月9日",
+        "style": "30分食べ放題・予約制",
+        "prices": "大人(中学生以上)平日2,580円・土日祝2,980円／子ども(小学生以下)平日1,580円・土日祝1,800円／3歳以下無料"
+      },
+      "checkedAt": "2026年12月6日"
     }
   },
   {
@@ -73918,6 +73993,12 @@
         "夏季（暑い時期）は営業していない／見頃でないため、暑さは評価外",
         "屋内施設があるだけで冷暖房が確認できないため、最高4に抑える（方針）"
       ]
+    },
+    "ichigoRecommend": {
+      "label": "子連れTOP5",
+      "reason": "空中栽培でしゃがまず摘め、ベビーカーで自由に移動可。3歳〜小学生未満は平日無料。電車で行ける",
+      "checkedAt": "2026年12月6日",
+      "rank": 2
     }
   },
   {
@@ -98128,6 +98209,21 @@
       ],
       "checkedAt": "2026年12月2日",
       "sourceUrl": "https://www.city.chiba.jp/keizainosei/nosei/nosei/erdbeere-map.html"
+    },
+    "ichigoSeason": {
+      "2026": {
+        "period": "2026年1月3日〜5月下旬",
+        "hours": "9:00〜なくなり次第終了",
+        "closed": "不定休（月曜休園が多い）",
+        "prices": "1/3〜3/29 小学生以上2,700円・4〜6歳2,200円・2〜3歳800円／3/30〜5/6 2,100円・1,700円・800円／5/7〜5月下旬 1,400円・1,000円・500円／2歳未満無料",
+        "note": "毎月第4土曜にナイター営業（要予約）。高設栽培1,500坪、駐車場10台無料"
+      },
+      "2027": null,
+      "checkedAt": "2026年12月6日",
+      "sourceUrls": [
+        "https://www.walkerplus.com/event/ar0312e403217/price.html",
+        "https://rurubu.jp/andmore/spot/80009209/ichigo"
+      ]
     }
   },
   {
@@ -98268,6 +98364,23 @@
         "夏季（暑い時期）は営業していない／見頃でないため、暑さは評価外",
         "屋内施設があるだけで冷暖房が確認できないため、最高4に抑える（方針）"
       ]
+    },
+    "ichigoRecommend": {
+      "label": "その他おすすめ",
+      "reason": "約10戸の農園が集まる大型センター。2027年料金確定",
+      "checkedAt": "2026年12月6日"
+    },
+    "ichigoSeason": {
+      "2026": {
+        "period": "2026年1月2日〜5月6日"
+      },
+      "2027": {
+        "period": "2027年1月2日〜5月5日",
+        "style": "30分食べ放題",
+        "prices": "1/2〜2/28 6歳以上2,400円・3〜5歳1,900円／3月 2,200円・1,700円／4/1〜5/5 2,000円・1,500円",
+        "hours": "9:00〜15:00（なくなり次第終了）"
+      },
+      "checkedAt": "2026年12月6日"
     }
   },
   {
@@ -98400,6 +98513,20 @@
         "夏季（暑い時期）は営業していない／見頃でないため、暑さは評価外",
         "屋内施設があるだけで冷暖房が確認できないため、最高4に抑える（方針）"
       ]
+    },
+    "ichigoRecommend": {
+      "label": "その他おすすめ",
+      "reason": "通年いちご摘みができ、12月でも行ける（約300gカップ・食べ放題ではない）",
+      "checkedAt": "2026年12月6日"
+    },
+    "ichigoSeason": {
+      "2026": {
+        "style": "約300g摘み取りカップ付き・食べ放題ではない・30分",
+        "prices": "1人2,500円／未就学児無料（カップなし）",
+        "hours": "土日祝のみ・事前予約制。11:00・12:30・13:30・14:30開始"
+      },
+      "2027": null,
+      "checkedAt": "2026年12月6日"
     }
   },
   {
@@ -98519,6 +98646,21 @@
       ],
       "checkedAt": "2026年12月2日",
       "sourceUrl": "https://fuchu-ichigogari.com/ja/question_and_answer/"
+    },
+    "ichigoRecommend": {
+      "label": "その他おすすめ",
+      "reason": "分倍河原駅から徒歩約8分、車なしで行ける都内の園。練乳おかわり自由",
+      "checkedAt": "2026年12月6日"
+    },
+    "ichigoSeason": {
+      "2026": {
+        "period": "2026年1月4日〜5月下旬",
+        "style": "30分食べ放題",
+        "prices": "土日 大人3,500円・3歳〜小学生未満2,200円／平日 3,200円・1,900円／3歳未満無料",
+        "hours": "水曜13:00・14:00／土日10:30・11:30の回制"
+      },
+      "2027": null,
+      "checkedAt": "2026年12月6日"
     }
   },
   {
@@ -98666,6 +98808,12 @@
       ],
       "checkedAt": "2026年12月2日",
       "sourceUrl": "https://fujipa.orepa.jp/"
+    },
+    "ichigoRecommend": {
+      "label": "子連れTOP5",
+      "reason": "時間無制限の食べ放題で子どものペースに合わせられる。高設栽培、3歳未満無料。ベビーカー不可のハウスあり・弁当持ち込み不可",
+      "checkedAt": "2026年12月6日",
+      "rank": 5
     }
   },
   {
@@ -98786,6 +98934,18 @@
         "夏季（暑い時期）は営業していない／見頃でないため、暑さは評価外"
       ],
       "checkedAt": "2026年12月2日"
+    },
+    "ichigoSeason": {
+      "2026": {
+        "period": "1月〜5月",
+        "note": "料金はいずれの情報源でも確認できず。物産館は売店9:00〜17:00、食堂11:00〜14:00（土日祝は15:00）。12/30〜1/3は休み。混雑ピークは11〜13時（休日）"
+      },
+      "2027": null,
+      "checkedAt": "2026年12月6日",
+      "sourceUrls": [
+        "https://summer.walkerplus.com/odekake/detail/ar0311s41060/data.html",
+        "https://www.pref.saitama.lg.jp/b0903/k12-chokubai/yoshimi-michinoeki.html"
+      ]
     }
   },
   {
@@ -99771,7 +99931,7 @@
       "冬",
       "春"
     ],
-    "price": "要確認",
+    "price": "【2026年シーズン実績・2027年は要確認】小学生以上3,300円／3歳〜未就学児1,700円／3歳未満無料",
     "parking": "no",
     "access": "相鉄線「ゆめが丘」駅から徒歩約7分／市営地下鉄「下飯田」駅から徒歩約15分／横浜新道・川上ICから約8.5km（約20分）",
     "baby": "授乳室・おむつ替えは公式情報なし（未確認）",
@@ -99860,6 +100020,20 @@
       ],
       "checkedAt": "2026年12月2日",
       "sourceUrl": "https://yumegaokanoen.wixsite.com/shop"
+    },
+    "ichigoSeason": {
+      "2026": {
+        "period": "2026年1月〜5月中旬",
+        "prices": "小学生以上3,300円／3歳以上〜小学生未満1,700円／3歳未満無料",
+        "hours": "10:00〜13:00（なくなり次第終了）",
+        "days": "土日祝。2月以降は火・水・木の11:00回もあり",
+        "booking": "予約優先"
+      },
+      "2027": null,
+      "checkedAt": "2026年12月6日",
+      "sourceUrls": [
+        "https://www.walkerplus.com/event/ar0314e379797/price.html"
+      ]
     }
   },
   {
@@ -100123,6 +100297,30 @@
       ],
       "checkedAt": "2026年12月2日",
       "sourceUrl": "https://www.kanagawa-kankou.or.jp/plan/6686"
+    },
+    "ichigoSeason": {
+      "2026": {
+        "period": "2026年1月10日〜6月上旬（生育により変動）",
+        "style": "30分食べ放題・完全予約制",
+        "prices": "1/10〜4/5 小学生以上2,900円・幼児(2歳〜未就学児)1,500円／4/6〜5/6 2,500円・1,400円／5/7〜終了 2,100円・1,300円／2歳未満無料",
+        "hours": "予約枠 9:30・11:00・12:30・14:00（生育状況で増減）",
+        "closed": "平日休み（祝日は営業）",
+        "parking": "無料 約60〜70台",
+        "booking": "公式サイトまたは電話 080-7571-7592。1月分の予約は例年12/1開始",
+        "note": "雨でも開催"
+      },
+      "2027": null,
+      "checkedAt": "2026年12月6日",
+      "sourceUrls": [
+        "https://www.walkerplus.com/spot/ar0314s36757/data.html",
+        "https://rurubu.jp/andmore/spot/80014262/ichigo"
+      ]
+    },
+    "ichigoRecommend": {
+      "label": "子連れTOP5",
+      "reason": "高設栽培で通路が広くベビーカー可。遊具貸出・キッズスペースあり、2歳未満無料、駐車場無料",
+      "checkedAt": "2026年12月6日",
+      "rank": 1
     }
   },
   {
@@ -100376,6 +100574,21 @@
       ],
       "checkedAt": "2026年12月2日",
       "sourceUrl": "https://www.ichigomirai.co.jp/about/"
+    },
+    "ichigoRecommend": {
+      "label": "その他おすすめ",
+      "reason": "2段式高設で子どもは目線の高さで摘める。10種前後を50分食べ比べ",
+      "checkedAt": "2026年12月6日"
+    },
+    "ichigoSeason": {
+      "2026": {
+        "period": "1/3〜5/31",
+        "style": "50分食べ放題・完全予約制",
+        "prices": "大人2,000〜2,500円／小学生未満1,100〜1,300円（時期により変動）",
+        "hours": "土日祝9:00〜(1月は10:00〜)／平日10:00〜"
+      },
+      "2027": null,
+      "checkedAt": "2026年12月6日"
     }
   },
   {
@@ -103653,6 +103866,19 @@
       ],
       "checkedAt": "2026年12月2日",
       "sourceUrl": "https://r-farm.biz/"
+    },
+    "ichigoRecommend": {
+      "label": "その他おすすめ",
+      "reason": "上下2段の高設で足元が汚れにくく、3歳以上の料金が安め",
+      "checkedAt": "2026年12月6日"
+    },
+    "ichigoSeason": {
+      "2026": {
+        "style": "30分食べ放題",
+        "prices": "小学生以上 開園〜2月2,200円・3月2,000円・4月〜5月上旬1,700円・5月上旬〜終了1,400円／3歳以上 1,800円・1,600円・1,300円・1,000円／3歳未満無料"
+      },
+      "2027": null,
+      "checkedAt": "2026年12月6日"
     }
   },
   {
@@ -144707,5 +144933,364 @@
       "type": "calc",
       "note": "大人1,200円×2＋15歳以下0円（無料）"
     }
+  },
+  {
+    "region": "東京",
+    "name": "上野恩賜公園",
+    "slug": "tokyo/taito/ueno-onshi-park",
+    "area": "台東区・上野公園",
+    "lat": 35.7147,
+    "lng": 139.7756,
+    "genre": "公園",
+    "ages": [
+      "0-1歳",
+      "2-3歳",
+      "4-6歳",
+      "低学年",
+      "高学年"
+    ],
+    "weather": [
+      "晴れ"
+    ],
+    "duration": [
+      "半日",
+      "1日"
+    ],
+    "price": "入園無料（園内の動物園・博物館・美術館などは別料金）",
+    "parking": "ask",
+    "access": "JR「上野」駅公園口から徒歩約5分",
+    "baby": "おむつ替え・授乳室あり（GO TOKYO掲載）／ベビーカーは要確認",
+    "desc": "1873年に日本で最初に公園に指定された都立公園（約53.9ha）。上野動物園・国立科学博物館・東京国立博物館・国立西洋美術館などが集まり、噴水広場、不忍池のボート、こどもの遊び場もある。",
+    "tip": "公園自体は入園無料。動物園や博物館と組み合わせて1日使いやすい。公園の開放時間は5:00〜23:00（GO TOKYO掲載）。",
+    "businessHours": {
+      "mon": "05:00-23:00",
+      "tue": "05:00-23:00",
+      "wed": "05:00-23:00",
+      "thu": "05:00-23:00",
+      "fri": "05:00-23:00",
+      "sat": "05:00-23:00",
+      "sun": "05:00-23:00",
+      "holiday": "05:00-23:00"
+    },
+    "businessHoursNote": "公園自体の開放時間（GO TOKYO掲載）。園内の動物園・博物館などは施設ごとに開館時間・休館日が異なる。",
+    "address": "東京都台東区上野公園5-20",
+    "familyPrice": {
+      "yen": 0,
+      "type": "free",
+      "note": "入園無料（園内の有料施設は別）"
+    },
+    "food": {
+      "lunch": "園内にレストラン・カフェ・売店あり。上野駅周辺にも飲食店が多い。",
+      "source": "web",
+      "sourceUrl": "https://iko-yo.net/facilities/49",
+      "checkedAt": "2026年12月6日"
+    },
+    "strollerOk": "ask",
+    "babyFacility": {
+      "nursingRoom": "yes",
+      "diaperChange": "yes",
+      "basis": "東京都公式観光サイト（GO TOKYO）",
+      "note": "園内の施設に授乳室・おむつ交換台・バリアフリートイレ・車いす貸出あり。設置場所は公園案内所などで確認を。",
+      "status": "ok",
+      "checkedAt": "2026年12月6日",
+      "sourceUrl": "https://www.gotokyo.org/jp/spot/482/index.html"
+    },
+    "events": [
+      "クリスマス"
+    ],
+    "eventInfo": {
+      "クリスマス": {
+        "type": "event",
+        "start": "2026-11-06",
+        "end": "2026-12-25",
+        "periodLabel": "11/6〜12/25",
+        "note": "「東京クリスマスアドベント」。約70万球のイルミネーションと31店舗が並ぶクリスマスマーケット（いこーよニュース2026/11/25掲載）。入場は無料だが、飲食・購入は有料。詳しい点灯時間・店舗は公式サイトで確認を。"
+      }
+    },
+    "verifiedAt": "2026年12月6日",
+    "comfort": {
+      "hot": 2,
+      "cold": 3,
+      "confidence": "中",
+      "source": "estimate",
+      "basis": [
+        "公園",
+        "屋外中心の記載"
+      ]
+    }
+  },
+  {
+    "region": "神奈川",
+    "name": "横浜赤レンガ倉庫",
+    "slug": "kanagawa/yokohama-naka/red-brick-warehouse",
+    "area": "横浜市中区",
+    "lat": 35.4531,
+    "lng": 139.6442,
+    "genre": "おでかけスポット",
+    "ages": [
+      "0-1歳",
+      "2-3歳",
+      "4-6歳",
+      "低学年",
+      "高学年"
+    ],
+    "weather": [
+      "晴れ",
+      "雨"
+    ],
+    "duration": [
+      "半日"
+    ],
+    "price": "入場無料（店舗での飲食・買い物は別）",
+    "parking": "yes",
+    "access": "みなとみらい線「馬車道」「日本大通り」駅から徒歩約6分（JR・地下鉄「桜木町」「関内」駅から徒歩約15分）",
+    "baby": "ベビールームあり（横浜市観光情報サイト）／施設内に段差あり",
+    "officialUrl": "https://www.yokohama-akarenga.jp/",
+    "desc": "明治・大正期の倉庫を生かした商業・文化施設。1号館・2号館にショップ、カフェ、レストランが入り、隣の赤レンガパーク（約5.7万㎡）では横浜港を眺めながら海沿いを散策できる。入場無料。",
+    "tip": "イベント広場では季節ごとに催しがあり、冬はクリスマスマーケットが人気。夜は建物がオレンジ色にライトアップされる。",
+    "businessHours": {
+      "mon": "10:00-19:00",
+      "tue": "10:00-19:00",
+      "wed": "10:00-19:00",
+      "thu": "10:00-19:00",
+      "fri": "10:00-19:00",
+      "sat": "10:00-19:00",
+      "sun": "10:00-19:00",
+      "holiday": "10:00-19:00"
+    },
+    "businessHoursNote": "1号館10:00〜19:00、2号館11:00〜20:00。カフェ・レストランは店舗により異なる。1号館ホール・スペースは催事により異なる。",
+    "closedDays": [
+      "無休（年1回の施設点検日を除く）"
+    ],
+    "address": "神奈川県横浜市中区新港1-1",
+    "familyPrice": {
+      "yen": 0,
+      "type": "free",
+      "note": "入場無料（店舗での飲食・買い物は別）"
+    },
+    "food": {
+      "lunch": "1号館・2号館にカフェ・レストラン多数（営業時間は店舗により異なる）。",
+      "source": "web",
+      "sourceUrl": "https://www.mapple.net/article/19579/",
+      "checkedAt": "2026年12月6日"
+    },
+    "shop": {
+      "status": "yes",
+      "note": "1号館・2号館にショップ多数",
+      "source": "web:www.mapple.net/article/19579/",
+      "checkedAt": "2026年12月6日"
+    },
+    "restaurant": {
+      "status": "yes",
+      "note": "1号館2〜3F・2号館などにカフェ・レストラン",
+      "source": "web:www.mapple.net/article/19579/",
+      "checkedAt": "2026年12月6日"
+    },
+    "strollerOk": "ok",
+    "strollerDetail": {
+      "useNote": "バリアフリートイレ・点字ブロックなどが整備されているが、施設内に段差がある（横浜市観光情報サイト）",
+      "checkedAt": "2026年12月6日",
+      "sourceUrl": "https://www.welcome.city.yokohama.jp/accessibility/spot/details.php?sid=184"
+    },
+    "parkingDetail": {
+      "priceLabel": "最初の1時間500円、以降30分250円（第二駐車場）",
+      "capacity": "96台（第二駐車場）",
+      "hours": "24時間",
+      "location": "横浜赤レンガ倉庫第二駐車場",
+      "note": "第一駐車場もある。料金・台数はNAVITIME掲載の情報で、公式サイトでは未確認。",
+      "sourceUrl": "https://www.navitime.co.jp/parking/around/?node=00102225",
+      "sourceLabel": "NAVITIME",
+      "checkedAt": "2026-12-06"
+    },
+    "babyFacility": {
+      "nursingRoom": "yes",
+      "diaperChange": "yes",
+      "basis": "横浜市観光情報サイト",
+      "note": "ベビールームとバリアフリートイレあり。詳しい場所は館内案内で確認を。",
+      "status": "ok",
+      "checkedAt": "2026年12月6日",
+      "sourceUrl": "https://www.welcome.city.yokohama.jp/accessibility/spot/details.php?sid=184"
+    },
+    "stationEst": "馬車道",
+    "walkMinutesEst": 6,
+    "events": [
+      "クリスマス"
+    ],
+    "eventInfo": {
+      "クリスマス": {
+        "type": "event",
+        "start": "2026-11-20",
+        "end": "2026-12-25",
+        "periodLabel": "11/20〜12/25",
+        "note": "「Yokohama Christmas Market」（いこーよニュース2026/11/25掲載）。小学生以下は保護者同伴で入場無料。イベント広場にクリスマスのヒュッテが並ぶ。赤レンガパークでの「ポケモン イルミネーション」などの詳細は公式サイトで確認を。"
+      }
+    },
+    "verifiedAt": "2026年12月6日",
+    "comfort": {
+      "hot": 4,
+      "cold": 4,
+      "confidence": "中",
+      "source": "estimate",
+      "basis": [
+        "商業施設",
+        "屋内店舗あり",
+        "屋外広場もあり"
+      ]
+    }
+  },
+  {
+    "region": "埼玉",
+    "name": "メッツァビレッジ",
+    "slug": "saitama/hanno/metsa-village",
+    "area": "飯能市",
+    "lat": 35.8712481,
+    "lng": 139.3243931,
+    "genre": "おでかけスポット",
+    "ages": [
+      "0-1歳",
+      "2-3歳",
+      "4-6歳",
+      "低学年"
+    ],
+    "weather": [
+      "晴れ",
+      "雨"
+    ],
+    "duration": [
+      "半日"
+    ],
+    "price": "入場無料（カフェ・ショップ・アクティビティは別料金）",
+    "parking": "yes",
+    "access": "西武池袋線「飯能」駅北口からバスで約13分（「メッツァ」下車）",
+    "baby": "授乳室（インフォメーション横・ミルク用のお湯あり）・おむつ交換台あり／ベビーカー貸出あり",
+    "officialUrl": "https://metsa-hanno.com/",
+    "desc": "森と宮沢湖に囲まれた、北欧のライフスタイルがテーマの無料エリア。北欧雑貨のショップやカフェ・レストラン、湖畔の広場があり、アイランドボードやカヌーなどのアクティビティ体験もできる。有料のムーミンバレーパークの隣。",
+    "tip": "お弁当は持ち込める（レストラン内とバイキング棟のテラス席は除く）。雨の日に使える持ち込み飲食スペースはない。ムーミンバレーパークと組み合わせやすい。",
+    "businessHours": {
+      "mon": "10:00-18:00",
+      "tue": "10:00-18:00",
+      "wed": "10:00-18:00",
+      "thu": "10:00-18:00",
+      "fri": "10:00-18:00",
+      "sat": "10:00-19:00",
+      "sun": "10:00-19:00",
+      "holiday": "10:00-19:00"
+    },
+    "businessHoursNote": "店舗により異なる。季節・イベントにより変更あり（ウォーカープラス2026年6月時点の掲載）。",
+    "closedDays": [
+      "不定休"
+    ],
+    "address": "埼玉県飯能市宮沢327-6",
+    "familyPrice": {
+      "yen": 0,
+      "type": "free",
+      "note": "入場無料（カフェ・ショップ・アクティビティは別料金）"
+    },
+    "food": {
+      "lunch": "湖畔のカフェ・レストランあり。屋外のオープンスペースではお弁当も食べられる。",
+      "bento": "ok",
+      "bentoNote": "無料エリアのメッツァビレッジはお弁当を持ち込めます（レストラン内とバイキング棟のテラス席は除く）。",
+      "source": "official",
+      "sourceUrl": "https://metsa-hanno.com/faq/",
+      "checkedAt": "2026年10月12日"
+    },
+    "heat": {
+      "note": "メッツァビレッジには、雨の日に使える持ち込み飲食スペースがありません。バスで行く場合は車内で食べるなど、雨の日の食事方法を考えておくよう案内されています。",
+      "source": "official",
+      "sourceUrl": "https://metsa-hanno.com/faq/",
+      "checkedAt": "2026年10月12日"
+    },
+    "strollerOk": "ok",
+    "strollerRental": true,
+    "strollerDetail": {
+      "rental": true,
+      "rentalPlace": "インフォメーション",
+      "rentalNote": "台数限定・予約可",
+      "rentalFee": "最初の1時間250円・以降30分100円・12時間最大1500円",
+      "rentalMemo": "ベビカル",
+      "useNote": "ベビーカーOK（いこーよ掲載）",
+      "checkedAt": "2026年12月6日",
+      "sourceUrl": "https://iko-yo.net/facilities/177629"
+    },
+    "parkingDetail": {
+      "priceLabel": "平日1,000円/日（土日祝・指定日1,500円/日）。2時間まで無料",
+      "hours": "9:30～20:00",
+      "type": "平面駐車場P1・立体駐車場P2",
+      "roof": "区画により異なる（平面駐車場P1・立体駐車場P2）",
+      "location": "メッツァ敷地内",
+      "note": "予約不可・現地精算。一時出庫不可。車両サイズ制限あり。混雑時は敷地外臨時駐車場へ案内の場合あり",
+      "sourceUrl": "https://metsa-hanno.com/access/",
+      "sourceLabel": "施設運営者公式",
+      "checkedAt": "2026-11-14"
+    },
+    "babyFacility": {
+      "nursingRoom": "yes",
+      "diaperChange": "yes",
+      "basis": "ウォーカープラス（2026年6月時点）",
+      "note": "授乳室はインフォメーション横にあり、ミルク用のお湯が使える。おむつ交換台あり。",
+      "status": "ok",
+      "checkedAt": "2026年12月6日",
+      "sourceUrl": "https://www.walkerplus.com/spot/ar0311s330371/data.html"
+    },
+    "stationEst": "飯能",
+    "events": [
+      "クリスマス"
+    ],
+    "eventInfo": {
+      "クリスマス": {
+        "type": "event",
+        "start": "2026-10-31",
+        "end": "2026-12-25",
+        "periodLabel": "10/31〜12/25",
+        "note": "「メッツァの北欧クリスマス2026」。12月の土日（12/12・13・19・20）は湖畔のクリスマスマーケットを開催（入場無料）。隣のムーミンバレーパークの「ムーミン谷のクリスマス2026」と同じ期間。"
+      }
+    },
+    "verifiedAt": "2026年12月6日",
+    "comfort": {
+      "hot": 3,
+      "cold": 3,
+      "confidence": "中",
+      "source": "estimate",
+      "basis": [
+        "屋外中心",
+        "店舗あり"
+      ]
+    }
+  },
+  {
+    "region": "千葉",
+    "name": "シャンデフレーズ ナチュール",
+    "slug": "chiba/chiba-wakaba/chandefraise-nature",
+    "area": "千葉市若葉区中田町",
+    "address": "千葉県千葉市若葉区中田町2469−2",
+    "lat": null,
+    "lng": null,
+    "genre": "果物狩り・収穫体験",
+    "seasons": [
+      "冬",
+      "春"
+    ],
+    "parking": "yes",
+    "price": "2027年（予定）50分食べ放題：大人2,900円／小学生2,300円／3〜5歳1,200円／2歳以下無料",
+    "access": "千葉東金道路「高田IC」から車で約15分",
+    "desc": "静かな隠れ家的な農園。摘んだいちごはイートインスペースで座って食べられる。",
+    "businessHoursNote": "10:00〜なくなり次第終了／不定休／電話予約のみ（090-3736-1583）",
+    "ichigoSeason": {
+      "2026": null,
+      "2027": {
+        "period": "2027年2月下旬〜5月上旬（予定）",
+        "style": "50分食べ放題・電話予約のみ",
+        "prices": "大人2,900円／小学生2,300円／3〜5歳1,200円／2歳以下無料",
+        "varieties": "紅ほっぺ・かおり野・よつぼし・すず",
+        "hours": "10:00〜なくなり次第終了",
+        "closed": "不定休",
+        "parking": "無料"
+      },
+      "checkedAt": "2026年12月6日",
+      "sourceUrls": [
+        "https://maruchiba.jp/spot/detail_15251.html"
+      ]
+    },
+    "verifiedAt": "2026年12月6日"
   }
 ]
