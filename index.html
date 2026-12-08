@@ -15,9 +15,13 @@
   object-src 'none';
   base-uri 'self';
   form-action 'self';
+  worker-src 'self';
+  manifest-src 'self';
+  upgrade-insecure-requests;
 ">
 <title>おでかけナビ 〜今日は、子どもとどこ行く？〜</title>
-<script>(function(){try{if(window.top===window.self)return;var ok=false;try{ok=window.top.location.origin===window.location.origin}catch(e){ok=false}if(ok)return;document.documentElement.style.display="none";try{window.top.location=window.self.location.href}catch(e){}}catch(e){}})();</script>
+<style id="odk-antiframe">body{display:none!important}</style>
+<script>(function(){try{var ok=window.top===window.self;if(!ok){try{ok=window.top.location.origin===window.location.origin}catch(e){ok=false}}if(ok){var st=document.getElementById("odk-antiframe");if(st)st.parentNode.removeChild(st);return}try{window.top.location=window.self.location.href}catch(e){}}catch(e){}})();</script>
 <script>(function(){var ID="G-HMLTN7373E",DELAY=1500;window.dataLayer=window.dataLayer||[];var bot=false;try{var ua=navigator.userAgent||"";bot=navigator.webdriver===true||/HeadlessChrome|PhantomJS|Lighthouse|python-requests|curl\/|bot\b|crawl|spider/i.test(ua)}catch(e){}
 if(bot){window.gtag=function(){};return}
 function gtag(){dataLayer.push(arguments)}window.gtag=gtag;gtag("js",new Date);var c={"anonymize_ip":true,"allow_google_signals":false};try{var u=new URL(location.href);if(u.searchParams.has("wish")||u.searchParams.has("plan")||u.searchParams.has("by")||u.searchParams.has("vote")){["wish","by","plan","vote"].forEach(function(k){u.searchParams.delete(k)});c.page_location=u.origin+u.pathname+u.search}}catch(e){}gtag("config",ID,c);
@@ -27,7 +31,7 @@ evs.forEach(function(e){addEventListener(e,load,{capture:true,passive:true})});
 t=setTimeout(function(){if(document.visibilityState==="visible")load();else document.addEventListener("visibilitychange",function v(){if(document.visibilityState==="visible"){document.removeEventListener("visibilitychange",v);load()}})},DELAY)})();</script>
 <script id="odk-bot-guard">(function(){"use strict";var ua="";try{ua=navigator.userAgent||""}catch(e){}
 var crawler=/Googlebot|Google-InspectionTool|AdsBot-Google|Mediapartners-Google|bingbot|Applebot|DuckDuckBot|YandexBot|Baiduspider|facebookexternalhit|Twitterbot/i.test(ua);
-var auto=false;try{auto=navigator.webdriver===true||/HeadlessChrome|PhantomJS|Lighthouse|python-requests|curl\/|Go-http-client|node-fetch|axios|scrapy|bot\b|crawl|spider/i.test(ua)}catch(e){}
+var auto=false;try{auto=navigator.webdriver===true||(navigator.languages&&navigator.languages.length===0)||(window.outerWidth===0&&window.outerHeight===0&&window.innerWidth>0)||/HeadlessChrome|PhantomJS|Lighthouse|python-requests|curl\/|Go-http-client|node-fetch|axios|scrapy|bot\b|crawl|spider/i.test(ua)}catch(e){}
 var VOTE="odekake-vote2.odekakenavi2026.workers.dev",PUSH="odekake-push.odekakenavi2026.workers.dev",WEATHER="weather-proxy.odekakenavi2026.workers.dev",GAS="script.google.com",RECENT=30000;
 var last=0,ever=false;function mark(e){if(e&&e.isTrusted){last=Date.now();ever=true}}
 ["pointerdown","mousedown","touchstart","touchend","keydown","click"].forEach(function(t){try{addEventListener(t,mark,{capture:true,passive:true})}catch(e){}});
@@ -211,7 +215,7 @@ html[data-theme="dark"] .fx-bg.on{opacity:.12}
 <div id="omikujiBanner"></div>
 <div class="event-promo" id="eventPromo" style="display:none;"></div>
 <div id="minnaTopHero"></div>
-<script>(function(){try{var today=new Date(Date.now()+324e5).toISOString().slice(0,10);var c=JSON.parse(localStorage.getItem("odekakePromoCacheV1")||"null");if(c&&c.day===today&&c.html){var e=document.getElementById("eventPromo");if(e){e.innerHTML=c.html;e.style.display="block"}}var m=JSON.parse(localStorage.getItem("odekakeMinnaCardV1")||"null");if(m&&m.html&&Date.now()-m.t<6048e5){var h=document.getElementById("minnaTopHero");if(h)h.innerHTML=m.html}}catch(e2){}})();</script>
+<script>function odkSan(h){try{var t=document.createElement("template");t.innerHTML=String(h);var f=t.content;f.querySelectorAll("script,iframe,object,embed,link,meta,base,form,style,svg,math").forEach(function(n){n.remove()});f.querySelectorAll("*").forEach(function(n){Array.prototype.slice.call(n.attributes).forEach(function(a){var k=a.name.toLowerCase(),v=String(a.value).replace(/[\u0000-\u0020]/g,"").toLowerCase();if(k.indexOf("on")===0||k==="srcdoc"||k==="formaction"||((k==="href"||k==="src"||k==="xlink:href"||k==="action")&&/^[a-z][a-z0-9+.\-]*:/.test(v)&&!/^(https?:|mailto:|tel:|data:image\/(png|jpe?g|gif|webp);)/.test(v)))n.removeAttribute(a.name)});if(n.tagName==="A"&&n.target==="_blank")n.setAttribute("rel","noopener noreferrer")});var d=document.createElement("div");d.appendChild(f);return d.innerHTML}catch(e){return""}}(function(){try{var today=new Date(Date.now()+324e5).toISOString().slice(0,10);var c=JSON.parse(localStorage.getItem("odekakePromoCacheV1")||"null");if(c&&c.day===today&&c.html){var e=document.getElementById("eventPromo");if(e){e.innerHTML=odkSan(c.html);e.style.display="block"}}var m=JSON.parse(localStorage.getItem("odekakeMinnaCardV1")||"null");if(m&&m.html&&Date.now()-m.t<6048e5){var h=document.getElementById("minnaTopHero");if(h)h.innerHTML=odkSan(m.html)}}catch(e2){}})();</script>
 </div>
 <div class="mood-section">
   <div class="mood-title-row">
