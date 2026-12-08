@@ -82,11 +82,24 @@ const EVENTS = {
     notice: '開催期間・点灯時間・料金は変更になることがあります。お出かけ前に必ず公式サイトで最新情報をご確認ください。',
     seasonLink: ['❄️ 冬のお出かけ', 'season/winter/'],
     groups: [
-      { id: 'group-1', title: '🎄 クリスマスイベント', sub: 'パレードやサンタとの出会い、クリスマス限定の企画です', match: t => true },
+      { id: 'group-1', title: '🎄 クリスマスイベントのスポット一覧', sub: 'パレードやサンタとの出会い、クリスマス限定の企画など、掲載しているスポットすべてです', match: t => true },
     ],
     groupChips: [],
     order: ['東京ディズニーランド', '東京ディズニーシー', 'ムーミンバレーパーク'],
     ctaText: '🧭 おでかけナビでクリスマス施設を絞り込んで探す', ctaParam: 'christmas',
+    // 一覧より先に出す「見どころ別」セクション。掲載する施設は、この特集の施設（クリスマスの eventInfo がある施設）の中から、データの記載で振り分ける。
+    featured: [
+      { id: 'feat-santa', jump: '🎅 サンタ', title: '🎅 サンタに会えるスポット', sub: 'サンタに会える企画が書かれている場所です（開催日・時間は下記のとおり）',
+        infoKey: 'クリスマス', sentence: /サンタ/, names: ['西武園ゆうえんち', '那須ガーデンアウトレット'] },
+      { id: 'feat-santa2', title: '🎅 サンタ気分で楽しめる企画', sub: 'サンタのお手伝いや、サンタ衣装のキャラクターに会える企画です。サンタ本人に会えるかは公式サイトで確認してください',
+        infoKey: 'クリスマス', sentence: /サンタ/, names: ['サンリオピューロランド', 'ソレイユの丘', 'アンパンマンこどもミュージアム＆モール横浜'] },
+      { id: 'feat-market', jump: '🎪 マーケット', title: '🎪 クリスマスマーケットがあるスポット', sub: 'ヒュッテが並ぶマーケットやマルシェを開く場所です',
+        infoKey: 'クリスマス', sentence: /マーケット|マルシェ|Market|ヒュッテ/i,
+        find: (sp, i) => /マーケット|マルシェ|Market|ヒュッテ/i.test(i.note || '') },
+      { id: 'feat-illumi', jump: '✨ イルミネーション', title: '✨ イルミネーションがあるスポット', sub: '点灯期間が分かる、光の演出を楽しめる場所です',
+        infoKey: 'イルミネーション', short: 110,
+        find: (sp, i) => (sp.events || []).includes('イルミネーション') && i && !i.tentative },
+    ],
     until: '2026-12-25', // この特集は12/25までの情報だけを載せる（それ以降も続く開催は「以降も開催」と表示）
   },
   illumination: {
@@ -265,6 +278,7 @@ const CSS = `
   .season-nav{display:flex; gap:8px; margin:10px 0 18px; flex-wrap:wrap;}
   .season-nav a{flex:1; min-width:70px; text-align:center; background:#fff; border:1px solid #eadfca; border-radius:10px; padding:8px 4px; text-decoration:none; color:#2B2620; font-size:13px; font-weight:700;}
   .season-nav a.current{border-color:#E2603A; background:#FFF1E6;}
+  .nav-title{font-size:15px; margin:28px 0 8px;}
   .filter-label{font-size:12px; color:#928a7c; margin:0 0 6px;}
   .filter-chips{display:flex; gap:8px; flex-wrap:wrap; margin:0 0 18px;}
   .filter-chips button{font-family:inherit; font-size:13px; font-weight:700; padding:8px 12px; min-height:40px; border-radius:20px; border:1px solid #eadfca; background:#fff; color:#2B2620; cursor:pointer;}
@@ -311,13 +325,18 @@ const CSS = `
   .top5 .t5-warn{margin:0 0 6px; font-size:12px; line-height:1.6; font-weight:700; color:#8A2E12; background:#FDECE6; border:1px solid #F0B9A6; border-radius:8px; padding:6px 10px;}
   .top5 .t5-go{display:inline-block; font-size:12.5px; font-weight:800; color:#E2603A; text-decoration:none;}
   .top5 .t5-foot{margin:4px 0 0; font-size:10.5px; color:#6b6258; line-height:1.6;}
+  .feat-jump{display:flex; flex-wrap:wrap; gap:6px; margin:0 0 18px;}
+  .feat-jump a{font-size:13px; font-weight:700; color:#2B2620; text-decoration:none; background:#fff; border:1px solid #E2603A; border-radius:20px; padding:7px 13px;}
+  .feat-block{scroll-margin-top:70px;}
+  .facility-list a .badge-santa{background:#FDECE6; color:#8A2E12;}
+  .facility-list a .badge-hint{background:#F1EEE8; color:#6b6258;}
   footer{font-size:12px; color:#928a7c; text-align:center; padding:24px 18px 40px;}
   footer a{color:#3E8FB0;}
 `;
 const JS = `(function(){
   var chips=document.querySelectorAll('.filter-chips button');
-  var items=document.querySelectorAll('.facility-list li');
-  var blocks=document.querySelectorAll('.region-block');
+  var items=document.querySelectorAll('.region-block:not(.feat-block) .facility-list li');
+  var blocks=document.querySelectorAll('.region-block:not(.feat-block)');
   var empty=document.getElementById('filterEmpty');
   var bar=document.getElementById('filterBar');
   if(!chips.length||!bar)return;
@@ -407,6 +426,32 @@ function buildPage(cfg, spots, SLUGS) {
   };
   const groupHtml = groups.map(g => `<div class="region-block" id="${g.id}"><h2 class="region-title">${g.title}（${g.list.length}件）</h2><div class="region-sub">${g.sub}</div><ul class="facility-list">${g.list.map(card).join('')}</ul></div>`).join('');
 
+  // ---- 見どころ別セクション（一覧より先に出す）
+  const sentencesOf = (text, re) => String(text || '').split('。').map(x => x.trim()).filter(x => x && re.test(x)).map(x => x + '。').join('');
+  const shortOf = (text, max) => { let out = ''; for (const x of String(text || '').split('。').filter(Boolean)) { if (out && (out + x).length > max) break; out += x + '。'; } return out; };
+  const featSections = (cfg.featured || []).map(sec => {
+    let rows = items.map(r => ({ r, i: r.spot.eventInfo[sec.infoKey] || (sec.infoKey === 'クリスマス' ? infoOf(r) : null) }))
+      .filter(x => x.i && (sec.names ? sec.names.includes(x.r.spot.name) : sec.find(x.r.spot, x.i)));
+    if (sec.names) rows.sort((a, b) => sec.names.indexOf(a.r.spot.name) - sec.names.indexOf(b.r.spot.name));
+    return { sec, rows };
+  }).filter(x => x.rows.length);
+  const featCard = (x, sec) => {
+    const s = x.r.spot, i = x.i;
+    const text = sec.sentence ? sentencesOf(i.note, sec.sentence) : shortOf(i.note, sec.short || 110);
+    const per = i.tentative ? (cfg.tentativeLabel || '日程は発表待ち')
+      : ((cfg.until && i.end > cfg.until && i.start) ? `${md(i.start)}〜${md(cfg.until)}（以降も開催）` : (i.periodLabel || ''));
+    const al = ageLabel(s), b = [];
+    const tg = sec.tag ? sec.tag(s.name) : null;
+    if (tg) b.push(`<span class="badge ${tg[1] ? 'badge-santa' : 'badge-hint'}">${esc(tg[0])}</span>`);
+    if (al) b.push(`<span class="badge">👶 ${esc(al)}</span>`);
+    b.push(s.parking === 'yes' ? '<span class="badge">🚗 駐車場あり</span>' : '<span class="badge badge-off">🚗 駐車場なし</span>');
+    return `<li><a href="${BASE}${x.r.slug}/">${esc(s.name)}<span class="fa-area">${esc(s.area)}</span><span class="ev-period">${cfg.emoji} ${esc(per)}</span><span class="badges">${b.join('')}</span><span class="ev-note">${esc(text)}</span></a></li>`;
+  };
+  const featHtml = featSections.length
+    ? `<div class="feat-jump">${featSections.filter(x => x.sec.jump).map(x => `<a href="#${x.sec.id}">${x.sec.jump}（${x.rows.length}）</a>`).join('')}</div>`
+      + featSections.map(x => `<div class="region-block feat-block" id="${x.sec.id}"><h2 class="region-title">${x.sec.title}（${x.rows.length}件）</h2><div class="region-sub">${x.sec.sub}</div><ul class="facility-list">${x.rows.map(r => featCard(r, x.sec)).join('')}</ul></div>`).join('')
+    : '';
+
   const ld1 = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'おでかけナビ', item: SITE }, { '@type': 'ListItem', position: 2, name: cfg.breadcrumb }] };
   const ld2 = { '@context': 'https://schema.org', '@type': 'ItemList', name: cfg.ldName, numberOfItems: n, itemListElement: items.map((r, k) => ({ '@type': 'ListItem', position: k + 1, name: r.spot.name, url: SITE + r.slug + '/' })) };
   const pyJson = v => JSON.stringify(v).replace(/":/g, '": ').replace(/,"/g, ', "');
@@ -449,16 +494,18 @@ ${period ? `<div class="period-badge">${period}</div>` : ''}
 <h1>${cfg.h1}</h1>
 <p class="subtitle">${cfg.subtitle}</p>
 <p class="intro">${esc(cfg.intro(prefText, prefList))}</p>
-<div class="season-nav">${nav}</div>
 <div id="filterBar" hidden>
 <div class="filter-label">条件でしぼる</div>
 <div class="filter-chips">${chips}</div>
 <p class="filter-empty" id="filterEmpty" hidden>この条件に合う施設は今のところありません。</p>
 </div>
 <div class="notice">${esc(cfg.notice)}${hasTentative ? '「日程は発表待ち」の施設は、発表され次第、更新します。' : ''}</div>
+${featHtml}
 ${top5Html(cfg, items)}
 ${groupHtml}
 <a class="cta" href="${BASE}${cfg.ctaParam ? `?event=${cfg.ctaParam}` : ''}">${cfg.ctaText}</a>
+<h2 class="nav-title">🗓️ ほかの季節イベントも見る</h2>
+<div class="season-nav">${nav}</div>
 </div>
 <footer>
   データ出典・運営者情報・免責事項は<a href="${BASE}">おでかけナビ トップページ</a>の「よくある質問」「運営者について」でご確認いただけます。<br>
