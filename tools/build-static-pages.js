@@ -388,7 +388,22 @@ function facilityPage(row) {
   const bl = s.bookingLinks ? Object.keys(s.bookingLinks).filter(k => BK[k] && s.bookingLinks[k]) : [];
   // アプリと同じく、チケット直通URL（asoviewTicket）があればそちらを優先
   const rawLink = k => (k === 'asoview' && s.bookingLinks.asoviewTicket) ? s.bookingLinks.asoviewTicket : s.bookingLinks[k];
-  const booking = bl.length ? `<div class="detail-block"><h2>🎟️ 予約情報</h2><p class="pr-note">[PR] 提携リンクを含みます（購入・予約されると運営者に紹介料が入る場合があります。ご利用者様の負担額は変わりません）</p><ul>${bl.map(k => `<li><a href="${esc(affUrl(rawLink(k), k))}" target="_blank" rel="sponsored nofollow noopener">${BK[k]}で見る</a></li>`).join('')}</ul></div>` : '';
+  // 購入ページかどうかの判定は index.html の ticketLinkIsSpecific / ticketExtMeta と同じ条件（緩めない）
+  const isSpecific = (k, raw) => {
+    try {
+      const f = s.ticketLinkVerified;
+      if (f === true) return true;
+      if (f === false) return false;
+      if (k === 'asoview' && s.bookingLinks.asoviewTicket && raw === s.bookingLinks.asoviewTicket) return true;
+      const u = new URL(raw);
+      if (k === 'jalan') return /(^|\.)jalan\.net$/i.test(u.hostname) ? /^\/activity\//i.test(u.pathname) : true;
+      if (k !== 'asoview') return true;
+      if (!/(^|\.)asoview\.com$/i.test(u.hostname)) return true;
+      return /^\/(base\/\d+|item\/|plan\/|ticket\/|channel\/tickets?\/)/i.test(u.pathname);
+    } catch (e) { return false; }
+  };
+  const anyTicket = bl.some(k => isSpecific(k, rawLink(k)));
+  const booking = bl.length ? `<div class="detail-block"><h2>${anyTicket ? '🎟️ チケット・予約情報' : '🔎 施設・体験の情報'}</h2><p class="pr-note">[PR] 提携リンクを含みます（購入・予約されると運営者に紹介料が入る場合があります。ご利用者様の負担額は変わりません）</p>${anyTicket ? '' : '<p class="pr-note">チケットの購入ページかどうかは確認できていません。外部サイトの施設・体験情報ページへ移動します。</p>'}<ul>${bl.map(k => `<li><a href="${esc(affUrl(rawLink(k), k))}" target="_blank" rel="sponsored nofollow noopener">${BK[k]}で${isSpecific(k, rawLink(k)) ? 'チケットを見る' : '施設情報を見る'}</a></li>`).join('')}</ul></div>` : '';
   h += '\n' + booking;
   const rl = relatedPageLinks(row);
   if (rl.length) h += `\n<div class="detail-block"><h2>🔗 関連ページ</h2><div class="related-links">${rl.map(([href, label]) => `<a href="${href}">${esc(label)}</a>`).join('')}</div></div>`;
