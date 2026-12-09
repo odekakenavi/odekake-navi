@@ -73,12 +73,12 @@ const EVENTS = {
   christmas: {
     key: 'クリスマス', slug: 'christmas', emoji: '🎄', navLabel: '🎄 クリスマス',
     h1: '🎄 子どもと楽しむクリスマス特集',
-    subtitle: 'サンタやパレードに会いに行こう！親子で楽しめるクリスマススポット',
+    subtitle: '家族で楽しむクリスマスのおでかけ♪ イルミネーション・マーケット・サンタに会える',
     breadcrumb: 'クリスマス特集', ldName: '2026年 子どもと楽しむクリスマス特集',
     title: p => `子どもと楽しむクリスマス特集【2026】${p}の子連れスポット・イルミネーション｜おでかけナビ`,
     ogTitle: '🎄 子どもと楽しむクリスマス特集｜サンタとイルミネーション',
     desc: (p, n) => `サンタやイルミネーションに会いに行こう！2026年のクリスマスシーズンを親子で楽しめる${p}のおでかけ先を${n}件掲載。開催期間・対象年齢・駐車場の有無つき。`,
-    intro: (p, list) => `「おでかけナビ」に登録されているスポットの中から、2026年のクリスマスシーズンを子どもと楽しめる${p}のおでかけ先（${list}）をまとめました。パレードやサンタとの出会いなどのクリスマスイベントについて、対象年齢と駐車場の有無も載せているので、子連れでも行きやすいかどうか選ぶ目安にしてください。12/25までの開催情報をまとめています。クリスマスの企画は秋から冬にかけて順次発表されるため、開催が確認できた施設から順に掲載しています。イルミネーションは「イルミネーション特集」にまとめています。`,
+    intro: (p, list) => `「おでかけナビ」に登録されているスポットの中から、2026年のクリスマスシーズンを子どもと楽しめる${p}のおでかけ先（${list}）をまとめました。「イルミネーション」「クリスマスマーケット」「サンタに会える」の3つの切り口で探せるほか、対象年齢と駐車場の有無も載せているので、子連れでも行きやすいかどうか選ぶ目安にしてください。12/25までの開催情報をまとめています。クリスマスの企画は秋から冬にかけて順次発表されるため、開催が確認できた施設から順に掲載しています。イルミネーションをもっと探したいときは「イルミネーション特集」もどうぞ。`,
     notice: '開催期間・点灯時間・料金は変更になることがあります。お出かけ前に必ず公式サイトで最新情報をご確認ください。',
     seasonLink: ['❄️ 冬のお出かけ', 'season/winter/'],
     groups: [
@@ -87,16 +87,17 @@ const EVENTS = {
     groupChips: [],
     order: ['東京ディズニーランド', '東京ディズニーシー', 'ムーミンバレーパーク'],
     ctaText: '🧭 おでかけナビでクリスマス施設を絞り込んで探す', ctaParam: 'christmas',
+    byArea: true, cuts: true, // 地域別の一覧・「条件でざっくり切り分け」・色付きの強調枠・見どころ絞り込み
     // 一覧より先に出す「見どころ別」セクション。掲載する施設は、この特集の施設（クリスマスの eventInfo がある施設）の中から、データの記載で振り分ける。
     featured: [
-      { id: 'feat-santa', jump: '🎅 サンタ', title: '🎅 サンタに会えるスポット', sub: 'サンタに会える企画が書かれている場所です（開催日・時間は下記のとおり）',
+      { id: 'feat-santa', cls: 'santa', jumpWith: ['feat-santa2'], jump: '🎅 サンタ', title: '🎅 サンタに会えるスポット', sub: 'サンタに会える企画が書かれている場所です（開催日・時間は下記のとおり）',
         infoKey: 'クリスマス', sentence: /サンタ/, names: ['西武園ゆうえんち', '那須ガーデンアウトレット'] },
-      { id: 'feat-santa2', title: '🎅 サンタ気分で楽しめる企画', sub: 'サンタのお手伝いや、サンタ衣装のキャラクターに会える企画です。サンタ本人に会えるかは公式サイトで確認してください',
+      { id: 'feat-santa2', cls: 'santa', title: '🎅 サンタ気分で楽しめる企画', sub: 'サンタのお手伝いや、サンタ衣装のキャラクターに会える企画です。サンタ本人に会えるかは公式サイトで確認してください',
         infoKey: 'クリスマス', sentence: /サンタ/, names: ['サンリオピューロランド', 'ソレイユの丘', 'アンパンマンこどもミュージアム＆モール横浜'] },
-      { id: 'feat-market', jump: '🎪 マーケット', title: '🎪 クリスマスマーケットがあるスポット', sub: 'ヒュッテが並ぶマーケットやマルシェを開く場所です',
+      { id: 'feat-market', cls: 'market', jump: '🎪 マーケット', title: '🎪 クリスマスマーケットがあるスポット', sub: 'ヒュッテが並ぶマーケットやマルシェを開く場所です',
         infoKey: 'クリスマス', sentence: /マーケット|マルシェ|Market|ヒュッテ/i,
         find: (sp, i) => /マーケット|マルシェ|Market|ヒュッテ/i.test(i.note || '') },
-      { id: 'feat-illumi', jump: '✨ イルミネーション', title: '✨ イルミネーションがあるスポット', sub: '点灯期間が分かる、光の演出を楽しめる場所です',
+      { id: 'feat-illumi', cls: 'illumi', jump: '✨ イルミネーション', title: '✨ イルミネーションがあるスポット', sub: '点灯期間が分かる、光の演出を楽しめる場所です',
         infoKey: 'イルミネーション', short: 110,
         find: (sp, i) => (sp.events || []).includes('イルミネーション') && i && !i.tentative },
     ],
@@ -330,6 +331,32 @@ const CSS = `
   .feat-block{scroll-margin-top:70px;}
   .facility-list a .badge-santa{background:#FDECE6; color:#8A2E12;}
   .facility-list a .badge-hint{background:#F1EEE8; color:#6b6258;}
+  .feat-block.feat-frame{position:relative; border:3px solid var(--fc); border-radius:18px; background:var(--fb); padding:18px 12px 6px; margin:30px 0; box-shadow:0 4px 14px var(--fs);}
+  .feat-frame .region-title{font-size:18px; font-weight:800; color:var(--fc); border-left:0; padding-left:0; margin:0 0 4px;}
+  .feat-frame .region-sub{margin-left:0; color:#4a443c;}
+  .feat-frame .facility-list a{border:1.5px solid var(--fc);}
+  .feat-frame .facility-list a .ev-period{background:var(--fc); color:#fff;}
+  .feat-frame.fc-santa{--fc:#3B82D6; --fb:#EAF3FF; --fs:rgba(59,130,214,.25);}
+  .feat-frame.fc-market{--fc:#2E9A4F; --fb:#EAF7EC; --fs:rgba(46,154,79,.25);}
+  .feat-frame.fc-illumi{--fc:#E2503A; --fb:#FFF0EC; --fs:rgba(226,80,58,.25);}
+  .feat-jump a.fj-santa{border-color:#3B82D6; background:#EAF3FF; color:#1F5FA8;}
+  .feat-jump a.fj-market{border-color:#2E9A4F; background:#EAF7EC; color:#1F7038;}
+  .feat-jump a.fj-illumi{border-color:#E2503A; background:#FFF0EC; color:#B5321F;}
+  .cuts{margin:0 0 18px;}
+  .cuts-title{font-size:13px; font-weight:700; color:#6b6258; margin:0 0 6px;}
+  details.cut{background:#fff; border:1px solid #eadfca; border-radius:10px; margin:0 0 6px;}
+  details.cut summary{cursor:pointer; padding:10px 12px; font-size:14px; font-weight:700; min-height:24px;}
+  details.cut[open] summary{border-bottom:1px solid #eadfca;}
+  details.cut .sec-lead{margin:8px 12px; font-size:12.5px; color:#4a443c;}
+  .cut-list{list-style:none; margin:0; padding:0 12px 12px; display:flex; flex-wrap:wrap; gap:8px;}
+  .cut-list a{display:block; background:#FBF7EF; border:1px solid #eadfca; border-radius:10px; padding:8px 12px; text-decoration:none; color:#2B2620; font-size:13px; font-weight:700;}
+  .cut-list a small{display:block; font-weight:400; font-size:11.5px; color:#A34700; margin-top:1px;}
+  .toc{margin:0 0 18px;}
+  .toc .sec-title{font-size:15px; margin:0 0 8px;}
+  .toc ul{list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:8px;}
+  .toc a{display:block; background:#fff; border:1px solid #eadfca; border-radius:10px; padding:8px 12px; text-decoration:none; color:#2B2620; font-size:13px; font-weight:700;}
+  .toc a small{display:block; font-weight:400; font-size:11.5px; color:#A34700;}
+  .filter-count{font-size:13px; font-weight:700; color:#A34700; margin:0 0 10px;}
   footer{font-size:12px; color:#928a7c; text-align:center; padding:24px 18px 40px;}
   footer a{color:#3E8FB0;}
 `;
@@ -344,7 +371,16 @@ const JS = `(function(){
   function apply(key){
     var shown=0;
     items.forEach(function(li){var ok=key==='all'||(/^g\\d+$/.test(key)?li.getAttribute('data-g')===key.slice(1):li.getAttribute('data-'+key)==='1');li.hidden=!ok;if(ok)shown++;});
-    blocks.forEach(function(b){b.hidden=!b.querySelector('li:not([hidden])');});
+    blocks.forEach(function(b){
+      var n=b.querySelectorAll('li:not([hidden])').length;
+      b.hidden=!n;
+      var a=b.id?document.querySelector('.toc a[href="#'+b.id+'"]'):null;
+      if(a){var sm=a.querySelector('small');if(sm)sm.textContent=n+'件';a.parentNode.hidden=!n;}
+      var t=b.querySelector('.region-title');
+      if(t&&document.querySelector('.toc')){if(!t.getAttribute('data-base')){t.setAttribute('data-base',t.textContent.replace(/（\d+件）\s*$/,''));}t.textContent=t.getAttribute('data-base')+'（'+n+'件）';}
+    });
+    var ce=document.getElementById('filterCount');
+    if(ce)ce.textContent=key==='all'?('全'+items.length+'件'):('該当 '+shown+'件（全'+items.length+'件中）');
     empty.hidden=shown>0;
     chips.forEach(function(c){c.setAttribute('aria-pressed',c.getAttribute('data-filter')===key?'true':'false');});
   }
@@ -396,9 +432,14 @@ function buildPage(cfg, spots, SLUGS) {
   });
   if (!items.length) throw new Error(`${cfg.key} の施設が見つかりません`);
   const infoOf = r => r.spot.eventInfo[cfg.key];
-  const groupIdx = r => cfg.groups.findIndex(g => g.match(infoOf(r).type));
+  const AREA_ID = { '東京': 'tokyo', '神奈川': 'kanagawa', '埼玉': 'saitama', '千葉': 'chiba', '茨城': 'ibaraki', '栃木': 'tochigi', '群馬': 'gunma', '山梨': 'yamanashi', '静岡': 'shizuoka', '長野': 'nagano', '福島': 'fukushima' };
+  const prefName = p => (p === '東京' ? '東京都' : p === '北海道' ? p : p + '県');
+  const areaPrefs = PREF_ORDER.filter(p => items.some(r => r.spot.region === p));
+  const groupIdx = cfg.byArea ? (r => areaPrefs.indexOf(r.spot.region)) : (r => cfg.groups.findIndex(g => g.match(infoOf(r).type)));
   items.forEach(r => { if (groupIdx(r) < 0) throw new Error(`${cfg.key}: グループに入らない施設があります: ${r.spot.name}（type=${infoOf(r).type}）`); });
-  const groups = cfg.groups.map((g, gi) => Object.assign({ list: items.filter(r => groupIdx(r) === gi) }, g)).filter(g => g.list.length);
+  const groups = cfg.byArea
+    ? areaPrefs.map((p, gi) => ({ id: 'area-' + AREA_ID[p], title: `${cfg.emoji} ${prefName(p)}の${cfg.key}スポット`, sub: 'サンタ・マーケット・イルミネーションのバッジで見分けられます', list: items.filter(r => groupIdx(r) === gi) }))
+    : cfg.groups.map((g, gi) => Object.assign({ list: items.filter(r => groupIdx(r) === gi) }, g)).filter(g => g.list.length);
 
   const dated = items.filter(r => !infoOf(r).tentative);
   const hasTentative = dated.length < items.length;
@@ -422,9 +463,16 @@ function buildPage(cfg, spots, SLUGS) {
     badges.push(s.parking === 'yes' ? '<span class="badge">🚗 駐車場あり</span>' : '<span class="badge badge-off">🚗 駐車場なし</span>');
     const baby = (s.ages || []).includes('0-1歳') ? '1' : '0';
     const parking = s.parking === 'yes' ? '1' : '0';
-    return `<li data-g="${groupIdx(r)}" data-parking="${parking}" data-baby="${baby}"><a href="${BASE}${r.slug}/">${esc(s.name)}<span class="fa-area">${esc(s.area)}</span><span class="ev-period${i.tentative ? ' ev-tentative' : ''}">${cfg.emoji} ${i.tentative ? (cfg.tentativeLabel || '例年開催・今年の日程は発表待ち') : esc((cfg.until && i.end > cfg.until && i.start) ? `${md(i.start)}〜${md(cfg.until)}（以降も開催）` : (i.periodLabel || ''))}</span><span class="badges">${badges.join('')}</span><span class="ev-note">${esc(note)}</span>${warn ? `<span class="ev-warn">⚠️ ${esc(warn)}</span>` : ''}</a></li>`;
+    let fa = '';
+    if (cfg.cuts) {
+      const f = k => (FS[k].has(r.slug) ? '1' : '0');
+      fa = ` data-santa="${f('santa')}" data-market="${f('market')}" data-illumi="${f('illumi')}"`;
+      if (f('santa') === '1') badges.push('<span class="badge badge-santa">🎅 サンタ</span>');
+      if (f('market') === '1') badges.push('<span class="badge">🎪 マーケット</span>');
+      if (f('illumi') === '1') badges.push('<span class="badge">✨ イルミ</span>');
+    }
+    return `<li data-g="${groupIdx(r)}" data-parking="${parking}" data-baby="${baby}"${fa}><a href="${BASE}${r.slug}/">${esc(s.name)}<span class="fa-area">${esc(s.area)}</span><span class="ev-period${i.tentative ? ' ev-tentative' : ''}">${cfg.emoji} ${i.tentative ? (cfg.tentativeLabel || '例年開催・今年の日程は発表待ち') : esc((cfg.until && i.end > cfg.until && i.start) ? `${md(i.start)}〜${md(cfg.until)}（以降も開催）` : (i.periodLabel || ''))}</span><span class="badges">${badges.join('')}</span><span class="ev-note">${esc(note)}</span>${warn ? `<span class="ev-warn">⚠️ ${esc(warn)}</span>` : ''}</a></li>`;
   };
-  const groupHtml = groups.map(g => `<div class="region-block" id="${g.id}"><h2 class="region-title">${g.title}（${g.list.length}件）</h2><div class="region-sub">${g.sub}</div><ul class="facility-list">${g.list.map(card).join('')}</ul></div>`).join('');
 
   // ---- 見どころ別セクション（一覧より先に出す）
   const sentencesOf = (text, re) => String(text || '').split('。').map(x => x.trim()).filter(x => x && re.test(x)).map(x => x + '。').join('');
@@ -447,11 +495,25 @@ function buildPage(cfg, spots, SLUGS) {
     b.push(s.parking === 'yes' ? '<span class="badge">🚗 駐車場あり</span>' : '<span class="badge badge-off">🚗 駐車場なし</span>');
     return `<li><a href="${BASE}${x.r.slug}/">${esc(s.name)}<span class="fa-area">${esc(s.area)}</span><span class="ev-period">${cfg.emoji} ${esc(per)}</span><span class="badges">${b.join('')}</span><span class="ev-note">${esc(text)}</span></a></li>`;
   };
-  const featHtml = featSections.length
-    ? `<div class="feat-jump">${featSections.filter(x => x.sec.jump).map(x => `<a href="#${x.sec.id}">${x.sec.jump}（${x.rows.length}）</a>`).join('')}</div>`
-      + featSections.map(x => `<div class="region-block feat-block" id="${x.sec.id}"><h2 class="region-title">${x.sec.title}（${x.rows.length}件）</h2><div class="region-sub">${x.sec.sub}</div><ul class="facility-list">${x.rows.map(r => featCard(r, x.sec)).join('')}</ul></div>`).join('')
-    : '';
+  const FSK = { santa: ['feat-santa', 'feat-santa2'], market: ['feat-market'], illumi: ['feat-illumi'] };
+  const FS = {};
+  Object.keys(FSK).forEach(k => { FS[k] = new Set(featSections.filter(x => FSK[k].includes(x.sec.id)).flatMap(x => x.rows.map(y => y.r.slug))); });
+  const groupHtml = groups.map(g => `<div class="region-block" id="${g.id}"><h2 class="region-title">${g.title}（${g.list.length}件）</h2><div class="region-sub">${g.sub}</div><ul class="facility-list">${g.list.map(card).join('')}</ul></div>`).join('');
+  const cntOf = x => x.rows.length + (x.sec.jumpWith || []).reduce((a, id) => a + ((featSections.find(y => y.sec.id === id) || { rows: [] }).rows.length), 0);
+  const featJump = featSections.length ? `<div class="feat-jump">${featSections.filter(x => x.sec.jump).map(x => `<a${cfg.cuts ? ` class="fj-${x.sec.cls}"` : ''} href="#${x.sec.id}">${x.sec.jump}（${cfg.cuts ? cntOf(x) : x.rows.length}）</a>`).join('')}</div>` : '';
+  const featBlocks = featSections.map(x => `<div class="region-block feat-block${cfg.cuts ? ' feat-frame fc-' + x.sec.cls : ''}" id="${x.sec.id}"><h2 class="region-title">${x.sec.title}（${x.rows.length}件）</h2><div class="region-sub">${x.sec.sub}</div><ul class="facility-list">${x.rows.map(r => featCard(r, x.sec)).join('')}</ul></div>`).join('');
+  const featHtml = featJump + featBlocks;
 
+  // ---- 条件でざっくり切り分け・地域ナビ（cfg.cuts のとき）
+  const perOf = r => { const i = infoOf(r); return i.tentative ? (cfg.tentativeLabel || '日程は発表待ち') : ((cfg.until && i.end > cfg.until && i.start) ? `${md(i.start)}〜${md(cfg.until)}（以降も開催）` : (i.periodLabel || '')); };
+  const cutHtml = (id, title, lead, rs) => rs.length ? `<details class="cut" id="${id}"><summary>${title}（${rs.length}件）</summary><p class="sec-lead">${lead}</p><ul class="cut-list">${rs.map(r => `<li><a href="${BASE}${r.slug}/">${esc(r.spot.name)}<small>${esc(perOf(r))}</small></a></li>`).join('')}</ul></details>` : '';
+  const cutsHtml = cfg.cuts ? `<div class="cuts"><div class="cuts-title">🔎 条件でざっくり切り分け</div>`
+    + cutHtml('cut-santa', '🎅 サンタに会える・サンタ気分', 'サンタに会える企画や、サンタのお手伝いができる企画があるところです。', items.filter(r => FS.santa.has(r.slug)))
+    + cutHtml('cut-market', '🎪 クリスマスマーケット', 'ヒュッテが並ぶマーケットやマルシェを開くところです。', items.filter(r => FS.market.has(r.slug)))
+    + cutHtml('cut-illumi', '✨ イルミネーション', '点灯期間が分かる、光の演出を楽しめるところです。', items.filter(r => FS.illumi.has(r.slug)))
+    + cutHtml('cut-baby', '👶 0〜1歳から行きやすい', '説明に、0〜1歳から行きやすいとあるところです。', items.filter(r => (r.spot.ages || []).includes('0-1歳')))
+    + `</div>` : '';
+  const tocHtml = cfg.byArea ? `<nav class="toc" aria-label="地域から探す"><h2 class="sec-title">📍 地域から探す</h2><ul>${groups.map(g => `<li><a href="#${g.id}">${g.title.replace(/^\S+\s/, '').replace(/の.*$/, '')}<small>${g.list.length}件</small></a></li>`).join('')}</ul></nav>` : '';
   const ld1 = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'おでかけナビ', item: SITE }, { '@type': 'ListItem', position: 2, name: cfg.breadcrumb }] };
   const ld2 = { '@context': 'https://schema.org', '@type': 'ItemList', name: cfg.ldName, numberOfItems: n, itemListElement: items.map((r, k) => ({ '@type': 'ListItem', position: k + 1, name: r.spot.name, url: SITE + r.slug + '/' })) };
   const pyJson = v => JSON.stringify(v).replace(/":/g, '": ').replace(/,"/g, ', "');
@@ -460,9 +522,14 @@ function buildPage(cfg, spots, SLUGS) {
   // 並び順はアプリのメニューと同じ（1月のイベントから）。下書き（draft）の特集は、そのページ自身のとき以外は出さない
   const nav = EVENT_NAV.filter(([slug]) => !bySlug[slug] || !bySlug[slug].draft || bySlug[slug] === cfg)
     .map(([slug, label]) => `<a class="season-nav-item${bySlug[slug] === cfg ? ' current' : ''}" href="${BASE}event/${slug}/">${label}</a>`).join('') + `<a class="season-nav-item" href="${BASE}${cfg.seasonLink[1]}">${cfg.seasonLink[0]}</a>`;
-  const chips = [['all', 'すべて'], ...cfg.groupChips.map(c => ['g' + c.g, c.label]), ['parking', '🚗 駐車場あり'], ['baby', '👶 0〜1歳から']]
+  const chips = [['all', 'すべて'], ...cfg.groupChips.map(c => ['g' + c.g, c.label]), ...(cfg.cuts ? [['santa', '🎅 サンタ'], ['market', '🎪 マーケット'], ['illumi', '✨ イルミネーション']] : []), ['parking', '🚗 駐車場あり'], ['baby', '👶 0〜1歳から']]
     .map(([k, l]) => `<button type="button" data-filter="${k}" aria-pressed="${k === 'all' ? 'true' : 'false'}">${l}</button>`).join('');
 
+  const filterBarHtml = `<div id="filterBar" hidden>
+<div class="filter-label">条件でしぼる</div>
+<div class="filter-chips">${chips}</div>
+${cfg.cuts ? '<p class="filter-count" id="filterCount" aria-live="polite"></p>' : ''}<p class="filter-empty" id="filterEmpty" hidden>この条件に合う施設は今のところありません。</p>
+</div>`;
   const html = `<!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -494,13 +561,9 @@ ${period ? `<div class="period-badge">${period}</div>` : ''}
 <h1>${cfg.h1}</h1>
 <p class="subtitle">${cfg.subtitle}</p>
 <p class="intro">${esc(cfg.intro(prefText, prefList))}</p>
-<div id="filterBar" hidden>
-<div class="filter-label">条件でしぼる</div>
-<div class="filter-chips">${chips}</div>
-<p class="filter-empty" id="filterEmpty" hidden>この条件に合う施設は今のところありません。</p>
-</div>
+${cfg.cuts ? featJump + cutsHtml + tocHtml : filterBarHtml}
 <div class="notice">${esc(cfg.notice)}${hasTentative ? '「日程は発表待ち」の施設は、発表され次第、更新します。' : ''}</div>
-${featHtml}
+${cfg.cuts ? featBlocks + filterBarHtml : featHtml}
 ${top5Html(cfg, items)}
 ${groupHtml}
 <a class="cta" href="${BASE}${cfg.ctaParam ? `?event=${cfg.ctaParam}` : ''}">${cfg.ctaText}</a>
