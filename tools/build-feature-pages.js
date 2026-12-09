@@ -338,9 +338,8 @@ const FEATURES = {
 const EXTRA_TESTS = { age01: s => (s.ages || []).includes('0-1歳'), stroller: s => !!s.strollerRental, parking: s => s.parking === 'yes' };
 const AGE_ORDER = ['0-1歳', '2-3歳', '4-6歳', '低学年', '高学年'];
 const ageLabel = s => { const a = AGE_ORDER.filter(g => (s.ages || []).includes(g)); return a.length ? (a.length === 1 ? a[0] : `${a[0]}〜${a[a.length - 1]}`) : ''; };
-const FEATURE_CSS = `.cat-hero{display:block;width:100%;max-width:760px;margin:0 auto;aspect-ratio:16/9;object-fit:cover;background:#EAF3E0}
-.cat-hero-wrap{max-width:760px;margin:0 auto;padding:12px 16px 0}
-.cat-hero-wrap .cat-hero{border-radius:16px}
+const FEATURE_CSS = `.cat-hero-wrap{max-width:760px;margin:0 auto;padding:12px 16px 0;text-align:center}
+.cat-hero{display:block;width:auto;max-width:100%;height:auto;margin:0 auto;border-radius:16px}
 .subtitle{font-size:14px;font-weight:800;color:#A34700;margin:0 0 8px}
 .feat-jump{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 8px}
 .feat-jump a{border:1.5px solid var(--fc);background:var(--fb);color:var(--fx);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:800}
@@ -429,7 +428,7 @@ ${r.spot.desc ? `<span class="note">${esc(r.spot.desc)}</span>` : ''}
 </ul>
 </section>`;
   }).join('\n');
-  const hero = `<div class="cat-hero-wrap"><img class="cat-hero" src="${SITE}img/cat-${feat.catImg}.webp" alt="${esc(h1.replace(/^\S+\s/, '').replace(/特集$/, ''))}" width="1280" height="720" fetchpriority="high" onerror="this.parentNode.style.display='none'"></div>`;
+  const hero = `<div class="cat-hero-wrap"><img class="cat-hero" src="${SITE}img/cat-${feat.catImg}.webp" alt="${esc(h1.replace(/^\S+\s/, '').replace(/特集$/, ''))}" width="640" height="326" fetchpriority="high" onerror="this.parentNode.style.display='none'"></div>`;
   return head({ title, description, url }).replace('</style>', FEATURE_CSS + '\n</style>') + `<body>
 ${SITE_HEADER}
 ${hero}
