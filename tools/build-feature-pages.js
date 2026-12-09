@@ -28,7 +28,7 @@ const PREFS = [['tokyo', '東京都'], ['kanagawa', '神奈川県'], ['saitama',
 
 // 目的別ページの設定（genre は deriveCategory の結果＝GENRES の名前）。順番が「目的から探す」の並び。
 const PURPOSES = [
-  { slug: 'zoo', genre: '動物園', icon: '🐼', label: '動物園', noun: '動物園' },
+  { slug: 'zoo', genre: '動物園', icon: '🐼', label: '動物園', noun: '動物園', feature: 'zoo' }, // feature: 特徴つきページ（FEATURES）で作る
   { slug: 'aquarium', genre: '水族館', icon: '🐠', label: '水族館', noun: '水族館' },
   { slug: 'indoor', genre: '室内遊び場', icon: '🧸', label: '室内遊び場', noun: '室内遊び場' },
   { slug: 'park', genre: '公園', icon: '🌳', label: '公園', noun: '公園' },
@@ -315,6 +315,150 @@ ${footer}
 `;
 }
 
+// ------------------------------------------------------------------ 特徴つき目的別ページ（動物園など）
+// PURPOSES の feature に名前を入れたジャンルは、普通の一覧ではなく、下の FEATURES の定義でこのページを作る。
+//   ・一番上に、トップページで使っているカテゴリー画像（img/cat-<catImg>.webp）を置く
+//   ・色付きの強調枠（frames）… 施設データにある項目だけで判定する（推測で補わない）
+//   ・地域ナビ・条件の絞り込み・地域別の一覧
+// 新しいジャンルに広げるときは、PURPOSES に feature を足し、FEATURES に同じ名前の定義を足すだけ。
+const FEATURES = {
+  zoo: {
+    catImg: 'zoo', // img/cat-zoo.webp
+    subtitle: '子連れで行きたい関東・近県の動物園まとめ',
+    frames: [
+      { k: 'rain', cls: 'rain', jump: '🌧️ 雨の日でも楽しめる', title: '🌧️ 雨の日でも楽しめる', sub: 'おでかけナビの天気の目安に「雨」も入っている動物園です。雨具の準備や園内の様子は、お出かけ前に公式サイトで確認してください。', test: s => (s.weather || []).includes('雨'), badge: '🌧️ 雨の日OK' },
+      { k: 'babystroller', cls: 'baby', jump: '👶 0〜1歳＋ベビーカー貸出', title: '👶 0〜1歳から＋ベビーカー貸出', sub: '対象年齢が0〜1歳からで、ベビーカーの貸出があると確認できた動物園です。', test: s => (s.ages || []).includes('0-1歳') && !!s.strollerRental, badge: null },
+      { k: 'bento', cls: 'bento', jump: '🍙 お弁当OK', title: '🍙 お弁当OK', sub: 'お弁当を食べられると確認できた動物園です。', test: s => (s.food || {}).bento === 'ok', badge: '🍙 お弁当OK' },
+      { k: 'touch', cls: 'touch', jump: '🐰 ふれあい・えさやり', title: '🐰 ふれあい・えさやり', sub: '説明に、ふれあいやえさやりの体験があると書かれている動物園です。', test: s => /ふれあい|えさ|エサ|餌/.test((s.desc || '') + (s.tip || '')), badge: '🐰 ふれあい' },
+    ],
+    // 絞り込みボタン（frames の k と同じものは、その枠と同じ判定）
+    chips: [['rain', '🌧️ 雨の日OK'], ['age01', '👶 0〜1歳から'], ['stroller', '🍼 ベビーカー貸出'], ['bento', '🍙 お弁当OK'], ['touch', '🐰 ふれあい'], ['parking', '🚗 駐車場あり']],
+  },
+};
+const EXTRA_TESTS = { age01: s => (s.ages || []).includes('0-1歳'), stroller: s => !!s.strollerRental, parking: s => s.parking === 'yes' };
+const AGE_ORDER = ['0-1歳', '2-3歳', '4-6歳', '低学年', '高学年'];
+const ageLabel = s => { const a = AGE_ORDER.filter(g => (s.ages || []).includes(g)); return a.length ? (a.length === 1 ? a[0] : `${a[0]}〜${a[a.length - 1]}`) : ''; };
+const FEATURE_CSS = `.cat-hero{display:block;width:100%;max-width:760px;margin:0 auto;aspect-ratio:16/9;object-fit:cover;background:#EAF3E0}
+.cat-hero-wrap{max-width:760px;margin:0 auto;padding:12px 16px 0}
+.cat-hero-wrap .cat-hero{border-radius:16px}
+.subtitle{font-size:14px;font-weight:800;color:#A34700;margin:0 0 8px}
+.feat-jump{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 8px}
+.feat-jump a{border:1.5px solid var(--fc);background:var(--fb);color:var(--fx);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:800}
+.feat-jump a:hover{text-decoration:none;opacity:.9}
+.toc-title{font-size:14px;font-weight:800;margin:14px 0 6px}
+.toc-grid{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
+.toc-grid a{border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:7px 12px;font-size:13px;font-weight:700;color:var(--ink)}
+.toc-grid small{display:block;font-weight:400;font-size:11.5px;color:#A34700}
+.feat-frame{border:3px solid var(--fc);border-radius:18px;background:var(--fb);padding:16px 12px 6px;margin:28px 0;box-shadow:0 4px 14px var(--fs)}
+.feat-frame h2{font-family:"Zen Maru Gothic",sans-serif;font-size:18px;font-weight:800;color:var(--fx);margin:0 0 4px}
+.feat-frame .feat-sub{font-size:12.5px;color:#4a443c;margin:0 0 10px;line-height:1.7}
+.chip-list{list-style:none;margin:0;padding:0 0 10px;display:flex;flex-wrap:wrap;gap:8px}
+.chip-list a{display:block;background:#fff;border:1.5px solid var(--fc);border-radius:10px;padding:8px 12px;font-size:13px;font-weight:700;color:var(--ink)}
+.chip-list small{display:block;font-weight:400;font-size:11.5px;color:var(--ink-soft)}
+.fc-rain{--fc:#3B82D6;--fb:#EAF3FF;--fs:rgba(59,130,214,.25);--fx:#1F5FA8}
+.fc-baby{--fc:#D6568A;--fb:#FDEEF4;--fs:rgba(214,86,138,.25);--fx:#A8386A}
+.fc-bento{--fc:#E08A1E;--fb:#FFF4E3;--fs:rgba(224,138,30,.25);--fx:#9A5A0A}
+.fc-touch{--fc:#2E9A4F;--fb:#EAF7EC;--fs:rgba(46,154,79,.25);--fx:#1F7038}
+.filter-bar{margin:22px 0 4px}
+.filter-label{font-size:12.5px;font-weight:700;color:var(--ink-soft);margin-bottom:6px}
+.filter-chips{display:flex;flex-wrap:wrap;gap:8px}
+.filter-chips button{font:inherit;font-size:13px;font-weight:700;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:7px 14px;cursor:pointer}
+.filter-chips button[aria-pressed="true"]{background:var(--sun);border-color:var(--sun);color:#fff}
+.filter-count{font-size:13px;font-weight:700;color:#A34700;margin:8px 0 0}
+.spot-list .badges{display:flex;flex-wrap:wrap;gap:4px 6px;margin-top:6px}
+.spot-list .badge{font-size:11.5px;font-weight:700;color:#3d6b2a;background:#EAF3E0;border-radius:999px;padding:1px 10px}
+.spot-list .badge.b-rain{background:#E3F0FC;color:#1F5FA8}
+.spot-list .note{font-size:12.5px;color:#4a443c;margin-top:5px;line-height:1.6;font-weight:400;display:block}`;
+const FEATURE_JS = `(function(){var bar=document.getElementById('filterBar');if(!bar)return;bar.hidden=false;
+var items=[].slice.call(document.querySelectorAll('.region-section li[data-f]'));
+var secs=[].slice.call(document.querySelectorAll('.region-section[id^="area-"]'));
+var btns=[].slice.call(bar.querySelectorAll('button[data-filter]'));
+var cnt=document.getElementById('filterCount'),empty=document.getElementById('filterEmpty');
+function apply(key){var shown=0;items.forEach(function(li){var ok=key==='all'||(' '+li.getAttribute('data-f')+' ').indexOf(' '+key+' ')>=0;li.hidden=!ok;if(ok)shown++;});
+secs.forEach(function(sc){var n=sc.querySelectorAll('li[data-f]:not([hidden])').length;sc.hidden=!n;var c=sc.querySelector('.cnt');if(c)c.textContent=n+'件';var a=document.querySelector('.toc-grid a[href="#'+sc.id+'"]');if(a){var sm=a.querySelector('small');if(sm)sm.textContent=n+'件';a.hidden=!n;}});
+cnt.textContent=key==='all'?('全'+items.length+'件'):('該当 '+shown+'件（全'+items.length+'件中）');empty.hidden=shown>0;
+btns.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-filter')===key?'true':'false');});}
+btns.forEach(function(b){b.addEventListener('click',function(){apply(b.getAttribute('data-filter'));});});apply('all');})();`;
+
+function featurePage({ path: pagePath, title, description, h1, lead, crumbs, rows, excludeRelated, feat }) {
+  const url = SITE + pagePath;
+  const sorted = rows.slice().sort((a, b) => (a.spot.name < b.spot.name ? -1 : a.spot.name > b.spot.name ? 1 : 0));
+  const keysOf = s => {
+    const k = [];
+    feat.frames.forEach(f => { if (f.test(s)) k.push(f.k); });
+    Object.keys(EXTRA_TESTS).forEach(e => { if (EXTRA_TESTS[e](s)) k.push(e); });
+    feat.chips.forEach(([c]) => { if (!feat.frames.some(f => f.k === c) && !EXTRA_TESTS[c]) throw new Error('絞り込みボタンの判定が未定義: ' + c); });
+    return k;
+  };
+  // ボタン「雨の日OK」などは、枠と同じキー（rain/bento/touch）。ベビーカー枠は babystroller。
+  const crumbHtml = crumbs.map((c, i) => (i < crumbs.length - 1 ? `<a href="${c[1]}">${esc(c[0])}</a>` : esc(c[0]))).join(' ／ ');
+  const itemLd = ld({ '@context': 'https://schema.org', '@type': 'ItemList', name: h1.replace(/^\S+\s/, ''), numberOfItems: rows.length,
+    itemListElement: sorted.map((r, i) => ({ '@type': 'ListItem', position: i + 1, name: r.spot.name, url: SITE + r.slug + '/' })) });
+  const jump = `<div class="feat-jump">\n${feat.frames.map(f => `<a class="fc-${f.cls}" href="#feat-${f.k}">${f.jump}（${rows.filter(r => f.test(r.spot)).length}）</a>`).join('\n')}\n</div>`;
+  const byPref = new Map();
+  rows.forEach(r => { if (!byPref.has(r.prefSlug)) byPref.set(r.prefSlug, []); byPref.get(r.prefSlug).push(r); });
+  const prefs = PREFS.filter(([slug]) => byPref.has(slug));
+  const toc = `<div class="toc-title">📍 地域から探す</div>\n<div class="toc-grid">\n${prefs.map(([slug, name]) => `<a href="#area-${slug}">${name}<small>${byPref.get(slug).length}件</small></a>`).join('\n')}\n</div>`;
+  const frames = feat.frames.map(f => {
+    const list = sorted.filter(r => f.test(r.spot));
+    if (!list.length) return '';
+    return `<section class="feat-frame fc-${f.cls}" id="feat-${f.k}">\n<h2>${f.title}（${list.length}件）</h2>\n<p class="feat-sub">${esc(f.sub)}</p>\n<ul class="chip-list">\n${list.map(r => `<li><a href="${SITE}${r.slug}/">${esc(r.spot.name)}<small>${esc(r.spot.area)}</small></a></li>`).join('\n')}\n</ul>\n</section>`;
+  }).join('\n');
+  const filterBar = `<div class="filter-bar" id="filterBar" hidden>\n<div class="filter-label">条件でしぼる（データに記載のある内容をもとに分けています）</div>\n<div class="filter-chips">\n<button type="button" data-filter="all" aria-pressed="true">すべて</button>\n${feat.chips.map(([k, l]) => `<button type="button" data-filter="${k}" aria-pressed="false">${l}</button>`).join('\n')}\n</div>\n<p class="filter-count" id="filterCount" aria-live="polite"></p>\n<p class="filter-count" id="filterEmpty" hidden>この条件に合う施設は今のところありません。</p>\n</div>`;
+  const badgeOf = s => {
+    const b = [];
+    const a = ageLabel(s); if (a) b.push(`<span class="badge">👶 ${esc(a)}</span>`);
+    if (s.parking === 'yes') b.push('<span class="badge">🚗 駐車場あり</span>');
+    feat.frames.forEach(f => { if (f.badge && f.test(s)) b.push(`<span class="badge${f.k === 'rain' ? ' b-rain' : ''}">${f.badge}</span>`); });
+    return b.join('');
+  };
+  const regions = prefs.map(([slug, name]) => {
+    const list = byPref.get(slug).slice().sort((a, b) => (a.spot.name < b.spot.name ? -1 : a.spot.name > b.spot.name ? 1 : 0));
+    return `<section class="region-section" id="area-${slug}">
+<h2 class="region-section-title">
+<a href="${SITE}${slug}/">${name}</a>
+<span class="cnt">${list.length}件</span>
+</h2>
+<ul class="spot-list">
+${list.map(r => `<li data-f="${keysOf(r.spot).join(' ')}">
+<a href="${SITE}${r.slug}/">${esc(r.spot.name)}</a>
+<div class="area">${esc(r.spot.area)}</div>
+<div class="badges">${badgeOf(r.spot)}</div>
+${r.spot.desc ? `<span class="note">${esc(r.spot.desc)}</span>` : ''}
+</li>`).join('\n')}
+</ul>
+</section>`;
+  }).join('\n');
+  const hero = `<div class="cat-hero-wrap"><img class="cat-hero" src="${SITE}img/cat-${feat.catImg}.webp" alt="${esc(h1.replace(/^\S+\s/, '').replace(/特集$/, ''))}" width="1280" height="720" fetchpriority="high" onerror="this.parentNode.style.display='none'"></div>`;
+  return head({ title, description, url }).replace('</style>', FEATURE_CSS + '\n</style>') + `<body>
+${SITE_HEADER}
+${hero}
+<nav class="breadcrumb">
+${crumbHtml}</nav>
+${breadcrumbLd(crumbs.map((c, i) => [c[0], i < crumbs.length - 1 ? c[1] : undefined]))}
+<main>
+<span class="count-badge">登録スポット数：${rows.length}件</span>
+<h1>${esc(h1)}</h1>
+<p class="subtitle">${esc(feat.subtitle)}</p>
+<p class="lead">${esc(lead)}</p>
+${quickLinks}
+${jump}
+${toc}
+${frames}
+${filterBar}
+${regions}
+${cta}
+${relatedBlock(excludeRelated)}
+${itemLd}
+${footer}
+</main>
+<script src="/odekake-navi/site-ui.js" defer></script>
+<script>${FEATURE_JS}</script>
+</body>
+</html>
+`;
+}
+
 // ------------------------------------------------------------------ 本体
 const { rows } = main();
 const files = new Map();
@@ -327,15 +471,21 @@ PURPOSES.forEach(p => {
   const list = rows.filter(r => r.genre === p.genre);
   if (!list.length) { warnings.push(`目的別ページ「${p.genre}」は、該当する施設が0件のため作りませんでした`); return; }
   counts.push([p, list.length]);
-  files.set(`purpose/${p.slug}/index.html`, listPage({
+  const feat = p.feature && FEATURES[p.feature];
+  const pageArgs = {
     path: `purpose/${p.slug}/`,
     title: `${p.label}特集｜子連れで行きたい${p.noun}まとめ｜おでかけナビ`,
-    description: `関東・近県の子連れで楽しめる${p.label}スポットを地域ごとにまとめました。現在${list.length}件のスポットを掲載。`,
+    description: feat
+      ? `関東・近県の子連れで楽しめる${p.label}${list.length}件を地域別に掲載。${feat.frames.map(f => f.jump.replace(/^\S+\s/, '')).join('・')}など、条件で探せます。`
+      : `関東・近県の子連れで楽しめる${p.label}スポットを地域ごとにまとめました。現在${list.length}件のスポットを掲載。`,
     h1: `${p.icon} ${p.label}特集`,
-    lead: `関東・近県の子連れで楽しめる${p.label}スポットを地域ごとにまとめました。現在${list.length}件を掲載。お住まいの地域から探せます。`,
+    lead: feat
+      ? `関東・近県の子連れで楽しめる${p.label}を、地域ごとに${list.length}件まとめました。${feat.frames.map(f => `「${f.jump.replace(/^\S+\s/, '')}」`).join('')}の切り口で探せるほか、対象年齢と駐車場の有無も載せています。お住まいの地域や、今日の条件からえらんでください。`
+      : `関東・近県の子連れで楽しめる${p.label}スポットを地域ごとにまとめました。現在${list.length}件を掲載。お住まいの地域から探せます。`,
     crumbs: [TOP, PURPOSE_TOP, [`${p.label}特集`, null]],
     rows: list, excludeRelated: p.slug,
-  }));
+  };
+  files.set(`purpose/${p.slug}/index.html`, feat ? featurePage(Object.assign(pageArgs, { feat })) : listPage(pageArgs));
 });
 
 // 目的から探す（トップ）
