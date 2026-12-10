@@ -341,12 +341,13 @@ const P = {
   station: s => { const w = num(s.walkMinutesEst); return w !== null && w <= 5; },
   booking: s => !!s.bookingLinks && Object.keys(s.bookingLinks).length > 0,
   ridelimits: s => Array.isArray(s.rideLimits) && s.rideLimits.length > 0,
+  diaper: s => (s.babyFacility || {}).diaperChange === 'yes',
 };
 // 枠の定義: [キー, 絵文字, 見出し, 説明, 判定, カードのバッジ]（バッジが null なら出さない）
 const FR = (k, e, t, sub, test, badge) => ({ k, jump: `${e} ${t}`, title: `${e} ${t}`, sub, test, badge: badge === undefined ? `${e} ${t}` : badge });
 const PRICE_NOTE = '料金は変わることがあります。お出かけ前に公式サイトで確認してください。';
 // 絞り込みボタンのラベル（キー → ラベル）。ジャンルごとの chips には、ここのキーか、枠のキーを並べる。
-const CHIP_LABEL = { rain: '🌧️ 雨の日OK', age01: '👶 0〜1歳から', stroller: '🍼 ベビーカー貸出', strollerok: '🚼 ベビーカーOK', bento: '🍙 お弁当OK', parking: '🚗 駐車場あり', nursing: '🍼 授乳室あり', free: '🆓 家族の目安0円', cheap: '💴 家族3,000円以内', short: '⏱️ 1.5時間以内', fullday: '☀️ 1日遊べる', station: '🚉 駅から徒歩5分', booking: '🎟️ 予約リンクあり', ridelimits: '📏 身長・年齢制限あり' };
+const CHIP_LABEL = { rain: '🌧️ 雨の日OK', age01: '👶 0〜1歳から', stroller: '🍼 ベビーカー貸出', strollerok: '🚼 ベビーカーOK', bento: '🍙 お弁当OK', parking: '🚗 駐車場あり', nursing: '🍼 授乳室あり', diaper: '🚼 おむつ替えあり', free: '🆓 家族の目安0円', cheap: '💴 家族3,000円以内', short: '⏱️ 1.5時間以内', fullday: '☀️ 1日遊べる', station: '🚉 駅から徒歩5分', booking: '🎟️ 予約リンクあり', ridelimits: '📏 身長・年齢制限あり' };
 const FEATURES = {
   zoo: { catImg: 'zoo', subtitle: '子連れで行きたい関東・近県の動物園まとめ',
     frames: [
@@ -461,6 +462,129 @@ const FEATURES = {
     ], chips: ['rain', 'free', 'fishing', 'train', 'castle', 'nursing', 'parking'] },
 };
 // 絞り込みボタンの判定（枠と同じキーは枠の判定、そうでなければ P の同名の判定）
+// ------------------------------------------------------------------ 年齢別ページ（0〜1歳／2・3歳／4〜6歳／小学生）
+// 0〜1歳は、対象年齢の判定（isBaby）で自動に選ぶ。2・3歳／4〜6歳／小学生は、載せる施設を下の AGE_PICKS（施設の slug）に
+// 決めてある（対象年齢の登録だけでは選べない、選んだ施設のリストのため）。施設を足す・外すときは AGE_PICKS を直す。
+// 枠・絞り込み・バッジ・一言は、施設データ（spots.json）の項目から作る。一言は spots.json の oneLiner 欄（無い施設は一言なし）。
+const AGE_PICKS = {
+  '2-3sai': [ // 46件
+   'chiba/chiba-mihama/makuhari', 'chiba/chiba-wakaba/chiba-zoo', 'chiba/funabashi/andersen',
+   'chiba/futtsu/motherfarm', 'chiba/ichikawa/chiba-museum-of-science-and-industry',
+   'chiba/kamogawa/kamogawa-seaworld', 'chiba/urayasu/tokyodisneyresort', 'chiba/urayasu/tokyodisneysea',
+   'fukushima/iwaki/aquamarine', 'gunma/shibukawa/ikaho-green-bokujo', 'ibaraki/bando/ibaraki-nature-museum',
+   'ibaraki/hitachi/kamine-zoo', 'ibaraki/ishioka/dacho', 'ibaraki/ishioka/flowerpark', 'ibaraki/mito/kairakuen',
+   'ibaraki/oarai/aquaworld-oarai', 'kanagawa/ebina/romansukaamyuujiamu', 'kanagawa/ebina/ファンタジーキッズリゾート-イオン海老名店',
+   'kanagawa/hiratsuka/kana-garden', 'kanagawa/kamakura/たからの窯', 'kanagawa/sagamihara-midori/sagamiko-resort',
+   'kanagawa/yokohama-asahi/zoorasia', 'kanagawa/yokohama-kanazawa/seaparadise',
+   'kanagawa/yokohama-totsuka/kawato-nouen', 'kanagawa/yokohama-totsuka/イチゴス横浜',
+   'kanagawa/yokohama-tsurumi/mitsuike-park', 'saitama/kumagaya/kumagaya-sports-culture-park',
+   'shizuoka/atami/PICA初島', 'shizuoka/fujinomiya/makaino', 'shizuoka/hamamatsu/はままつフルーツパーク時之栖',
+   'shizuoka/shimada/kadode-ooigawa', 'shizuoka/shizuoka-city/駿府の工房-匠宿', 'tochigi/mibu/とちぎわんぱく公園',
+   'tochigi/yaita/やいた里山いちご園', 'tokyo/adachi/galaxcity', 'tokyo/bunkyo/attraction', 'tokyo/hachioji/hachioji',
+   'tokyo/itabashi/itabashi-botanical-garden', 'tokyo/minato/legolanddiscoverycenter', 'tokyo/musashino/inokashira-2',
+   'tokyo/shinagawa/shinagawa-aquarium', 'tokyo/shinjuku/ichigaya-fc', 'tokyo/shinjuku/しゅみの森-東新宿店',
+   'tokyo/tachikawa/showakinen-koen', 'tokyo/taito/ueno', 'yamanashi/yamanashi-city/fuefukigawafp',
+  ],
+  '4-6sai': [ // 65件
+   'chiba/ichikawa/chiba-museum-of-science-and-industry', 'chiba/nagara/resol-no-mori-tarzania',
+   'chiba/narita/yumebokujo', 'fukushima/iwaki/aquamarine', 'gunma/annaka/usui-toge-railway-culture-village',
+   'gunma/kiryu/gunma-insect-forest', 'gunma/minakami/たくみの里-和紙の家', 'gunma/shibukawa/ikaho-green-bokujo',
+   'ibaraki/bando/ibaraki-nature-museum', 'ibaraki/hitachi/kamine-zoo', 'ibaraki/ishioka/dacho',
+   'ibaraki/kasumigaura/岡野果樹園', 'ibaraki/moriya/kidsland-us', 'ibaraki/namegata/らぽっぽ-なめがたファーマーズヴィレッジ',
+   'ibaraki/oarai/aquaworld-oarai', 'ibaraki/oarai/ooarai', 'ibaraki/tsukuba/expocenter',
+   'kanagawa/sagamihara-midori/sagamiko-resort', 'kanagawa/yokohama-asahi/yokohama-childrens-nature-park-oike-park',
+   'kanagawa/yokohama-asahi/zoorasia', 'kanagawa/yokohama-kanagawa/yokohama-icearena',
+   'kanagawa/yokohama-kanazawa/seaparadise', 'kanagawa/yokohama-naka/sankeien', 'kanagawa/yokosuka/sarushima',
+   'kanagawa/yokosuka/umikaze-park', 'nagano/saku/sakumo-saku-childrens-museum', 'saitama/hanyu/saitama-suizoku',
+   'saitama/kawaguchi/kawaguchi-science', 'saitama/miyashiro/tobuzoo',
+   'saitama/saitama-minami/lotte-urawa-factory-tour', 'saitama/tokorozawa/seibu-leisure',
+   'saitama/yorii/saitama-river-museum', 'shizuoka/hamamatsu/はままつフルーツパーク時之栖',
+   'shizuoka/higashiizu/izu-animal-kingdom', 'shizuoka/ito/granpal', 'shizuoka/kannami/mentai-park',
+   'shizuoka/nishiizu/crystal-park', 'shizuoka/shimada/kadode-ooigawa', 'shizuoka/shizuoka-city/駿府の工房-匠宿',
+   'shizuoka/susono/yeti-resort', 'tochigi/mibu/とちぎわんぱく公園', 'tochigi/moka/igashira-park',
+   'tochigi/nasu/nasudake-ropeway', 'tochigi/nasu/rindo-lake-family-ranch',
+   'tochigi/utsunomiya/tochinoki-family-land', 'tochigi/utsunomiya/utsunomiya-zoo', 'tokyo/adachi/galaxcity',
+   'tokyo/arakawa/yuuen', 'tokyo/bunkyo/koishikawa-korakuen', 'tokyo/bunkyo/rikugien', 'tokyo/hachioji/hachioji',
+   'tokyo/hachioji/takaotozan', 'tokyo/hachioji/アトリエうかい-Cafe-&-Factory-HACHIOJI', 'tokyo/higashiyamato/iceskate',
+   'tokyo/inagi/yomiuriland', 'tokyo/koto/kidzania', 'tokyo/koto/miraikan', 'tokyo/koto/sonaarea',
+   'tokyo/minato/tokyo-joypolis', 'tokyo/nishitokyo/tamarokuto', 'tokyo/setagaya/hanegi-park',
+   'tokyo/shinjuku/ichigaya-fc', 'tokyo/sumida/sumida-aquarium', 'tokyo/tachikawa/hp-tatikawaboudai',
+   'yamanashi/koshu/ichikoen',
+  ],
+  'shogakusei': [ // 70件
+   'chiba/ichikawa/chiba-museum-of-science-and-industry', 'chiba/nagara/resol-no-mori-tarzania',
+   'chiba/narita/yumebokujo', 'chiba/shibayama/aeromuseum', 'fukushima/iwaki/aquamarine', 'fukushima/iwaki/hawaiians',
+   'gunma/annaka/usui-toge-railway-culture-village', 'gunma/kiryu/gunma-insect-forest', 'gunma/minakami/たくみの里-和紙の家',
+   'gunma/minakami/土合駅', 'gunma/ota-city/subarubijitaasentaa', 'gunma/shibukawa/ikaho-green-bokujo',
+   'gunma/ueno-village/foret-aventure', 'ibaraki/bando/ibaraki-nature-museum', 'ibaraki/hitachi/kamine-zoo',
+   'ibaraki/hitachinaka/hitachikaihin', 'ibaraki/ishioka/flowerpark', 'ibaraki/moriya/asahibeer',
+   'ibaraki/namegata/らぽっぽ-なめがたファーマーズヴィレッジ', 'ibaraki/oarai/aquaworld-oarai', 'ibaraki/oarai/ooarai',
+   'ibaraki/tsukuba/expocenter', 'kanagawa/atsugi/treecross-advtr', 'kanagawa/chigasaki/サザンビーチちがさき',
+   'kanagawa/hakone/hakone-oam', 'kanagawa/hiratsuka/kana-garden', 'kanagawa/odawara/foret-aventure',
+   'kanagawa/sagamihara-midori/sagamiko-resort', 'kanagawa/yokohama-kanagawa/yokohama-icearena',
+   'kanagawa/yokohama-kanazawa/seaparadise', 'kanagawa/yokohama-naka/cupnoodles-museum',
+   'kanagawa/yokohama-tsurumi/tsurumi', 'kanagawa/yokosuka/sarushima', 'kanagawa/yokosuka/umikaze-park',
+   'nagano/matsumoto/国宝-松本城', 'nagano/matsumoto/松本市美術館', 'saitama/hanyu/saitama-suizoku',
+   'saitama/koshigaya/shirakobato-suijo-park', 'saitama/miyashiro/tobuzoo',
+   'saitama/saitama-minami/lotte-urawa-factory-tour', 'saitama/tokorozawa/seibu-leisure',
+   'saitama/yorii/saitama-river-museum', 'shizuoka/hamamatsu/はままつフルーツパーク時之栖',
+   'shizuoka/higashiizu/izu-animal-kingdom', 'shizuoka/ito/granpal', 'shizuoka/kannami/mentai-park',
+   'shizuoka/nishiizu/crystal-park', 'shizuoka/shimada/kadode-ooigawa', 'shizuoka/shizuoka-city/駿府の工房-匠宿',
+   'shizuoka/susono/yeti-resort', 'tochigi/mibu/とちぎわんぱく公園', 'tochigi/moka/igashira-park',
+   'tochigi/nasu/rindo-lake-family-ranch', 'tochigi/nikko/tobuws', 'tochigi/utsunomiya/tochinoki-family-land',
+   'tochigi/utsunomiya/utsunomiya-zoo', 'tokyo/akiruno/summerland', 'tokyo/arakawa/yuuen',
+   'tokyo/hachioji/takaotozan', 'tokyo/hachioji/アトリエうかい-Cafe-&-Factory-HACHIOJI', 'tokyo/higashikurume/spadium-japon',
+   'tokyo/higashiyamato/iceskate', 'tokyo/inagi/yomiuriland', 'tokyo/ota/jal-sky-museum',
+   'tokyo/setagaya/hanegi-park', 'tokyo/shinjuku/ichigaya-fc', 'tokyo/sumida/sumida-aquarium', 'tokyo/taito/kahaku',
+   'yamanashi/koshu/ichikoen', 'yamanashi/narusawa/contents',
+  ],
+};
+const AGE_TABS = [['age/baby', 'baby/', '👶 0〜1歳'], ['age/2-3sai', 'age/2-3sai/', '👣 2歳・3歳'], ['age/4-6sai', 'age/4-6sai/', '🎒 4〜6歳'], ['age/shogakusei', 'age/shogakusei/', '🎓 小学生']];
+const AGE_COMMON = { catImg: null, ageNav: true, noteOneLiner: true };
+const AGE_PAGES = {
+  baby: { path: 'baby/', who: '0〜1歳の赤ちゃん', tabKey: 'age/baby',
+    title: '赤ちゃん連れで行きやすい子連れお出かけスポット特集｜おでかけナビ', h1: '👶 赤ちゃん向けお出かけ特集', crumb: '赤ちゃん向け特集',
+    subtitle: '授乳室・おむつ替え・ベビーカーの情報つき。関東・近県の赤ちゃん連れスポット',
+    feat: Object.assign({}, AGE_COMMON, { subtitle: '授乳室・おむつ替え・ベビーカーの情報つき。関東・近県の赤ちゃん連れスポット',
+      frames: [
+        FR('nursing', '🍼', '授乳室あり', '授乳室があると確認できたスポットです。場所や使える時間は、お出かけ前に施設のページや公式サイトで確認してください。', P.nursing),
+        FR('stroller', '🛒', 'ベビーカー貸出あり', 'ベビーカーの貸出があると確認できたスポットです。台数や料金は変わることがあるので、公式サイトで確認してください。', P.stroller),
+        FR('rain', '🌧️', '雨の日でも楽しめる', 'おでかけナビの天気の目安に「雨」も入っているスポットです。', P.rain, '🌧️ 雨の日OK'),
+        FR('bento', '🍙', 'お弁当OK', 'お弁当を食べられると確認できたスポットです。ベビーフードの扱いは施設ごとに違うので、施設のページで確認してください。', P.bento),
+      ], chips: ['rain', 'stroller', 'strollerok', 'nursing', 'diaper', 'bento', 'parking'] }) },
+  '2-3sai': { path: 'age/2-3sai/', who: '2歳・3歳', tabKey: 'age/2-3sai',
+    title: '2歳・3歳の子連れおでかけ特集｜関東・近県のおすすめスポット｜おでかけナビ', h1: '👣 2歳・3歳と行くおでかけ特集', crumb: '2歳・3歳のおでかけ',
+    feat: Object.assign({}, AGE_COMMON, { subtitle: '歩き始め〜よく歩く時期。ベビーカーや授乳室も確認できる、関東・近県の子連れスポット',
+      frames: [
+        FR('rain', '🌧️', '雨の日でも楽しめる', 'おでかけナビの天気の目安に「雨」も入っているスポットです。', P.rain, '🌧️ 雨の日OK'),
+        FR('bento', '🍙', 'お弁当OK', 'お弁当を食べられると確認できたスポットです。持ち込める場所にはルールがあるので、公式サイトで確認してください。', P.bento),
+        FR('strollerok', '🚼', 'ベビーカーOK', 'ベビーカーで回れると確認できたスポットです。疲れて歩かなくなった時の備えに。', P.strollerok),
+        FR('ridelimits', '📏', '身長制限の目安あり', '乗り物などに身長の制限の目安があるスポットです。当日乗れるかは、公式サイトで確認してください。', P.ridelimits, '📏 身長制限の目安あり'),
+      ], chips: ['rain', 'strollerok', 'bento', 'nursing', 'ridelimits', 'parking'] }) },
+  '4-6sai': { path: 'age/4-6sai/', who: '4歳・5歳・6歳', tabKey: 'age/4-6sai',
+    title: '4歳・5歳・6歳の子連れおでかけ特集｜関東・近県のおすすめスポット｜おでかけナビ', h1: '🎒 4〜6歳（幼稚園・保育園）と行くおでかけ特集', crumb: '4〜6歳のおでかけ',
+    feat: Object.assign({}, AGE_COMMON, { subtitle: '体験も乗り物もぐんと広がる時期。関東・近県の子連れスポット',
+      frames: [
+        FR('rain', '🌧️', '雨の日でも楽しめる', 'おでかけナビの天気の目安に「雨」も入っているスポットです。', P.rain, '🌧️ 雨の日OK'),
+        FR('bento', '🍙', 'お弁当OK', 'お弁当を食べられると確認できたスポットです。持ち込める場所にはルールがあるので、公式サイトで確認してください。', P.bento),
+        FR('fullday', '☀️', '1日遊べる', '所要時間の目安に「1日」が入っているスポットです。', P.fullday, null),
+        FR('ridelimits', '📏', '身長制限の目安あり', '乗り物などに身長の制限の目安があるスポットです。当日乗れるかは、公式サイトで確認してください。', P.ridelimits, '📏 身長制限の目安あり'),
+      ], chips: ['rain', 'bento', 'fullday', 'ridelimits', 'parking'] }) },
+  shogakusei: { path: 'age/shogakusei/', who: '小学生', tabKey: 'age/shogakusei',
+    title: '小学生の子連れおでかけ特集｜関東・近県のおすすめスポット（低学年・高学年）｜おでかけナビ', h1: '🎓 小学生と行くおでかけ特集（低学年・高学年）', crumb: '小学生のおでかけ',
+    feat: Object.assign({}, AGE_COMMON, { subtitle: '学び・体験・乗り物がもっと楽しい！関東・近県の子連れスポット',
+      frames: [
+        FR('rain', '🌧️', '雨の日でも楽しめる', 'おでかけナビの天気の目安に「雨」も入っているスポットです。', P.rain, '🌧️ 雨の日OK'),
+        FR('bento', '🍙', 'お弁当OK', 'お弁当を食べられると確認できたスポットです。持ち込める場所にはルールがあるので、公式サイトで確認してください。', P.bento),
+        FR('fullday', '☀️', '1日遊べる', '所要時間の目安に「1日」が入っているスポットです。', P.fullday, null),
+        FR('ridelimits', '📏', '身長制限の目安あり', '乗り物などに身長の制限の目安があるスポットです。当日乗れるかは、公式サイトで確認してください。', P.ridelimits, '📏 身長制限の目安あり'),
+      ], chips: ['rain', 'bento', 'fullday', 'ridelimits', 'parking'] }) },
+};
+
+// 年齢タブのCSS（年齢別ページだけに足す。ほかの特集ページの出力は変えない）
+const AGE_NAV_CSS = `.age-nav{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 6px}
+.age-nav a{border:1.5px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:800}
+.age-nav a.current{background:var(--sun);border-color:var(--sun);color:#fff}`;
 const AGE_ORDER = ['0-1歳', '2-3歳', '4-6歳', '低学年', '高学年'];
 const ageLabel = s => { const a = AGE_ORDER.filter(g => (s.ages || []).includes(g)); return a.length ? (a.length === 1 ? a[0] : `${a[0]}〜${a[a.length - 1]}`) : ''; };
 const FEATURE_CSS = `.cat-hero-wrap{max-width:760px;margin:0 auto;padding:12px 16px 0;text-align:center}
@@ -536,6 +660,8 @@ function featurePage({ path: pagePath, title, description, h1, lead, crumbs, row
     return `<section class="feat-frame fc-${i + 1}" id="feat-${f.k}">\n<h2>${f.title}（${list.length}件）</h2>\n<p class="feat-sub">${esc(f.sub)}</p>\n<ul class="chip-list">\n${head_.map(chipLi).join('\n')}\n</ul>\n${rest.length ? `<details class="feat-more"><summary>ほか${rest.length}件を見る</summary>\n<ul class="chip-list">\n${rest.map(chipLi).join('\n')}\n</ul></details>\n` : ''}</section>`;
   }).join('\n');
   const filterBar = `<div class="filter-bar" id="filterBar" hidden>\n<div class="filter-label">条件でしぼる（データに記載のある内容をもとに分けています）</div>\n<div class="filter-chips">\n<button type="button" data-filter="all" aria-pressed="true">すべて</button>\n${chipList.map(k => `<button type="button" data-filter="${k}" aria-pressed="false">${chipLabel(k)}</button>`).join('\n')}\n</div>\n<p class="filter-count" id="filterCount" aria-live="polite"></p>\n<p class="filter-count" id="filterEmpty" hidden>この条件に合う施設は今のところありません。</p>\n</div>`;
+  const noteOf = s => (feat.noteOneLiner ? s.oneLiner : s.desc);
+  const ageNav = !feat.ageNav ? '' : `<nav class="age-nav" aria-label="年齢から探す">${AGE_TABS.map(([, href, label]) => `<a href="${SITE}${href}"${href === pagePath ? ' class="current" aria-current="page"' : ''}>${label}</a>`).join('')}</nav>`;
   const badgeOf = s => {
     const b = [];
     const a = ageLabel(s); if (a) b.push(`<span class="badge">👶 ${esc(a)}</span>`);
@@ -555,13 +681,13 @@ ${list.map(r => `<li data-f="${keysOf(r.spot).join(' ')}">
 <a href="${SITE}${r.slug}/">${esc(r.spot.name)}</a>
 <div class="area">${esc(r.spot.area)}</div>
 <div class="badges">${badgeOf(r.spot)}</div>
-${r.spot.desc ? `<span class="note">${esc(r.spot.desc)}</span>` : ''}
+${noteOf(r.spot) ? `<span class="note">${esc(noteOf(r.spot))}</span>` : ''}
 </li>`).join('\n')}
 </ul>
 </section>`;
   }).join('\n');
-  const hero = `<div class="cat-hero-wrap"><img class="cat-hero" src="${SITE}img/cat-${feat.catImg}.webp" alt="${esc(h1.replace(/^\S+\s/, '').replace(/特集$/, ''))}" width="640" height="326" fetchpriority="high" onerror="this.parentNode.style.display='none'"></div>`;
-  return head({ title, description, url }).replace('</style>', FEATURE_CSS + '\n</style>') + `<body>
+  const hero = !feat.catImg ? '' : `<div class="cat-hero-wrap"><img class="cat-hero" src="${SITE}img/cat-${feat.catImg}.webp" alt="${esc(h1.replace(/^\S+\s/, '').replace(/特集$/, ''))}" width="640" height="326" fetchpriority="high" onerror="this.parentNode.style.display='none'"></div>`;
+  return head({ title, description, url }).replace('</style>', FEATURE_CSS + (feat.ageNav ? '\n' + AGE_NAV_CSS : '') + '\n</style>') + `<body>
 ${SITE_HEADER}
 ${hero}
 <nav class="breadcrumb">
@@ -571,7 +697,7 @@ ${breadcrumbLd(crumbs.map((c, i) => [c[0], i < crumbs.length - 1 ? c[1] : undefi
 <span class="count-badge">登録スポット数：${rows.length}件</span>
 <h1>${esc(h1)}</h1>
 <p class="subtitle">${esc(feat.subtitle)}</p>
-<p class="lead">${esc(lead)}</p>
+<p class="lead">${esc(lead)}</p>${ageNav ? '\n' + ageNav : ''}
 ${quickLinks}
 ${jump}
 ${toc}
@@ -668,12 +794,28 @@ files.set('free/index.html', listPage({
   h1: '💰 無料で遊べるお出かけ特集',
   lead: `入園・入館が無料の子連れお出かけスポットをまとめました。現在${free.length}件を掲載。公園や広場など、お財布を気にせず楽しめる場所を地域ごとに探せます。※施設内の一部有料設備（乗り物・体験コーナーなど）は対象外の場合があります。`,
   crumbs: [TOP, ['無料スポット特集', null]], rows: free }));
-files.set('baby/index.html', listPage({
-  path: 'baby/', title: '赤ちゃん連れで行きやすい子連れお出かけスポット特集｜おでかけナビ',
-  description: `0〜1歳の赤ちゃん連れでも出かけやすい子連れお出かけスポットを地域ごとにまとめました。現在${baby.length}件を掲載。`,
-  h1: '👶 赤ちゃん向けお出かけ特集',
-  lead: `対象年齢に0〜1歳が含まれ、小さな赤ちゃん連れでも出かけやすいスポットをまとめました。現在${baby.length}件を掲載。授乳室・おむつ替え・ベビーカーの情報は、各施設のページでご確認ください。`,
-  crumbs: [TOP, ['赤ちゃん向け特集', null]], rows: baby }));
+// 年齢別ページ（baby/ は対象年齢で自動に選ぶ。ほかの3ページは上の AGE_PICKS の施設）
+const ageCounts = [];
+Object.entries(AGE_PAGES).forEach(([key, a]) => {
+  let list;
+  if (key === 'baby') list = baby;
+  else {
+    const slugs = AGE_PICKS[key] || [];
+    const bySlug = new Map(rows.map(r => [r.slug, r]));
+    list = slugs.filter(sl => bySlug.has(sl)).map(sl => bySlug.get(sl));
+    slugs.filter(sl => !bySlug.has(sl)).forEach(sl => warnings.push(`AGE_PICKS の「${key}」にある施設が見つからないため外しました（URL未確定・削除・slug変更？）: ${sl}`));
+  }
+  if (!list.length) { warnings.push(`年齢別ページ「${key}」は、該当する施設が0件のため作りませんでした`); return; }
+  ageCounts.push([key, list.length]);
+  const af = activeFrames(a.feat, list).map(f => f.jump.replace(/^\S+\s/, ''));
+  const whoLabel = key === 'baby' ? '0〜1歳の赤ちゃん連れ' : `${a.who}の子ども`;
+  files.set(`${a.path}index.html`, featurePage({
+    path: a.path, title: a.title,
+    description: `${whoLabel}と行きやすい関東・近県のお出かけスポットを${list.length}件、地域別に掲載。${af.join('・')}など、条件で探せます。`,
+    h1: a.h1,
+    lead: `${whoLabel}と出かけやすいスポットを、地域ごとに${list.length}件まとめました。${af.map(t => `「${t}」`).join('')}の切り口で探せるほか、対象年齢と駐車場の有無も載せています。` + (key === 'baby' ? '授乳室・おむつ替え・ベビーカーの情報は、各施設のページでも確認できます。' : '対象年齢は施設ごとの目安なので、お子さんの様子に合わせて選んでください。'),
+    crumbs: [TOP, [a.crumb, null]], rows: list, feat: a.feat }));
+});
 
 
 // ------------------------------------------------------------------ 検索テーマ特集の生成（5ページ）
@@ -846,4 +988,4 @@ ${extra.join('\n')}
 fs.rmSync(OUT, { recursive: true, force: true });
 for (const [rel, body] of files) { const p = path.join(OUT, rel); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, body); }
 warnings.forEach(w => console.error('注意: ' + w));
-console.log(`${files.size} ファイルを ${path.relative(process.cwd(), OUT) || OUT}/ に生成しました（目的別 ${counts.length}／雨の日 ${rain.length}件／無料 ${free.length}件／赤ちゃん ${baby.length}件／テーマ特集 ${themeDefs.length}ページ）`);
+console.log(`${files.size} ファイルを ${path.relative(process.cwd(), OUT) || OUT}/ に生成しました（目的別 ${counts.length}／雨の日 ${rain.length}件／無料 ${free.length}件／赤ちゃん ${baby.length}件／年齢別 ${ageCounts.map(([k, n]) => `${k} ${n}件`).join('・')}／テーマ特集 ${themeDefs.length}ページ）`);
