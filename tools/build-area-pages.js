@@ -60,6 +60,7 @@ function loadSlugs() {
 const has = (s, w) => String(s || '').includes(w);
 const AREAS = [
   { pref: 'kanagawa', slug: 'hakone-odawara', name: '箱根・小田原', cities: ['kanagawa/hakone', 'kanagawa/odawara', 'kanagawa/yugawara', 'kanagawa/manazuru'] },
+  { pref: 'kanagawa', slug: 'shonan', name: '湘南', cities: ['kanagawa/fujisawa', 'kanagawa/chigasaki', 'kanagawa/kamakura', 'kanagawa/zushi', 'kanagawa/hiratsuka', 'kanagawa/oiso', 'kanagawa/ninomiya', 'kanagawa/miura'] },
   { pref: 'kanagawa', slug: 'yokosuka-miura', name: '横須賀・三浦', cities: ['kanagawa/yokosuka', 'kanagawa/miura'] },
   { pref: 'tokyo', slug: 'tama-area', name: '多摩・八王子', cities: ['tokyo/hachioji', 'tokyo/machida', 'tokyo/tachikawa', 'tokyo/tama', 'tokyo/inagi', 'tokyo/musashino', 'tokyo/chofu', 'tokyo/koganei', 'tokyo/fuchu', 'tokyo/higashikurume', 'tokyo/hino', 'tokyo/akiruno', 'tokyo/nishitokyo', 'tokyo/okutama', 'tokyo/higashiyamato'] },
   { pref: 'tokyo', slug: 'tokyo-bay', name: '東京ベイ（お台場・豊洲・葛西）', partial: true,
