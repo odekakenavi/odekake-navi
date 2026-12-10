@@ -81,6 +81,60 @@ const AREAS = [
 const PREF_FULL = { tokyo: '東京都', kanagawa: '神奈川県', saitama: '埼玉県', chiba: '千葉県', ibaraki: '茨城県', tochigi: '栃木県', gunma: '群馬県', yamanashi: '山梨県', shizuoka: '静岡県', nagano: '長野県', fukushima: '福島県' };
 const MIN_SPOTS = 6; // これ未満のエリアは作らない
 
+// ------------------------------------------------------------------ 強調枠・絞り込み（エリアページ用）
+// 施設データ（spots.json）にある項目だけで判定する。データにないことは推測しない。
+//   ・ジャンルの枠 … そのエリアで3件以上あるジャンルを、件数の多い順に最大3つ
+//   ・条件の枠 … 「0〜1歳＋ベビーカー貸出」「家族の目安0円」「雨の日OK」のうち、該当が3件以上で全件ではないものを最大2つ
+//   ・小さいエリアでは枠が出ないことがある（それで問題なし）。施設ごとの説明文は載せない（施設ページと同じ文章になるため）
+const GENRE_EMOJI = [['動物', '🐼'], ['水族', '🐠'], ['遊園地', '🎡'], ['公園', '🌳'], ['室内', '🧸'], ['博物', '🔬'], ['果物', '🍓'], ['温泉', '♨️'], ['牧場', '🐮'], ['アスレチック', '🧗'], ['ものづくり', '🎨'], ['プール', '🏖️'], ['花', '🌸'], ['工場', '🏭'], ['雪', '⛄'], ['鉄道', '🚃'], ['城', '🏯']];
+const genreEmoji = g => (GENRE_EMOJI.find(([k]) => String(g).includes(k)) || [0, '📍'])[1];
+const num = v => (typeof v === 'number' ? v : null);
+const COND_FRAMES = [
+  { k: 'babystroller', e: '👶', t: '0〜1歳＋ベビーカー貸出', sub: '対象年齢が0〜1歳からで、ベビーカーの貸出があると確認できた施設です。', test: sp => (sp.ages || []).includes('0-1歳') && !!sp.strollerRental, chip: '👶 0〜1歳＋ベビーカー貸出' },
+  { k: 'free', e: '🆓', t: '家族の目安0円', sub: '家族で行く場合の目安が0円の施設です。体験などは別料金のことがあります。料金は変わることがあるので、公式サイトで確認してください。', test: sp => num((sp.familyPrice || {}).yen) === 0, chip: '🆓 家族の目安0円' },
+  { k: 'rain', e: '🌧️', t: '雨の日でも楽しめる', sub: 'おでかけナビの天気の目安に「雨」も入っている施設です。', test: sp => (sp.weather || []).includes('雨'), chip: '🌧️ 雨の日OK' },
+];
+const AGE_ORDER = ['0-1歳', '2-3歳', '4-6歳', '低学年', '高学年'];
+const ageText = ages => { const a = AGE_ORDER.filter(x => ages.includes(x)); return !a.length ? '' : a.length === 1 ? a[0] : `${a[0]}〜${a[a.length - 1]}`; };
+const FILTER_ONLY = [{ k: 'parking', test: sp => sp.parking === 'yes', chip: '🚗 駐車場あり' }];
+const AREA_CSS = String.raw`
+  .feat-jump{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 14px;}
+  .feat-jump a{border:1.5px solid var(--fc); background:var(--fb); color:var(--fx); border-radius:999px; padding:8px 14px; font-size:13px; font-weight:800; text-decoration:none;}
+  .feat-frame{border:3px solid var(--fc); border-radius:18px; background:var(--fb); padding:16px 12px 6px; margin:26px 0; box-shadow:0 4px 14px var(--fs);}
+  .feat-frame h2{font-size:17px; font-weight:800; color:var(--fx); margin:0 0 4px;}
+  .feat-frame .feat-sub{font-size:12.5px; color:#4a443c; margin:0 0 10px; line-height:1.7;}
+  .chip-list{list-style:none; margin:0; padding:0 0 10px; display:flex; flex-wrap:wrap; gap:8px;}
+  .chip-list a{display:block; background:#fff; border:1.5px solid var(--fc); border-radius:10px; padding:8px 12px; text-decoration:none; color:#2B2620; font-size:13px; font-weight:700;}
+  .chip-list small{display:block; font-weight:400; font-size:11.5px; color:#6b6258;}
+  .feat-more{margin:0 0 10px;}
+  .feat-more summary{cursor:pointer; font-size:13px; font-weight:700; color:var(--fx); padding:6px 2px 10px;}
+  .fc-1{--fc:#3B82D6; --fb:#EAF3FF; --fs:rgba(59,130,214,.25); --fx:#1F5FA8;}
+  .fc-2{--fc:#D6568A; --fb:#FDEEF4; --fs:rgba(214,86,138,.25); --fx:#A8386A;}
+  .fc-3{--fc:#E08A1E; --fb:#FFF4E3; --fs:rgba(224,138,30,.25); --fx:#9A5A0A;}
+  .fc-4{--fc:#2E9A4F; --fb:#EAF7EC; --fs:rgba(46,154,79,.25); --fx:#1F7038;}
+  [hidden]{display:none !important;}
+  .filter-bar{margin:22px 0 4px;}
+  .filter-label{font-size:12.5px; font-weight:700; color:#6b6258; margin-bottom:6px;}
+  .filter-chips{display:flex; flex-wrap:wrap; gap:8px;}
+  .filter-chips button{font:inherit; font-size:13px; font-weight:700; border:1.5px solid #eadfca; background:#fff; color:#2B2620; border-radius:999px; padding:7px 14px; cursor:pointer;}
+  .filter-chips button[aria-pressed="true"]{background:#3E8FB0; border-color:#3E8FB0; color:#fff;}
+  .filter-count{font-size:13px; font-weight:700; color:#A34700; margin:8px 0 0;}
+  .facility-list a .badges{display:flex; flex-wrap:wrap; gap:4px 6px; margin-top:6px;}
+  .facility-list a .badge{font-size:11.5px; font-weight:700; color:#3d6b2a; background:#EAF3E0; border-radius:999px; padding:1px 10px;}
+  .facility-list a .badge-genre{background:#E3F0FC; color:#1F5FA8;}
+`;
+const AREA_JS = `(function(){var bar=document.getElementById('filterBar');if(!bar)return;bar.hidden=false;
+var items=[].slice.call(document.querySelectorAll('.city-block li[data-f]'));
+var blocks=[].slice.call(document.querySelectorAll('.city-block'));
+var btns=[].slice.call(bar.querySelectorAll('button[data-filter]'));
+var cnt=document.getElementById('filterCount'),empty=document.getElementById('filterEmpty');
+function apply(key){var shown=0;items.forEach(function(li){var ok=key==='all'||(' '+li.getAttribute('data-f')+' ').indexOf(' '+key+' ')>=0;li.hidden=!ok;if(ok)shown++;});
+blocks.forEach(function(b){var n=b.querySelectorAll('li[data-f]:not([hidden])').length;b.hidden=!n;var c=b.querySelector('.cnt');if(c)c.textContent='（'+n+'件）';});
+cnt.textContent=key==='all'?('全'+items.length+'件'):('該当 '+shown+'件（全'+items.length+'件中）');empty.hidden=shown>0;
+btns.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-filter')===key?'true':'false');});}
+btns.forEach(function(b){b.addEventListener('click',function(){apply(b.getAttribute('data-filter'));});});apply('all');})();`;
+const FRAME_CHIP_LIMIT = 12; // 枠に最初から並べる件数（残りは「ほか○件」を開くと見える）
+
 // ------------------------------------------------------------------ 生成
 const app = loadSlugs();
 const smText = fs.readFileSync(SITEMAP_PATH, 'utf8');
@@ -127,19 +181,38 @@ AREAS.forEach(area => {
   const ld1 = breadcrumbLd(crumbs);
   const ld2 = itemListLd(`${area.name}の子連れお出かけスポット一覧`, all.map(r => [r.spot.name, `${SITE}${r.slug}/`]));
   const A = (href, inner) => `<a href="${href}">${inner}</a>`;
-  const li = r => `<li><a href="${BASE}${r.slug}/">${esc(r.spot.name)}<span class="fa-area">${esc(r.spot.area)}</span></a></li>`;
-  let h = head(title, description, url, [ld1, ld2], CSS_REGION, true);
+  // ---- 強調枠と絞り込み
+  const sortedAll = all.slice().sort((a, b) => cmp(a.spot.name, b.spot.name));
+  const genreCount = new Map();
+  all.forEach(r => genreCount.set(r.spot.genre, (genreCount.get(r.spot.genre) || 0) + 1));
+  const topGenres = [...genreCount.entries()].filter(([g, c]) => g && g !== 'おでかけスポット' && c >= 3 && c < total).sort((a, b) => (b[1] - a[1]) || cmp(a[0], b[0])).slice(0, 3);
+  const frameDefs = topGenres.map(([g], i) => ({ k: 'gen' + i, e: genreEmoji(g), t: g, sub: `${area.name}にある${g}です。`, test: sp => sp.genre === g, chip: `${genreEmoji(g)} ${g}` }))
+    .concat(COND_FRAMES.filter(f => { const c = all.filter(r => f.test(r.spot)).length; return c >= 3 && c < total; }).slice(0, 2));
+  const chipDefs = frameDefs.concat(FILTER_ONLY.filter(f => { const c = all.filter(r => f.test(r.spot)).length; return c > 0 && c < total; }));
+  const keysOf = sp => chipDefs.filter(f => f.test(sp)).map(f => f.k).join(' ');
+  const genreOf = sp => (sp.genre ? `<span class="badge badge-genre">${genreEmoji(sp.genre)} ${esc(sp.genre)}</span>` : '');
+  const li = r => `<li data-f="${keysOf(r.spot)}"><a href="${BASE}${r.slug}/">${esc(r.spot.name)}<span class="fa-area">${esc(r.spot.area)}</span><span class="badges">${genreOf(r.spot)}${(r.spot.ages || []).length ? `<span class="badge">👶 ${esc(ageText(r.spot.ages))}</span>` : ''}${r.spot.parking === 'yes' ? '<span class="badge">🚗 駐車場あり</span>' : ''}</span></a></li>`;
+  const chipLi = r => `<li><a href="${BASE}${r.slug}/">${esc(r.spot.name)}<small>${esc(r.spot.area)}</small></a></li>`;
+  const frameHtml = frameDefs.map((f, i) => {
+    const list = sortedAll.filter(r => f.test(r.spot));
+    const first = list.slice(0, FRAME_CHIP_LIMIT), rest = list.slice(FRAME_CHIP_LIMIT);
+    return `<section class="feat-frame fc-${(i % 4) + 1}" id="feat-${f.k}"><h2>${f.e} ${esc(f.t)}（${list.length}件）</h2><p class="feat-sub">${esc(f.sub)}</p><ul class="chip-list">${first.map(chipLi).join('')}</ul>${rest.length ? `<details class="feat-more"><summary>ほか${rest.length}件を見る</summary><ul class="chip-list">${rest.map(chipLi).join('')}</ul></details>` : ''}</section>`;
+  }).join('\n');
+  const jumpHtml = frameDefs.length ? `<div class="feat-jump">${frameDefs.map((f, i) => `<a class="fc-${(i % 4) + 1}" href="#feat-${f.k}">${f.e} ${esc(f.t)}（${all.filter(r => f.test(r.spot)).length}）</a>`).join('')}</div>\n` : '';
+  const filterHtml = chipDefs.length ? `<div class="filter-bar" id="filterBar" hidden><div class="filter-label">条件でしぼる（データに記載のある内容をもとに分けています）</div><div class="filter-chips"><button type="button" data-filter="all" aria-pressed="true">すべて</button>${chipDefs.map(f => `<button type="button" data-filter="${f.k}" aria-pressed="false">${f.chip}</button>`).join('')}</div><p class="filter-count" id="filterCount" aria-live="polite"></p><p class="filter-count" id="filterEmpty" hidden>この条件に合う施設は今のところありません。</p></div>\n` : '';
+  let h = head(title, description, url, [ld1, ld2], CSS_REGION + AREA_CSS, true);
   h += `<nav class="breadcrumb">${A(SITE, 'おでかけナビ')} ／ ${A(`${SITE}${area.pref}/`, esc(prefFull))} ／ ${esc(area.name)}</nav>\n`;
   h += `<h1>📍${esc(area.name)}の子連れお出かけスポット</h1>\n<div class="count-badge">登録スポット数：${total}件</div>\n`;
-  h += `<p class="intro">${esc(lead)}の子連れお出かけスポットを、エリアまとめて探せる特集ページです。「おでかけナビ」に登録されている${total}件を掲載しています。</p>\n`;
+  h += `<p class="intro">${esc(lead)}の子連れお出かけスポットを、エリアまとめて探せる特集ページです。「おでかけナビ」に登録されている${total}件を掲載しています。${frameDefs.length ? '種類や条件でしぼって探すこともできます。' : ''}</p>\n`;
   if (!area.partial) {
     const cards = groups.filter(g => g.exists);
     if (cards.length > 1) {
       h += `<h2 class="section-title">📍 市区町村から探す</h2><div class="link-grid">${cards.map(g => `<a class="link-card" href="${BASE}${g.key}/"><span class="lc-name">${esc(g.name)}</span><span class="lc-count">${g.rows.length}件</span></a>`).join('')}</div>\n`;
     }
   }
-  groups.forEach(g => { h += `<h2 class="section-title">🏞️ ${esc(g.name)}（${g.rows.length}件）</h2><ul class="facility-list">${g.rows.map(li).join('')}</ul>\n`; });
-  h += `<a class="cta" href="${BASE}">🧭 おでかけナビで検索・絞り込みして探す</a>\n</div>\n` + FOOTER;
+  h += jumpHtml + frameHtml + (frameHtml ? '\n' : '') + filterHtml;
+  groups.forEach(g => { h += `<div class="city-block"><h2 class="section-title">🏞️ ${esc(g.name)}<span class="cnt">（${g.rows.length}件）</span></h2><ul class="facility-list">${g.rows.map(li).join('')}</ul></div>\n`; });
+  h += `<a class="cta" href="${BASE}">🧭 おでかけナビで検索・絞り込みして探す</a>\n</div>\n` + (filterHtml ? `<script>${AREA_JS}</script>\n` : '') + FOOTER;
   out.set(`${dest}/index.html`, h);
   report.push(`OK   ${dest}  ${total}件  ${groups.length}市区町村  ${area.name}`);
 });
