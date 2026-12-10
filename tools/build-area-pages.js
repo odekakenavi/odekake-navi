@@ -61,6 +61,11 @@ const has = (s, w) => String(s || '').includes(w);
 const AREAS = [
   { pref: 'kanagawa', slug: 'hakone-odawara', name: '箱根・小田原', cities: ['kanagawa/hakone', 'kanagawa/odawara', 'kanagawa/yugawara', 'kanagawa/manazuru'] },
   { pref: 'kanagawa', slug: 'shonan', name: '湘南', cities: ['kanagawa/fujisawa', 'kanagawa/chigasaki', 'kanagawa/kamakura', 'kanagawa/zushi', 'kanagawa/hiratsuka', 'kanagawa/oiso', 'kanagawa/ninomiya', 'kanagawa/miura'] },
+  // 横浜：すでにある /kanagawa/yokohama/（build-static-pages.js が作る「区のカード」だけのページ）を、同じ住所のまま作り直す。
+  //   replace: true … 既存ページと同じURLでも止めずに上書きする（sitemap にはURLを重ねて入れない）
+  //   trim: '横浜市' … 区の見出しから「横浜市」を省く（「横浜市中区」→「中区」）／ unit: 一覧の見出しに使う呼び方
+  { pref: 'kanagawa', slug: 'yokohama', name: '横浜', replace: true, trim: '横浜市', unit: '区', lead: '横浜の各区',
+    cities: ['kanagawa/yokohama-aoba', 'kanagawa/yokohama-asahi', 'kanagawa/yokohama-hodogaya', 'kanagawa/yokohama-isogo', 'kanagawa/yokohama-izumi', 'kanagawa/yokohama-kanagawa', 'kanagawa/yokohama-kanazawa', 'kanagawa/yokohama-kohoku', 'kanagawa/yokohama-konan', 'kanagawa/yokohama-midori', 'kanagawa/yokohama-minami', 'kanagawa/yokohama-naka', 'kanagawa/yokohama-nishi', 'kanagawa/yokohama-sakae', 'kanagawa/yokohama-seya', 'kanagawa/yokohama-totsuka', 'kanagawa/yokohama-tsurumi', 'kanagawa/yokohama-tsuzuki', 'kanagawa/yokohama'] },
   { pref: 'kanagawa', slug: 'yokosuka-miura', name: '横須賀・三浦', cities: ['kanagawa/yokosuka', 'kanagawa/miura'] },
   { pref: 'tokyo', slug: 'tama-area', name: '多摩・八王子', cities: ['tokyo/hachioji', 'tokyo/machida', 'tokyo/tachikawa', 'tokyo/tama', 'tokyo/inagi', 'tokyo/musashino', 'tokyo/chofu', 'tokyo/koganei', 'tokyo/fuchu', 'tokyo/higashikurume', 'tokyo/hino', 'tokyo/akiruno', 'tokyo/nishitokyo', 'tokyo/okutama', 'tokyo/higashiyamato'] },
   { pref: 'tokyo', slug: 'tokyo-bay', name: '東京ベイ（お台場・豊洲・葛西）', partial: true,
@@ -155,7 +160,7 @@ const report = [];
 const used = new Set();
 AREAS.forEach(area => {
   const dest = `${area.pref}/${area.slug}`;
-  if (published.has(dest + '/')) throw new Error('既存ページと重複します: ' + dest);
+  if (published.has(dest + '/') && !area.replace) throw new Error('既存ページと重複します: ' + dest);
   if (used.has(dest)) throw new Error('エリアのスラッグが重複: ' + dest); used.add(dest);
   const byCity = new Map();
   area.cities.forEach(k => byCity.set(k, []));
@@ -166,7 +171,7 @@ AREAS.forEach(area => {
   });
   const groups = [...byCity.entries()].filter(([, v]) => v.length).map(([k, v]) => ({
     key: k, rows: v.slice().sort((a, b) => cmp(a.spot.name, b.spot.name)),
-    name: cityDisp(app.baseMunicipality((v[0].spot.area || '').split('・')[0])),
+    name: (n => (area.trim && n.startsWith(area.trim) && n.length > area.trim.length ? n.slice(area.trim.length) : n))(cityDisp(app.baseMunicipality((v[0].spot.area || '').split('・')[0]))),
     exists: published.has(k + '/')
   })).sort((a, b) => (b.rows.length - a.rows.length) || cmp(a.key, b.key));
   const total = groups.reduce((n, g) => n + g.rows.length, 0);
@@ -208,7 +213,7 @@ AREAS.forEach(area => {
   if (!area.partial) {
     const cards = groups.filter(g => g.exists);
     if (cards.length > 1) {
-      h += `<h2 class="section-title">📍 市区町村から探す</h2><div class="link-grid">${cards.map(g => `<a class="link-card" href="${BASE}${g.key}/"><span class="lc-name">${esc(g.name)}</span><span class="lc-count">${g.rows.length}件</span></a>`).join('')}</div>\n`;
+      h += `<h2 class="section-title">📍 ${area.unit || '市区町村'}から探す</h2><div class="link-grid">${cards.map(g => `<a class="link-card" href="${BASE}${g.key}/"><span class="lc-name">${esc(g.name)}</span><span class="lc-count">${g.rows.length}件</span></a>`).join('')}</div>\n`;
     }
   }
   h += jumpHtml + frameHtml + (frameHtml ? '\n' : '') + filterHtml;
@@ -219,7 +224,7 @@ AREAS.forEach(area => {
 });
 
 // 既存sitemapに追記（既存の書式に合わせる）
-const adds = [...out.keys()].map(f => `<url><loc>${SITE}${encodeURI(f.replace(/index\.html$/, ''))}</loc></url>`);
+const adds = [...out.keys()].filter(f => !published.has(f.replace(/index\.html$/, ''))).map(f => `<url><loc>${SITE}${encodeURI(f.replace(/index\.html$/, ''))}</loc></url>`);
 let sm = smText.replace(/\s*<\/urlset>\s*$/, '\n' + adds.join('\n') + '\n</urlset>\n');
 out.set('sitemap.xml', sm);
 fs.mkdirSync(OUT_DIR, { recursive: true });
