@@ -68,7 +68,7 @@ const AREAS = [
     cities: ['kanagawa/yokohama-aoba', 'kanagawa/yokohama-asahi', 'kanagawa/yokohama-hodogaya', 'kanagawa/yokohama-isogo', 'kanagawa/yokohama-izumi', 'kanagawa/yokohama-kanagawa', 'kanagawa/yokohama-kanazawa', 'kanagawa/yokohama-kohoku', 'kanagawa/yokohama-konan', 'kanagawa/yokohama-midori', 'kanagawa/yokohama-minami', 'kanagawa/yokohama-naka', 'kanagawa/yokohama-nishi', 'kanagawa/yokohama-sakae', 'kanagawa/yokohama-seya', 'kanagawa/yokohama-totsuka', 'kanagawa/yokohama-tsurumi', 'kanagawa/yokohama-tsuzuki', 'kanagawa/yokohama'] },
   { pref: 'kanagawa', slug: 'yokosuka-miura', name: '横須賀・三浦', cities: ['kanagawa/yokosuka', 'kanagawa/miura'] },
   { pref: 'tokyo', slug: 'tama-area', name: '多摩・八王子', cities: ['tokyo/hachioji', 'tokyo/machida', 'tokyo/tachikawa', 'tokyo/tama', 'tokyo/inagi', 'tokyo/musashino', 'tokyo/chofu', 'tokyo/koganei', 'tokyo/fuchu', 'tokyo/higashikurume', 'tokyo/hino', 'tokyo/akiruno', 'tokyo/nishitokyo', 'tokyo/okutama', 'tokyo/higashiyamato'] },
-  { pref: 'tokyo', slug: 'tokyo-bay', name: '東京ベイ（お台場・豊洲・葛西）', partial: true,
+  { pref: 'tokyo', slug: 'tokyo-bay', name: 'お台場・有明', partial: true,
     cities: ['tokyo/koto', 'tokyo/minato', 'tokyo/edogawa'],
     filter: (spot, cityKey) => cityKey === 'tokyo/koto' || (cityKey === 'tokyo/minato' && (has(spot.area, 'お台場') || has(spot.name, 'お台場'))) || (cityKey === 'tokyo/edogawa' && (has(spot.area, '葛西') || has(spot.name, '葛西'))),
     lead: '江東区（豊洲・有明・夢の島など）、港区のお台場、江戸川区の葛西エリア' },
