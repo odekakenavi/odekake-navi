@@ -29,21 +29,21 @@ const PREFS = [['tokyo', '東京都'], ['kanagawa', '神奈川県'], ['saitama',
 // 目的別ページの設定（genre は deriveCategory の結果＝GENRES の名前）。順番が「目的から探す」の並び。
 const PURPOSES = [
   { slug: 'zoo', genre: '動物園', icon: '🐼', label: '動物園', noun: '動物園', feature: 'zoo' }, // feature: 特徴つきページ（FEATURES）で作る
-  { slug: 'aquarium', genre: '水族館', icon: '🐠', label: '水族館', noun: '水族館' },
-  { slug: 'indoor', genre: '室内遊び場', icon: '🧸', label: '室内遊び場', noun: '室内遊び場' },
-  { slug: 'park', genre: '公園', icon: '🌳', label: '公園', noun: '公園' },
-  { slug: 'museum', genre: '博物館・科学館', icon: '🔬', label: '博物館・科学館', noun: '博物館・科学館' },
-  { slug: 'amusement', genre: '遊園地・テーマパーク', icon: '🎡', label: '遊園地・テーマパーク', noun: '遊園地・テーマパーク' },
-  { slug: 'fruit-picking', genre: '果物狩り・収穫体験', icon: '🍓', label: '果物狩り・収穫体験', noun: '果物狩り・収穫体験' },
-  { slug: 'onsen', genre: '温泉・スパ', icon: '♨️', label: '温泉・スパ', noun: '温泉・スパ' },
-  { slug: 'ranch', genre: '牧場', icon: '🐮', label: '牧場', noun: '牧場' },
-  { slug: 'athletic', genre: 'アスレチック・アウトドア', icon: '🌲', label: 'アスレチック・アウトドア', noun: 'アスレチック' },
-  { slug: 'craft', genre: 'ものづくり体験', icon: '🎨', label: 'ものづくり体験', noun: 'ものづくり体験' },
-  { slug: 'pool', genre: 'プール・海', icon: '🏊', label: 'プール・海', noun: 'プール・海' },
-  { slug: 'flower', genre: '花の名所', icon: '🌼', label: '花の名所', noun: '花の名所' },
-  { slug: 'factory', genre: '工場見学', icon: '🏭', label: '工場見学', noun: '工場見学' },
-  { slug: 'snow', genre: '雪遊び・スケート', icon: '⛄', label: '雪遊び・スケート', noun: '雪遊びスポット・スケート場' },
-  { slug: 'other', genre: 'おでかけスポット', icon: '📍', label: 'その他のおでかけスポット', noun: 'おでかけスポット' },
+  { slug: 'aquarium', genre: '水族館', icon: '🐠', label: '水族館', noun: '水族館', feature: 'aquarium' },
+  { slug: 'indoor', genre: '室内遊び場', icon: '🧸', label: '室内遊び場', noun: '室内遊び場', feature: 'indoor' },
+  { slug: 'park', genre: '公園', icon: '🌳', label: '公園', noun: '公園', feature: 'park' },
+  { slug: 'museum', genre: '博物館・科学館', icon: '🔬', label: '博物館・科学館', noun: '博物館・科学館', feature: 'museum' },
+  { slug: 'amusement', genre: '遊園地・テーマパーク', icon: '🎡', label: '遊園地・テーマパーク', noun: '遊園地・テーマパーク', feature: 'amusement' },
+  { slug: 'fruit-picking', genre: '果物狩り・収穫体験', icon: '🍓', label: '果物狩り・収穫体験', noun: '果物狩り・収穫体験', feature: 'fruit-picking' },
+  { slug: 'onsen', genre: '温泉・スパ', icon: '♨️', label: '温泉・スパ', noun: '温泉・スパ', feature: 'onsen' },
+  { slug: 'ranch', genre: '牧場', icon: '🐮', label: '牧場', noun: '牧場', feature: 'ranch' },
+  { slug: 'athletic', genre: 'アスレチック・アウトドア', icon: '🌲', label: 'アスレチック・アウトドア', noun: 'アスレチック', feature: 'athletic' },
+  { slug: 'craft', genre: 'ものづくり体験', icon: '🎨', label: 'ものづくり体験', noun: 'ものづくり体験', feature: 'craft' },
+  { slug: 'pool', genre: 'プール・海', icon: '🏊', label: 'プール・海', noun: 'プール・海', feature: 'pool' },
+  { slug: 'flower', genre: '花の名所', icon: '🌼', label: '花の名所', noun: '花の名所', feature: 'flower' },
+  { slug: 'factory', genre: '工場見学', icon: '🏭', label: '工場見学', noun: '工場見学', feature: 'factory' },
+  { slug: 'snow', genre: '雪遊び・スケート', icon: '⛄', label: '雪遊び・スケート', noun: '雪遊びスポット・スケート場', feature: 'snow' },
+  { slug: 'other', genre: 'おでかけスポット', icon: '📍', label: 'その他のおでかけスポット', noun: 'おでかけスポット', feature: 'other' },
 ];
 // 関連ページに並べる主要ジャンル（これまでのページと同じ9つ）
 const RELATED_SLUGS = ['zoo', 'aquarium', 'indoor', 'park', 'museum', 'amusement', 'fruit-picking', 'onsen', 'ranch'];
@@ -321,21 +321,146 @@ ${footer}
 //   ・色付きの強調枠（frames）… 施設データにある項目だけで判定する（推測で補わない）
 //   ・地域ナビ・条件の絞り込み・地域別の一覧
 // 新しいジャンルに広げるときは、PURPOSES に feature を足し、FEATURES に同じ名前の定義を足すだけ。
-const FEATURES = {
-  zoo: {
-    catImg: 'zoo', // img/cat-zoo.webp
-    subtitle: '子連れで行きたい関東・近県の動物園まとめ',
-    frames: [
-      { k: 'rain', cls: 'rain', jump: '🌧️ 雨の日でも楽しめる', title: '🌧️ 雨の日でも楽しめる', sub: 'おでかけナビの天気の目安に「雨」も入っている動物園です。雨具の準備や園内の様子は、お出かけ前に公式サイトで確認してください。', test: s => (s.weather || []).includes('雨'), badge: '🌧️ 雨の日OK' },
-      { k: 'babystroller', cls: 'baby', jump: '👶 0〜1歳＋ベビーカー貸出', title: '👶 0〜1歳から＋ベビーカー貸出', sub: '対象年齢が0〜1歳からで、ベビーカーの貸出があると確認できた動物園です。', test: s => (s.ages || []).includes('0-1歳') && !!s.strollerRental, badge: null },
-      { k: 'bento', cls: 'bento', jump: '🍙 お弁当OK', title: '🍙 お弁当OK', sub: 'お弁当を食べられると確認できた動物園です。', test: s => (s.food || {}).bento === 'ok', badge: '🍙 お弁当OK' },
-      { k: 'touch', cls: 'touch', jump: '🐰 ふれあい・えさやり', title: '🐰 ふれあい・えさやり', sub: '説明に、ふれあいやえさやりの体験があると書かれている動物園です。', test: s => /ふれあい|えさ|エサ|餌/.test((s.desc || '') + (s.tip || '')), badge: '🐰 ふれあい' },
-    ],
-    // 絞り込みボタン（frames の k と同じものは、その枠と同じ判定）
-    chips: [['rain', '🌧️ 雨の日OK'], ['age01', '👶 0〜1歳から'], ['stroller', '🍼 ベビーカー貸出'], ['bento', '🍙 お弁当OK'], ['touch', '🐰 ふれあい'], ['parking', '🚗 駐車場あり']],
-  },
+// 施設データ（spots.json）にある項目だけで判定する共通の条件。データにないことは推測しない。
+const num = v => (typeof v === 'number' ? v : null);
+const kw = (...words) => { const re = new RegExp(words.join('|')); return s => re.test((s.desc || '') + (s.tip || '')); };
+const P = {
+  rain: s => (s.weather || []).includes('雨'),
+  age01: s => (s.ages || []).includes('0-1歳'),
+  stroller: s => !!s.strollerRental,
+  babystroller: s => (s.ages || []).includes('0-1歳') && !!s.strollerRental,
+  strollerok: s => s.strollerOk === 'ok',
+  bento: s => (s.food || {}).bento === 'ok',
+  parking: s => s.parking === 'yes',
+  nursing: s => (s.babyFacility || {}).nursingRoom === 'yes',
+  babynursing: s => (s.ages || []).includes('0-1歳') && (s.babyFacility || {}).nursingRoom === 'yes',
+  free: s => num((s.familyPrice || {}).yen) === 0,
+  cheap: s => { const y = num((s.familyPrice || {}).yen); return y !== null && y <= 3000; },
+  short: s => { const m = num((s.stayTime || {}).maxMinutes); return m !== null && m <= 90; },
+  fullday: s => (s.duration || []).includes('1日'),
+  station: s => { const w = num(s.walkMinutesEst); return w !== null && w <= 5; },
+  booking: s => !!s.bookingLinks && Object.keys(s.bookingLinks).length > 0,
+  ridelimits: s => Array.isArray(s.rideLimits) && s.rideLimits.length > 0,
 };
-const EXTRA_TESTS = { age01: s => (s.ages || []).includes('0-1歳'), stroller: s => !!s.strollerRental, parking: s => s.parking === 'yes' };
+// 枠の定義: [キー, 絵文字, 見出し, 説明, 判定, カードのバッジ]（バッジが null なら出さない）
+const FR = (k, e, t, sub, test, badge) => ({ k, jump: `${e} ${t}`, title: `${e} ${t}`, sub, test, badge: badge === undefined ? `${e} ${t}` : badge });
+const PRICE_NOTE = '料金は変わることがあります。お出かけ前に公式サイトで確認してください。';
+// 絞り込みボタンのラベル（キー → ラベル）。ジャンルごとの chips には、ここのキーか、枠のキーを並べる。
+const CHIP_LABEL = { rain: '🌧️ 雨の日OK', age01: '👶 0〜1歳から', stroller: '🍼 ベビーカー貸出', strollerok: '🚼 ベビーカーOK', bento: '🍙 お弁当OK', parking: '🚗 駐車場あり', nursing: '🍼 授乳室あり', free: '🆓 家族の目安0円', cheap: '💴 家族3,000円以内', short: '⏱️ 1.5時間以内', fullday: '☀️ 1日遊べる', station: '🚉 駅から徒歩5分', booking: '🎟️ 予約リンクあり', ridelimits: '📏 身長・年齢制限あり' };
+const FEATURES = {
+  zoo: { catImg: 'zoo', subtitle: '子連れで行きたい関東・近県の動物園まとめ',
+    frames: [
+      FR('rain', '🌧️', '雨の日でも楽しめる', 'おでかけナビの天気の目安に「雨」も入っている動物園です。雨具の準備や園内の様子は、お出かけ前に公式サイトで確認してください。', P.rain, '🌧️ 雨の日OK'),
+      FR('babystroller', '👶', '0〜1歳＋ベビーカー貸出', '対象年齢が0〜1歳からで、ベビーカーの貸出があると確認できた動物園です。', P.babystroller, null),
+      FR('bento', '🍙', 'お弁当OK', 'お弁当を食べられると確認できた動物園です。', P.bento),
+      FR('touch', '🐰', 'ふれあい・えさやり', '説明に、ふれあいやえさやりが出てくる動物園です。', kw('ふれあい', 'えさ', 'エサ', '餌'), '🐰 ふれあい'),
+    ], chips: ['rain', 'age01', 'stroller', 'bento', 'touch', 'parking'] },
+  aquarium: { catImg: 'aquarium', subtitle: '子連れで行きたい関東・近県の水族館まとめ',
+    frames: [
+      FR('show', '🐬', 'ショー・ふれあい', '説明に、ショーやふれあいが出てくる水族館です。', kw('ショー', 'ふれあい', 'タッチ', 'えさ', '餌')),
+      FR('station', '🚉', '駅から徒歩5分以内', '駅からの徒歩が約5分以内（目安）の水族館です。', P.station),
+      FR('babystroller', '👶', '0〜1歳＋ベビーカー貸出', '対象年齢が0〜1歳からで、ベビーカーの貸出があると確認できた水族館です。', P.babystroller, null),
+      FR('bento', '🍙', 'お弁当OK', 'お弁当を食べられると確認できた水族館です。', P.bento),
+    ], chips: ['rain', 'age01', 'stroller', 'bento', 'show', 'station', 'parking'] },
+  indoor: { catImg: 'indoor_playground', subtitle: '子連れで行きたい関東・近県の室内遊び場まとめ',
+    frames: [
+      FR('babynursing', '👶', '0〜1歳＋授乳室あり', '対象年齢が0〜1歳からで、授乳室があると確認できた室内遊び場です。', P.babynursing, null),
+      FR('station', '🚉', '駅から徒歩5分以内', '駅からの徒歩が約5分以内（目安）の室内遊び場です。', P.station),
+      FR('ball', '🤸', 'ボール・トランポリン・ネット', '説明に、ボールプール・トランポリン・ネット遊具などが出てくる室内遊び場です。', kw('ボール', 'トランポリン', 'ネット')),
+      FR('cheap', '💴', '家族3,000円以内', '家族で行く場合の目安が3,000円以内の室内遊び場です。' + PRICE_NOTE, P.cheap, null),
+    ], chips: ['age01', 'nursing', 'station', 'ball', 'cheap', 'parking'] },
+  park: { catImg: 'park', subtitle: '子連れで行きたい関東・近県の公園まとめ',
+    frames: [
+      FR('water', '💦', '水遊び・じゃぶじゃぶ池', '説明に、水遊びやじゃぶじゃぶ池が出てくる公園です（実施の有無や期間は公式サイトで確認してください）。', kw('水遊び', 'じゃぶじゃぶ'), '💦 水遊び'),
+      FR('train', '🚃', '電車・SLが見られる', '説明に、電車やSLなどが出てくる公園です。', kw('電車', 'ＳＬ', 'SL', '新幹線'), '🚃 電車'),
+      FR('strollerok', '🚼', 'ベビーカーで回りやすい', 'ベビーカーで回れると確認できた公園です。', P.strollerok, null),
+      FR('bento', '🍙', 'お弁当OK', 'お弁当を食べられると確認できた公園です。', P.bento),
+    ], chips: ['water', 'train', 'strollerok', 'age01', 'bento', 'parking'] },
+  museum: { catImg: 'museum', subtitle: '子連れで行きたい関東・近県の博物館・科学館まとめ',
+    frames: [
+      FR('planet', '🌌', 'プラネタリウム', '説明に、プラネタリウムがあると書かれている施設です。', kw('プラネタリウム')),
+      FR('exp', '🔬', '体験・ワークショップ', '説明に、体験コーナーやワークショップが出てくる施設です。', kw('ワークショップ', '体験')),
+      FR('free', '🆓', '家族の目安0円', '家族で行く場合の目安が0円の施設です。' + PRICE_NOTE, P.free, null),
+      FR('station', '🚉', '駅から徒歩5分以内', '駅からの徒歩が約5分以内（目安）の施設です。', P.station),
+    ], chips: ['rain', 'planet', 'exp', 'free', 'station', 'nursing', 'parking'] },
+  amusement: { catImg: 'amusement_park', subtitle: '子連れで行きたい関東・近県の遊園地・テーマパークまとめ',
+    frames: [
+      FR('rides', '🎡', '乗り物・アトラクション', '説明に、観覧車やメリーゴーランドなどの乗り物・アトラクションが出てくる施設です。', kw('アトラクション', '乗り物', '観覧車', 'メリーゴーランド', 'ジェットコースター'), '🎡 乗り物'),
+      FR('ridelimits', '📏', '身長・年齢制限の情報あり', '乗り物の身長・年齢制限の情報を載せている施設です。当日の運行や制限は公式サイトで確認してください。', P.ridelimits, null),
+      FR('nursing', '🍼', '授乳室・おむつ替えあり', '授乳室があると確認できた施設です。', P.nursing, null),
+      FR('water', '💦', '水遊び・プール', '説明に、プールや水遊びが出てくる施設です。', kw('プール', '水遊び'), '💦 水遊び'),
+    ], chips: ['rain', 'rides', 'ridelimits', 'nursing', 'fullday', 'stroller', 'parking'] },
+  'fruit-picking': { catImg: 'fruit_picking', subtitle: '子連れで行きたい関東・近県の果物狩り・収穫体験まとめ',
+    frames: [
+      FR('strawberry', '🍓', 'いちご狩り', '説明に、いちごが出てくる施設です。', kw('いちご', 'イチゴ', '苺')),
+      FR('grape', '🍇', 'ぶどう狩り', '説明に、ぶどうが出てくる施設です。', kw('ぶどう', 'ブドウ', '葡萄')),
+      FR('citrus', '🍊', 'みかん・りんごなど', '説明に、みかん・りんご・かきなどが出てくる施設です。', kw('みかん', 'ミカン', 'りんご', 'リンゴ', '柿')),
+      FR('berry', '🫐', 'ブルーベリー・さくらんぼ・桃', '説明に、ブルーベリー・さくらんぼ・桃が出てくる施設です。', kw('ブルーベリー', 'さくらんぼ', 'サクランボ', '桃')),
+    ], chips: ['strawberry', 'grape', 'citrus', 'berry', 'booking', 'short', 'parking'] },
+  onsen: { catImg: 'onsen', subtitle: '子連れで行きたい関東・近県の温泉・スパまとめ',
+    frames: [
+      FR('ganban', '🔥', '岩盤浴あり', '説明に、岩盤浴が出てくる施設です。', kw('岩盤浴')),
+      FR('private', '🚪', '貸切・個室', '説明に、貸切風呂や個室が出てくる施設です。', kw('貸切', '個室', '家族風呂')),
+      FR('fullday', '☀️', '1日のんびり', '滞在の目安が1日の施設です。', P.fullday, null),
+      FR('spapool', '🏊', 'プールあり', '説明に、プールが出てくる施設です。', kw('プール'), '🏊 プール'),
+    ], chips: ['ganban', 'private', 'fullday', 'spapool', 'booking', 'parking'] },
+  ranch: { catImg: 'ranch', subtitle: '子連れで行きたい関東・近県の牧場まとめ',
+    frames: [
+      FR('touch', '🐮', 'ふれあい・乳搾り', '説明に、ふれあいや乳搾りが出てくる牧場です。', kw('ふれあい', '乳搾り', 'えさ', '餌')),
+      FR('sweets', '🍦', 'ソフトクリーム・バター作り', '説明に、ソフトクリームやバター作りなどが出てくる牧場です。', kw('ソフトクリーム', 'バター', 'アイス', 'チーズ')),
+      FR('free', '🆓', '家族の目安0円', '家族で行く場合の目安が0円の牧場です。体験は別料金のことがあります。' + PRICE_NOTE, P.free, null),
+      FR('age01', '👶', '0〜1歳から', '対象年齢が0〜1歳からの牧場です。', P.age01, null),
+    ], chips: ['touch', 'sweets', 'free', 'age01', 'bento', 'parking'] },
+  athletic: { catImg: 'athletic', subtitle: '子連れで行きたい関東・近県のアスレチック・アウトドアまとめ',
+    frames: [
+      FR('bbq', '🍖', 'バーベキュー・キャンプ', '説明に、バーベキューやキャンプが出てくる施設です。', kw('バーベキュー', 'BBQ', 'キャンプ')),
+      FR('ridelimits', '📏', '身長・年齢制限の情報あり', '遊具やコースの身長・年齢制限の情報を載せている施設です。当日の制限は公式サイトで確認してください。', P.ridelimits, null),
+      FR('booking', '🎟️', '予約リンクあり', '予約ページのリンクを載せている施設です。', P.booking, null),
+    ], chips: ['bbq', 'ridelimits', 'booking', 'bento', 'parking'] },
+  craft: { catImg: 'experience', subtitle: '子連れで行きたい関東・近県のものづくり体験まとめ',
+    frames: [
+      FR('pottery', '🏺', '陶芸', '説明に、陶芸が出てくる施設です。', kw('陶芸', 'ろくろ')),
+      FR('booking', '🎟️', '予約リンクあり', '予約ページのリンクを載せている施設です。', P.booking, null),
+      FR('station', '🚉', '駅から徒歩5分以内', '駅からの徒歩が約5分以内（目安）の施設です。', P.station),
+      FR('short', '⏱️', '1.5時間以内で楽しめる', '滞在の目安が1.5時間以内の施設です。', P.short, null),
+    ], chips: ['pottery', 'booking', 'station', 'short', 'free', 'parking'] },
+  pool: { catImg: 'pool', subtitle: '子連れで行きたい関東・近県のプール・海まとめ',
+    frames: [
+      FR('slider', '🛝', 'スライダーあり', '説明に、ウォータースライダーが出てくる施設です。', kw('スライダー')),
+      FR('free', '🆓', '家族の目安0円', '家族で行く場合の目安が0円の施設です。' + PRICE_NOTE, P.free, null),
+      FR('nursing', '🍼', '授乳室あり', '授乳室があると確認できた施設です。', P.nursing, null),
+      FR('rain', '🌧️', '雨の日でも遊べる', 'おでかけナビの天気の目安に「雨」も入っている施設です。', P.rain, '🌧️ 雨の日OK'),
+    ], chips: ['slider', 'free', 'nursing', 'rain', 'fullday', 'parking'] },
+  flower: { catImg: 'nature_flower', subtitle: '子連れで行きたい関東・近県の花の名所まとめ',
+    frames: [
+      FR('sakura', '🌸', '桜', '説明に、桜が出てくる花の名所です。', kw('桜')),
+      FR('rose', '🌹', 'バラ', '説明に、バラが出てくる花の名所です。', kw('バラ')),
+      FR('flowers', '🌻', '菜の花・ひまわり・コスモスなど', '説明に、菜の花・ひまわり・コスモス・あじさいなどが出てくる花の名所です。', kw('菜の花', 'ひまわり', 'コスモス', 'あじさい', 'チューリップ', 'ネモフィラ')),
+      FR('free', '🆓', '家族の目安0円', '家族で行く場合の目安が0円の花の名所です。' + PRICE_NOTE, P.free, null),
+    ], chips: ['sakura', 'rose', 'flowers', 'free', 'short', 'parking'] },
+  factory: { catImg: 'factory', subtitle: '子連れで行きたい関東・近県の工場見学まとめ',
+    frames: [
+      FR('tasting', '🍪', '試食・お土産あり', '説明に、試食やお土産が出てくる工場です。', kw('試食', 'お土産', '工場直売')),
+      FR('exp', '🛠️', '体験あり', '説明に、体験が出てくる工場です。', kw('体験')),
+      FR('reserve', '📅', '予約が必要・おすすめ', '説明に、予約が出てくる工場です。見学の予約方法は公式サイトで確認してください。', kw('予約'), '📅 予約'),
+      FR('free', '🆓', '家族の目安0円', '家族で行く場合の目安が0円の工場です。' + PRICE_NOTE, P.free, null),
+    ], chips: ['tasting', 'exp', 'reserve', 'free', 'parking'] },
+  snow: { catImg: 'snow', subtitle: '子連れで行きたい関東・近県の雪遊び・スケートまとめ',
+    frames: [
+      FR('sled', '🛷', 'そり遊び', '説明に、そり遊びが出てくる施設です。', kw('そり', 'ソリ')),
+      FR('skate', '⛸️', 'スケート', '説明に、スケートが出てくる施設です。', kw('スケート')),
+      FR('ski', '⛷️', 'ゲレンデ・スキー', '説明に、ゲレンデやスキーが出てくる施設です。', kw('ゲレンデ', 'スキー', 'スノーボード')),
+      FR('nursing', '🍼', '授乳室あり', '授乳室があると確認できた施設です。', P.nursing, null),
+    ], chips: ['sled', 'skate', 'ski', 'nursing', 'booking', 'parking'] },
+  other: { catImg: 'fallback', subtitle: '子連れで行きたい関東・近県のおでかけスポットまとめ',
+    frames: [
+      FR('free', '🆓', '家族の目安0円', '家族で行く場合の目安が0円のスポットです。' + PRICE_NOTE, P.free, null),
+      FR('fishing', '🎣', '釣り・魚つかみ', '説明に、釣りや魚つかみが出てくるスポットです。', kw('釣り', '魚つかみ')),
+      FR('train', '🚃', '電車・鉄道', '説明に、電車や鉄道が出てくるスポットです。', kw('電車', '鉄道', '新幹線', 'ＳＬ', 'SL')),
+      FR('castle', '🏯', '城・歴史', '説明に、城や歴史が出てくるスポットです。', kw('城', '歴史', '古墳')),
+    ], chips: ['rain', 'free', 'fishing', 'train', 'castle', 'nursing', 'parking'] },
+};
+// 絞り込みボタンの判定（枠と同じキーは枠の判定、そうでなければ P の同名の判定）
 const AGE_ORDER = ['0-1歳', '2-3歳', '4-6歳', '低学年', '高学年'];
 const ageLabel = s => { const a = AGE_ORDER.filter(g => (s.ages || []).includes(g)); return a.length ? (a.length === 1 ? a[0] : `${a[0]}〜${a[a.length - 1]}`) : ''; };
 const FEATURE_CSS = `.cat-hero-wrap{max-width:760px;margin:0 auto;padding:12px 16px 0;text-align:center}
@@ -354,10 +479,12 @@ const FEATURE_CSS = `.cat-hero-wrap{max-width:760px;margin:0 auto;padding:12px 1
 .chip-list{list-style:none;margin:0;padding:0 0 10px;display:flex;flex-wrap:wrap;gap:8px}
 .chip-list a{display:block;background:#fff;border:1.5px solid var(--fc);border-radius:10px;padding:8px 12px;font-size:13px;font-weight:700;color:var(--ink)}
 .chip-list small{display:block;font-weight:400;font-size:11.5px;color:var(--ink-soft)}
-.fc-rain{--fc:#3B82D6;--fb:#EAF3FF;--fs:rgba(59,130,214,.25);--fx:#1F5FA8}
-.fc-baby{--fc:#D6568A;--fb:#FDEEF4;--fs:rgba(214,86,138,.25);--fx:#A8386A}
-.fc-bento{--fc:#E08A1E;--fb:#FFF4E3;--fs:rgba(224,138,30,.25);--fx:#9A5A0A}
-.fc-touch{--fc:#2E9A4F;--fb:#EAF7EC;--fs:rgba(46,154,79,.25);--fx:#1F7038}
+.fc-1{--fc:#3B82D6;--fb:#EAF3FF;--fs:rgba(59,130,214,.25);--fx:#1F5FA8}
+.fc-2{--fc:#D6568A;--fb:#FDEEF4;--fs:rgba(214,86,138,.25);--fx:#A8386A}
+.fc-3{--fc:#E08A1E;--fb:#FFF4E3;--fs:rgba(224,138,30,.25);--fx:#9A5A0A}
+.fc-4{--fc:#2E9A4F;--fb:#EAF7EC;--fs:rgba(46,154,79,.25);--fx:#1F7038}
+.feat-more{margin:0 0 10px}
+.feat-more summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--fx);padding:6px 2px 10px}
 .filter-bar{margin:22px 0 4px}
 .filter-label{font-size:12.5px;font-weight:700;color:var(--ink-soft);margin-bottom:6px}
 .filter-chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -379,36 +506,41 @@ cnt.textContent=key==='all'?('全'+items.length+'件'):('該当 '+shown+'件（�
 btns.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-filter')===key?'true':'false');});}
 btns.forEach(function(b){b.addEventListener('click',function(){apply(b.getAttribute('data-filter'));});});apply('all');})();`;
 
+// 強調枠にするのは、該当が3件以上で、全件ではないものだけ（全件・ほぼ0件の枠は意味がないため出さない）
+function activeFrames(feat, rows) {
+  return feat.frames.filter(f => { const n = rows.filter(r => f.test(r.spot)).length; return n >= 3 && n < rows.length; });
+}
+const FRAME_CHIP_LIMIT = 12; // 枠に最初から並べる件数。残りは「ほか○件」を開くと見える
+
 function featurePage({ path: pagePath, title, description, h1, lead, crumbs, rows, excludeRelated, feat }) {
   const url = SITE + pagePath;
   const sorted = rows.slice().sort((a, b) => (a.spot.name < b.spot.name ? -1 : a.spot.name > b.spot.name ? 1 : 0));
-  const keysOf = s => {
-    const k = [];
-    feat.frames.forEach(f => { if (f.test(s)) k.push(f.k); });
-    Object.keys(EXTRA_TESTS).forEach(e => { if (EXTRA_TESTS[e](s)) k.push(e); });
-    feat.chips.forEach(([c]) => { if (!feat.frames.some(f => f.k === c) && !EXTRA_TESTS[c]) throw new Error('絞り込みボタンの判定が未定義: ' + c); });
-    return k;
-  };
-  // ボタン「雨の日OK」などは、枠と同じキー（rain/bento/touch）。ベビーカー枠は babystroller。
+  const AF = activeFrames(feat, rows);
+  const testOf = c => { const f = feat.frames.find(x => x.k === c); return f ? f.test : P[c]; };
+  feat.chips.forEach(c => { if (!testOf(c)) throw new Error('絞り込みボタンの判定が未定義: ' + c); });
+  const chipList = feat.chips.filter(c => { const n = rows.filter(r => testOf(c)(r.spot)).length; return n > 0 && n < rows.length; });
+  const chipLabel = c => CHIP_LABEL[c] || (feat.frames.find(x => x.k === c) || {}).jump || c;
+  const keysOf = s => chipList.filter(c => testOf(c)(s));
   const crumbHtml = crumbs.map((c, i) => (i < crumbs.length - 1 ? `<a href="${c[1]}">${esc(c[0])}</a>` : esc(c[0]))).join(' ／ ');
   const itemLd = ld({ '@context': 'https://schema.org', '@type': 'ItemList', name: h1.replace(/^\S+\s/, ''), numberOfItems: rows.length,
     itemListElement: sorted.map((r, i) => ({ '@type': 'ListItem', position: i + 1, name: r.spot.name, url: SITE + r.slug + '/' })) });
-  const jump = `<div class="feat-jump">\n${feat.frames.map(f => `<a class="fc-${f.cls}" href="#feat-${f.k}">${f.jump}（${rows.filter(r => f.test(r.spot)).length}）</a>`).join('\n')}\n</div>`;
+  const jump = `<div class="feat-jump">\n${AF.map((f, i) => `<a class="fc-${i + 1}" href="#feat-${f.k}">${f.jump}（${rows.filter(r => f.test(r.spot)).length}）</a>`).join('\n')}\n</div>`;
   const byPref = new Map();
   rows.forEach(r => { if (!byPref.has(r.prefSlug)) byPref.set(r.prefSlug, []); byPref.get(r.prefSlug).push(r); });
   const prefs = PREFS.filter(([slug]) => byPref.has(slug));
   const toc = `<div class="toc-title">📍 地域から探す</div>\n<div class="toc-grid">\n${prefs.map(([slug, name]) => `<a href="#area-${slug}">${name}<small>${byPref.get(slug).length}件</small></a>`).join('\n')}\n</div>`;
-  const frames = feat.frames.map(f => {
+  const chipLi = r => `<li><a href="${SITE}${r.slug}/">${esc(r.spot.name)}<small>${esc(r.spot.area)}</small></a></li>`;
+  const frames = AF.map((f, i) => {
     const list = sorted.filter(r => f.test(r.spot));
-    if (!list.length) return '';
-    return `<section class="feat-frame fc-${f.cls}" id="feat-${f.k}">\n<h2>${f.title}（${list.length}件）</h2>\n<p class="feat-sub">${esc(f.sub)}</p>\n<ul class="chip-list">\n${list.map(r => `<li><a href="${SITE}${r.slug}/">${esc(r.spot.name)}<small>${esc(r.spot.area)}</small></a></li>`).join('\n')}\n</ul>\n</section>`;
+    const head_ = list.slice(0, FRAME_CHIP_LIMIT), rest = list.slice(FRAME_CHIP_LIMIT);
+    return `<section class="feat-frame fc-${i + 1}" id="feat-${f.k}">\n<h2>${f.title}（${list.length}件）</h2>\n<p class="feat-sub">${esc(f.sub)}</p>\n<ul class="chip-list">\n${head_.map(chipLi).join('\n')}\n</ul>\n${rest.length ? `<details class="feat-more"><summary>ほか${rest.length}件を見る</summary>\n<ul class="chip-list">\n${rest.map(chipLi).join('\n')}\n</ul></details>\n` : ''}</section>`;
   }).join('\n');
-  const filterBar = `<div class="filter-bar" id="filterBar" hidden>\n<div class="filter-label">条件でしぼる（データに記載のある内容をもとに分けています）</div>\n<div class="filter-chips">\n<button type="button" data-filter="all" aria-pressed="true">すべて</button>\n${feat.chips.map(([k, l]) => `<button type="button" data-filter="${k}" aria-pressed="false">${l}</button>`).join('\n')}\n</div>\n<p class="filter-count" id="filterCount" aria-live="polite"></p>\n<p class="filter-count" id="filterEmpty" hidden>この条件に合う施設は今のところありません。</p>\n</div>`;
+  const filterBar = `<div class="filter-bar" id="filterBar" hidden>\n<div class="filter-label">条件でしぼる（データに記載のある内容をもとに分けています）</div>\n<div class="filter-chips">\n<button type="button" data-filter="all" aria-pressed="true">すべて</button>\n${chipList.map(k => `<button type="button" data-filter="${k}" aria-pressed="false">${chipLabel(k)}</button>`).join('\n')}\n</div>\n<p class="filter-count" id="filterCount" aria-live="polite"></p>\n<p class="filter-count" id="filterEmpty" hidden>この条件に合う施設は今のところありません。</p>\n</div>`;
   const badgeOf = s => {
     const b = [];
     const a = ageLabel(s); if (a) b.push(`<span class="badge">👶 ${esc(a)}</span>`);
     if (s.parking === 'yes') b.push('<span class="badge">🚗 駐車場あり</span>');
-    feat.frames.forEach(f => { if (f.badge && f.test(s)) b.push(`<span class="badge${f.k === 'rain' ? ' b-rain' : ''}">${f.badge}</span>`); });
+    AF.forEach(f => { if (f.badge && f.test(s)) b.push(`<span class="badge${f.k === 'rain' ? ' b-rain' : ''}">${f.badge}</span>`); });
     return b.join('');
   };
   const regions = prefs.map(([slug, name]) => {
@@ -475,11 +607,11 @@ PURPOSES.forEach(p => {
     path: `purpose/${p.slug}/`,
     title: `${p.label}特集｜子連れで行きたい${p.noun}まとめ｜おでかけナビ`,
     description: feat
-      ? `関東・近県の子連れで楽しめる${p.label}${list.length}件を地域別に掲載。${feat.frames.map(f => f.jump.replace(/^\S+\s/, '')).join('・')}など、条件で探せます。`
+      ? `関東・近県の子連れで楽しめる${p.label}${list.length}件を地域別に掲載。${activeFrames(feat, list).map(f => f.jump.replace(/^\S+\s/, '')).join('・')}など、条件で探せます。`
       : `関東・近県の子連れで楽しめる${p.label}スポットを地域ごとにまとめました。現在${list.length}件のスポットを掲載。`,
     h1: `${p.icon} ${p.label}特集`,
     lead: feat
-      ? `関東・近県の子連れで楽しめる${p.label}を、地域ごとに${list.length}件まとめました。${feat.frames.map(f => `「${f.jump.replace(/^\S+\s/, '')}」`).join('')}の切り口で探せるほか、対象年齢と駐車場の有無も載せています。お住まいの地域や、今日の条件からえらんでください。`
+      ? `関東・近県の子連れで楽しめる${p.label}を、地域ごとに${list.length}件まとめました。${activeFrames(feat, list).map(f => `「${f.jump.replace(/^\S+\s/, '')}」`).join('')}の切り口で探せるほか、対象年齢と駐車場の有無も載せています。お住まいの地域や、今日の条件からえらんでください。`
       : `関東・近県の子連れで楽しめる${p.label}スポットを地域ごとにまとめました。現在${list.length}件を掲載。お住まいの地域から探せます。`,
     crumbs: [TOP, PURPOSE_TOP, [`${p.label}特集`, null]],
     rows: list, excludeRelated: p.slug,
