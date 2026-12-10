@@ -37,7 +37,7 @@ const CFG = {
   title: p => `子どもと楽しむ年末年始・冬休み特集【2026-2027】${p}の営業している子連れスポット｜おでかけナビ`,
   ogTitle: '🎍 子どもと楽しむ年末年始・冬休み特集｜お休み中のおでかけ',
   desc: (p, n) => `年末年始（12/29〜1/3）もお出かけできる！${p}の営業している子連れスポットを${n}件掲載。休業日・対象年齢・駐車場の有無つき。`,
-  intro: (p, list) => `「おでかけナビ」に登録されているスポットの中から、年末年始（12/29〜1/3）に子どもと出かけられる${p}のおでかけ先（${list}）をまとめました。遊園地・動物園・水族館、雪遊び、公園や屋内施設に分けています。1/1などに休業する施設は、休業日を載せています。営業時間は通常と違う施設が多いので、お出かけ前に公式サイトで確認してください。`,
+  intro: (p, list) => `「おでかけナビ」に登録されているスポットの中から、年末年始（12/29〜1/3）に子どもと出かけられる${p}のおでかけ先（${list}）をまとめました。「年末年始も営業」「休業日・営業日に注意」「雪遊び・スケート」「0〜1歳＋ベビーカー貸出」の切り口で探せます。1/1などに休業する施設は、休業日を載せています。営業時間は通常と違う施設が多いので、お出かけ前に公式サイトで確認してください。`,
   notice: '年末年始は営業日・営業時間・料金が通常と変わることがあります。お出かけ前に必ず公式サイトで最新情報をご確認ください。',
   seasonLink: ['❄️ 冬のお出かけ', 'season/winter/'],
   navExtra: [['🎄 クリスマス', 'event/christmas/'], ['✨ イルミネーション', 'event/illumination/']],
@@ -48,7 +48,11 @@ const CFG = {
   ],
   groupChips: [{ g: 0, label: '🎡 遊園地・動物園・水族館' }, { g: 1, label: '⛄ 雪遊び' }, { g: 2, label: '🌷 公園・屋内・観光' }],
   ctaText: '🧭 おでかけナビで年末年始に行ける施設を絞り込んで探す', ctaParam: 'nenmatsu',
+  byArea: true, // 一覧は地域別。遊園地・雪遊びなどのジャンルは絞り込みボタン（groupChips）で探せる
 };
+const AREA_ID = { '東京': 'tokyo', '神奈川': 'kanagawa', '埼玉': 'saitama', '千葉': 'chiba', '茨城': 'ibaraki', '栃木': 'tochigi', '群馬': 'gunma', '山梨': 'yamanashi', '静岡': 'shizuoka', '長野': 'nagano', '福島': 'fukushima' };
+const prefName = p => (p === '東京' ? '東京都' : p + '県');
+const CHIP_LIMIT = 12; // 枠に最初から並べる件数（残りは「ほか○件」を開くと見える）
 // 年末年始の営業日がまだ確認できていない施設（一覧から外す。確認できたらここから消す）
 const UNCONFIRMED = ['マザー牧場', '東京ドイツ村', 'ソレイユの丘', '栃木県なかがわ水遊園', '猿島', 'よみうりランド', 'よこはまコスモワールド', 'GunmaFlowerPark＋（ぐんまフラワーパーク）'];
 
@@ -137,12 +141,32 @@ const CSS = `
   .notice{background:#FFF6EA; border:1px solid #F3C89B; border-radius:10px; padding:10px 12px; font-size:12.5px; color:#4a443c; margin:0 0 18px;}
   .cta{display:block; text-align:center; background:#3E8FB0; color:#fff !important; text-decoration:none; font-weight:700; padding:14px; border-radius:12px; margin:26px 0 10px;}
   footer{font-size:12px; color:#928a7c; text-align:center; padding:24px 18px 40px;}
+  .feat-jump{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 14px;}
+  .feat-jump a{border:1.5px solid var(--fc); background:var(--fb); color:var(--fx); border-radius:999px; padding:8px 14px; font-size:13px; font-weight:800; text-decoration:none;}
+  .feat-block.feat-frame{border:3px solid var(--fc); border-radius:18px; background:var(--fb); padding:18px 12px 6px; margin:28px 0; box-shadow:0 4px 14px var(--fs);}
+  .feat-frame .region-title{font-size:18px; font-weight:800; color:var(--fx); border-left:0; padding-left:0; margin:0 0 4px;}
+  .feat-frame .region-sub{margin-left:0; color:#4a443c;}
+  .chip-list{list-style:none; margin:0; padding:0 0 10px; display:flex; flex-wrap:wrap; gap:8px;}
+  .chip-list a{display:block; background:#fff; border:1.5px solid var(--fc); border-radius:10px; padding:8px 12px; text-decoration:none; color:#2B2620; font-size:13px; font-weight:700;}
+  .chip-list small{display:block; font-weight:400; font-size:11.5px; color:#6b6258;}
+  .feat-more{margin:0 0 10px;}
+  .feat-more summary{cursor:pointer; font-size:13px; font-weight:700; color:var(--fx); padding:6px 2px 10px;}
+  .fc-1{--fc:#E2603A; --fb:#FFF0EC; --fs:rgba(226,96,58,.25); --fx:#B5321F;}
+  .fc-2{--fc:#8A6D3B; --fb:#F7F0E2; --fs:rgba(138,109,59,.25); --fx:#6B5128;}
+  .fc-3{--fc:#3B82D6; --fb:#EAF3FF; --fs:rgba(59,130,214,.25); --fx:#1F5FA8;}
+  .fc-4{--fc:#D6568A; --fb:#FDEEF4; --fs:rgba(214,86,138,.25); --fx:#A8386A;}
+  .toc{margin:0 0 18px;}
+  .toc .sec-title{font-size:15px; margin:0 0 8px;}
+  .toc ul{list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:8px;}
+  .toc a{display:block; background:#fff; border:1px solid #eadfca; border-radius:10px; padding:8px 12px; text-decoration:none; color:#2B2620; font-size:13px; font-weight:700;}
+  .toc a small{display:block; font-weight:400; font-size:11.5px; color:#A34700;}
+  .filter-count{font-size:13px; font-weight:700; color:#A34700; margin:0 0 10px;}
   footer a{color:#3E8FB0;}
 `;
 const JS = `(function(){
   var chips=document.querySelectorAll('.filter-chips button');
-  var items=document.querySelectorAll('.facility-list li');
-  var blocks=document.querySelectorAll('.region-block');
+  var items=document.querySelectorAll('.region-block:not(.feat-block) .facility-list li');
+  var blocks=document.querySelectorAll('.region-block:not(.feat-block)');
   var empty=document.getElementById('filterEmpty');
   var bar=document.getElementById('filterBar');
   if(!chips.length||!bar)return;
@@ -150,7 +174,16 @@ const JS = `(function(){
   function apply(key){
     var shown=0;
     items.forEach(function(li){var ok=key==='all'||(/^g\\d+$/.test(key)?li.getAttribute('data-g')===key.slice(1):li.getAttribute('data-'+key)==='1');li.hidden=!ok;if(ok)shown++;});
-    blocks.forEach(function(b){b.hidden=!b.querySelector('li:not([hidden])');});
+    blocks.forEach(function(b){
+      var n=b.querySelectorAll('li:not([hidden])').length;
+      b.hidden=!n;
+      var a=b.id?document.querySelector('.toc a[href="#'+b.id+'"]'):null;
+      if(a){var sm=a.querySelector('small');if(sm)sm.textContent=n+'件';a.parentNode.hidden=!n;}
+      var t=b.querySelector('.region-title');
+      if(t&&document.querySelector('.toc')){if(!t.getAttribute('data-base')){t.setAttribute('data-base',t.textContent.replace(/（\\d+件）\\s*$/,''));}t.textContent=t.getAttribute('data-base')+'（'+n+'件）';}
+    });
+    var ce=document.getElementById('filterCount');
+    if(ce)ce.textContent=key==='all'?('全'+items.length+'件'):('該当 '+shown+'件（全'+items.length+'件中）');
     empty.hidden=shown>0;
     chips.forEach(function(c){c.setAttribute('aria-pressed',c.getAttribute('data-filter')===key?'true':'false');});
   }
@@ -187,7 +220,27 @@ function buildPage(cfg, spots, SLUGS) {
   // グループ内は、休業なし→休業あり、地域順、元の順
   const closedRank = r => closureText(r.spot) ? 1 : 0;
   items.sort((a, b) => closedRank(a) - closedRank(b) || PREF_ORDER.indexOf(a.spot.region) - PREF_ORDER.indexOf(b.spot.region));
-  const groups = cfg.groups.map((g, gi) => Object.assign({ list: items.filter(r => groupIdx(r) === gi) }, g)).filter(g => g.list.length);
+  const genreGroups = cfg.groups.map((g, gi) => Object.assign({ list: items.filter(r => groupIdx(r) === gi) }, g)).filter(g => g.list.length);
+  const areaPrefs = PREF_ORDER.filter(p => items.some(r => r.spot.region === p));
+  const groups = cfg.byArea
+    ? areaPrefs.map(p => ({ id: 'area-' + AREA_ID[p], title: `${cfg.emoji} ${prefName(p)}のスポット`, sub: '遊園地・動物園・水族館・雪遊びなどを、地域ごとに並べています', list: items.filter(r => r.spot.region === p) }))
+    : genreGroups;
+  // 強調枠（施設データの記載だけで判定する）
+  const isOpen = r => !closureText(r.spot);
+  const FRAMES = [
+    { k: 'open', jump: '🎍 年末年始も営業', title: '🎍 年末年始も営業', sub: '休業日の記載がなく、年末年始も営業と整理している施設です。営業時間は通常と違うことが多いので、お出かけ前に公式サイトで確認してください。', test: isOpen, small: r => r.spot.area },
+    { k: 'closed', jump: '🗓️ 日付に注意', title: '🗓️ 休業日・営業日に注意（日付を確認）', sub: '年末年始の休業日や、営業日の注記がある施設です。日付は各カードに載せています。', test: r => !isOpen(r), small: r => closureText(r.spot) },
+    { k: 'snow', jump: '⛄ 雪遊び・スケート', title: '⛄ 雪遊び・スケート', sub: '冬休みに雪遊びやスケートを楽しめる施設です。', test: r => r.spot.genre === '雪遊び・スケート', small: r => r.spot.area },
+    { k: 'babystroller', jump: '👶 0〜1歳＋ベビーカー貸出', title: '👶 0〜1歳から＋ベビーカー貸出', sub: '対象年齢が0〜1歳からで、ベビーカーの貸出があると確認できた施設です。', test: r => (r.spot.ages || []).includes('0-1歳') && !!r.spot.strollerRental, small: r => r.spot.area },
+  ].filter(f => { const c = items.filter(f.test).length; return c >= 3 && c < items.length; });
+  const chipLi = (r, f) => `<li><a href="${BASE}${r.slug}/">${esc(r.spot.name)}<small>${esc(f.small(r))}</small></a></li>`;
+  const featFrames = FRAMES.map((f, i) => {
+    const list = items.filter(f.test);
+    const first = list.slice(0, CHIP_LIMIT), rest = list.slice(CHIP_LIMIT);
+    return `<div class="region-block feat-block feat-frame fc-${i + 1}" id="feat-${f.k}"><h2 class="region-title">${f.title}（${list.length}件）</h2><div class="region-sub">${esc(f.sub)}</div><ul class="chip-list">${first.map(r => chipLi(r, f)).join('')}</ul>${rest.length ? `<details class="feat-more"><summary>ほか${rest.length}件を見る</summary><ul class="chip-list">${rest.map(r => chipLi(r, f)).join('')}</ul></details>` : ''}</div>`;
+  }).join('');
+  const featJump = FRAMES.length ? `<div class="feat-jump">${FRAMES.map((f, i) => `<a class="fc-${i + 1}" href="#feat-${f.k}">${f.jump}（${items.filter(f.test).length}）</a>`).join('')}</div>` : '';
+  const tocHtml = cfg.byArea ? `<nav class="toc" aria-label="地域から探す"><h2 class="sec-title">📍 地域から探す</h2><ul>${groups.map(g => `<li><a href="#${g.id}">${g.title.replace(/^\S+\s/, '').replace(/の.*$/, '')}<small>${g.list.length}件</small></a></li>`).join('')}</ul></nav>` : '';
 
   const n = items.length;
   const prefs = PREF_ORDER.filter(p => items.some(r => r.spot.region === p));
@@ -206,7 +259,9 @@ function buildPage(cfg, spots, SLUGS) {
     const baby = (s.ages || []).includes('0-1歳') ? '1' : '0';
     const parking = s.parking === 'yes' ? '1' : '0';
     const status = closed ? esc(closed) : '年末年始も営業（時間は公式サイトで確認）';
-    return `<li data-g="${groupIdx(r)}" data-parking="${parking}" data-baby="${baby}"><a href="${BASE}${r.slug}/">${esc(s.name)}<span class="fa-area">${esc(s.area)}</span><span class="ev-period${closed ? '' : ' ev-tentative'}">${cfg.emoji} ${status}</span><span class="badges">${badges.join('')}</span><span class="ev-note">${esc(descNote(s))}</span></a></li>`;
+    const openAttr = closed ? '0' : '1';
+    const rainAttr = (s.weather || []).includes('雨') ? '1' : '0';
+    return `<li data-g="${groupIdx(r)}" data-parking="${parking}" data-baby="${baby}" data-open="${openAttr}" data-rain="${rainAttr}"><a href="${BASE}${r.slug}/">${esc(s.name)}<span class="fa-area">${esc(s.area)}</span><span class="ev-period${closed ? '' : ' ev-tentative'}">${cfg.emoji} ${status}</span><span class="badges">${badges.join('')}</span><span class="ev-note">${esc(descNote(s))}</span></a></li>`;
   };
   const groupHtml = groups.map(g => `<div class="region-block" id="${g.id}"><h2 class="region-title">${g.title}（${g.list.length}件）</h2><div class="region-sub">${g.sub}</div><ul class="facility-list">${g.list.map(card).join('')}</ul></div>`).join('');
 
@@ -217,7 +272,7 @@ function buildPage(cfg, spots, SLUGS) {
   // 並び順はアプリのメニューと同じ（1月のイベントから）。このページ自身は current
   const nav = EVENT_NAV.map(([slug, label]) => `<a class="season-nav-item${slug === cfg.slug ? ' current' : ''}" href="${BASE}event/${slug}/">${label}</a>`).join('')
     + `<a class="season-nav-item" href="${BASE}${cfg.seasonLink[1]}">${cfg.seasonLink[0]}</a>`;
-  const chips = [['all', 'すべて'], ...cfg.groupChips.map(c => ['g' + c.g, c.label]), ['parking', '🚗 駐車場あり'], ['baby', '👶 0〜1歳から']]
+  const chips = [['all', 'すべて'], ...cfg.groupChips.map(c => ['g' + c.g, c.label]), ['open', '🎍 年末年始も営業'], ['rain', '🌧️ 雨の日OK'], ['parking', '🚗 駐車場あり'], ['baby', '👶 0〜1歳から']]
     .map(([k, l]) => `<button type="button" data-filter="${k}" aria-pressed="${k === 'all' ? 'true' : 'false'}">${l}</button>`).join('');
 
   const html = `<!DOCTYPE html>
@@ -252,12 +307,16 @@ ${SITE_HEADER}
 <p class="subtitle">${cfg.subtitle}</p>
 <p class="intro">${esc(cfg.intro(prefText, prefList))}</p>
 <div class="season-nav">${nav}</div>
+${featJump}
+${tocHtml}
+<div class="notice">${esc(cfg.notice)}</div>
+${featFrames}
 <div id="filterBar" hidden>
 <div class="filter-label">条件でしぼる</div>
 <div class="filter-chips">${chips}</div>
+<p class="filter-count" id="filterCount" aria-live="polite"></p>
 <p class="filter-empty" id="filterEmpty" hidden>この条件に合う施設は今のところありません。</p>
 </div>
-<div class="notice">${esc(cfg.notice)}</div>
 ${groupHtml}
 <a class="cta" href="${BASE}?holiday=${cfg.ctaParam}">${cfg.ctaText}</a>
 </div>
