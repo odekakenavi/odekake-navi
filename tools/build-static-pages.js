@@ -450,6 +450,23 @@ function buildRegions(app, rows) {
   return prefs;
 }
 
+// 都道府県ページの見た目・構成は pref-page.js で管理（全県共通。県ごとの上書きも pref-page.js の perPref）
+const PREF_PAGE = require('./pref-page.js');
+const AREA_CFG = require('./area-config.js');
+let ALL_ROWS = [];
+const PREF_THEME_DEFAULT = { accent: '#3E8FB0', badge: '#E2603A', bar: '#F4B740', border: '#eadfca', bg: '#FBF7EF', cols: 2 };
+function prefTheme(p) { return Object.assign({}, PREF_THEME_DEFAULT, PREF_PAGE.theme, (PREF_PAGE.perPref || {})[p.slug]); }
+// 初期値と違う項目だけを CSS で上書きする（設定が初期値のままなら、これまでと同じ出力）
+function prefCss(p) {
+  const t = prefTheme(p), d = PREF_THEME_DEFAULT; let c = '';
+  if (t.bg !== d.bg) c += `\n  body{background:${t.bg};}`;
+  if (t.accent !== d.accent) c += `\n  header.site,.cta{background:${t.accent};}\n  nav.breadcrumb a,footer a{color:${t.accent};}`;
+  if (t.badge !== d.badge) c += `\n  .count-badge{background:${t.badge};}\n  a.genre-badge-item:hover{border-color:${t.badge}; color:${t.badge};}`;
+  if (t.bar !== d.bar) c += `\n  .section-title{border-left-color:${t.bar};}`;
+  if (t.border !== d.border) c += `\n  .genre-badge-item,.link-card{border-color:${t.border};}`;
+  if (t.cols !== d.cols) c += `\n  .link-grid{grid-template-columns:repeat(${t.cols},1fr);}`;
+  return c;
+}
 function prefPage(p) {
   const url = `${SITE}${p.slug}/`;
   const rawList = byCountDesc([...p.rawCities.values()]);
@@ -462,26 +479,47 @@ function prefPage(p) {
   const description = `${p.full}内の子連れお出かけスポットを市区町村ごとにまとめています。現在${p.rows.length}件のスポットを掲載。${top}など。`;
   const ld1 = breadcrumbLd([['おでかけナビ', SITE], [p.full]]);
   const ld2 = itemListLd(`${p.full}の市区町村一覧`, cards.map(c => [c.name, `${SITE}${p.slug}/${c.slug}/`]));
-  let h = head(title, description, url, [ld1, ld2], CSS_REGION, true);
+  let h = head(title, description, url, [ld1, ld2], CSS_REGION + prefCss(p), true);
   h += `<nav class="breadcrumb"><a href="${SITE}">おでかけナビ</a> ／ ${esc(p.full)}</nav>
 <h1>📍${esc(p.full)}のお出かけ特集</h1>
 <div class="count-badge">登録スポット数：${p.rows.length}件</div>
 <p class="intro">${esc(p.full.replace(/[都道府県]$/, ''))}${p.full.endsWith('都') ? '都' : '県'}内の子連れお出かけスポットを市区町村ごとにまとめています。現在${p.rows.length}件を掲載。エリアは${top}など${p.rawCities.size}市区町村に分かれています。</p>
 `;
-  // 人気カテゴリ（施設データに genre が明示されているものだけ数える）
-  const gc = new Map();
-  p.rows.forEach(r => { if (r.explicitGenre) gc.set(r.explicitGenre, (gc.get(r.explicitGenre) || 0) + 1); });
-  const gorder = p.genres;
-  // 同数の時は、データに最初に現れた順（gc は最初に現れた順に並ぶ）
-  const gl = [...gc.entries()].map(([k, n], i) => ({ key: k, count: n, first: i, idx: gorder.findIndex(g => g.key === k) })).sort((a, b) => (b.count - a.count) || (a.first - b.first)).slice(0, 3);
-  if (gl.length) h += `<h2 class="section-title">🏷️ 人気カテゴリ</h2><div class="genre-badge-row">${gl.map(g => {
-    const label = `${g.idx >= 0 ? gorder[g.idx].label.split(' ')[0] : '📍'}${esc(g.key)}（${g.count}件）`; // 一覧から外したジャンルは📍で表示
-    const pslug = PURPOSE_PAGE_SLUGS[g.key];
-    return pslug ? `<a class="genre-badge-item" href="${BASE}purpose/${pslug}/">${label}</a>` : `<span class="genre-badge-item">${label}</span>`;
-  }).join('')}</div>`;
-  h += `<h2 class="section-title">📍 市区町村から探す</h2><div class="link-grid">${cards.map(c => card(`${BASE}${p.slug}/${c.slug}/`, c.name, c.count)).join('')}</div>\n`;
-  const sl = SEASONS.map(se => ({ se, n: p.rows.filter(r => (r.spot.seasons || []).includes(se.key)).length })).filter(x => x.n > 0);
-  if (sl.length) h += `<h2 class="section-title">季節から探す</h2><div class="link-grid">${sl.map(x => card(`${BASE}season/${x.se.slug}/#region-${p.slug}`, `${x.se.emoji} ${x.se.key}のお出かけ`, x.n)).join('')}</div>`;
+  const sec = {
+    // 人気カテゴリ（施設データに genre が明示されているものだけ数える）
+    genres() {
+      const gc = new Map();
+      p.rows.forEach(r => { if (r.explicitGenre) gc.set(r.explicitGenre, (gc.get(r.explicitGenre) || 0) + 1); });
+      const gorder = p.genres;
+      // 同数の時は、データに最初に現れた順（gc は最初に現れた順に並ぶ）
+      const gl = [...gc.entries()].map(([k, n], i) => ({ key: k, count: n, first: i, idx: gorder.findIndex(g => g.key === k) })).sort((a, b) => (b.count - a.count) || (a.first - b.first)).slice(0, PREF_PAGE.maxGenres || 3);
+      return gl.length ? `<h2 class="section-title">🏷️ 人気カテゴリ</h2><div class="genre-badge-row">${gl.map(g => {
+        const label = `${g.idx >= 0 ? gorder[g.idx].label.split(' ')[0] : '📍'}${esc(g.key)}（${g.count}件）`; // 一覧から外したジャンルは📍で表示
+        const pslug = PURPOSE_PAGE_SLUGS[g.key];
+        return pslug ? `<a class="genre-badge-item" href="${BASE}purpose/${pslug}/">${label}</a>` : `<span class="genre-badge-item">${label}</span>`;
+      }).join('')}</div>` : '';
+    },
+    // エリア特集（area-config.js のエリアのうち、この県のもの。件数が足りず作られないエリアは出さない）
+    areas() {
+      const list = AREA_CFG.AREAS.filter(a => a.pref === p.slug && !a.replace).map(a => {
+        const n = ALL_ROWS.filter(r => a.cities.includes(r.prefSlug + '/' + r.citySlug) && (!a.filter || a.filter(r.spot, r.prefSlug + '/' + r.citySlug))).length;
+        return { a, n };
+      }).filter(x => x.n >= AREA_CFG.MIN_SPOTS).sort((x, y) => y.n - x.n);
+      return list.length ? `<h2 class="section-title">🗺️ エリア特集から探す</h2><div class="link-grid">${list.map(x => card(`${BASE}${p.slug}/${x.a.slug}/`, x.a.name, x.n)).join('')}</div>\n` : '';
+    },
+    cities() { return `<h2 class="section-title">📍 市区町村から探す</h2><div class="link-grid">${cards.map(c => card(`${BASE}${p.slug}/${c.slug}/`, c.name, c.count)).join('')}</div>\n`; },
+    // おでかけの目安（施設データから数えた件数。リンクではなく、その県の特徴を知るための表示）
+    facts() {
+      const test = { rain: r => deriveRainLevel(r.spot) >= 3, free: r => isFreeSpot(r.spot), baby: r => isBabySpot(r.spot), parking: r => r.spot.parking === 'yes' };
+      const items = (PREF_PAGE.facts || []).map(f => ({ f, n: test[f.k] ? p.rows.filter(test[f.k]).length : 0 })).filter(x => x.n > 0);
+      return items.length ? `<h2 class="section-title">📊 ${esc(p.full)}のおでかけの目安</h2><div class="genre-badge-row">${items.map(x => `<span class="genre-badge-item">${x.f.label}（${x.n}件）</span>`).join('')}</div>\n` : '';
+    },
+    seasons() {
+      const sl = SEASONS.map(se => ({ se, n: p.rows.filter(r => (r.spot.seasons || []).includes(se.key)).length })).filter(x => x.n > 0);
+      return sl.length ? `<h2 class="section-title">季節から探す</h2><div class="link-grid">${sl.map(x => card(`${BASE}season/${x.se.slug}/#region-${p.slug}`, `${x.se.emoji} ${x.se.key}のお出かけ`, x.n)).join('')}</div>` : '';
+    },
+  };
+  h += PREF_PAGE.sections.map(k => (sec[k] ? sec[k]() : '')).join('');
   h += `\n<a class="cta" href="${BASE}?region=${p.short}">🧭 おでかけナビで検索・絞り込みして探す</a>\n</div>\n` + FOOTER;
   return h;
 }
@@ -590,6 +628,7 @@ function main() {
   const app = loadAppAny(INDEX_PATH);
   validateSpots(app.SPOTS);
   const rows = prepare(app);
+  ALL_ROWS = rows;
   const files = new Map(); // 相対パス -> 内容
   rows.forEach(r => files.set(`${r.slug}/index.html`, facilityPage(r)));
   const prefs = buildRegions(app, rows);
