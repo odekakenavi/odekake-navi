@@ -265,54 +265,52 @@ function loadCarMinutes() {
 }
 
 // テーマ特集ページ1枚。groups: [{ id, title, note, items: [{ row, why, tag, meta: [..] }] }]
+// 見た目はエリア特集ページ（build-area-pages.js）と同じ部品（area-style.js・地域ページのCSS）を使う。
+const AS = require('./area-style.js');
+const SB = require('./build-static-pages.js');
+const THEME_EXTRA_CSS = String.raw`
+  .theme-intro h2{font-size:16px; font-weight:400; border-left:4px solid #F4B740; padding-left:8px; margin:26px 0 8px;}
+  .theme-intro p{font-size:13.5px; line-height:1.8; color:#4a443c; margin:0 0 8px;}
+  .theme-note{font-size:12px; line-height:1.7; color:#6b6258; background:#fff; border:1px dashed #eadfca; border-radius:10px; padding:8px 12px; margin:8px 0;}
+  .group-note{font-size:12.5px; color:#6b6258; margin:-4px 0 10px;}
+  .facility-list a .fa-why{display:block; font-weight:400; font-size:12.5px; color:#2B2620; margin-top:6px; line-height:1.7;}
+  .facility-list a .fa-meta{display:block; font-weight:400; font-size:11.5px; color:#6b6258; margin-top:4px; line-height:1.7;}
+  .facility-list a .badge-tag{background:#FDEEF4; color:#A8386A;}
+  .theme-related{margin:26px 0 0;}
+  .theme-related .related-title{font-size:15px; font-weight:700; margin:0 0 8px;}
+  .theme-related .quick-links{display:flex; flex-wrap:wrap; gap:6px;}
+  .theme-related .quick-links a{display:inline-block; padding:7px 12px; border-radius:999px; border:1.5px solid #eadfca; background:#fff; color:#2B2620; font-size:12px; font-weight:600; text-decoration:none;}
+`;
 function themePage({ path: pagePath, title, description, h1, lead, intro, notes, crumbs, groups, relatedHtml }) {
+  const { esc: E, BASE: B } = SB;
   const url = SITE + pagePath;
   const all = groups.flatMap(g => g.items);
-  const itemLd = ld({ '@context': 'https://schema.org', '@type': 'ItemList', name: h1.replace(/^\S+\s/, ''), numberOfItems: all.length,
-    itemListElement: all.map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it.row.spot.name, url: SITE + it.row.slug + '/' })) });
-  const crumbHtml = crumbs.map((c, i) => (i < crumbs.length - 1 ? `<a href="${c[1]}">${esc(c[0])}</a>` : esc(c[0]))).join(' ／ ');
-  const chips = groups.length > 1 ? `<nav class="quick-links">\n${groups.map(g => `<a href="#${g.id}">${esc(g.title)}（${g.items.length}）</a>`).join('\n')}\n</nav>` : '';
-  const sections = groups.map(g => `<section class="region-section" id="${g.id}">
-<h2 class="region-section-title">${esc(g.title)}<span class="cnt">${g.items.length}件</span></h2>
-${g.note ? `<p class="group-note">${esc(g.note)}</p>` : ''}
-<ul class="spot-list">
-${g.items.map(it => `<li>
-<a href="${SITE}${it.row.slug}/">${esc(it.row.spot.name)}</a>
-<div class="area">${esc((it.areaPrefix || '') + it.row.spot.area)}${it.row.genre ? `｜${esc(it.row.genre)}` : ''}</div>
-${(it.why || it.tag) ? `<div class="spot-why">${it.tag ? `<span class="spot-tag">${esc(it.tag)}</span>` : ''}${esc(it.why || '')}</div>` : ''}
-<div class="spot-meta">${it.meta.filter(Boolean).map(esc).join('／')}</div>
-</li>`).join('\n')}
-</ul>
-</section>`).join('\n');
-  const introHtml = `<div class="intro">\n${intro.map(x => `<h2>${esc(x.h)}</h2>\n<p>${x.html}</p>`).join('\n')}\n</div>`;
-  const searchCta = `<div class="cta-box">
-<div class="t">🔎 条件を絞って探したいとき</div>
-<div class="d">出発地・子どもの年齢・天気・所要時間などで、おでかけナビの検索から絞り込めます</div>
-<a class="btn" href="${SITE}">おでかけナビで検索する</a>
-</div>`;
-  return head({ title, description, url }).replace('</style>', THEME_CSS + '\n</style>') + `<body>
-${SITE_HEADER}
-<nav class="breadcrumb">
-${crumbHtml}</nav>
-${breadcrumbLd(crumbs.map((c, i) => [c[0], i < crumbs.length - 1 ? c[1] : undefined]))}
-<main>
-<span class="count-badge">掲載スポット数：${all.length}件</span>
-<h1>${esc(h1)}</h1>
-<p class="lead">${esc(lead)}</p>
-${introHtml}
-${notes.map(n => `<div class="disclaimer">${esc(n)}</div>`).join('\n')}
-${chips}
-${sections}
-${searchCta}
-${cta}
-${relatedHtml}
-${itemLd}
-${footer}
-</main>
-<script src="/odekake-navi/site-ui.js" defer></script>
-</body>
-</html>
-`;
+  const total = all.length;
+  const ld1 = SB.breadcrumbLd(crumbs.map((c, i) => [c[0], i < crumbs.length - 1 ? c[1] : undefined]).filter(c => c[0]).map(c => (c[1] ? [c[0], c[1]] : [c[0]])));
+  const ld2 = SB.itemListLd(h1.replace(/^\S+\s/, ''), all.map(it => [it.row.spot.name, SITE + it.row.slug + '/']));
+  // 条件でしぼる（ジャンル上位3つ＋駐車場あり。データにある項目だけ）
+  const gc = new Map(); all.forEach(it => { const g = it.row.spot.genre; if (g) gc.set(g, (gc.get(g) || 0) + 1); });
+  const topGenres = [...gc.entries()].filter(([g, c]) => g !== 'おでかけスポット' && c >= 3 && c < total).sort((a, b) => (b[1] - a[1]) || (a[0] < b[0] ? -1 : 1)).slice(0, 3);
+  const chipDefs = topGenres.map(([g], i) => ({ k: 'gen' + i, chip: `${AS.genreEmoji(g)} ${g}`, test: sp => sp.genre === g }));
+  const pk = all.filter(it => it.row.spot.parking === 'yes').length;
+  if (pk > 0 && pk < total) chipDefs.push({ k: 'parking', chip: '🚗 駐車場あり', test: sp => sp.parking === 'yes' });
+  const keysOf = sp => chipDefs.filter(f => f.test(sp)).map(f => f.k).join(' ');
+  const filterHtml = chipDefs.length ? `<div class="filter-bar" id="filterBar" hidden><div class="filter-label">条件でしぼる（データに記載のある内容をもとに分けています）</div><div class="filter-chips"><button type="button" data-filter="all" aria-pressed="true">すべて</button>${chipDefs.map(f => `<button type="button" data-filter="${f.k}" aria-pressed="false">${f.chip}</button>`).join('')}</div><p class="filter-count" id="filterCount" aria-live="polite"></p><p class="filter-count" id="filterEmpty" hidden>この条件に合う施設は今のところありません。</p></div>\n` : '';
+  const jump = groups.length > 1 ? `<div class="feat-jump">${groups.map((g, i) => `<a class="fc-${(i % 4) + 1}" href="#${g.id}">${E(g.title)}（${g.items.length}）</a>`).join('')}</div>\n` : '';
+  const li = it => { const s = it.row.spot;
+    const badges = `${s.genre ? `<span class="badge badge-genre">${AS.genreEmoji(s.genre)} ${E(s.genre)}</span>` : ''}${it.tag ? `<span class="badge badge-tag">${E(it.tag)}</span>` : ''}${(s.ages || []).length ? `<span class="badge">👶 ${E(AS.ageText(s.ages))}</span>` : ''}${s.parking === 'yes' ? '<span class="badge">🚗 駐車場あり</span>' : ''}`;
+    const meta = it.meta.filter(Boolean);
+    return `<li data-f="${keysOf(s)}"><a href="${B}${it.row.slug}/">${E(s.name)}<span class="fa-area">${E((it.areaPrefix || '') + s.area)}</span><span class="badges">${badges}</span>${it.why ? `<span class="fa-why">${E(it.why)}</span>` : ''}${meta.length ? `<span class="fa-meta">${meta.map(E).join('／')}</span>` : ''}</a></li>`; };
+  const blocks = groups.map(g => `<div class="city-block" id="${g.id}"><h2 class="section-title">📍 ${E(g.title)}<span class="cnt">（${g.items.length}件）</span></h2>${g.note ? `<p class="group-note">${E(g.note)}</p>` : ''}<ul class="facility-list">${g.items.map(li).join('')}</ul></div>\n`).join('');
+  const introHtml = `<div class="theme-intro">${intro.map(x => `<h2>${E(x.h)}</h2><p>${x.html}</p>`).join('')}</div>\n`;
+  const crumbHtml = crumbs.map((c, i) => (i < crumbs.length - 1 ? `<a href="${c[1]}">${E(c[0])}</a>` : E(c[0]))).join(' ／ ');
+  let h = SB.head(title, description, url, [ld1, ld2], SB.CSS_REGION + AS.AREA_CSS + THEME_EXTRA_CSS, true);
+  h += `<nav class="breadcrumb">${crumbHtml}</nav>\n<h1>${E(h1)}</h1>\n<div class="count-badge">登録スポット数：${total}件</div>\n<p class="intro">${E(lead)}</p>\n`;
+  h += notes.map(n => `<div class="theme-note">${E(n)}</div>\n`).join('');
+  h += jump + filterHtml + blocks + introHtml;
+  h += `<div class="theme-related">${relatedHtml.replace(/<div class="related">/g, '<div class="theme-related-box">')}</div>\n`;
+  h += `<a class="cta" href="${B}">🧭 おでかけナビで検索・絞り込みして探す</a>\n</div>\n` + (filterHtml ? `<script>${AS.AREA_JS}</script>\n` : '') + SB.FOOTER;
+  return h;
 }
 
 // ------------------------------------------------------------------ 特徴つき目的別ページ（動物園など）
