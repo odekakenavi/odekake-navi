@@ -655,7 +655,7 @@ function main() {
   files.set('_slug_manifest.json', JSON.stringify(rows.map(r => ({ name: r.spot.name, slug: r.slug })), null, 1));
   return { app, rows, files };
 }
-module.exports = { main };
+module.exports = { main, CSS_REGION, FOOTER, head, breadcrumbLd, itemListLd, esc, BASE };
 function walkIndexPages(root) {
   const out = [];
   (function rec(dir, rel) {
