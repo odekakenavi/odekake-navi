@@ -241,6 +241,7 @@ const agesText = s => (s.ages && s.ages.length ? `対象年齢 ${s.ages.join('�
 const priceText = s => (s.price ? `料金 ${s.price.length > 46 ? s.price.slice(0, 46) + '…' : s.price}` : null);
 const accessText = s => (s.access ? `アクセス ${s.access}` : null);
 const babyText = s => (s.baby ? `赤ちゃん連れ ${s.baby.length > 70 ? s.baby.slice(0, 70) + '…' : s.baby}` : null);
+const hotBasis = c => (c.basis || []).filter(t => !/方針|評価外|可能性|屋外中心|足湯|温泉|寒/.test(t));
 const coldBasis = c => (c.basis || []).filter(t => !/暑|日陰|日よけ|冷房|夏季|夏は|涼し/.test(t));
 const nameCmp = (a, b) => (a.row.spot.name < b.row.spot.name ? -1 : a.row.spot.name > b.row.spot.name ? 1 : 0);
 const isYokohamaRow = r => /^yokohama/.test(r.slug.split('/')[1] || '');
@@ -816,9 +817,11 @@ Object.entries(AGE_PAGES).forEach(([key, a]) => {
 });
 
 
-// ------------------------------------------------------------------ 検索テーマ特集の生成（5ページ）
-const T = { rainy: 'purpose/kanagawa-rainy-day/', indoor: 'purpose/kanagawa-indoor-play/', cold: 'purpose/kanagawa-cold-day/', drive: 'purpose/yokohama-drive-1h/', sib: 'purpose/kanagawa-siblings/' };
-const T_LABEL = { rainy: '☔ 横浜・神奈川の雨の日', indoor: '🧸 横浜・神奈川の室内遊び場', cold: '🧣 神奈川の寒い日のお出かけ', drive: '🚗 横浜から車で1時間以内', sib: '👧👦 兄弟・年齢差のあるお出かけ' };
+// ------------------------------------------------------------------ 検索テーマ特集の生成（9ページ）
+const T = { rainy: 'purpose/kanagawa-rainy-day/', indoor: 'purpose/kanagawa-indoor-play/', cold: 'purpose/kanagawa-cold-day/', drive: 'purpose/yokohama-drive-1h/', sib: 'purpose/kanagawa-siblings/',
+  hot: 'purpose/kanagawa-hot-day/', baby: 'purpose/kanagawa-baby/', free: 'purpose/kanagawa-free/', short: 'purpose/kanagawa-short-trip/' };
+const T_LABEL = { rainy: '☔ 横浜・神奈川の雨の日', indoor: '🧸 横浜・神奈川の室内遊び場', cold: '🧣 神奈川の寒い日のお出かけ', drive: '🚗 横浜から車で1時間以内', sib: '👧👦 兄弟・年齢差のあるお出かけ',
+  hot: '☀️ 神奈川の暑い日のお出かけ', baby: '👶 横浜・神奈川の赤ちゃん連れ', free: '🆓 横浜・神奈川の無料スポット', short: '⏱️ 神奈川の2時間以内で楽しめるお出かけ' };
 const themeDefs = [];
 const kRows = rows.filter(r => r.prefSlug === 'kanagawa');
 const has = (s, a) => (s.ages || []).includes(a);
@@ -947,6 +950,105 @@ function orderedGroups(items, keyFn, order, noteFn, fallbackTitle) {
       notes: ['対象年齢はおでかけナビに登録された情報です。実際に遊べる範囲や制限は、訪問前に公式サイトでご確認ください。'],
       crumbs: [TOP, PURPOSE_TOP, ['兄弟・年齢差のあるお出かけ', null]],
       groups: orderedGroups(items, it => it.row.genre, ORDER, () => '') });
+  }
+}
+
+// ⑥ 暑い日（comfort は推定値。信頼度が「低」のものは載せない。寒い日と同じ作り方）
+{
+  const ORDER = ['室内遊び場', '博物館・科学館', 'ものづくり体験', 'プール・海', '水族館', '工場見学'];
+  const list = kRows.filter(r => r.spot.comfort && typeof r.spot.comfort.hot === 'number' && r.spot.comfort.hot >= 4 && r.spot.comfort.confidence !== '低');
+  if (!list.length) warnings.push('テーマ特集「神奈川の暑い日」は、comfort（暑さの目安）のある施設が0件のため作りませんでした');
+  else {
+    const items = list.map(r => { const c = r.spot.comfort; return { row: r, tag: isYokohamaRow(r) ? '横浜市内' : '', _c: c.hot,
+      why: `暑い日の過ごしやすさ：${c.hot >= 5 ? 'とても高い' : '高い'}（目安）。${hotBasis(c).length ? '根拠：' + hotBasis(c).join('・') : ''}`,
+      meta: [priceText(r.spot), stayText(r.spot), parkText(r.spot), accessText(r.spot)] }; });
+    const groups = orderedGroups(items, it => ORDER.includes(it.row.genre) ? it.row.genre : 'その他の施設', ORDER, g => ({ '室内遊び場': '屋内で体を動かせる施設です。', '博物館・科学館': '館内で過ごせる展示・体験の施設です。', 'ものづくり体験': '屋内で作る体験が中心の施設です。', 'プール・海': '水遊びで涼める施設です。営業期間は公式サイトで確認してください。', '水族館': '館内で長く過ごしやすい施設です。', '工場見学': '屋内の見学が中心の施設です。' })[g] || '');
+    groups.forEach(g => g.items.sort((a, b) => (b._c - a._c) || nameCmp(a, b)));
+    themeDefs.push({ key: 'hot', path: T.hot, n: items.length,
+      title: `神奈川の暑い日お出かけ｜夏でも子連れで過ごしやすいスポット${items.length}選｜おでかけナビ`,
+      description: `真夏や暑い日でも子連れで過ごしやすい神奈川県の施設を${items.length}件掲載。屋内の遊び場・科学館・ものづくり体験・水遊びなどを、暑い日の過ごしやすさの目安つきで紹介します。`,
+      h1: '☀️ 神奈川の暑い日でも楽しめる子連れお出かけスポット',
+      lead: `真夏の日差しや猛暑の日でも、親子で長く過ごしやすい神奈川県の施設を${items.length}件選びました。屋内で過ごせる施設に加え、水遊びで涼める施設も含め、過ごしやすさの目安が高いものから順に並べています。`,
+      intro: [
+        { h: '暑い日は「日向にいる時間」が短いほど楽', html: '炎天下の外遊びは、子どもの体力を急に奪います。ここでは、屋内エリアがある・空調の記載がある・水遊びができるといった登録情報から、暑い日でも長く過ごせそうな施設を選んでいます。' },
+        { h: '水遊びの施設は営業期間に注意', html: 'プールや海などの水遊び施設は、夏季だけの営業のものがあります。営業期間と、水着・着替えなどの持ち物は、お出かけ前に公式サイトで確認してください。' },
+        { h: '寒い日・雨の日のページとの違い', html: `冬の過ごしやすさで選ぶなら<a href="${SITE}${T.cold}">寒い日のページ</a>、雨の日の動きやすさで選ぶなら<a href="${SITE}${T.rainy}">雨の日のページ</a>が参考になります。` },
+      ],
+      notes: ['「過ごしやすさ」は、施設のジャンル・屋内エリア・空調や屋根の有無などの登録情報から出した推定の目安です。館内の冷房の効き具合や実際の暑さを保証するものではありません。', '営業状況や休業日は、訪問前に公式サイトでご確認ください。'],
+      crumbs: [TOP, PURPOSE_TOP, ['神奈川の暑い日のお出かけ', null]], groups });
+  }
+}
+
+// ⑦ 赤ちゃん連れ（0〜1歳。全国の「赤ちゃん向け特集」と同じ判定（isBaby）で、神奈川県の施設に絞る）
+{
+  const list = kRows.filter(r => isBaby(r.spot));
+  if (!list.length) warnings.push('テーマ特集「神奈川の赤ちゃん連れ」は、該当する施設が0件のため作りませんでした');
+  else {
+    const nurseText = s => ((s.babyFacility || {}).nursingRoom === 'yes' ? '授乳室あり' : null);
+    const strollerText = s => (s.strollerRental ? 'ベビーカー貸出あり' : null);
+    const items = list.map(r => ({ row: r, tag: isYokohamaRow(r) ? '横浜市内' : '', why: '', meta: [agesText(r.spot), nurseText(r.spot), strollerText(r.spot), parkText(r.spot), stayText(r.spot), priceText(r.spot), babyText(r.spot)] }));
+    const yk = items.filter(it => isYokohamaRow(it.row)).sort(nameCmp), ot = items.filter(it => !isYokohamaRow(it.row)).sort(nameCmp);
+    themeDefs.push({ key: 'baby', path: T.baby, n: items.length,
+      title: `横浜・神奈川の赤ちゃん連れお出かけ｜0〜1歳と行けるスポット${items.length}選｜おでかけナビ`,
+      description: `0〜1歳の赤ちゃんと行ける神奈川県の施設を${items.length}件掲載。横浜市内とそれ以外に分けて、授乳室・ベビーカー貸出・駐車場などの情報つきで紹介します。`,
+      h1: '👶 横浜・神奈川の赤ちゃん連れお出かけスポット',
+      lead: `0〜1歳の赤ちゃんと行ける神奈川県の施設を${items.length}件まとめました。対象年齢に「0〜1歳」が登録されている施設を、横浜市内とそれ以外に分けて並べています。授乳室やベビーカー貸出など、登録されている設備の情報も載せました。`,
+      intro: [
+        { h: '赤ちゃん連れは「設備」を先に確認', html: '授乳室やおむつ替えの場所、ベビーカーで回れるかどうかで、お出かけの負担は大きく変わります。各施設に、登録されている授乳室・ベビーカー貸出の情報を載せています。設備の詳しい場所や使える時間は、施設のページや公式サイトで確認してください。' },
+        { h: '行く時間帯と移動手段', html: '駐車場の有無と滞在の目安も載せているので、お昼寝の時間や移動手段に合わせて選べます。' },
+        { h: '関東・近県から探すとき', html: `神奈川県以外も含めて探すなら<a href="${SITE}baby/">赤ちゃん向け特集</a>が便利です。雨の日の動きやすさで選ぶなら<a href="${SITE}${T.rainy}">雨の日のページ</a>もどうぞ。` },
+      ],
+      notes: ['対象年齢・設備の情報は、おでかけナビに登録された内容です。最新の内容は公式サイトでご確認ください。'],
+      crumbs: [TOP, PURPOSE_TOP, ['横浜・神奈川の赤ちゃん連れ', null]],
+      groups: [{ id: 'g1', title: '横浜市内', note: '横浜市の各区にある施設です。', items: yk }, { id: 'g2', title: '横浜市以外の神奈川県', note: '川崎・相模原・湘南・県西・三浦半島などの施設です。', items: ot }].filter(g => g.items.length) });
+  }
+}
+
+// ⑧ 無料（神奈川県の「入園・入館が無料」の施設。全国の「無料スポット特集」と同じ判定（isFree））
+{
+  const ORDER = ['公園', '室内遊び場', '花の名所', '博物館・科学館', 'プール・海', '工場見学', 'おでかけスポット'];
+  const list = kRows.filter(r => isFree(r.spot));
+  if (!list.length) warnings.push('テーマ特集「神奈川の無料スポット」は、該当する施設が0件のため作りませんでした');
+  else {
+    const items = list.map(r => ({ row: r, tag: isYokohamaRow(r) ? '横浜市内' : '', why: '', meta: [agesText(r.spot), parkText(r.spot), accessText(r.spot), stayText(r.spot), priceText(r.spot)] }));
+    themeDefs.push({ key: 'free', path: T.free, n: items.length,
+      title: `横浜・神奈川の無料で遊べる子連れスポット${items.length}選｜おでかけナビ`,
+      description: `入園・入館が無料の神奈川県の子連れスポットを${items.length}件掲載。公園・室内遊び場・花の名所などを、駐車場・アクセス・滞在の目安つきで紹介します。`,
+      h1: '🆓 横浜・神奈川の無料で遊べる子連れスポット',
+      lead: `入園・入館が無料の神奈川県のスポットを${items.length}件まとめました。公園や広場、室内の遊び場など、お財布を気にせず出かけられる場所を、種類別に並べています。`,
+      intro: [
+        { h: '「無料」の意味', html: 'ここでの無料は、おでかけナビに登録された料金情報で、入園・入館が無料とされている施設です。園内の乗り物・体験・駐車場などが有料の場合があります。' },
+        { h: '無料でも確認したいこと', html: '無料の施設は、休日に混み合うことがあります。駐車場の有無とアクセスを載せているので、行き方の参考にしてください。' },
+        { h: '関東・近県から探すとき', html: `神奈川県以外も含めて探すなら<a href="${SITE}free/">無料スポット特集</a>が便利です。` },
+      ],
+      notes: ['料金は変わることがあります。お出かけ前に公式サイトで確認してください。'],
+      crumbs: [TOP, PURPOSE_TOP, ['横浜・神奈川の無料スポット', null]],
+      groups: orderedGroups(items, it => it.row.genre, ORDER, () => '') });
+  }
+}
+
+// ⑨ 2時間以内（神奈川県で、滞在の目安が2時間以内の施設）
+{
+  const mx = s => (s.stayTime && typeof s.stayTime.maxMinutes === 'number' ? s.stayTime.maxMinutes : null);
+  const list = kRows.filter(r => mx(r.spot) !== null && mx(r.spot) <= 120);
+  if (!list.length) warnings.push('テーマ特集「神奈川の2時間以内」は、滞在の目安が登録された施設が0件のため作りませんでした');
+  else {
+    const items = list.map(r => ({ row: r, tag: isYokohamaRow(r) ? '横浜市内' : '', m: mx(r.spot), why: '', meta: [agesText(r.spot), stayText(r.spot), priceText(r.spot), parkText(r.spot), accessText(r.spot)] }));
+    const band = it => (it.m <= 60 ? '1時間以内' : it.m <= 90 ? '1.5時間以内' : '2時間以内');
+    const groups = orderedGroups(items, band, ['1時間以内', '1.5時間以内', '2時間以内'], g => ({ '1時間以内': '滞在の目安が最大1時間の施設です。', '1.5時間以内': '滞在の目安が最大1時間半の施設です。', '2時間以内': '滞在の目安が最大2時間の施設です。' })[g] || '');
+    groups.forEach(g => g.items.sort(nameCmp));
+    themeDefs.push({ key: 'short', path: T.short, n: items.length,
+      title: `神奈川の2時間以内で楽しめる子連れお出かけ｜短時間スポット${items.length}選｜おでかけナビ`,
+      description: `滞在の目安が2時間以内の神奈川県の子連れスポットを${items.length}件掲載。半日のお出かけやお昼寝前後、習い事の前後にも使える施設を、滞在時間別に紹介します。`,
+      h1: '⏱️ 神奈川の2時間以内で楽しめる子連れお出かけスポット',
+      lead: `滞在の目安が2時間以内の神奈川県の施設を${items.length}件まとめました。午前だけ・午後だけのお出かけや、お昼寝の前後、ほかの予定との合間にも使えます。滞在の目安の短い順に並べています。`,
+      intro: [
+        { h: '短時間のお出かけが向くとき', html: '赤ちゃんや小さな子どもは、長い時間は疲れてしまうことがあります。滞在の目安が短い施設を選ぶと、お昼寝の時間や、ほかの予定との合間にも組み込みやすくなります。' },
+        { h: '滞在の目安について', html: '滞在の目安は、おでかけナビに登録された時間です。混雑や、お子さんの興味によって長くも短くもなります。' },
+        { h: '1日遊びたいときは', html: `1日たっぷり遊べる施設は、<a href="${SITE}kanagawa/">神奈川県の一覧</a>から探せます。` },
+      ],
+      notes: ['滞在の目安・料金は、おでかけナビに登録された情報です。最新の内容は公式サイトでご確認ください。'],
+      crumbs: [TOP, PURPOSE_TOP, ['神奈川の2時間以内で楽しめるお出かけ', null]], groups });
   }
 }
 
