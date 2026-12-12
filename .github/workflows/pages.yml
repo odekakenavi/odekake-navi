@@ -26,6 +26,9 @@ jobs:
       # ① データの自動チェック。spots.json / hotels.json などが壊れていたらここで止まり、公開されない（いまのサイトはそのまま）。
       - name: Check data
         run: node tools/check-site.js
+      # index.html のメニュー（年齢から探す・条件から探す）が tools/site-header.js とずれていたら止める。直すときは node tools/sync-index-nav.js を実行して、index.html をコミットする。
+      - name: Check index menu is in sync
+        run: node tools/sync-index-nav.js --check
       # 新しく追加された施設の座標と最寄駅を照合して警告を出す（公開は止めない）。駅データ tools/data/stations.csv を置くまでは自動でスキップ。
       - name: Check nearest station (warning only)
         if: ${{ hashFiles('tools/data/stations.*') != '' }}
