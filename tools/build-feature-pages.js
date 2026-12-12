@@ -16,7 +16,7 @@
 const fs = require('fs');
 const path = require('path');
 const { main } = require('./build-static-pages.js');
-const { SITE_HEADER_CSS, SITE_HEADER } = require('./site-header.js'); // 共通ヘッダー（ロゴ・☰・×）
+const { SITE_HEADER_CSS, SITE_HEADER, AGE_NAV, COND_GROUPS } = require('./site-header.js'); // 共通ヘッダー（ロゴ・☰・×）
 
 const SITE = 'https://odekakenavi.github.io/odekake-navi/';
 const argv = process.argv.slice(2);
@@ -538,7 +538,44 @@ const AGE_PICKS = {
    'yamanashi/koshu/ichikoen', 'yamanashi/narusawa/contents',
   ],
 };
-const AGE_TABS = [['age/baby', 'baby/', '👶 0〜1歳'], ['age/2-3sai', 'age/2-3sai/', '👣 2歳・3歳'], ['age/4-6sai', 'age/4-6sai/', '🎒 4〜6歳'], ['age/shogakusei', 'age/shogakusei/', '🎓 小学生']];
+// ------------------------------------------------------------------ 年齢×条件ページ（例：2歳・3歳 × 雨の日）
+// 年齢ページの施設を、条件で絞ったページを自動で作る。施設データから作るので、手で直すのは下の COMBOS だけ。
+// ・該当が COMBO_MIN 件に満たない／年齢ページの COMBO_MAX_RATIO を超える組み合わせは、ページを作らない（薄い・重複するページを出さない）。件数は毎回の生成で数え直す。
+// ・年齢ページには、作ったページへのリンクだけが自動で並ぶ。条件を足す／外すときは COMBOS の行を足す／消す。
+// ・URL は {年齢ページ}/{slug}/（例: age/2-3sai/rain/）。一度公開した組み合わせが条件から外れる（件数が増減する）と、そのURLは消える。
+const COMBO_MIN = 8;
+const COMBO_MAX_RATIO = 0.85; // 年齢ページの施設の85%を超える条件は、年齢ページとほぼ同じ中身になるので作らない
+// 絞り込みの軸。false にすると、その軸のページは作らない（ページ数を一気に減らしたいときの切り替え）。
+//   cond … 条件（雨の日・お弁当など）  pref … 都道府県（神奈川県・東京都など）
+const COMBO_AXES = { cond: true, pref: true };
+// 条件の軸。{ キー, URLのslug, 見出し, 判定, 対象の年齢ページ（省略は全部） }
+const COMBOS = [
+  { axis: 'cond', ck: 'rain', slug: 'rain', label: '雨の日でも楽しめる', test: P.rain },
+  { axis: 'cond', ck: 'bento', slug: 'bento', label: 'お弁当OK', test: P.bento },
+  { axis: 'cond', ck: 'free', slug: 'free', label: '無料で行ける', test: P.free },
+  { axis: 'cond', ck: 'cheap', slug: 'cheap', label: '家族3,000円以下', test: P.cheap },
+  { axis: 'cond', ck: 'parking', slug: 'parking', label: '駐車場あり', test: P.parking },
+  { axis: 'cond', ck: 'nursing', slug: 'nursing', label: '授乳室あり', test: P.nursing, ages: ['baby', '2-3sai'] },
+  { axis: 'cond', ck: 'stroller', slug: 'stroller-rental', label: 'ベビーカー貸出あり', test: P.stroller, ages: ['baby'] },
+  { axis: 'cond', ck: 'strollerok', slug: 'stroller-ok', label: 'ベビーカーOK', test: P.strollerok, ages: ['baby', '2-3sai'] },
+  { axis: 'cond', ck: 'fullday', slug: 'fullday', label: '1日遊べる', test: P.fullday, ages: ['4-6sai', 'shogakusei'] },
+];
+// 都道府県の軸。PREFS の全県が対象で、COMBO_MIN 件に満たない県は自動で作らない（URLは age/2-3sai/kanagawa/ の形）。
+PREFS.forEach(([slug, name]) => COMBOS.push({ axis: 'pref', ck: 'pref-' + slug, slug, label: name, test: sp => String(sp.slug || '').split('/')[0] === slug }));
+const COMBO_EMOJI = { rain: '🌧️', bento: '🍙', free: '💰', cheap: '💴', parking: '🚗', nursing: '🍼', stroller: '🛒', strollerok: '🚼', fullday: '☀️' };
+const comboEmoji = c => (c.axis === 'pref' ? '📍' : COMBO_EMOJI[c.ck]);
+const AXIS_LABEL = { cond: '条件でしぼったページ', pref: '都道府県でしぼったページ' };
+// このページの内訳（件数）。ページごとに数字が変わるので、似たページでも中身が重ならない
+function ageStats(list) {
+  const n = list.length, cnt = f => list.filter(r => f(r.spot)).length;
+  const known = list.filter(r => num((r.spot.familyPrice || {}).yen) !== null).length;
+  const parts = [['🌧️ 雨の日OK', cnt(P.rain)], ['🍙 お弁当OK', cnt(P.bento)], ['🚗 駐車場あり', cnt(P.parking)], ['💰 無料', cnt(P.free)], ['☀️ 1日遊べる', cnt(P.fullday)]].filter(([, c]) => c > 0);
+  const price = known ? `<p>家族の料金目安が確認できた${known}件のうち、無料は${cnt(P.free)}件、3,000円以下は${cnt(P.cheap)}件（無料を含む）です。料金は変わることがあります。</p>` : '';
+  return `<div class="age-stats"><div class="age-stats-title">📊 このページの内訳（全${n}件）</div><p>${parts.map(([l, c]) => `${l} <b>${c}</b>件`).join('／')}</p>${price}</div>`;
+}
+const AGE_SHORT = { baby: '赤ちゃん', '2-3sai': '2歳・3歳', '4-6sai': '4〜6歳', shogakusei: '小学生' };
+const AGE_TABS = AGE_NAV.map(([label, href]) => [href, href, label]); // 元データは site-header.js の AGE_NAV
+const AGE_EMOJI = { baby: '👶', '2-3sai': '👣', '4-6sai': '🎒', shogakusei: '🎓' };
 const AGE_COMMON = { catImg: null, ageNav: true, noteOneLiner: true };
 const AGE_PAGES = {
   baby: { path: 'baby/', who: '0〜1歳の赤ちゃん', tabKey: 'age/baby',
@@ -582,6 +619,11 @@ const AGE_PAGES = {
 
 // 年齢タブのCSS（年齢別ページだけに足す。ほかの特集ページの出力は変えない）
 const AGE_NAV_CSS = `.age-nav{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 6px}
+.age-nav.sub a{font-size:12.5px;font-weight:700;padding:6px 12px}
+.age-nav-label{font-size:12.5px;font-weight:700;color:var(--muted);margin:12px 0 -2px}
+.age-stats{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:12px 0;font-size:13px;line-height:1.8}
+.age-stats-title{font-weight:800;margin-bottom:2px}
+.age-stats p{margin:2px 0}
 .age-nav a{border:1.5px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:800}
 .age-nav a.current{background:var(--sun);border-color:var(--sun);color:#fff}`;
 const AGE_ORDER = ['0-1歳', '2-3歳', '4-6歳', '低学年', '高学年'];
@@ -647,7 +689,7 @@ function featurePage({ path: pagePath, title, description, h1, lead, crumbs, row
   const crumbHtml = crumbs.map((c, i) => (i < crumbs.length - 1 ? `<a href="${c[1]}">${esc(c[0])}</a>` : esc(c[0]))).join(' ／ ');
   const itemLd = ld({ '@context': 'https://schema.org', '@type': 'ItemList', name: h1.replace(/^\S+\s/, ''), numberOfItems: rows.length,
     itemListElement: sorted.map((r, i) => ({ '@type': 'ListItem', position: i + 1, name: r.spot.name, url: SITE + r.slug + '/' })) });
-  const jump = `<div class="feat-jump">\n${AF.map((f, i) => `<a class="fc-${i + 1}" href="#feat-${f.k}">${f.jump}（${rows.filter(r => f.test(r.spot)).length}）</a>`).join('\n')}\n</div>`;
+  const jump = !AF.length ? '' : `<div class="feat-jump">\n${AF.map((f, i) => `<a class="fc-${i + 1}" href="#feat-${f.k}">${f.jump}（${rows.filter(r => f.test(r.spot)).length}）</a>`).join('\n')}\n</div>`;
   const byPref = new Map();
   rows.forEach(r => { if (!byPref.has(r.prefSlug)) byPref.set(r.prefSlug, []); byPref.get(r.prefSlug).push(r); });
   const prefs = PREFS.filter(([slug]) => byPref.has(slug));
@@ -696,7 +738,7 @@ ${breadcrumbLd(crumbs.map((c, i) => [c[0], i < crumbs.length - 1 ? c[1] : undefi
 <span class="count-badge">登録スポット数：${rows.length}件</span>
 <h1>${esc(h1)}</h1>
 <p class="subtitle">${esc(feat.subtitle)}</p>
-<p class="lead">${esc(lead)}</p>${ageNav ? '\n' + ageNav : ''}
+<p class="lead">${esc(lead)}</p>${feat.statsHtml ? '\n' + feat.statsHtml : ''}${ageNav ? '\n' + ageNav : ''}${feat.subNav ? '\n' + feat.subNav : ''}
 ${quickLinks}
 ${jump}
 ${toc}
@@ -795,6 +837,79 @@ files.set('free/index.html', listPage({
   crumbs: [TOP, ['無料スポット特集', null]], rows: free }));
 // 年齢別ページ（baby/ は対象年齢で自動に選ぶ。ほかの3ページは上の AGE_PICKS の施設）
 const ageCounts = [];
+// ------------------------------------------------------------------ 年齢×条件の入り口ページ（age/）
+// 年齢ごとに、特集ページと、作られた絞り込みページ（件数つき）を並べる。中身は上の生成結果から自動で作る。
+function hubPage(entries) {
+  const url = SITE + 'age/';
+  const title = '年齢から探す子連れおでかけ特集｜0歳〜小学生×雨の日・お弁当など｜おでかけナビ';
+  const description = `子どもの年齢（0〜1歳・2歳・3歳・4〜6歳・小学生）と、雨の日・お弁当・無料などの条件から、関東・近県のお出かけスポットを探せます。年齢別の特集と、条件でしぼったページ${entries.reduce((n, e) => n + e.combos.length, 0)}ページをまとめました。`;
+  const crumbs = [TOP, ['年齢から探す', null]];
+  const crumbHtml = esc(crumbs[1][0]);
+  const links = [];
+  const sections = entries.map((e, i) => {
+    links.push([`${e.short}の特集`, e.url]); e.combos.forEach(c => links.push([`${e.short}×${c.label}`, c.url]));
+    return `<section class="feat-frame fc-${i % 4 + 1}" id="age-${e.key}"><h2>${e.emoji} ${esc(e.short)}（${e.count}件）</h2><p class="feat-sub">${esc(e.subtitle)}</p>
+<ul class="chip-list"><li><a href="${e.url}"><b>${esc(e.short)}の特集をすべて見る</b><small>${e.count}件</small></a></li></ul>${['cond', 'pref'].map(ax => { const cs = e.combos.filter(c => c.axis === ax); return cs.length ? `<p class="feat-sub">${ax === 'cond' ? '条件から' : '都道府県から'}</p><ul class="chip-list">${cs.map(c => `<li><a href="${c.url}">${c.emoji} ${esc(c.label)}<small>${c.count}件</small></a></li>`).join('')}</ul>` : ''; }).join('')}</section>`;
+  }).join('\n');
+  const itemLd = ld({ '@context': 'https://schema.org', '@type': 'ItemList', name: '年齢から探す', numberOfItems: links.length,
+    itemListElement: links.map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, url: u })) });
+  const jump = `<nav class="quick-links">\n${entries.map(e => `<a href="#age-${e.key}">${e.emoji} ${esc(e.short)}</a>`).join('\n')}\n</nav>`;
+  return head({ title, description, url }).replace('</style>', FEATURE_CSS + '\n' + AGE_NAV_CSS + '\n</style>') + `<body>
+${SITE_HEADER}
+<nav class="breadcrumb">
+${crumbHtml.replace(/^/, `<a href="${TOP[1]}">${esc(TOP[0])}</a> ／ `)}</nav>
+${breadcrumbLd([[TOP[0], TOP[1]], ['年齢から探す', undefined]])}
+<main>
+<h1>👶 年齢から探すおでかけ特集</h1>
+<p class="lead">子どもの年齢を選んで、特集ページか、雨の日・お弁当・無料などでしぼったページへ進めます。条件のページは、該当するスポットが十分あるものだけを並べています。</p>
+${jump}
+${sections}
+<div class="disclaimer">対象年齢・料金・設備は変更になることがあります。お出かけ前に必ず公式サイトで最新情報をご確認ください。</div>
+${cta}
+${itemLd}
+${footer}
+</main>
+<script src="/odekake-navi/site-ui.js" defer></script>
+</body>
+</html>
+`;
+}
+
+// ------------------------------------------------------------------ 条件の入り口ページ（cond/）
+// site-header.js の COND_GROUPS（見出しごとの全項目）を、そのまま一覧にする。項目の追加は COND_GROUPS に足すだけ。
+function condHubPage() {
+  const url = SITE + 'cond/';
+  const total = COND_GROUPS.reduce((n, [, ls]) => n + ls.length, 0);
+  const title = '条件から探す子連れおでかけ特集｜無料・雨の日・車で行ける・兄弟連れ｜おでかけナビ';
+  const description = `無料・雨の日・暑い日や寒い日・車で行ける・赤ちゃん連れ・兄弟連れなど、子連れのお出かけを条件から探せる特集${total}ページをまとめました。`;
+  const sections = COND_GROUPS.map(([t, ls], i) => `<section class="feat-frame fc-${i % 4 + 1}" id="cond-${i + 1}"><h2>${esc(t)}</h2>
+<ul class="chip-list">${ls.map(([l, p]) => `<li><a href="${SITE}${p}">${esc(l)}</a></li>`).join('')}</ul></section>`).join('\n');
+  const jump = `<nav class="quick-links">\n${COND_GROUPS.map(([t], i) => `<a href="#cond-${i + 1}">${esc(t)}</a>`).join('\n')}\n</nav>`;
+  const itemLd = ld({ '@context': 'https://schema.org', '@type': 'ItemList', name: '条件から探す', numberOfItems: total,
+    itemListElement: COND_GROUPS.flatMap(([, ls]) => ls).map(([l, p], i) => ({ '@type': 'ListItem', position: i + 1, name: l.replace(/^\S+\s/, ''), url: SITE + p })) });
+  return head({ title, description, url }).replace('</style>', FEATURE_CSS + '\n</style>') + `<body>
+${SITE_HEADER}
+<nav class="breadcrumb">
+<a href="${TOP[1]}">${esc(TOP[0])}</a> ／ 条件から探す</nav>
+${breadcrumbLd([[TOP[0], TOP[1]], ['条件から探す', undefined]])}
+<main>
+<h1>🔖 条件から探すおでかけ特集</h1>
+<p class="lead">お金・天気・移動・家族の人数や年齢など、今日の条件に合わせて子連れのお出かけ先を探せます。年齢から探したいときは<a href="${SITE}age/">年齢から探す</a>へどうぞ。</p>
+${jump}
+${sections}
+<div class="disclaimer">料金・営業時間・設備は変更になることがあります。お出かけ前に必ず公式サイトで最新情報をご確認ください。</div>
+${cta}
+${itemLd}
+${footer}
+</main>
+<script src="/odekake-navi/site-ui.js" defer></script>
+</body>
+</html>
+`;
+}
+
+const hubEntries = [];
+const ageLists = {};
 Object.entries(AGE_PAGES).forEach(([key, a]) => {
   let list;
   if (key === 'baby') list = baby;
@@ -805,7 +920,20 @@ Object.entries(AGE_PAGES).forEach(([key, a]) => {
     slugs.filter(sl => !bySlug.has(sl)).forEach(sl => warnings.push(`AGE_PICKS の「${key}」にある施設が見つからないため外しました（URL未確定・削除・slug変更？）: ${sl}`));
   }
   if (!list.length) { warnings.push(`年齢別ページ「${key}」は、該当する施設が0件のため作りませんでした`); return; }
+  ageLists[key] = list;
+});
+const comboTable = [];
+Object.entries(AGE_PAGES).forEach(([key, a]) => {
+  const list = ageLists[key]; if (!list) return;
   ageCounts.push([key, list.length]);
+  const short = AGE_SHORT[key];
+  const hubEntry = { key, short, emoji: AGE_EMOJI[key], count: list.length, url: SITE + a.path, subtitle: a.feat.subtitle, combos: [] };
+  hubEntries.push(hubEntry);
+  // 年齢×（条件／都道府県）ページ。COMBO_MIN 件以上で、年齢ページの COMBO_MAX_RATIO 以下のものだけ作る
+  const combos = COMBOS.filter(c => COMBO_AXES[c.axis] && (!c.ages || c.ages.includes(key))).map(c => Object.assign({}, c, { rowsC: list.filter(r => c.test(r.spot)) }))
+    .filter(c => { const ok = c.rowsC.length >= COMBO_MIN && c.rowsC.length <= list.length * COMBO_MAX_RATIO; comboTable.push(`${key}×${c.ck}=${c.rowsC.length}${ok ? '' : '（作らない）'}`); return ok; });
+  const comboChip = c => `<a href="${SITE}${a.path}${c.slug}/">${comboEmoji(c)} ${c.label}（${c.rowsC.length}）</a>`;
+  const subNav = Object.keys(AXIS_LABEL).map(ax => { const cs = combos.filter(c => c.axis === ax); return cs.length ? `<div class="age-nav-label">${AXIS_LABEL[ax]}</div><nav class="age-nav sub" aria-label="${AXIS_LABEL[ax]}">${cs.map(comboChip).join('')}</nav>` : ''; }).join('');
   const af = activeFrames(a.feat, list).map(f => f.jump.replace(/^\S+\s/, ''));
   const whoLabel = key === 'baby' ? '0〜1歳の赤ちゃん連れ' : `${a.who}の子ども`;
   files.set(`${a.path}index.html`, featurePage({
@@ -813,8 +941,30 @@ Object.entries(AGE_PAGES).forEach(([key, a]) => {
     description: `${whoLabel}と行きやすい関東・近県のお出かけスポットを${list.length}件、地域別に掲載。${af.join('・')}など、条件で探せます。`,
     h1: a.h1,
     lead: `${whoLabel}と出かけやすいスポットを、地域ごとに${list.length}件まとめました。${af.map(t => `「${t}」`).join('')}の切り口で探せるほか、対象年齢と駐車場の有無も載せています。` + (key === 'baby' ? '授乳室・おむつ替え・ベビーカーの情報は、各施設のページでも確認できます。' : '対象年齢は施設ごとの目安なので、お子さんの様子に合わせて選んでください。'),
-    crumbs: [TOP, [a.crumb, null]], rows: list, feat: a.feat }));
+    crumbs: [TOP, ['年齢から探す', SITE + 'age/'], [a.crumb, null]], rows: list, feat: Object.assign({}, a.feat, { subNav, statsHtml: ageStats(list) }) }));
+  combos.forEach(c => {
+    const pth = `${a.path}${c.slug}/`;
+    const isPref = c.axis === 'pref';
+    const others = ['rain', 'bento', 'parking', 'free'].filter(k => k !== c.ck);
+    const sib = [`<a href="${SITE}${a.path}">← ${short}の特集（全${list.length}件）</a>`, ...combos.filter(x => x !== c && x.axis === c.axis).map(comboChip)].join('');
+    const place = isPref ? `${c.label}のお出かけスポット` : `${c.label}の関東・近県のお出かけスポット`;
+    files.set(`${pth}index.html`, featurePage({
+      path: pth, title: isPref ? `${short}の子連れおでかけ｜${c.label}｜おすすめスポット｜おでかけナビ` : `${short}の子連れおでかけ｜${c.label}｜関東・近県のおすすめスポット｜おでかけナビ`,
+      description: `${short}と行きやすい、${place}を${c.rowsC.length}件、地域別に掲載。対象年齢と駐車場の有無も載せています。`,
+      h1: `${comboEmoji(c)} ${short}と行く、${c.label}${isPref ? 'の' : ''}おでかけ`,
+      lead: `${short}の特集に載せているスポットのうち、${c.label}${isPref ? 'にある' : 'と確認できた'}${c.rowsC.length}件を、${isPref ? '一覧' : '地域ごと'}にまとめました。対象年齢は施設ごとの目安なので、お子さんの様子に合わせて選んでください。`,
+      crumbs: [TOP, ['年齢から探す', SITE + 'age/'], [a.crumb, SITE + a.path], [c.label, null]], rows: c.rowsC,
+      feat: Object.assign({}, a.feat, { subtitle: `${short}の特集から、${c.label}${isPref ? 'の' : ''}スポットだけを集めました`, frames: [], chips: others, statsHtml: ageStats(c.rowsC), subNav: `<nav class="age-nav sub" aria-label="関連ページ">${sib}</nav>` }) }));
+    ageCounts.push([`${key}/${c.slug}`, c.rowsC.length]);
+    hubEntry.combos.push({ axis: c.axis, label: c.label, emoji: comboEmoji(c), count: c.rowsC.length, url: SITE + pth });
+  });
 });
+console.log('年齢×条件:', comboTable.join(' / '));
+// 入り口ページ（age/）。年齢ページのタブ（site-header.js の AGE_NAV）と、年齢ページの定義（AGE_PAGES）がずれていたら知らせる
+files.set('age/index.html', hubPage(hubEntries));
+files.set('cond/index.html', condHubPage());
+AGE_NAV.forEach(([label, href]) => { if (!Object.values(AGE_PAGES).some(a => a.path === href)) warnings.push(`site-header.js の AGE_NAV にある ${href} が、AGE_PAGES にありません（リンク切れ）`); });
+Object.values(AGE_PAGES).forEach(a => { if (!AGE_NAV.some(([, href]) => href === a.path)) warnings.push(`AGE_PAGES の ${a.path} が、site-header.js の AGE_NAV にありません（☰メニューとタブに出ません）`); });
 
 
 // ------------------------------------------------------------------ 検索テーマ特集の生成（9ページ）
@@ -1085,6 +1235,8 @@ ${extra.join('\n')}
   }
 }
 
+// 入り口ページのリンク先が、この生成で作られていなければ知らせる（リンク切れ・書き間違いの検出）
+COND_GROUPS.forEach(([, ls]) => ls.forEach(([l, p]) => { if (!files.has(p + 'index.html')) warnings.push(`site-header.js の COND_GROUPS にある ${p}（${l}）が、このツールでは作られていません（他のツールで作っていれば問題なし）`); }));
 fs.rmSync(OUT, { recursive: true, force: true });
 for (const [rel, body] of files) { const p = path.join(OUT, rel); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, body); }
 warnings.forEach(w => console.error('注意: ' + w));

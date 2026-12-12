@@ -39,13 +39,33 @@ const EVENT_NAV = [
   ['natsumatsuri-hanabi', '🎆 夏祭り・花火'], ['momiji', '🍁 紅葉・いちょう'], ['halloween', '🎃 ハロウィン'],
   ['christmas', '🎄 クリスマス'], ['illumination', '✨ イルミネーション'], ['fuyuyasumi', '🎍 年末年始・冬休み'],
 ];
+// 年齢から探す（ここが元データ）。build-feature-pages.js の年齢ページのタブも、ここから作る。
+// 先頭の 'age/' は、年齢×条件の入り口ページ。
+const AGE_HUB = ['🔎 年齢×条件でさがす', 'age/'];
+const AGE_NAV = [['👶 0〜1歳', 'baby/'], ['👣 2歳・3歳', 'age/2-3sai/'], ['🎒 4〜6歳', 'age/4-6sai/'], ['🎓 小学生', 'age/shogakusei/']];
+// 条件から探す（ここが元データ）。
+//  ・COND_GROUPS … 入り口ページ（cond/）に出す全項目。見出しごとにまとめる。項目を増やすときはここに足す。
+//  ・COND_MENU   … ☰メニューに出す上位だけ（COND_GROUPS の中から選ぶ）。メニューが長くならないよう、4件前後にする。
+//  ・COND_HUB    … メニューの最後に出す「すべて見る」。
+// index.html（アプリ）のメニューとトップ下のリンク欄は、tools/sync-index-nav.js がここから書き換える。
+const COND_HUB = ['🔎 すべての条件を見る', 'cond/'];
+const COND_GROUPS = [
+  ['💰 お金・時間', [['💰 無料スポット', 'free/'], ['🆓 横浜・神奈川の無料スポット', 'purpose/kanagawa-free/'], ['⏱️ 神奈川の2時間以内', 'purpose/kanagawa-short-trip/']]],
+  ['🌡 天気・暑さ寒さ', [['☔ 雨の日特集', 'rainy-day/'], ['☔ 横浜・神奈川の雨の日', 'purpose/kanagawa-rainy-day/'], ['🧸 横浜・神奈川の室内遊び場', 'purpose/kanagawa-indoor-play/'], ['🧣 神奈川の寒い日', 'purpose/kanagawa-cold-day/'], ['☀️ 神奈川の暑い日', 'purpose/kanagawa-hot-day/']]],
+  ['🚗 移動', [['🚗 横浜から車で1時間', 'purpose/yokohama-drive-1h/']]],
+  ['👨‍👩‍👧 家族・年齢', [['👶 赤ちゃん向け', 'baby/'], ['👶 横浜・神奈川の赤ちゃん連れ', 'purpose/kanagawa-baby/'], ['👧👦 兄弟・年齢差のお出かけ', 'purpose/kanagawa-siblings/']]],
+];
+const COND_MENU = [['💰 無料スポット', 'free/'], ['☔ 雨の日特集', 'rainy-day/'], ['🚗 横浜から車で1時間', 'purpose/yokohama-drive-1h/'], ['👧👦 兄弟・年齢差のお出かけ', 'purpose/kanagawa-siblings/']];
+const _condPaths = new Set(COND_GROUPS.flatMap(([, ls]) => ls.map(l => l[1])));
+COND_MENU.forEach(([, p]) => { if (!_condPaths.has(p)) throw new Error('site-header.js: COND_MENU の ' + p + ' が COND_GROUPS にありません'); });
 const SITE_HEADER_LINKS = [
 // 並び・名称は、アプリの☰メニュー（index.html の ODK_NAV / ODK_EVENT_NAV）・絞り込みシート・施設画面の「この施設が載っている特集」・トップ下のリンク欄と同じ。変えるときはそろえる。
   ['📍 都道府県から探す', [['東京都', 'tokyo/'], ['神奈川県', 'kanagawa/'], ['埼玉県', 'saitama/'], ['千葉県', 'chiba/'], ['茨城県', 'ibaraki/'], ['栃木県', 'tochigi/'], ['群馬県', 'gunma/'], ['山梨県', 'yamanashi/'], ['静岡県', 'shizuoka/'], ['長野県', 'nagano/'], ['福島県', 'fukushima/']]],
   ['🎯 目的から探す', [['🐼 動物園', 'purpose/zoo/'], ['🐮 牧場', 'purpose/ranch/'], ['🐠 水族館', 'purpose/aquarium/'], ['🔬 博物館・科学館', 'purpose/museum/'], ['🎡 遊園地', 'purpose/amusement/'], ['🌳 公園', 'purpose/park/'], ['♨️ 温泉', 'purpose/onsen/'], ['🧸 室内遊び場', 'purpose/indoor/'], ['🏊 プール・海', 'purpose/pool/'], ['🌲 アスレチック', 'purpose/athletic/'], ['🍓 果物狩り', 'purpose/fruit-picking/'], ['🎨 ものづくり', 'purpose/craft/'], ['🌼 花の名所', 'purpose/flower/'], ['🏭 工場見学', 'purpose/factory/'], ['⛄ 雪・スケート', 'purpose/snow/'], ['📍 その他', 'purpose/other/']]],
   ['🌸 季節から探す', [['🌸 春のお出かけ', 'season/spring/'], ['☀️ 夏のお出かけ', 'season/summer/'], ['🍁 秋のお出かけ', 'season/autumn/'], ['❄️ 冬のお出かけ', 'season/winter/']]],
   ['🌡 天気から探す', [['☔ 雨の日特集', 'rainy-day/'], ['☔ 横浜・神奈川の雨の日', 'purpose/kanagawa-rainy-day/'], ['🧣 神奈川の寒い日', 'purpose/kanagawa-cold-day/'], ['☀️ 神奈川の暑い日', 'purpose/kanagawa-hot-day/']]],
-  ['🔖 条件から探す', [['💰 無料スポット', 'free/'], ['👶 赤ちゃん向け', 'baby/'], ['🧸 横浜・神奈川の室内遊び場', 'purpose/kanagawa-indoor-play/'], ['🚗 横浜から車で1時間', 'purpose/yokohama-drive-1h/'], ['👧👦 兄弟・年齢差のお出かけ', 'purpose/kanagawa-siblings/'], ['👶 横浜・神奈川の赤ちゃん連れ', 'purpose/kanagawa-baby/'], ['🆓 横浜・神奈川の無料スポット', 'purpose/kanagawa-free/'], ['⏱️ 神奈川の2時間以内', 'purpose/kanagawa-short-trip/']]],
+  ['👶 年齢から探す', [AGE_HUB, ...AGE_NAV]],
+  ['🔖 条件から探す', [...COND_MENU, COND_HUB]],
   ['🎃 イベントから探す', EVENT_NAV.map(([slug, label]) => [label, 'event/' + slug + '/'])],
   ['🗺️ エリア特集', [['横浜', 'kanagawa/yokohama/'], ['湘南', 'kanagawa/shonan/'], ['箱根・小田原', 'kanagawa/hakone-odawara/'], ['横須賀・三浦', 'kanagawa/yokosuka-miura/'], ['お台場・有明', 'tokyo/tokyo-bay/'], ['多摩・八王子', 'tokyo/tama-area/'], ['浦安・幕張・船橋', 'chiba/urayasu-makuhari/'], ['房総', 'chiba/boso/'], ['川越・所沢・飯能', 'saitama/kawagoe-tokorozawa-hanno/'], ['秩父・長瀞', 'saitama/chichibu-nagatoro/'], ['つくば・土浦', 'ibaraki/tsukuba-tsuchiura/'], ['水戸・大洗・日立', 'ibaraki/mito-oarai/'], ['那須・塩原', 'tochigi/nasu-shiobara/'], ['みなかみ・草津', 'gunma/minakami-kusatsu/'], ['軽井沢・佐久', 'nagano/karuizawa-saku/'], ['富士山麓', 'yamanashi/fuji-sanroku/'], ['伊豆・熱海', 'shizuoka/izu/']]],
 ];
@@ -63,4 +83,4 @@ const SITE_HEADER = `<header class="site sd-header">
 </nav>
 <script>(function(){var d=document,p=d.getElementById('sdPanel'),o=d.getElementById('sdOverlay'),b=d.getElementById('sdBtn');function set(v){p.classList.toggle('open',v);o.classList.toggle('open',v);b.setAttribute('aria-expanded',v?'true':'false');}b.onclick=function(){set(!p.classList.contains('open'));};o.onclick=d.getElementById('sdClose').onclick=function(){set(false);};d.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});d.getElementById('sdShare').onclick=function(){var u=location.href;if(navigator.share){navigator.share({url:u}).catch(function(){});}else if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){alert('URLをコピーしました');},function(){});}};})();</script>
 `;
-module.exports = { SITE_HEADER_CSS, SITE_HEADER_LINKS, SITE_HEADER, EVENT_NAV };
+module.exports = { COND_HUB, COND_GROUPS, COND_MENU, AGE_HUB, AGE_NAV, SITE_HEADER_CSS, SITE_HEADER_LINKS, SITE_HEADER, EVENT_NAV };
