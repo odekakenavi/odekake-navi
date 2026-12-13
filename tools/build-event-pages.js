@@ -3,6 +3,7 @@
 //   node tools/build-event-pages.js --out _build     … _build/event/{halloween,christmas}/index.html を生成
 //   node tools/build-event-pages.js --only christmas … 1つだけ生成
 //   node tools/build-event-pages.js --drafts          … 下書き枠（draft: true）も生成（公開前の確認用）
+//   node tools/build-event-pages.js --include-held    … 手作業のページを置いている特集（hold）も生成する。--only halloween のように名指しした時も生成する
 //   （--index index.html / --spots data/spots.json で入力の場所を変えられる）
 //   ・external: true の特集（イルミネーション）は生成しない。どうしても作る時だけ --include-external を付ける。
 // 方針：
@@ -33,6 +34,9 @@ const AGE_ORDER = ['0-1歳', '2-3歳', '4-6歳', '低学年', '高学年'];
 // ------------------------------------------------------------------ イベントごとの設定
 const EVENTS = {
   halloween: {
+    // hold … 年版（2027年版／2026年版）の手作業ページを site/event/halloween/ に置いているので、公開のたびの自動生成では上書きしない。
+    //        自動生成に戻すときは、この行を消す（年版の切り替えに対応するまでは消さない）。
+    hold: '2027年版・2026年版の手作業ページを site/event/halloween/ に置いているため',
     key: 'ハロウィン', slug: 'halloween', emoji: '🎃', navLabel: '🎃 ハロウィン',
     h1: '🎃 子どもと楽しむハロウィン特集',
     subtitle: '仮装してどこ行く？親子で楽しめるハロウィンスポット',
@@ -582,7 +586,9 @@ ${groupHtml}
 
 const SLUGS = loadSlugOverrides(INDEX_PATH);
 const spots = JSON.parse(fs.readFileSync(SPOTS_PATH, 'utf8'));
-Object.values(EVENTS).filter(e => (ONLY ? e.slug === ONLY : (DRAFTS || !e.draft)) && (!e.external || argv.includes('--include-external'))).forEach(cfg => {
+const HELD = argv.includes('--include-held');
+Object.values(EVENTS).filter(e => e.hold && !HELD && ONLY !== e.slug && (DRAFTS || !e.draft)).forEach(e => console.log(`${e.key}特集ページは生成しません（${e.hold}）。生成するときは --include-held か --only ${e.slug}`));
+Object.values(EVENTS).filter(e => (ONLY ? e.slug === ONLY : (DRAFTS || !e.draft)) && (!e.hold || HELD || ONLY === e.slug) && (!e.external || argv.includes('--include-external'))).forEach(cfg => {
   const r = buildPage(cfg, spots, SLUGS);
   const out = path.join(OUT_DIR, 'event', cfg.slug, 'index.html');
   fs.mkdirSync(path.dirname(out), { recursive: true });
