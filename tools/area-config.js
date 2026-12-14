@@ -33,7 +33,7 @@ const AREAS = [
   { pref: 'yamanashi', slug: 'fuji-sanroku', name: '富士山麓', comment: '富士山の自然を感じながら、思いっきり遊べる富士山麓エリア。\n遊園地やアスレチック、動物とのふれあいなど、家族で楽しめるレジャースポットが充実しています。', cities: ['yamanashi/fujikawaguchiko', 'yamanashi/yamanakako', 'yamanashi/oshino', 'yamanashi/narusawa', 'yamanashi/fujiyoshida', 'shizuoka/gotemba', 'shizuoka/susono'] },
   { pref: 'yamanashi', slug: 'kofu-fuefuki-koshu', name: '甲府・笛吹・甲州', comment: 'ぶどうやいちごなどの果物狩りが楽しめる、甲府盆地の甲府・笛吹・甲州エリア。\\n笛吹川フルーツ公園や昇仙峡、桔梗信玄餅工場など、家族で楽しめるスポットが揃っています。', cities: ['yamanashi/kofu', 'yamanashi/fuefuki', 'yamanashi/koshu', 'yamanashi/yamanashi-city', 'yamanashi/nirasaki', 'yamanashi/kai', 'yamanashi/showa'] },
   { pref: 'shizuoka', slug: 'izu', name: '伊豆・熱海', comment: '海や温泉、自然を楽しめる伊豆・熱海エリア。\n水族館や動物とのふれあい、レジャー施設など、家族旅行にもぴったりのお出かけスポットを集めました。', cities: ['shizuoka/ito', 'shizuoka/atami', 'shizuoka/kawazu', 'shizuoka/kannami', 'shizuoka/higashiizu', 'shizuoka/izu-city', 'shizuoka/izunokuni', 'shizuoka/shimoda', 'shizuoka/numazu', 'shizuoka/mishima', 'shizuoka/nagaizumi'] },
-  { pref: 'shizuoka', slug: 'shizuoka-city', name: '静岡市周辺', comment: '動物園や科学館、公園が揃う静岡・清水・焼津・島田エリア。\\n日本平動物園や静岡科学館など、遊びながら学べる施設と、のんびり過ごせる公園が充実しています。', cities: ['shizuoka/shizuoka-city', 'shizuoka/shimizu', 'shizuoka/yaizu', 'shizuoka/fujieda', 'shizuoka/shimada'] },
+  { pref: 'shizuoka', slug: 'shizuoka-chubu', name: '静岡市周辺', comment: '動物園や科学館、公園が揃う静岡・清水・焼津・島田エリア。\\n日本平動物園や静岡科学館など、遊びながら学べる施設と、のんびり過ごせる公園が充実しています。', cities: ['shizuoka/shizuoka-city', 'shizuoka/shimizu', 'shizuoka/yaizu', 'shizuoka/fujieda', 'shizuoka/shimada'] },
 ];
 const MIN_SPOTS = 6; // これ未満のエリアは作らない
 
