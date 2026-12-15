@@ -1,0 +1,42 @@
+/* おでかけパーク 共通スタイル
+   ・おでかけパークトップは body.park-hub の中だけに効く
+   ・各ゲームのメニュー（.drawer）に足す部品は park- で始まる名前 */
+
+/* ---- 各ゲームのメニューに足す部品 ---- */
+.drawer{overflow-y:auto}
+.drawer a.park-home{background:var(--mint,#3DD6B0)}
+.park-dh{margin:6px 2px 0;font-size:13px;font-weight:900;opacity:.7}
+.park-dn{margin:4px 2px;font-size:14px;font-weight:900;opacity:.75}
+
+/* ---- おでかけパークトップ ---- */
+.park-hub{
+  --cream:#FBF7EF;--paper:#FFFDF8;--ink:#2B2620;--ink-soft:#6b6259;--coral:#E2603A;--line:#E7DFCF;
+  --bar:linear-gradient(90deg,#bee4fb 40%,#f9e4a7 60%);
+  margin:0;background:var(--cream);color:var(--ink);
+  font-family:"Hiragino Maru Gothic ProN","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;
+}
+.park-hub *{box-sizing:border-box}
+@media (prefers-color-scheme:dark){
+  .park-hub{--cream:#1B1612;--paper:#26201A;--ink:#F2EBDD;--ink-soft:#BDB3A3;--line:#3A3128;--bar:linear-gradient(90deg,#1d3544 40%,#4d4221 60%);color-scheme:dark}
+}
+.ah-bar{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:10px;
+  padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;background:var(--bar);border-bottom:1px solid var(--line)}
+.ah-back{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:999px;
+  background:var(--paper);border:1px solid var(--line);color:var(--ink);font-size:13.5px;font-weight:800;text-decoration:none}
+.ah-title{font-size:18px;font-weight:900;letter-spacing:.03em}
+.ah-main{max-width:560px;margin:0 auto;padding:18px 14px calc(28px + env(safe-area-inset-bottom,0px))}
+.ah-lead{margin:0 0 14px;font-size:14px;line-height:1.7;color:var(--ink-soft)}
+.ah-grid{display:grid;gap:10px}
+.ah-card{display:flex;align-items:center;gap:12px;min-height:76px;padding:12px;border-radius:16px;
+  background:var(--paper);border:1px solid var(--line);color:var(--ink);text-decoration:none}
+.ah-card:active{border-color:var(--coral)}
+.ah-ic{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:14px;background:var(--cream);font-size:30px}
+.ah-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.ah-tx b{font-size:16.5px}
+.ah-tx span{font-size:12.5px;line-height:1.5;color:var(--ink-soft)}
+.ah-go{flex:none;padding:7px 12px;border-radius:999px;background:var(--coral);color:#fff;font-size:12.5px;font-weight:800;white-space:nowrap}
+.ah-note{margin:18px 0 10px;text-align:center;font-size:12.5px;color:var(--ink-soft)}
+.ah-home{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:14px;
+  background:var(--paper);border:1px solid var(--line);color:var(--ink);font-size:14px;font-weight:800;text-decoration:none}
+:focus-visible{outline:3px solid #3E8FB0;outline-offset:2px}
