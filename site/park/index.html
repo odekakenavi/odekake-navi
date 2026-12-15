@@ -11,17 +11,37 @@
 <link rel="stylesheet" href="park.css">
 </head>
 <body class="park-hub">
-<header class="ah-bar">
-  <a class="ah-back" href="../">← おでかけナビ</a>
-  <span class="ah-title">🎡 おでかけパーク</span>
+<header class="site sd-header">
+  <img class="sd-banner" src="../img/header.webp" alt="おでかけナビ 今日は、子どもとどこ行く？">
+  <a id="sdBack" class="sd-btn" href="../" aria-label="おでかけナビへもどる" title="おでかけナビへもどる">←</a>
+  <button id="sdShare" class="sd-btn" type="button" aria-label="URLを共有する" title="URLを共有する">🔗</button>
 </header>
 <main class="ah-main">
-  <p class="ah-lead">移動中や待ち時間に、子どもと遊べるミニゲームです。</p>
+  <section class="ph-hero">
+    <svg class="ph-wheel" viewBox="0 0 220 226" aria-hidden="true">
+      <path d="M110 112 L72 214 M110 112 L148 214" stroke="var(--ink)" stroke-width="6" stroke-linecap="round" fill="none"/>
+      <path d="M40 216 H180" stroke="var(--ink)" stroke-width="6" stroke-linecap="round"/>
+      <g class="ph-rot">
+        <circle cx="110" cy="110" r="78" fill="none" stroke="var(--ink)" stroke-width="5"/>
+        <path d="M32 110H188M110 32V188M54.8 54.8L165.2 165.2M165.2 54.8L54.8 165.2" stroke="var(--ink)" stroke-width="3"/>
+        <circle cx="110" cy="110" r="9" fill="#E2603A" stroke="var(--ink)" stroke-width="3"/>
+        <g transform="translate(188 110)"><g class="ph-gon"><circle r="15" fill="#FFD9CC" stroke="var(--ink)" stroke-width="3"/><text y="6" text-anchor="middle" font-size="16">🐼</text></g></g>
+        <g transform="translate(165.2 165.2)"><g class="ph-gon"><circle r="15" fill="#CFEAFB" stroke="var(--ink)" stroke-width="3"/><text y="6" text-anchor="middle" font-size="16">🐠</text></g></g>
+        <g transform="translate(110 188)"><g class="ph-gon"><circle r="15" fill="#FBE7A6" stroke="var(--ink)" stroke-width="3"/><text y="6" text-anchor="middle" font-size="16">🚂</text></g></g>
+        <g transform="translate(54.8 165.2)"><g class="ph-gon"><circle r="15" fill="#CDEFE2" stroke="var(--ink)" stroke-width="3"/><text y="6" text-anchor="middle" font-size="16">🍓</text></g></g>
+        <g transform="translate(32 110)"><g class="ph-gon"><circle r="15" fill="#E3D8F5" stroke="var(--ink)" stroke-width="3"/><text y="6" text-anchor="middle" font-size="16">🎈</text></g></g>
+        <g transform="translate(54.8 54.8)"><g class="ph-gon"><circle r="15" fill="#FFD9CC" stroke="var(--ink)" stroke-width="3"/><text y="6" text-anchor="middle" font-size="16">🐘</text></g></g>
+        <g transform="translate(110 32)"><g class="ph-gon"><circle r="15" fill="#CFEAFB" stroke="var(--ink)" stroke-width="3"/><text y="6" text-anchor="middle" font-size="16">🌸</text></g></g>
+        <g transform="translate(165.2 54.8)"><g class="ph-gon"><circle r="15" fill="#FBE7A6" stroke="var(--ink)" stroke-width="3"/><text y="6" text-anchor="middle" font-size="16">⭐</text></g></g>
+      </g>
+    </svg>
+    <h1 class="ph-title" aria-label="おでかけパーク"><span style="--c:#E2603A;--r:-6deg">お</span><span style="--c:#2F86B8;--r:4deg">で</span><span style="--c:#C98F00;--r:-3deg">か</span><span style="--c:#2E9E7A;--r:5deg">け</span><span style="--c:#8A5CC9;--r:-5deg">パ</span><span style="--c:#E2603A;--r:3deg">ー</span><span style="--c:#2F86B8;--r:-4deg">ク</span></h1>
+    <p class="ah-lead">移動中や待ち時間に、子どもとあそぼう！</p>
+  </section>
   <div id="games" class="ah-grid">
     <!-- JSが読み込めない時の予備（通常は park.js が置き換えます） -->
     <a class="ah-card" href="kao/"><span class="ah-ic" aria-hidden="true">🙂</span><span class="ah-tx"><b>かおパーツ</b></span><span class="ah-go">あそぶ ▶</span></a>
   </div>
-  <p class="ah-note">ゲームはこれからも増えていきます。</p>
   <a class="ah-home" href="../">🧭 おでかけナビにもどる</a>
 </main>
 <script src="park.js" defer></script>
