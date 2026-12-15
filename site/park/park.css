@@ -10,7 +10,7 @@
 
 /* ---- おでかけパークトップ ---- */
 .park-hub{
-  --edge:#4FA3D1;--cream:#FBF7EF;--paper:#FFFDF8;--ink:#2B2620;--ink-soft:#6b6259;--coral:#E2603A;--line:#EADFCA;
+  --edge:#2B2620;--cream:#FBF7EF;--paper:#FFFDF8;--ink:#2B2620;--ink-soft:#6b6259;--coral:#E2603A;--line:#EADFCA;
   color-scheme:light;margin:0;padding-top:calc(56px + env(safe-area-inset-top,0px));color:var(--ink);
   background-color:var(--cream);
   background-image:radial-gradient(circle,rgba(190,228,251,.75) 3px,transparent 3.5px),radial-gradient(circle,rgba(249,228,167,.9) 3px,transparent 3.5px);
