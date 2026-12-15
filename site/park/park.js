@@ -9,11 +9,12 @@
       id: "kao",
       path: "kao/",
       icon: "🙂",
-      name: "かおパーツ",
-      desc: "パーツを番号で選んでいくと、最後に顔がわかる！ ハズレが出るとおもしろ顔に。"
+      tint: "#FFE3A8",
+      name: "へんがおメーカー",
+      desc: "ばんごうを おすだけ！ さいごに かおが わかるよ。ハズレが でると おもしろがおに！"
     }
     // 次のゲームはここに追加:
-    // { id: "bingo", path: "bingo/", icon: "🎱", name: "ビンゴ大会", desc: "..." }
+    // { id: "bingo", path: "bingo/", icon: "🎱", name: "ビンゴ大会", desc: "ばんごうを おすだけ！ さいごに かおが わかるよ。ハズレが でると おもしろがおに！" }
   ];
   window.ODK_PARK = { games: GAMES };
 
@@ -35,10 +36,22 @@
     if (!box) return;
     box.innerHTML = GAMES.map(function (g) {
       return '<a class="ah-card" href="' + esc(gameUrl(g)) + '">' +
-        '<span class="ah-ic" aria-hidden="true">' + esc(g.icon) + "</span>" +
+        '<span class="ah-ic" aria-hidden="true" style="background:' + esc(g.tint || "#FBE7A6") + '">' + esc(g.icon) + "</span>" +
         '<span class="ah-tx"><b>' + esc(g.name) + "</b><span>" + esc(g.desc) + "</span></span>" +
         '<span class="ah-go">あそぶ ▶</span></a>';
-    }).join("");
+    }).join("") +
+      '<div class="ah-card ah-soon"><span class="ah-ic" aria-hidden="true">❓</span>' +
+      '<span class="ah-tx"><b>つぎのゲーム じゅんびちゅう</b><span>ゲームはこれからも増えるよ。おたのしみに！</span></span></div>';
+  }
+
+  function shareUrl() {
+    var b = document.getElementById("sdShare");
+    if (!b) return;
+    b.onclick = function () {
+      var u = location.href;
+      if (navigator.share) { navigator.share({ url: u }).catch(function () {}); }
+      else if (navigator.clipboard) { navigator.clipboard.writeText(u).then(function () { alert("URLをコピーしました"); }, function () {}); }
+    };
   }
 
   function fillDrawer() {
@@ -62,4 +75,5 @@
 
   renderHub();
   fillDrawer();
+  shareUrl();
 })();
