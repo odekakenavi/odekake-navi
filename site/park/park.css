@@ -10,8 +10,8 @@
 
 /* ---- おでかけパークトップ ---- */
 .park-hub{
-  --cream:#FBF7EF;--paper:#FFFDF8;--ink:#2B2620;--ink-soft:#6b6259;--coral:#E2603A;--line:#EADFCA;
-  margin:0;padding-top:calc(56px + env(safe-area-inset-top,0px));color:var(--ink);
+  --edge:#4FA3D1;--cream:#FBF7EF;--paper:#FFFDF8;--ink:#2B2620;--ink-soft:#6b6259;--coral:#E2603A;--line:#EADFCA;
+  color-scheme:light;margin:0;padding-top:calc(56px + env(safe-area-inset-top,0px));color:var(--ink);
   background-color:var(--cream);
   background-image:radial-gradient(circle,rgba(190,228,251,.75) 3px,transparent 3.5px),radial-gradient(circle,rgba(249,228,167,.9) 3px,transparent 3.5px);
   background-size:58px 58px,58px 58px;background-position:0 0,29px 29px;
@@ -19,10 +19,6 @@
   -webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;
 }
 .park-hub *{box-sizing:border-box}
-@media (prefers-color-scheme:dark){
-  .park-hub{--cream:#1B1612;--paper:#26201A;--ink:#F2EBDD;--ink-soft:#BDB3A3;--line:#3A3128;color-scheme:dark;
-    background-image:radial-gradient(circle,rgba(61,120,160,.28) 3px,transparent 3.5px),radial-gradient(circle,rgba(160,130,50,.28) 3px,transparent 3.5px)}
-}
 
 /* ヘッダー：おでかけナビ（site-header.js）と同じ見た目。ダークモードでもナビと同じ明るい配色のまま */
 .park-hub header.site{position:fixed;top:0;left:0;right:0;z-index:100;height:calc(56px + env(safe-area-inset-top,0px));padding:0;
@@ -51,14 +47,14 @@
 
 /* ゲームカード：シール風 */
 .ah-card{display:flex;align-items:center;gap:12px;min-height:84px;padding:12px;border-radius:20px;
-  background:var(--paper);border:2.5px solid var(--ink);box-shadow:0 5px 0 var(--ink);color:var(--ink);text-decoration:none;
+  background:var(--paper);border:2.5px solid var(--edge);box-shadow:0 5px 0 var(--edge);color:var(--ink);text-decoration:none;
   transition:transform .08s,box-shadow .08s}
-.ah-card:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
-.ah-ic{flex:none;display:grid;place-items:center;width:58px;height:58px;border-radius:16px;border:2.5px solid var(--ink);background:var(--cream);font-size:32px;color:#2B2620}
+.ah-card:active{transform:translateY(4px);box-shadow:0 1px 0 var(--edge)}
+.ah-ic{flex:none;display:grid;place-items:center;width:58px;height:58px;border-radius:16px;border:2.5px solid var(--edge);background:var(--cream);font-size:32px;color:#2B2620}
 .ah-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
 .ah-tx b{font-size:17px}
 .ah-tx span{font-size:12.5px;line-height:1.5;color:var(--ink-soft)}
-.ah-go{flex:none;padding:8px 13px;border-radius:999px;background:var(--coral);border:2px solid var(--ink);color:#fff;font-size:13px;font-weight:900;white-space:nowrap}
+.ah-go{flex:none;padding:8px 13px;border-radius:999px;background:var(--coral);border:2px solid var(--edge);color:#fff;font-size:13px;font-weight:900;white-space:nowrap}
 .ah-soon{border-style:dashed;box-shadow:none;background:transparent;opacity:.85}
 .ah-soon .ah-ic{border-style:dashed;background:transparent;color:var(--ink-soft)}
 .ah-home{display:flex;align-items:center;justify-content:center;min-height:48px;margin-top:20px;border-radius:14px;
