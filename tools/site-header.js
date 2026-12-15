@@ -58,6 +58,30 @@ const COND_GROUPS = [
 const COND_MENU = [['💰 無料スポット', 'free/'], ['☔ 雨の日特集', 'rainy-day/'], ['🚗 横浜から車で1時間', 'purpose/yokohama-drive-1h/'], ['👧👦 兄弟・年齢差のお出かけ', 'purpose/kanagawa-siblings/']];
 const _condPaths = new Set(COND_GROUPS.flatMap(([, ls]) => ls.map(l => l[1])));
 COND_MENU.forEach(([, p]) => { if (!_condPaths.has(p)) throw new Error('site-header.js: COND_MENU の ' + p + ' が COND_GROUPS にありません'); });
+// エリア特集（ここが元データ。並び順は、都県ごと（神奈川→東京→千葉→埼玉→茨城→栃木→群馬→長野→山梨→静岡）で、都県の中は東→西・南→北）。
+// 名前とURLは tools/area-config.js の AREAS と合わせる（sync-index-nav.js が照合する）。index.html のメニューもここから書き換える。
+const AREA_NAV = [
+  ['横浜', 'kanagawa/yokohama/'],
+  ['横須賀・三浦', 'kanagawa/yokosuka-miura/'],
+  ['湘南', 'kanagawa/shonan/'],
+  ['箱根・小田原', 'kanagawa/hakone-odawara/'],
+  ['お台場・有明', 'tokyo/tokyo-bay/'],
+  ['多摩・八王子', 'tokyo/tama-area/'],
+  ['浦安・幕張・船橋', 'chiba/urayasu-makuhari/'],
+  ['房総', 'chiba/boso/'],
+  ['川越・所沢・飯能', 'saitama/kawagoe-tokorozawa-hanno/'],
+  ['秩父・長瀞', 'saitama/chichibu-nagatoro/'],
+  ['つくば・土浦', 'ibaraki/tsukuba-tsuchiura/'],
+  ['水戸・大洗・日立', 'ibaraki/mito-oarai/'],
+  ['日光・鬼怒川', 'tochigi/nikko-kinugawa/'],
+  ['那須・塩原', 'tochigi/nasu-shiobara/'],
+  ['みなかみ・草津', 'gunma/minakami-kusatsu/'],
+  ['軽井沢・佐久', 'nagano/karuizawa-saku/'],
+  ['河口湖・御殿場', 'yamanashi/fuji-sanroku/'],
+  ['甲府・笛吹・甲州', 'yamanashi/kofu-fuefuki-koshu/'],
+  ['伊豆・熱海', 'shizuoka/izu/'],
+  ['静岡・清水', 'shizuoka/shizuoka-chubu/'],
+];
 const SITE_HEADER_LINKS = [
 // 並び・名称は、アプリの☰メニュー（index.html の ODK_NAV / ODK_EVENT_NAV）・絞り込みシート・施設画面の「この施設が載っている特集」・トップ下のリンク欄と同じ。変えるときはそろえる。
   ['📍 都道府県から探す', [['東京都', 'tokyo/'], ['神奈川県', 'kanagawa/'], ['埼玉県', 'saitama/'], ['千葉県', 'chiba/'], ['茨城県', 'ibaraki/'], ['栃木県', 'tochigi/'], ['群馬県', 'gunma/'], ['山梨県', 'yamanashi/'], ['静岡県', 'shizuoka/'], ['長野県', 'nagano/'], ['福島県', 'fukushima/']]],
@@ -67,7 +91,7 @@ const SITE_HEADER_LINKS = [
   ['👶 年齢から探す', [AGE_HUB, ...AGE_NAV]],
   ['🔖 条件から探す', [...COND_MENU, COND_HUB]],
   ['🎃 イベントから探す', EVENT_NAV.map(([slug, label]) => [label, 'event/' + slug + '/'])],
-  ['🗺️ エリア特集', [['横浜', 'kanagawa/yokohama/'], ['湘南', 'kanagawa/shonan/'], ['箱根・小田原', 'kanagawa/hakone-odawara/'], ['横須賀・三浦', 'kanagawa/yokosuka-miura/'], ['お台場・有明', 'tokyo/tokyo-bay/'], ['多摩・八王子', 'tokyo/tama-area/'], ['浦安・幕張・船橋', 'chiba/urayasu-makuhari/'], ['房総', 'chiba/boso/'], ['川越・所沢・飯能', 'saitama/kawagoe-tokorozawa-hanno/'], ['秩父・長瀞', 'saitama/chichibu-nagatoro/'], ['つくば・土浦', 'ibaraki/tsukuba-tsuchiura/'], ['水戸・大洗・日立', 'ibaraki/mito-oarai/'], ['那須・塩原', 'tochigi/nasu-shiobara/'], ['日光・鬼怒川', 'tochigi/nikko-kinugawa/'], ['みなかみ・草津', 'gunma/minakami-kusatsu/'], ['軽井沢・佐久', 'nagano/karuizawa-saku/'], ['富士山麓', 'yamanashi/fuji-sanroku/'], ['甲府・笛吹・甲州', 'yamanashi/kofu-fuefuki-koshu/'], ['伊豆・熱海', 'shizuoka/izu/'], ['静岡市周辺', 'shizuoka/shizuoka-chubu/']]],
+  ['🗺️ エリア特集', AREA_NAV],
 ];
 const SITE_HEADER = `<header class="site sd-header">
   <img class="sd-banner" src="${BASE}img/header.webp" alt="おでかけナビ 今日は、子どもとどこ行く？">
@@ -83,4 +107,4 @@ const SITE_HEADER = `<header class="site sd-header">
 </nav>
 <script>(function(){var d=document,p=d.getElementById('sdPanel'),o=d.getElementById('sdOverlay'),b=d.getElementById('sdBtn');function set(v){p.classList.toggle('open',v);o.classList.toggle('open',v);b.setAttribute('aria-expanded',v?'true':'false');}b.onclick=function(){set(!p.classList.contains('open'));};o.onclick=d.getElementById('sdClose').onclick=function(){set(false);};d.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});d.getElementById('sdShare').onclick=function(){var u=location.href;if(navigator.share){navigator.share({url:u}).catch(function(){});}else if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){alert('URLをコピーしました');},function(){});}};})();</script>
 `;
-module.exports = { COND_HUB, COND_GROUPS, COND_MENU, AGE_HUB, AGE_NAV, SITE_HEADER_CSS, SITE_HEADER_LINKS, SITE_HEADER, EVENT_NAV };
+module.exports = { AREA_NAV, COND_HUB, COND_GROUPS, COND_MENU, AGE_HUB, AGE_NAV, SITE_HEADER_CSS, SITE_HEADER_LINKS, SITE_HEADER, EVENT_NAV };
