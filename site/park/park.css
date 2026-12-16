@@ -70,9 +70,6 @@
 .park-hub .ps-list li{position:relative;padding:10px 12px 10px 36px;background:var(--paper);border:1px solid var(--line);border-radius:12px;font-size:14px;font-weight:700;line-height:1.6}
 .park-hub .ps-list li::before{content:"✔";position:absolute;left:13px;top:10px;color:var(--coral);font-weight:900}
 .park-hub .ps-plain li::before{content:"●";font-size:10px;top:13px}
-.park-hub .ps-games li{display:flex;flex-direction:column;gap:2px}
-.park-hub .ps-games a{color:var(--ink);font-weight:900;text-underline-offset:3px}
-.park-hub .ps-games span{font-size:12.5px;font-weight:400;color:var(--ink-soft)}
 
 /* よくある質問：アコーディオン（<details>。JS不要） */
 .park-hub .ps-faq details{margin-bottom:8px;background:var(--paper);border:1px solid var(--line);border-radius:12px}
