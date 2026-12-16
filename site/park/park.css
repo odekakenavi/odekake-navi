@@ -60,3 +60,32 @@
 .ah-home{display:flex;align-items:center;justify-content:center;min-height:48px;margin-top:20px;border-radius:14px;
   background:var(--paper);border:1px solid var(--line);color:var(--ink);font-size:14px;font-weight:800;text-decoration:none}
 :focus-visible{outline:3px solid #3E8FB0;outline-offset:2px}
+
+
+/* ---- ページ下部のSEO用コンテンツ（ps- で始まる名前。既存の見た目には影響しません） ---- */
+.park-hub .ps-sec{margin-top:34px}
+.park-hub .ps-sec h2{margin:0 0 10px;font-size:18px;font-weight:900;line-height:1.5}
+.park-hub .ps-sec p{margin:0 0 10px;font-size:14px;line-height:1.85}
+.park-hub .ps-list{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.park-hub .ps-list li{position:relative;padding:10px 12px 10px 36px;background:var(--paper);border:1px solid var(--line);border-radius:12px;font-size:14px;font-weight:700;line-height:1.6}
+.park-hub .ps-list li::before{content:"✔";position:absolute;left:13px;top:10px;color:var(--coral);font-weight:900}
+.park-hub .ps-plain li::before{content:"●";font-size:10px;top:13px}
+.park-hub .ps-games li{display:flex;flex-direction:column;gap:2px}
+.park-hub .ps-games a{color:var(--ink);font-weight:900;text-underline-offset:3px}
+.park-hub .ps-games span{font-size:12.5px;font-weight:400;color:var(--ink-soft)}
+
+/* よくある質問：アコーディオン（<details>。JS不要） */
+.park-hub .ps-faq details{margin-bottom:8px;background:var(--paper);border:1px solid var(--line);border-radius:12px}
+.park-hub .ps-faq summary{display:flex;align-items:center;gap:8px;min-height:48px;padding:10px 14px;list-style:none;cursor:pointer}
+.park-hub .ps-faq summary::-webkit-details-marker{display:none}
+.park-hub .ps-faq summary::after{content:"＋";flex:none;font-weight:900;color:var(--coral)}
+.park-hub .ps-faq details[open] summary::after{content:"－"}
+.park-hub .ps-faq summary h3{flex:1;margin:0;font-size:14.5px;font-weight:800;line-height:1.5}
+.park-hub .ps-faq details p{margin:0;padding:0 14px 14px;color:var(--ink-soft)}
+
+/* おでかけナビへの案内 */
+.park-hub .ps-cta{padding-top:6px}
+.park-hub .ps-btn{display:flex;align-items:center;justify-content:center;min-height:54px;margin-top:14px;border-radius:16px;
+  background:var(--coral);border:2.5px solid var(--edge);box-shadow:0 4px 0 var(--edge);color:#fff;font-size:15px;font-weight:900;text-decoration:none;
+  transition:transform .08s,box-shadow .08s}
+.park-hub .ps-btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--edge)}
