@@ -1,1 +1,220 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>30いったら まけ｜おでかけパーク</title>
+<meta name="description" content="1〜3こずつ数えて、30を言ったら負け。コンピューターとも、ふたりでも遊べます。">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FFF1B8">
+<link rel="icon" href="../../icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../../pwa-apple-touch-180.png">
+<link rel="stylesheet" href="../park.css">
+<style>
+:root{
+  --edge:#2B1B3D; --paper:#FFF1B8; --paper2:#FFD97A; --ink:#2B1B3D; --tomato:#FF5A3C; --mint:#3DD6B0; --sky:#5AB8FF; --white:#FFFDF6;
+  --font:"Hiragino Maru Gothic ProN","Yu Gothic UI","Yu Gothic","Meiryo",system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#FFE48F;--paper2:#F5C24C}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden;background-color:var(--paper)}
+body{font-family:var(--font);color:var(--ink);background:linear-gradient(180deg,var(--paper),var(--paper2));
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+button{font-family:inherit;color:inherit}
+[hidden]{display:none!important}
+main{height:100dvh;max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:10px;
+  padding:calc(16px + env(safe-area-inset-top,0px)) 14px calc(12px + env(safe-area-inset-bottom,0px));position:relative}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px;flex:none}
+.hl{display:flex;align-items:center;gap:10px;min-width:0}
+h1{margin:0;font-size:clamp(22px,6.4vw,30px);font-weight:900;letter-spacing:.04em;white-space:nowrap}
+.sq{flex:none;width:44px;height:44px;border-radius:14px;border:3px solid var(--edge);background:var(--white);font-size:20px;line-height:1;cursor:pointer;box-shadow:0 4px 0 var(--edge)}
+.sq:active{transform:translateY(3px);box-shadow:0 1px 0 var(--edge)}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.scr{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:12px;padding:2px 2px 8px}
+.scr.mid{justify-content:center}
+.btn{flex:1;border:3px solid var(--edge);border-radius:16px;background:var(--white);font-weight:900;font-size:14px;padding:12px 4px;cursor:pointer;box-shadow:0 4px 0 var(--edge);white-space:nowrap}
+.btn:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 var(--edge)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.big{flex:none;width:100%;padding:18px 8px;font-size:20px;box-shadow:0 5px 0 var(--edge)}
+.btn.go{background:var(--mint)}
+.btn.on{background:var(--paper2)}
+.row{flex:none;display:flex;gap:8px}
+.row .btn{padding:14px 4px;font-size:16px}
+.row .btn.go{flex:1.6}
+.chips2{display:flex;gap:8px}
+.chip{flex:1;border:3px solid var(--edge);border-radius:99px;background:var(--white);font-weight:900;font-size:16px;padding:10px 12px;cursor:pointer;box-shadow:0 3px 0 var(--edge)}
+.chip:active{transform:translateY(2px);box-shadow:0 1px 0 var(--edge)}
+.chip.sel{background:var(--tomato);color:#fff}
+.msg{flex:none;text-align:center;font-weight:900;font-size:20px;line-height:1.35;min-height:44px;display:grid;place-items:center}
+.opts{display:grid;grid-template-columns:repeat(var(--n,3),1fr);gap:8px}
+.opt{height:clamp(60px,10dvh,84px);border:3px solid var(--edge);border-radius:18px;background:var(--white);font-size:34px;font-weight:900;cursor:pointer;box-shadow:0 5px 0 var(--edge)}
+.opt:active:not(:disabled){transform:translateY(4px);box-shadow:0 1px 0 var(--edge)}
+.opt.sel{background:var(--sky)}
+.opt.sm{font-size:18px}
+.opt:disabled{opacity:.35;cursor:default}
+.lab{margin:2px 2px -4px;font-size:13px;font-weight:900;opacity:.75}
+/* けっか */
+.ren{position:fixed;inset:0;z-index:40;display:none;place-items:center;background:rgba(43,27,61,.55);padding:16px}
+.ren.open{display:grid}
+.rbox{width:min(100%,360px);background:var(--paper);border:4px solid var(--edge);border-radius:20px;padding:18px 16px;display:grid;gap:12px;text-align:center}
+.rem{font-size:64px;line-height:1.1}
+.rt{font-size:26px;font-weight:900}
+/* ハンバーガー */
+#scrim{position:fixed;inset:0;z-index:20;background:rgba(43,27,61,.55);opacity:0;pointer-events:none;transition:opacity .25s}
+#scrim.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;bottom:0;left:0;z-index:21;width:min(80vw,310px);transform:translateX(-105%);visibility:hidden;transition:transform .28s ease,visibility 0s .28s;
+  background:var(--paper);border-right:4px solid var(--edge);padding:calc(18px + env(safe-area-inset-top,0px)) 14px 16px;display:flex;flex-direction:column;gap:10px}
+.drawer.open{transform:none;visibility:visible;transition:transform .28s ease}
+.drawer h2{margin:0 0 4px;font-size:20px;font-weight:900}
+.drawer a{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);font-weight:900;font-size:16px;background:var(--white);border:3px solid var(--edge);border-radius:16px;padding:13px 12px;box-shadow:0 4px 0 var(--edge)}
+.drawer .em{font-size:26px}
+@keyframes pop{0%{transform:scale(.5)}70%{transform:scale(1.12)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.drawer,#scrim{transition:none}}
 
+.tip{flex:none;padding:8px 12px;border:3px solid var(--edge);border-radius:14px;background:var(--white);font-size:15px;font-weight:900;text-align:center}
+#board{flex:none;display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.cell{position:relative;aspect-ratio:1;display:grid;place-items:center;border:2px solid rgba(43,27,61,.25);border-radius:10px;background:var(--white);font-size:18px;font-weight:900;color:rgba(43,27,61,.4)}
+.cell.p0{background:var(--sky);border:3px solid var(--edge);color:var(--ink);animation:pop .3s}
+.cell.p1{background:var(--tomato);border:3px solid var(--edge);color:#fff;animation:pop .3s}
+.cell.bomb{border:3px dashed var(--tomato);color:var(--tomato);font-size:20px}
+.cell.bomb.p0,.cell.bomb.p1{border:3px solid var(--edge);color:#fff;background:var(--tomato)}
+.hint-on .tgt:not(.p0):not(.p1)::after{content:"⭐";position:absolute;top:-8px;right:-5px;font-size:14px}
+@media (prefers-reduced-motion:reduce){.cell.p0,.cell.p1{animation:none}}
+
+</style>
+</head>
+<body data-game="thirty">
+<main>
+  <header>
+    <div class="hl"><button class="sq" id="menuBtn" aria-label="メニューを開く">☰</button><h1>30いったら まけ</h1></div>
+    <button class="sq" id="homeBtn" aria-label="やめる" hidden>🏠</button>
+  </header>
+  <div class="scr mid" id="start">
+    <div class="chips2" id="order">
+      <button class="chip sel" data-first="1">さきに</button>
+      <button class="chip" data-first="0">あとで</button>
+    </div>
+    <button class="btn big" style="background:var(--mint)" data-mode="cpu" data-lv="0">🐣 やさしい</button>
+    <button class="btn big" style="background:var(--paper2)" data-mode="cpu" data-lv="1">🦊 ふつう</button>
+    <button class="btn big" style="background:var(--tomato);color:#fff" data-mode="cpu" data-lv="2">🐲 つよい</button>
+    <button class="btn big" style="background:var(--sky)" data-mode="two">👫 ふたり</button>
+  </div>
+  <div class="scr" id="play" hidden>
+    <div class="msg" id="msg" role="status" aria-live="polite"></div>
+    <div class="tip" id="tip" hidden></div>
+    <div id="board" aria-label="かぞえたばんごう"></div>
+    <div class="opts" id="ks" style="--n:3">
+      <button class="opt" data-k="1">1</button>
+      <button class="opt" data-k="2">2</button>
+      <button class="opt" data-k="3">3</button>
+    </div>
+    <div class="row"><button class="btn" id="hintBtn" aria-pressed="false">💡 ヒント</button></div>
+  </div>
+</main>
+<div class="ren" id="result"><div class="rbox">
+  <div class="rem" id="rEm"></div><div class="rt" id="rT"></div>
+  <div class="row"><button class="btn" id="toMenu">🏠 もどる</button><button class="btn go" id="again">🔁 もういちど</button></div>
+</div></div>
+
+<div id="scrim"></div>
+<nav class="drawer" id="drawer" aria-label="おでかけパークメニュー" aria-hidden="true">
+  <!-- 通常は ../park.js が中身を作り直します。これはJSが動かない時の予備 -->
+  <h2>🎡 おでかけパーク</h2>
+  <a class="park-home" href="../../"><span class="em">🧭</span>おでかけナビにもどる</a>
+  <a href="../"><span class="em">🎡</span>パークのトップ</a>
+</nav>
+<script>
+(function () {
+"use strict";
+function $(id) { return document.getElementById(id); }
+var P = [0.25, 0.6, 1];
+var S = { mode: "cpu", lv: 1, first: true, n: 0, turn: 0, busy: true, hint: false };
+var timer = 0, board = $("board");
+function names() { return S.mode === "two" ? ["あお", "オレンジ"] : ["あなた", "コンピューター"]; }
+function bestK(n) { for (var k = 1; k <= 3 && n + k <= 30; k++) { if ((n + k) % 4 === 1) return k; } return 0; }
+function buildBoard() {
+  var h = "";
+  for (var i = 1; i <= 30; i++) h += '<div class="cell' + (i % 4 === 1 ? " tgt" : "") + (i === 30 ? " bomb" : "") + '" id="c' + i + '">' + i + "</div>";
+  board.innerHTML = h;
+}
+function msg(t) { $("msg").textContent = t; }
+function render() {
+  var my = !S.busy, ks = document.querySelectorAll("#ks .opt");
+  for (var i = 0; i < ks.length; i++) ks[i].disabled = !my || +ks[i].getAttribute("data-k") > 30 - S.n;
+  board.className = S.hint ? "hint-on" : "";
+  $("hintBtn").className = "btn" + (S.hint ? " on" : "");
+  var tip = $("tip");
+  if (S.hint && my) { var b = bestK(S.n); tip.hidden = false; tip.textContent = b ? "「" + b + "こ」で ⭐！" : "1こ いこう"; }
+  else if (S.hint) { tip.hidden = false; tip.textContent = "⭐を いえば かち"; }
+  else tip.hidden = true;
+}
+function mark(i, who) { var c = $("c" + i); if (c) c.className = c.className.replace(/ ?p[01]/g, "") + " p" + who; }
+function say(k, who) {
+  S.busy = true; render();
+  (function step(left) {
+    S.n++; mark(S.n, who);
+    if (S.n >= 30) { timer = setTimeout(function () { end(who); }, 800); return; }
+    if (left > 1) timer = setTimeout(function () { step(left - 1); }, 340);
+    else timer = setTimeout(function () { S.turn = 1 - S.turn; next(); }, 450);
+  })(k);
+}
+function next() {
+  if (S.mode === "cpu" && S.turn === 1) { S.busy = true; render(); msg("🤔 …"); timer = setTimeout(cpuMove, 900); }
+  else { S.busy = false; msg((S.turn ? "🟠 " : "🔵 ") + names()[S.turn] + "の ばん"); render(); }
+}
+function cpuMove() {
+  var max = Math.min(3, 30 - S.n), b = bestK(S.n), k;
+  if (b && Math.random() < P[S.lv]) k = b; else k = 1 + Math.floor(Math.random() * max);
+  msg("🟠 " + k + "こ"); say(k, 1);
+}
+function end(loser) {
+  var nm = names(), em, t;
+  if (S.mode === "cpu") { em = loser === 1 ? "🎉" : "😢"; t = loser === 1 ? "かち！" : "まけ…"; }
+  else { em = "🎉"; t = nm[1 - loser] + "の かち！"; }
+  $("rEm").textContent = em; $("rT").textContent = t;
+  $("result").classList.add("open"); $("again").focus();
+}
+function start(mode, lv) {
+  clearTimeout(timer);
+  S.mode = mode; S.lv = lv; S.n = 0; S.hint = false;
+  S.turn = (mode === "cpu" && !S.first) ? 1 : 0;
+  buildBoard();
+  $("start").hidden = true; $("play").hidden = false; $("homeBtn").hidden = false; $("result").classList.remove("open");
+  next();
+}
+function toMenu() {
+  clearTimeout(timer);
+  $("play").hidden = true; $("homeBtn").hidden = true; $("result").classList.remove("open"); $("start").hidden = false;
+}
+var order = $("order").querySelectorAll(".chip");
+for (var i = 0; i < order.length; i++) {
+  order[i].onclick = function () {
+    S.first = this.getAttribute("data-first") === "1";
+    for (var j = 0; j < order.length; j++) order[j].className = "chip" + (order[j] === this ? " sel" : "");
+  };
+}
+var modes = document.querySelectorAll("[data-mode]");
+for (var m = 0; m < modes.length; m++) modes[m].onclick = function () { start(this.getAttribute("data-mode"), +this.getAttribute("data-lv") || 0); };
+var ks = document.querySelectorAll("#ks .opt");
+for (var q = 0; q < ks.length; q++) {
+  ks[q].onclick = function () {
+    if (S.busy) return;
+    var k = +this.getAttribute("data-k");
+    msg((S.turn ? "🟠 " : "🔵 ") + k + "こ"); say(k, S.turn);
+  };
+}
+$("hintBtn").onclick = function () { S.hint = !S.hint; render(); };
+$("homeBtn").onclick = toMenu; $("toMenu").onclick = toMenu;
+$("again").onclick = function () { start(S.mode, S.lv); };
+
+var D = $("drawer"), SC = $("scrim");
+function openM() { D.classList.add("open"); SC.classList.add("open"); D.setAttribute("aria-hidden", "false"); }
+function closeM() { D.classList.remove("open"); SC.classList.remove("open"); D.setAttribute("aria-hidden", "true"); }
+$("menuBtn").addEventListener("click", openM); SC.addEventListener("click", closeM);
+document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeM(); });
+})();
+</script>
+<script src="../park.js" defer></script>
+</body>
+</html>
