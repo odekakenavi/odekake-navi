@@ -194,12 +194,22 @@ function waitOpt(code){return new Promise(function(res,rej){var t0=Date.now(),iv
 function pick(code){var c=document.querySelector("select.goog-te-combo");if(!c)return;c.value=code;fire(c)}
 function waitTr(code){return new Promise(function(res,rej){var t0=Date.now(),last=t0,iv=setInterval(function(){if(isTr()){clearInterval(iv);res();return}var n=Date.now();if(n-t0>12000){clearInterval(iv);rej(new Error("no-effect"));return}if(n-last>=3000){last=n;try{pick(code)}catch(e){}}},250)})}
 function translateTo(code){return loadWidget().then(function(){return waitOpt(code)}).then(function(){pick(code);return waitTr(code)})}
+var wTimer=null,quiet=false,watching=false;
+function hasJa(t){return/[\u3040-\u30ff\u4e00-\u9fff]/.test(t||"")}
+function retranslate(){if(cur==="ja"||busy)return;var c=document.querySelector("select.goog-te-combo");if(!c)return;quiet=true;try{c.value="";fire(c)}catch(e){}setTimeout(function(){try{pick(cur)}catch(e){}setTimeout(function(){quiet=false},2500)},300)}
+function watch(){if(watching||!window.MutationObserver)return;watching=true;
+ new MutationObserver(function(ms){if(quiet||busy||cur==="ja")return;var hit=false;
+  for(var i=0;i<ms.length&&!hit;i++){var m=ms[i];
+   if(m.type==="characterData"){var n=m.target;if(n.parentNode&&n.parentNode.nodeName!=="FONT"&&hasJa(n.nodeValue))hit=true}
+   else for(var j=0;j<m.addedNodes.length;j++){var a=m.addedNodes[j];if(a.nodeType===3&&a.parentNode&&a.parentNode.nodeName!=="FONT"&&hasJa(a.nodeValue)){hit=true;break}}}
+  if(hit){clearTimeout(wTimer);wTimer=setTimeout(retranslate,400)}
+ }).observe(document.body,{childList:true,characterData:true,subtree:true})}
 function refresh(){if(!btn)return;btn.textContent=busy?"…":"🌐";var it=menu.querySelectorAll(".odk-lang-item");for(var i=0;i<it.length;i++){var on=it[i].getAttribute("data-lang")===cur;it[i].className="odk-lang-item notranslate"+(on?" active":"");it[i].lastChild.textContent=on?"✓":""}}
 function setMenu(o){menu.className=menu.className.replace(/\s*open/g,"")+(o?" open":"");btn.setAttribute("aria-expanded",o?"true":"false")}
 function select(code){setMenu(false);if(busy||code===cur)return;
  if(code==="ja"){cur="ja";ls(KEY,null);refresh();clearCookie();try{var c=document.querySelector("select.goog-te-combo");if(c){c.value="";fire(c)}}catch(e){}setTimeout(function(){try{if(isTr())location.reload()}catch(e){}},800);return}
  var prev=cur;busy=true;refresh();
- translateTo(code).then(function(){cur=code;ls(KEY,code)}).catch(function(){cur=prev;toast("この環境では翻訳できませんでした。ブラウザ標準の翻訳機能もご利用ください。")}).then(function(){busy=false;refresh()})}
+ translateTo(code).then(function(){cur=code;ls(KEY,code);watch()}).catch(function(){cur=prev;toast("この環境では翻訳できませんでした。ブラウザ標準の翻訳機能もご利用ください。")}).then(function(){busy=false;refresh()})}
 function build(){
  var head=document.querySelector("header.sd-header"),float=!head;
  btn=document.createElement("button");btn.type="button";btn.id="sdLang";btn.className=(float?"odk-lang-float":"sd-btn odk-lang-btn")+" notranslate";btn.setAttribute("translate","no");btn.setAttribute("aria-label","言語を選ぶ（翻訳）");btn.setAttribute("aria-haspopup","true");btn.setAttribute("aria-expanded","false");
@@ -214,7 +224,7 @@ function build(){
  refresh();
  var saved="";try{saved=new URLSearchParams(location.search).get("tl")||""}catch(e){}if(!saved)saved=ls(KEY)||"";
  var ok=false;if(saved&&saved!=="ja")for(var q=0;q<LANGS.length;q++)if(LANGS[q][0]===saved)ok=true;
- if(ok){var go=function(){setTimeout(function(){if(busy)return;busy=true;refresh();translateTo(saved).then(function(){cur=saved;ls(KEY,saved)}).catch(function(){ls(KEY,null)}).then(function(){busy=false;refresh()})},300)};
+ if(ok){var go=function(){setTimeout(function(){if(busy)return;busy=true;refresh();translateTo(saved).then(function(){cur=saved;ls(KEY,saved);watch()}).catch(function(){ls(KEY,null)}).then(function(){busy=false;refresh()})},300)};
   if(document.readyState==="complete")go();else window.addEventListener("load",go,{once:true})}}
 try{if(document.body)build();else document.addEventListener("DOMContentLoaded",build)}catch(e){}
 })();`;
