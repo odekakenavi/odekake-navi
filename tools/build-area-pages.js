@@ -58,6 +58,7 @@ function loadSlugs() {
 
 // ------------------------------------------------------------------ エリアの定義
 const { has, AREAS, MIN_SPOTS } = require('./area-config.js'); // エリア定義は area-config.js
+const { applySiteTheme } = require('./site-theme.js'); // ダークモード・翻訳ボタンを全ページ共通で後付け（tools/site-theme.js）
 const PREF_FULL = { tokyo: '東京都', kanagawa: '神奈川県', saitama: '埼玉県', chiba: '千葉県', ibaraki: '茨城県', tochigi: '栃木県', gunma: '群馬県', yamanashi: '山梨県', shizuoka: '静岡県', nagano: '長野県', fukushima: '福島県' };
 
 // ------------------------------------------------------------------ 強調枠・絞り込み（エリアページ用）
@@ -192,7 +193,7 @@ AREAS.forEach(area => {
   h += jumpHtml + frameHtml + (frameHtml ? '\n' : '') + filterHtml;
   groups.forEach(g => { h += `<div class="city-block"><h2 class="section-title">🏞️ ${esc(g.name)}<span class="cnt">（${g.rows.length}件）</span></h2><ul class="facility-list">${g.rows.map(li).join('')}</ul></div>\n`; });
   h += `<a class="cta" href="${BASE}">🧭 おでかけナビで検索・絞り込みして探す</a>\n</div>\n` + (filterHtml ? `<script>${AREA_JS}</script>\n` : '') + FOOTER;
-  out.set(`${dest}/index.html`, h);
+  out.set(`${dest}/index.html`, applySiteTheme(h));
   report.push(`OK   ${dest}  ${total}件  ${groups.length}市区町村  ${area.name}`);
 });
 
