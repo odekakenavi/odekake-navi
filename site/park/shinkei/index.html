@@ -1,1 +1,268 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>しんけいすいじゃく｜子どもと遊べる無料の神経衰弱ゲーム【おでかけパーク】</title>
+<meta name="description" content="同じ絵を2枚そろえる、子ども向けの無料の神経衰弱ゲーム。カードの枚数は8・12・20・30枚から選べて、1〜4人で遊べます。待ち時間の親子の暇つぶしに。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://odekakenavi.github.io/odekake-navi/park/shinkei/">
+<meta name="theme-color" content="#FFF1B8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="おでかけナビ">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:url" content="https://odekakenavi.github.io/odekake-navi/park/shinkei/">
+<meta property="og:title" content="しんけいすいじゃく｜子どもと遊べる無料の神経衰弱ゲーム【おでかけパーク】">
+<meta property="og:description" content="同じ絵を2枚そろえる、子ども向けの無料の神経衰弱ゲーム。カードの枚数は8・12・20・30枚から選べて、1〜4人で遊べます。待ち時間の親子の暇つぶしに。">
+<meta property="og:image" content="https://odekakenavi.github.io/odekake-navi/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="しんけいすいじゃく｜子どもと遊べる無料の神経衰弱ゲーム【おでかけパーク】">
+<meta name="twitter:description" content="同じ絵を2枚そろえる、子ども向けの無料の神経衰弱ゲーム。カードの枚数は8・12・20・30枚から選べて、1〜4人で遊べます。待ち時間の親子の暇つぶしに。">
+<meta name="twitter:image" content="https://odekakenavi.github.io/odekake-navi/og-image.png">
+<link rel="icon" href="../../icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../../pwa-apple-touch-180.png">
+<link rel="stylesheet" href="../park.css">
+<style>
+:root{
+  --edge:#2B1B3D; --paper:#FFF1B8; --paper2:#FFD97A; --ink:#2B1B3D; --tomato:#FF5A3C; --mint:#3DD6B0; --sky:#5AB8FF; --white:#FFFDF6;
+  --font:"Hiragino Maru Gothic ProN","Yu Gothic UI","Yu Gothic","Meiryo",system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#FFE48F;--paper2:#F5C24C}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden;background-color:var(--paper)}
+body{font-family:var(--font);color:var(--ink);background:linear-gradient(180deg,var(--paper),var(--paper2));
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+button{font-family:inherit;color:inherit}
+[hidden]{display:none!important}
+main{height:100dvh;max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:10px;
+  padding:calc(16px + env(safe-area-inset-top,0px)) 14px calc(12px + env(safe-area-inset-bottom,0px));position:relative}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px;flex:none}
+.hl{display:flex;align-items:center;gap:10px;min-width:0}
+h1{margin:0;font-size:clamp(22px,6.4vw,30px);font-weight:900;letter-spacing:.04em;white-space:nowrap}
+.sq{flex:none;width:44px;height:44px;border-radius:14px;border:3px solid var(--edge);background:var(--white);font-size:20px;line-height:1;cursor:pointer;box-shadow:0 4px 0 var(--edge)}
+.sq:active{transform:translateY(3px);box-shadow:0 1px 0 var(--edge)}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.scr{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:12px;padding:2px 2px 8px}
+.scr.mid{justify-content:center}
+.btn{flex:1;border:3px solid var(--edge);border-radius:16px;background:var(--white);font-weight:900;font-size:14px;padding:12px 4px;cursor:pointer;box-shadow:0 4px 0 var(--edge);white-space:nowrap}
+.btn:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 var(--edge)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.big{flex:none;width:100%;padding:18px 8px;font-size:20px;box-shadow:0 5px 0 var(--edge)}
+.btn.go{background:var(--mint)}
+.btn.on{background:var(--paper2)}
+.row{flex:none;display:flex;gap:8px}
+.row .btn{padding:14px 4px;font-size:16px}
+.row .btn.go{flex:1.6}
+.chips2{display:flex;gap:8px}
+.chip{flex:1;border:3px solid var(--edge);border-radius:99px;background:var(--white);font-weight:900;font-size:16px;padding:10px 12px;cursor:pointer;box-shadow:0 3px 0 var(--edge)}
+.chip:active{transform:translateY(2px);box-shadow:0 1px 0 var(--edge)}
+.chip.sel{background:var(--tomato);color:#fff}
+.msg{flex:none;text-align:center;font-weight:900;font-size:20px;line-height:1.35;min-height:44px;display:grid;place-items:center}
+.opts{display:grid;grid-template-columns:repeat(var(--n,3),1fr);gap:8px}
+.opt{height:clamp(60px,10dvh,84px);border:3px solid var(--edge);border-radius:18px;background:var(--white);font-size:34px;font-weight:900;cursor:pointer;box-shadow:0 5px 0 var(--edge)}
+.opt:active:not(:disabled){transform:translateY(4px);box-shadow:0 1px 0 var(--edge)}
+.opt.sel{background:var(--sky)}
+.opt.sm{font-size:18px}
+.opt:disabled{opacity:.35;cursor:default}
+.lab{margin:2px 2px -4px;font-size:13px;font-weight:900;opacity:.75}
+/* けっか */
+.ren{position:fixed;inset:0;z-index:40;display:none;place-items:center;background:rgba(43,27,61,.55);padding:16px}
+.ren.open{display:grid}
+.rbox{width:min(100%,360px);background:var(--paper);border:4px solid var(--edge);border-radius:20px;padding:18px 16px;display:grid;gap:12px;text-align:center}
+.rem{font-size:64px;line-height:1.1}
+.rt{font-size:26px;font-weight:900}
+/* ハンバーガー */
+#scrim{position:fixed;inset:0;z-index:20;background:rgba(43,27,61,.55);opacity:0;pointer-events:none;transition:opacity .25s}
+#scrim.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;bottom:0;left:0;z-index:21;width:min(80vw,310px);transform:translateX(-105%);visibility:hidden;transition:transform .28s ease,visibility 0s .28s;
+  background:var(--paper);border-right:4px solid var(--edge);padding:calc(18px + env(safe-area-inset-top,0px)) 14px 16px;display:flex;flex-direction:column;gap:10px}
+.drawer.open{transform:none;visibility:visible;transition:transform .28s ease}
+.drawer h2{margin:0 0 4px;font-size:20px;font-weight:900}
+.drawer a{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);font-weight:900;font-size:16px;background:var(--white);border:3px solid var(--edge);border-radius:16px;padding:13px 12px;box-shadow:0 4px 0 var(--edge)}
+.drawer .em{font-size:26px}
+@keyframes pop{0%{transform:scale(.5)}70%{transform:scale(1.12)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.drawer,#scrim{transition:none}}
 
+.scr.c{align-items:stretch}
+.pill{flex:none;padding:10px 14px;border:3px solid var(--edge);border-radius:18px;box-shadow:0 4px 0 var(--edge);font-size:22px;font-weight:900;text-align:center;background:var(--sky)}
+.sc{flex:none;display:flex;justify-content:center;gap:8px}
+.sc span{padding:4px 12px;border:3px solid var(--edge);border-radius:99px;background:var(--white);font-size:18px;font-weight:900}
+.sc span.on{background:var(--paper2);box-shadow:0 3px 0 var(--edge)}
+.board{display:grid;grid-template-columns:repeat(var(--cols,4),1fr);gap:10px;width:100%;margin:auto 0}
+.cd{position:relative;aspect-ratio:1;padding:0;border:0;background:none;perspective:700px;cursor:pointer;touch-action:manipulation}
+.cd:disabled{cursor:default}
+.cd .in{position:absolute;inset:0 0 5px;transform-style:preserve-3d;transition:transform .35s}
+.cd.open .in,.cd.done .in{transform:rotateY(180deg)}
+.cd .bk,.cd .fr{position:absolute;inset:0;display:grid;place-items:center;border:3px solid var(--edge);border-radius:18px;box-shadow:0 5px 0 var(--edge);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.cd .bk{background:var(--tomato);color:#fff;font-size:clamp(24px,8vw,36px);font-weight:900}
+.cd .fr{background:var(--white);transform:rotateY(180deg);font-size:clamp(32px,11vw,54px)}
+.cd.done .fr{background:var(--mint)}
+.board.dense{gap:8px}
+.board.dense .bk,.board.dense .fr{border-radius:14px}
+.board.dense .bk{font-size:clamp(18px,6vw,28px)}
+.board.dense .fr{font-size:clamp(24px,8.4vw,42px)}
+@media (prefers-reduced-motion:reduce){.cd .in{transition:none}}
+.rk{display:flex;align-items:center;gap:10px;padding:10px 12px;border:3px solid var(--edge);border-radius:18px;background:var(--white);box-shadow:0 4px 0 var(--edge);font-weight:900}
+.rk.first{background:var(--paper2)}
+.rk .md{width:34px;font-size:26px;text-align:center}
+.rk .pl{min-width:64px;font-size:28px}
+.rk .pl small{margin-left:2px;font-size:22px}
+.rk .tm{margin-left:auto;font-size:22px;font-variant-numeric:tabular-nums}
+.rk .df{min-width:60px;text-align:right;font-size:14px;opacity:.7;font-variant-numeric:tabular-nums}
+#fh{flex:none;text-align:center;font-size:20px;font-weight:900}
+</style>
+</head>
+<body data-game="shinkei">
+<main>
+  <header>
+    <div class="hl"><button class="sq" id="menuBtn" aria-label="メニューを開く">☰</button><h1>しんけいすいじゃく</h1></div>
+    <button class="sq" id="homeBtn" aria-label="やめる" hidden>🏠</button>
+  </header>
+  <div class="scr mid" id="start">
+    <div class="lab">カードの かず</div>
+    <div class="opts" id="sCount" style="--n:4">
+      <button class="opt sm" data-v="8">8まい</button><button class="opt sm sel" data-v="12">12まい</button><button class="opt sm" data-v="20">20まい</button><button class="opt sm" data-v="30">30まい</button>
+    </div>
+    <div class="lab">にんずう</div>
+    <div class="opts" id="sPlayers" style="--n:4">
+      <button class="opt" data-v="1">1</button><button class="opt sel" data-v="2">2</button><button class="opt" data-v="3">3</button><button class="opt" data-v="4">4</button>
+    </div>
+    <button class="btn big go" id="startBtn" style="margin-top:6px">▶ スタート</button>
+  </div>
+  <div class="scr c" id="play" hidden>
+    <div class="pill" id="msg" role="status" aria-live="polite"></div>
+    <div class="sc" id="score" hidden></div>
+    <div class="board" id="board"></div>
+  </div>
+  <div class="scr" id="final" hidden>
+    <div id="fh"></div>
+    <div id="list" style="display:grid;gap:10px"></div>
+    <div class="row" style="margin-top:6px"><button class="btn" id="toMenu">🏠 もどる</button><button class="btn go" id="again">🔁 もういちど</button></div>
+  </div>
+</main>
+
+<div id="scrim"></div>
+<nav class="drawer" id="drawer" aria-label="おでかけパークメニュー" aria-hidden="true">
+  <!-- 通常は ../park.js が中身を作り直します。これはJSが動かない時の予備 -->
+  <h2>🎡 おでかけパーク</h2>
+  <a class="park-home" href="../../"><span class="em">🧭</span>おでかけナビにもどる</a>
+  <a href="../"><span class="em">🎡</span>パークのトップ</a>
+</nav>
+<script>
+(function () {
+"use strict";
+function $(id) { return document.getElementById(id); }
+var FACES = ["🐼", "🐠", "🚂", "🍓", "🎈", "🐘", "🌸", "⭐", "🍎", "🐶", "🐱", "🚗", "🐸", "🦊", "🍌", "🚀", "🍩", "🐢", "🌈", "🦁"];
+var PL = ["🐶", "🐱", "🐰", "🐻"];
+var BG = ["#5AB8FF", "#FF9C85", "#3DD6B0", "#C9A8FF"];
+var MD = ["🥇", "🥈", "🥉", "4"];
+var S = { count: 12, n: 2 };
+var cards, first, lock, turn, scores, moves, pairs, timer;
+var board = $("board");
+
+function show(id) {
+  ["start", "play", "final"].forEach(function (k) { $(k).hidden = k !== id; });
+  $("homeBtn").hidden = id !== "play";
+}
+function shuffle(a) {
+  for (var i = a.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+function begin() {
+  clearTimeout(timer);
+  var f = shuffle(FACES.slice()).slice(0, S.count / 2);
+  cards = shuffle(f.concat(f)).map(function (x) { return { face: x, open: false, done: false }; });
+  first = null; lock = false; turn = 0; scores = [0, 0, 0, 0]; moves = 0; pairs = 0;
+  board.style.setProperty("--cols", S.count === 30 ? 5 : 4);
+  board.className = "board" + (S.count === 30 ? " dense" : "");
+  board.innerHTML = "";
+  cards.forEach(function (c, i) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "cd";
+    b.innerHTML = '<span class="in"><span class="bk" aria-hidden="true">？</span><span class="fr" aria-hidden="true">' + c.face + "</span></span>";
+    b.onclick = function () { pick(i); };
+    c.el = b; board.appendChild(b); paint(i);
+  });
+  info(); show("play");
+}
+function paint(i) {
+  var c = cards[i];
+  c.el.className = "cd" + (c.done ? " done" : c.open ? " open" : "");
+  c.el.disabled = c.done;
+  if (c.done) c.el.querySelector(".fr").style.background = S.n > 1 ? BG[c.owner] : "";
+  c.el.setAttribute("aria-label", c.done ? "そろったカード " + c.face : c.open ? "めくったカード " + c.face : "ふせたカード");
+}
+function info() {
+  var m = $("msg"), sc = $("score");
+  if (S.n === 1) {
+    m.textContent = "めくった " + moves + " かい"; m.style.background = BG[0]; sc.hidden = true;
+  } else {
+    m.textContent = PL[turn] + (turn + 1) + " の ばん"; m.style.background = BG[turn];
+    var h = "";
+    for (var p = 0; p < S.n; p++) h += '<span class="' + (p === turn ? "on" : "") + '">' + PL[p] + " " + scores[p] + "</span>";
+    sc.innerHTML = h; sc.hidden = false;
+  }
+}
+function pick(i) {
+  var c = cards[i];
+  if (lock || c.open || c.done) return;
+  c.open = true; paint(i);
+  if (first === null) { first = i; return; }
+  var fi = first, a = cards[fi]; first = null; moves++;
+  if (a.face === c.face) {
+    a.done = c.done = true; a.open = c.open = false; a.owner = c.owner = turn;
+    paint(fi); paint(i); scores[turn]++; pairs++; info();
+    if (pairs === S.count / 2) setTimeout(finish, 700);
+  } else {
+    lock = true; info();
+    timer = setTimeout(function () {
+      a.open = c.open = false; paint(fi); paint(i);
+      if (S.n > 1) turn = (turn + 1) % S.n;
+      lock = false; info();
+    }, 900);
+  }
+}
+function finish() {
+  var h = "";
+  if (S.n === 1) {
+    $("fh").textContent = "🎉 ぜんぶ みつけた！";
+    h = '<div class="rk first"><span class="md">🃏</span><span class="pl">' + PL[0] + '</span><span class="tm">' + moves + ' かい</span></div>';
+  } else {
+    var order = [], p;
+    for (p = 0; p < S.n; p++) order.push(p);
+    order.sort(function (x, y) { return scores[y] - scores[x]; });
+    $("fh").textContent = scores[order[0]] === scores[order[1]] ? "🤝 ひきわけ あり！" : "🎉 " + PL[order[0]] + (order[0] + 1) + " の かち！";
+    order.forEach(function (q) {
+      var rank = 0;
+      for (var z = 0; z < S.n; z++) if (scores[z] > scores[q]) rank++;
+      h += '<div class="rk' + (rank === 0 ? " first" : "") + '"><span class="md">' + MD[rank] + '</span><span class="pl">' + PL[q] + "<small>" + (q + 1) +
+           '</small></span><span class="tm">' + scores[q] + ' まい</span></div>';
+    });
+  }
+  $("list").innerHTML = h; show("final");
+}
+function seg(id, fn) {
+  var bs = $(id).querySelectorAll(".opt");
+  for (var i = 0; i < bs.length; i++) {
+    bs[i].onclick = function () {
+      for (var j = 0; j < bs.length; j++) bs[j].className = bs[j].className.replace(" sel", "") + (bs[j] === this ? " sel" : "");
+      fn(+this.getAttribute("data-v"));
+    };
+  }
+}
+seg("sCount", function (v) { S.count = v; });
+seg("sPlayers", function (v) { S.n = v; });
+$("startBtn").onclick = begin; $("again").onclick = begin;
+$("homeBtn").onclick = $("toMenu").onclick = function () { clearTimeout(timer); show("start"); };
+
+var D = $("drawer"), SC = $("scrim");
+function openM() { D.classList.add("open"); SC.classList.add("open"); D.setAttribute("aria-hidden", "false"); }
+function closeM() { D.classList.remove("open"); SC.classList.remove("open"); D.setAttribute("aria-hidden", "true"); }
+$("menuBtn").addEventListener("click", openM); SC.addEventListener("click", closeM);
+document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeM(); });
+})();
+</script>
+<script src="../park.js" defer></script>
