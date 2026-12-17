@@ -88,7 +88,6 @@ const CSS = `
   nav.breadcrumb a{color:#3E8FB0; text-decoration:none;}
   h1{font-size:22px; margin:6px 0 6px;}
   .lead{font-size:14px; color:#4a443c; margin:6px 0 6px;}
-  .today{font-size:12px; color:#6b6258; margin:0 0 6px;}
   section{margin:24px 0 0;}
   h2{font-size:17px; margin:0 0 4px;}
   .sub{font-size:12px; color:#6b6258; margin:0 0 10px;}
@@ -157,15 +156,14 @@ const CLIENT_JS = `
     var upc = res.upcoming;
     if (nowShown === 0){
       document.getElementById("nowTitle").textContent = "📅 もうすぐ始まる特集";
-      upc.slice(0,2).forEach(function(u){ var li = items[u.slug]; if (!li) return; addBadge(li, "あと" + u.toStart + "日", "soon"); listNow.appendChild(li); nowShown++; });
+      upc.slice(0,2).forEach(function(u){ var li = items[u.slug]; if (!li) return; addBadge(li, "もうすぐ", "soon"); listNow.appendChild(li); nowShown++; });
       upc = upc.slice(2);
     }
     upc.forEach(function(u){
       var li = items[u.slug]; if (!li) return;
-      if (u.toStart <= 60) addBadge(li, u.toStart <= 14 ? "もうすぐ" : "あと" + u.toStart + "日", "soon");
+      if (u.toStart <= 30) addBadge(li, "もうすぐ", "soon");
       listNext.appendChild(li);
     });
-    document.getElementById("today").textContent = (+today.slice(5,7)) + "月" + (+today.slice(8,10)) + "日時点の並びです（毎日、日付に合わせて自動で入れ替わります）";
     document.getElementById("nowSub").textContent = nowShown > 0 ? "今の時期に出かけやすい特集です。" : "";
     document.getElementById("secNow").hidden = nowShown === 0;
     document.getElementById("secNext").hidden = listNext.children.length === 0;
@@ -201,7 +199,6 @@ ${SITE_HEADER}
 <nav class="breadcrumb"><a href="${SITE}">おでかけナビ</a> ／ イベント特集</nav>
 <h1>🗓 子連れで楽しむ！イベント特集まとめ</h1>
 <p class="lead">季節のイベントごとに、親子で行けるおでかけ先をまとめた特集です。今の時期のおすすめを上に、これから始まる特集をその下に並べています。</p>
-<p class="today" id="today"></p>
 
 <section id="secNow" hidden>
 <h2 id="nowTitle">🔥 今のおすすめ</h2>
