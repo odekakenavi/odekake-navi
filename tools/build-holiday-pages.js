@@ -265,7 +265,7 @@ function buildPage(cfg, spots, SLUGS) {
   };
   const groupHtml = groups.map(g => `<div class="region-block" id="${g.id}"><h2 class="region-title">${g.title}（${g.list.length}件）</h2><div class="region-sub">${g.sub}</div><ul class="facility-list">${g.list.map(card).join('')}</ul></div>`).join('');
 
-  const ld1 = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'おでかけナビ', item: SITE }, { '@type': 'ListItem', position: 2, name: cfg.breadcrumb }] };
+  const ld1 = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'おでかけナビ', item: SITE }, { '@type': 'ListItem', position: 2, name: 'イベント特集', item: SITE + 'event/' }, { '@type': 'ListItem', position: 3, name: cfg.breadcrumb }] };
   const ld2 = { '@context': 'https://schema.org', '@type': 'ItemList', name: cfg.ldName, numberOfItems: n, itemListElement: items.map((r, k) => ({ '@type': 'ListItem', position: k + 1, name: r.spot.name, url: SITE + r.slug + '/' })) };
   const pyJson = v => JSON.stringify(v).replace(/":/g, '": ').replace(/,"/g, ', "');
 
@@ -300,7 +300,7 @@ function buildPage(cfg, spots, SLUGS) {
 <body>
 ${SITE_HEADER}
 <div class="wrap">
-<nav class="breadcrumb"><a href="${SITE}">おでかけナビ</a> ／ ${esc(cfg.breadcrumb)}</nav>
+<nav class="breadcrumb"><a href="${SITE}">おでかけナビ</a> ／ <a href="${SITE}event/">イベント特集</a> ／ ${esc(cfg.breadcrumb)}</nav>
 <div class="period-badge">${cfg.period}</div>
 <div class="count-badge">${n}件掲載</div>
 <h1>${cfg.h1}</h1>

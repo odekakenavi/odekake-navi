@@ -90,7 +90,7 @@ const SITE_HEADER_LINKS = [
   ['🌡 天気から探す', [['☔ 雨の日特集', 'rainy-day/'], ['☔ 横浜・神奈川の雨の日', 'purpose/kanagawa-rainy-day/'], ['🧣 神奈川の寒い日', 'purpose/kanagawa-cold-day/'], ['☀️ 神奈川の暑い日', 'purpose/kanagawa-hot-day/']]],
   ['👶 年齢から探す', [AGE_HUB, ...AGE_NAV]],
   ['🔖 条件から探す', [...COND_MENU, COND_HUB]],
-  ['🎃 イベントから探す', EVENT_NAV.map(([slug, label]) => [label, 'event/' + slug + '/'])],
+  ['🎃 イベントから探す', [['📅 イベント特集まとめ', 'event/'], ...EVENT_NAV.map(([slug, label]) => [label, 'event/' + slug + '/'])]],
   ['🗺️ エリア特集', AREA_NAV],
 ];
 const SITE_HEADER = `<header class="site sd-header">

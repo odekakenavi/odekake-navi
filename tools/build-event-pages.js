@@ -518,7 +518,7 @@ function buildPage(cfg, spots, SLUGS) {
     + cutHtml('cut-baby', '👶 0〜1歳から行きやすい', '説明に、0〜1歳から行きやすいとあるところです。', items.filter(r => (r.spot.ages || []).includes('0-1歳')))
     + `</div>` : '';
   const tocHtml = cfg.byArea ? `<nav class="toc" aria-label="地域から探す"><h2 class="sec-title">📍 地域から探す</h2><ul>${groups.map(g => `<li><a href="#${g.id}">${g.title.replace(/^\S+\s/, '').replace(/の.*$/, '')}<small>${g.list.length}件</small></a></li>`).join('')}</ul></nav>` : '';
-  const ld1 = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'おでかけナビ', item: SITE }, { '@type': 'ListItem', position: 2, name: cfg.breadcrumb }] };
+  const ld1 = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'おでかけナビ', item: SITE }, { '@type': 'ListItem', position: 2, name: 'イベント特集', item: SITE + 'event/' }, { '@type': 'ListItem', position: 3, name: cfg.breadcrumb }] };
   const ld2 = { '@context': 'https://schema.org', '@type': 'ItemList', name: cfg.ldName, numberOfItems: n, itemListElement: items.map((r, k) => ({ '@type': 'ListItem', position: k + 1, name: r.spot.name, url: SITE + r.slug + '/' })) };
   const pyJson = v => JSON.stringify(v).replace(/":/g, '": ').replace(/,"/g, ', "');
 
@@ -559,7 +559,7 @@ ${cfg.cuts ? '<p class="filter-count" id="filterCount" aria-live="polite"></p>' 
 <body>
 ${SITE_HEADER}
 <div class="wrap">
-<nav class="breadcrumb"><a href="${SITE}">おでかけナビ</a> ／ ${esc(cfg.breadcrumb)}</nav>
+<nav class="breadcrumb"><a href="${SITE}">おでかけナビ</a> ／ <a href="${SITE}event/">イベント特集</a> ／ ${esc(cfg.breadcrumb)}</nav>
 ${period ? `<div class="period-badge">${period}</div>` : ''}
 <div class="count-badge">${n}件掲載</div>
 <h1>${cfg.h1}</h1>
