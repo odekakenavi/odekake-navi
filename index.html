@@ -96,7 +96,7 @@ window.__odkAuto=auto&&!crawler})();</script>
 .diag-entry-card{padding:20px 18px 18px;border-radius:20px;box-shadow:0 8px 22px rgba(255,107,74,.34)}
 .diag-entry-badge{display:inline-block;font-size:11px;font-weight:800;background:rgba(255,255,255,.26);border-radius:999px;padding:3px 11px;margin-bottom:8px}:where(html[data-theme="dark"]) .diag-entry-badge{background:rgba(36,30,23,0.26)}
 .diag-entry-title{font-size:20px;line-height:1.35;margin-bottom:6px}
-.diag-entry-desc{font-size:13px;line-height:1.6;margin-bottom:14px}
+.diag-entry-desc{font-size:clamp(10px,3.1vw,13px);line-height:1.6;margin-bottom:14px;white-space:nowrap}
 .diag-entry-btn{padding:16px 12px;font-size:16px;border-radius:14px;box-shadow:0 3px 0 rgba(0,0,0,.14)}
 .mood-section{padding:6px 16px 8px}
 .mood-title{font-size:14px;font-weight:900}
@@ -235,7 +235,7 @@ html[data-theme="dark"] .kav-opt.on{box-shadow:0 0 0 2px #3E8FB0}
   <div class="diag-entry-card">
     <div class="diag-entry-badge">🎯 おでかけナビの3問診断</div>
     <div class="diag-entry-title" role="heading" aria-level="2">今日は、子どもとどこ行く？</div>
-    <div class="diag-entry-desc">年齢・天気・予算・距離などから、家族にぴったりのお出かけ先を見つけよう！</div>
+    <div class="diag-entry-desc">家族にぴったりのお出かけ先を、3問で見つけよう！</div>
     <ol class="odk-diag-steps" aria-label="答える3つの質問"><li>気分</li><li>お出かけの長さ</li><li>優先したいこと</li></ol>
     <button type="button" class="diag-entry-btn" id="diagnosisOpenBtn">3問でおでかけ先を探す</button>
     <p class="odk-diag-note">天気・距離・年齢はアプリが自動で見ます。選ぶだけでOK。</p>
@@ -244,15 +244,7 @@ html[data-theme="dark"] .kav-opt.on{box-shadow:0 0 0 2px #3E8FB0}
 <div class="kids-home" id="kidsHomeWrap" style="display:none;"></div>
   </div>
 </div>
-<section class="odk-cond-nav" id="odkCondNav" aria-label="条件を選んで探す">
-  <div class="odk-cn-title" role="heading" aria-level="2">🔍 条件を選んで探す</div>
-  <p class="odk-cn-desc">診断を使わず、自分で絞り込みたい方はこちら。</p>
-  <button type="button" class="odk-cn-main" id="odkCondOpenBtn">条件を選んで探す</button>
-  <div class="odk-cn-row">
-    <button type="button" class="odk-cn-sub" id="odkCondKeywordBtn">🔎 キーワード</button>
-    <button type="button" class="odk-cn-sub" id="odkCondMapBtn">🗺 地図から</button>
-    <button type="button" class="odk-cn-sub" id="odkCondGeoBtn">📍 出発地から</button>
-  </div>
+<section class="odk-cond-nav" id="odkCondNav" aria-label="よく使うショートカット">
   <div class="odk-cn-repeat" id="odkRepeatRow" hidden>
     <div class="odk-cn-repeat-label">あなたのおでかけ</div>
     <div class="odk-cn-row">
@@ -294,20 +286,22 @@ html[data-theme="dark"] .kav-opt.on{box-shadow:0 0 0 2px #3E8FB0}
     <details class="odk-bn-more"><summary>ジャンルをもっと見る</summary><div class="odk-bn-chips"><a class="odk-bn-chip" href="/odekake-navi/purpose/pool/">🏊 プール・海</a><a class="odk-bn-chip" href="/odekake-navi/purpose/athletic/">🌲 アスレチック</a><a class="odk-bn-chip" href="/odekake-navi/purpose/fruit-picking/">🍓 果物狩り</a><a class="odk-bn-chip" href="/odekake-navi/purpose/craft/">🎨 ものづくり</a><a class="odk-bn-chip" href="/odekake-navi/purpose/flower/">🌼 花の名所</a><a class="odk-bn-chip" href="/odekake-navi/purpose/factory/">🏭 工場見学</a><a class="odk-bn-chip" href="/odekake-navi/purpose/snow/">⛄ 雪・スケート</a><a class="odk-bn-chip" href="/odekake-navi/purpose/other/">📍 その他</a></div></details></div>
 </details>
 </section>
-<div class="mood-section">
-  <div class="mood-title-row">
-    <div class="mood-title" role="heading" aria-level="2">🧭 気分から探す</div>
+<style id="odk-hub-css">
+.odk-find-hub{margin:6px 0 14px;padding:12px 0 0;border-top:1.5px solid var(--line)}
+.odk-hub-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 16px}
+.odk-hub-title{font-size:17px;font-weight:900;color:var(--ink)}
+.odk-find-hub>.odk-cn-desc{margin:4px 16px 4px}
+.odk-find-hub .home-location-label,.odk-find-hub .mood-title,.odk-find-hub .zone>.zone-title{font-size:13.5px}
+.odk-cond-nav:not(:has(.odk-cn-repeat:not([hidden]))){display:none}
+</style>
+<section class="odk-find-hub" id="odkFindHub" aria-label="おでかけ先をさがす">
+  <div class="odk-hub-head">
+    <div class="odk-hub-title" role="heading" aria-level="2">🔍 おでかけ先をさがす</div>
     <button type="button" class="mood-reset-btn" id="conditionResetBtn">🔄 条件をリセット</button>
   </div>
-  <div class="mood-grid">
-    <button class="mood-btn" type="button" data-mood="rain" aria-pressed="false"><span class="ic">☔</span><span>雨でも安心</span></button>
-    <button class="mood-btn" type="button" data-mood="wallet" aria-pressed="false"><span class="ic">💰</span><span>安く遊ぶ</span></button>
-    <button class="mood-btn" type="button" data-mood="active" aria-pressed="false"><span class="ic">🏃</span><span>たくさん遊ぶ</span></button>
-    <button class="mood-btn" type="button" data-mood="short" aria-pressed="false"><span class="ic">⏱</span><span>短時間で遊ぶ</span></button>
-  </div>
-</div>
+  <p class="odk-cn-desc">出発地・気分・キーワードは組み合わせて使えます。</p>
 <div class="home-location-section">
-  <div class="home-location-label" role="heading" aria-level="2">📍 出発地から探す</div>
+  <div class="home-location-label" role="heading" aria-level="3">📍 出発地から探す</div>
   <p class="zone-desc">現在地や郵便番号・地名・駅名を設定すると、近くの施設を距離つきで調べられます。</p>
   <div class="geo-row">
     <button id="geoBtn" class="geo-btn" type="button">📍 現在地から探す</button>
@@ -321,8 +315,19 @@ html[data-theme="dark"] .kav-opt.on{box-shadow:0 0 0 2px #3E8FB0}
   <div class="zip-status" id="zipStatus" role="status" aria-live="polite"></div>
   <div class="chips" id="zipCandidateChips"></div>
 </div>
-<section class="zone zone-self" id="selfSearchZone" aria-label="施設を自分で探す">
-  <div class="zone-title" role="heading" aria-level="2">🔍 施設を自分で探す</div>
+<div class="mood-section">
+  <div class="mood-title-row">
+    <div class="mood-title" role="heading" aria-level="3">🧭 気分から探す</div>
+  </div>
+  <div class="mood-grid">
+    <button class="mood-btn" type="button" data-mood="rain" aria-pressed="false"><span class="ic">☔</span><span>雨でも安心</span></button>
+    <button class="mood-btn" type="button" data-mood="wallet" aria-pressed="false"><span class="ic">💰</span><span>安く遊ぶ</span></button>
+    <button class="mood-btn" type="button" data-mood="active" aria-pressed="false"><span class="ic">🏃</span><span>たくさん遊ぶ</span></button>
+    <button class="mood-btn" type="button" data-mood="short" aria-pressed="false"><span class="ic">⏱</span><span>短時間で遊ぶ</span></button>
+  </div>
+</div>
+<section class="zone zone-self" id="selfSearchZone" aria-label="キーワード・条件・地図から探す">
+  <div class="zone-title" role="heading" aria-level="3">🔎 キーワード・条件・地図から探す</div>
 <div class="search-section">
   <div class="search-box">
     <div class="search-input-wrap">
@@ -358,6 +363,7 @@ html[data-theme="dark"] .kav-opt.on{box-shadow:0 0 0 2px #3E8FB0}
 <div class="active-conditions-bar" id="activeConditionsBar" style="display:none;"></div>
 <div class="result-count" id="resultCount" role="status"></div>
 <main id="main" tabindex="-1"></main>
+</section>
 </section>
 <section class="zone zone-personal" id="personalZone" aria-label="あなたのおでかけ">
   <div class="zone-title" role="heading" aria-level="2">👪 あなたのおでかけ</div>
