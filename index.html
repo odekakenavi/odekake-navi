@@ -132,6 +132,32 @@ window.__odkAuto=auto&&!crawler})();</script>
 .card-links .card-minna-link{border:1.5px solid var(--sun);background:#EAF4F9;color:#2B7596;font-weight:800}:where(html[data-theme="dark"]) .card-links .card-minna-link{background:#162a33;color:#a7ccdd}
 .card-links .tk-pr{opacity:.8}
 </style>
+<style id="odk-top-nav-style">
+.diag-entry-card button.odk-now-btn{background:rgba(255,255,255,.18);color:#fff;border:1.5px solid rgba(255,255,255,.75);box-shadow:none;font-size:14px;font-weight:800;padding:12px}
+:where(html[data-theme="dark"]) .diag-entry-card button.odk-now-btn{background:rgba(36,30,23,.28)}
+.odk-cond-nav,.odk-browse-nav{margin:0 16px 14px;padding:14px;border:1.5px solid var(--line);border-radius:16px;background:var(--paper)}
+.odk-cn-title{font-size:14px;font-weight:900;color:var(--ink);margin:0 0 4px}
+.odk-cn-desc{font-size:11.5px;line-height:1.6;color:var(--ink-soft);margin:0 0 10px}
+.odk-cn-main{display:block;width:100%;min-height:48px;padding:12px;border:2px solid var(--sun);border-radius:12px;background:#fff;color:var(--sun);font-family:inherit;font-size:15px;font-weight:900;cursor:pointer}
+:where(html[data-theme="dark"]) .odk-cn-main{background:#241e17}
+.odk-cn-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.odk-cn-sub{min-height:44px;padding:8px 4px;border:1.5px solid var(--line);border-radius:11px;background:var(--paper);color:var(--ink);font-family:inherit;font-size:12px;font-weight:700;line-height:1.3;cursor:pointer}
+.odk-cn-main:active,.odk-cn-sub:active{border-color:var(--coral);color:var(--coral)}
+.odk-cn-repeat{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}
+.odk-cn-repeat[hidden]{display:none}
+.odk-cn-repeat-label{font-size:12px;font-weight:800;color:var(--ink-soft)}
+.odk-bn-group{margin-top:10px}
+.odk-bn-group:first-of-type{margin-top:8px}
+.odk-bn-label{font-size:12px;font-weight:800;color:var(--ink-soft);margin:0 0 6px 2px;padding-left:8px;border-left:3px solid var(--yellow)}
+.odk-bn-chips{display:flex;flex-wrap:wrap;gap:6px}
+.odk-bn-chip{display:inline-flex;align-items:center;min-height:38px;padding:6px 12px;border:1.5px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink);font-size:12.5px;font-weight:700;text-decoration:none}
+.odk-bn-chip:active{border-color:var(--coral);color:var(--coral)}
+.odk-bn-more{margin-top:8px}
+.odk-bn-more summary{min-height:36px;display:flex;align-items:center;font-size:12px;font-weight:700;color:var(--sun);cursor:pointer}
+.odk-bn-more .odk-bn-chips{margin-top:6px}
+.odk-cond-nav button:focus-visible,.odk-bn-chip:focus-visible,.odk-bn-more summary:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+@media (min-width:700px){.odk-cond-nav,.odk-browse-nav{max-width:608px;margin-left:auto;margin-right:auto}}
+</style>
 <style id="odk-dark-theme">
 :root[data-theme="dark"]{color-scheme:dark;--cream:#1B1612;--paper:#252019;--ink:#EDE6DA;--ink-soft:#B3A99B;--line:#3B3329;--green:#86BB72}
 html[data-theme="dark"] .dg-parking,html[data-theme="dark"] .dwt-bd,html[data-theme="dark"] .calendar-dot.visit{background:#4F7942}
@@ -208,14 +234,32 @@ html[data-theme="dark"] .kav-opt.on{box-shadow:0 0 0 2px #3E8FB0}
 <div class="diag-entry-section" id="diagEntrySection">
   <div class="diag-entry-card">
     <div class="diag-entry-badge">🎯 おでかけナビの3問診断</div>
-    <div class="diag-entry-title" role="heading" aria-level="2">迷ったら、3問でおまかせ！</div>
-    <div class="diag-entry-desc">今日の気分や条件に答えるだけで、おすすめのお出かけ先が見つかります。</div>
-    <button type="button" class="diag-entry-btn" id="diagnosisOpenBtn">3問で今日のお出かけを決める</button>
+    <div class="diag-entry-title" role="heading" aria-level="2">今日は、子どもとどこ行く？</div>
+    <div class="diag-entry-desc">年齢・天気・予算・距離などから、家族にぴったりのお出かけ先を見つけよう！</div>
+    <button type="button" class="diag-entry-btn" id="diagnosisOpenBtn">3問でおでかけ先を探す</button>
     <button type="button" class="diag-entry-btn odk-now-btn" id="odkNowBtn" style="display:block;width:100%;margin-top:12px;">いまから行ける場所を探す</button>
     <div class="weekend-planner" id="weekendPlanner"><div class="wk-card wk-closed wk-pre"><div class="wk-head" role="heading" aria-level="2"><button type="button" class="wk-toggle" disabled aria-expanded="false"><span class="wk-title">🚗 次のおでかけ、どこ行く？</span><span class="wk-chev">準備中…</span></button></div></div></div>
 <div class="kids-home" id="kidsHomeWrap" style="display:none;"></div>
   </div>
 </div>
+<section class="odk-cond-nav" id="odkCondNav" aria-label="条件を選んで探す">
+  <div class="odk-cn-title" role="heading" aria-level="2">🔍 条件を選んで探す</div>
+  <p class="odk-cn-desc">診断を使わず、自分で絞り込みたい方はこちら。都道府県・ジャンル・年齢・天気・料金・駐車場などで探せます。</p>
+  <button type="button" class="odk-cn-main" id="odkCondOpenBtn">条件を選んで探す</button>
+  <div class="odk-cn-row">
+    <button type="button" class="odk-cn-sub" id="odkCondKeywordBtn">🔎 キーワード</button>
+    <button type="button" class="odk-cn-sub" id="odkCondMapBtn">🗺 地図から</button>
+    <button type="button" class="odk-cn-sub" id="odkCondGeoBtn">📍 出発地から</button>
+  </div>
+  <div class="odk-cn-repeat" id="odkRepeatRow" hidden>
+    <div class="odk-cn-repeat-label">あなたのおでかけ</div>
+    <div class="odk-cn-row">
+      <button type="button" class="odk-cn-sub" id="odkRepFavBtn">❤️ 行きたい <span class="cnt" id="odkRepFavCnt"></span></button>
+      <button type="button" class="odk-cn-sub" id="odkRepPlanBtn">🗓 プラン <span class="cnt" id="odkRepPlanCnt"></span></button>
+      <button type="button" class="odk-cn-sub" id="odkRepRecBtn">📅 記録・履歴 <span class="cnt" id="odkRepRecCnt"></span></button>
+    </div>
+  </div>
+</section>
 <div class="top-feature" id="topFeatureZone">
 <div id="omikujiBanner"></div>
 <div class="event-promo" id="eventPromo" style="display:none;"></div>
@@ -223,6 +267,30 @@ html[data-theme="dark"] .kav-opt.on{box-shadow:0 0 0 2px #3E8FB0}
 <script>function odkSan(h){try{var t=document.createElement("template");t.innerHTML=String(h);var f=t.content;f.querySelectorAll("script,iframe,object,embed,link,meta,base,form,style,svg,math").forEach(function(n){n.remove()});f.querySelectorAll("*").forEach(function(n){Array.prototype.slice.call(n.attributes).forEach(function(a){var k=a.name.toLowerCase(),v=String(a.value).replace(/[\u0000-\u0020]/g,"").toLowerCase();if(k.indexOf("on")===0||k==="srcdoc"||k==="formaction"||((k==="href"||k==="src"||k==="xlink:href"||k==="action")&&/^[a-z][a-z0-9+.\-]*:/.test(v)&&!/^(https?:|mailto:|tel:|data:image\/(png|jpe?g|gif|webp);)/.test(v)))n.removeAttribute(a.name)});if(n.tagName==="A"&&n.target==="_blank")n.setAttribute("rel","noopener noreferrer")});var d=document.createElement("div");d.appendChild(f);return d.innerHTML}catch(e){return""}}(function(){try{var today=new Date(Date.now()+324e5).toISOString().slice(0,10);var c=JSON.parse(localStorage.getItem("odekakePromoCacheV2")||"null");if(c&&c.html&&c.day&&c.day<=today&&Date.parse(today)-Date.parse(c.day)<=1728e5){var e=document.getElementById("eventPromo");if(e){e.innerHTML=odkSan(c.html);e.style.display="block"}}var m=JSON.parse(localStorage.getItem("odekakeMinnaCardV2")||"null");if(m&&m.html&&Date.now()-m.t<6048e5){var h=document.getElementById("minnaTopHero");if(h)h.innerHTML=odkSan(m.html)}}catch(e2){}})();</script>
 <script>(function(){var ready=false,pend=null,tm=null,toast=null;function say(msg){try{if(!toast){toast=document.createElement("div");toast.setAttribute("role","status");toast.style.cssText="position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);max-width:86vw;padding:10px 16px;border-radius:999px;background:rgba(43,38,32,.92);color:#fff;font:700 13px/1.4 sans-serif;z-index:9999;pointer-events:none;text-align:center";document.body.appendChild(toast)}toast.textContent=msg;toast.style.display="block"}catch(e){}}function hide(){if(toast)toast.style.display="none"}window.addEventListener("odekakeAppReady",function(){ready=true;if(tm){clearTimeout(tm);tm=null}hide();var p=pend;pend=null;if(!p)return;setTimeout(function(){try{var n=p.kind==="purpose"?document.querySelector('#seoIntro a[href="'+p.href+'"]'):document.querySelector('#eventPromo .event-promo-btn[data-k="'+p.key+'"]');if(n)n.click()}catch(e){}},0)});document.addEventListener("click",function(e){try{if(ready||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;var t=e.target&&e.target.closest?e.target:null;if(!t)return;var a=null;var b=t.closest("#eventPromo .event-promo-btn");if(!a&&!b)return;e.preventDefault();pend=a?{kind:"purpose",href:a.getAttribute("href")}:{kind:"event",key:b.getAttribute("data-k")};say("読み込み中です。まもなく切り替わります…");if(tm)clearTimeout(tm);tm=setTimeout(function(){tm=null;if(ready)return;hide();if(a)location.href=a.href},8000)}catch(er){}})})();</script>
 </div>
+<section class="odk-pop-nav" id="odkPopNav" aria-label="おすすめのお出かけスポット" hidden>
+  <style id="odk-pop-style">
+  .odk-pop-nav{margin:12px 16px;padding:14px;border:1.5px solid var(--line);border-radius:16px;background:var(--paper)}
+  .odk-pop-nav[hidden]{display:none}
+  .odk-pop-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 10px}
+  .odk-pop-card{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:64px;padding:9px 10px;border:1.5px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);font-family:inherit;text-align:left;cursor:pointer}
+  .odk-pop-ic{font-size:16px;line-height:1}
+  .odk-pop-name{font-size:12.5px;font-weight:800;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .odk-pop-area{font-size:11px;color:var(--ink-soft)}
+  .odk-pop-more{display:block;width:100%;min-height:44px;border:1.5px solid var(--line);border-radius:12px;background:transparent;color:var(--ink);font-family:inherit;font-size:13px;font-weight:700;cursor:pointer}
+  </style>
+  <div class="odk-cn-title" role="heading" aria-level="2">⭐ おすすめのお出かけスポット</div>
+  <p class="odk-cn-desc">天気・季節・お子さまの年齢（設定している場合）をふまえた、いまのおすすめです。</p>
+  <div class="odk-pop-grid" id="odkPopChips"></div>
+  <button type="button" class="odk-pop-more" id="odkPopMoreBtn">おすすめ順ですべて見る ›</button>
+</section>
+<section class="odk-browse-nav" id="odkBrowseNav" aria-label="エリア・年齢・目的から探す">
+  <div class="odk-cn-title" role="heading" aria-level="2">🗾 エリア・年齢・目的から探す</div>
+  <div class="odk-bn-group"><div class="odk-bn-label">都道府県</div><div class="odk-bn-chips"><a class="odk-bn-chip" href="/odekake-navi/tokyo/">東京都</a><a class="odk-bn-chip" href="/odekake-navi/kanagawa/">神奈川県</a><a class="odk-bn-chip" href="/odekake-navi/saitama/">埼玉県</a><a class="odk-bn-chip" href="/odekake-navi/chiba/">千葉県</a><a class="odk-bn-chip" href="/odekake-navi/ibaraki/">茨城県</a><a class="odk-bn-chip" href="/odekake-navi/tochigi/">栃木県</a><a class="odk-bn-chip" href="/odekake-navi/gunma/">群馬県</a><a class="odk-bn-chip" href="/odekake-navi/yamanashi/">山梨県</a><a class="odk-bn-chip" href="/odekake-navi/shizuoka/">静岡県</a><a class="odk-bn-chip" href="/odekake-navi/nagano/">長野県</a><a class="odk-bn-chip" href="/odekake-navi/fukushima/">福島県</a></div>
+    <details class="odk-bn-more"><summary>人気エリアから探す</summary><div class="odk-bn-chips"><a class="odk-bn-chip" href="/odekake-navi/kanagawa/yokohama/">横浜</a><a class="odk-bn-chip" href="/odekake-navi/kanagawa/yokosuka-miura/">横須賀・三浦</a><a class="odk-bn-chip" href="/odekake-navi/kanagawa/shonan/">湘南</a><a class="odk-bn-chip" href="/odekake-navi/kanagawa/hakone-odawara/">箱根・小田原</a><a class="odk-bn-chip" href="/odekake-navi/tokyo/tokyo-bay/">お台場・有明</a><a class="odk-bn-chip" href="/odekake-navi/tokyo/tama-area/">多摩・八王子</a><a class="odk-bn-chip" href="/odekake-navi/chiba/urayasu-makuhari/">浦安・幕張・船橋</a><a class="odk-bn-chip" href="/odekake-navi/chiba/boso/">房総</a><a class="odk-bn-chip" href="/odekake-navi/saitama/kawagoe-tokorozawa-hanno/">川越・所沢・飯能</a><a class="odk-bn-chip" href="/odekake-navi/saitama/chichibu-nagatoro/">秩父・長瀞</a><a class="odk-bn-chip" href="/odekake-navi/ibaraki/tsukuba-tsuchiura/">つくば・土浦</a><a class="odk-bn-chip" href="/odekake-navi/ibaraki/mito-oarai/">水戸・大洗・日立</a><a class="odk-bn-chip" href="/odekake-navi/tochigi/nikko-kinugawa/">日光・鬼怒川</a><a class="odk-bn-chip" href="/odekake-navi/tochigi/nasu-shiobara/">那須・塩原</a><a class="odk-bn-chip" href="/odekake-navi/gunma/minakami-kusatsu/">みなかみ・草津</a><a class="odk-bn-chip" href="/odekake-navi/nagano/karuizawa-saku/">軽井沢・佐久</a><a class="odk-bn-chip" href="/odekake-navi/yamanashi/fuji-sanroku/">河口湖・御殿場</a><a class="odk-bn-chip" href="/odekake-navi/yamanashi/kofu-fuefuki-koshu/">甲府・笛吹・甲州</a><a class="odk-bn-chip" href="/odekake-navi/shizuoka/izu/">伊豆・熱海</a><a class="odk-bn-chip" href="/odekake-navi/shizuoka/shizuoka-chubu/">静岡・清水</a></div></details></div>
+  <div class="odk-bn-group"><div class="odk-bn-label">年齢</div><div class="odk-bn-chips"><a class="odk-bn-chip" href="/odekake-navi/age/">🔎 年齢×条件でさがす</a><a class="odk-bn-chip" href="/odekake-navi/baby/">👶 0〜1歳</a><a class="odk-bn-chip" href="/odekake-navi/age/2-3sai/">👣 2歳・3歳</a><a class="odk-bn-chip" href="/odekake-navi/age/4-6sai/">🎒 4〜6歳</a><a class="odk-bn-chip" href="/odekake-navi/age/shogakusei/">🎓 小学生</a></div></div>
+  <div class="odk-bn-group"><div class="odk-bn-label">ジャンル</div><div class="odk-bn-chips"><a class="odk-bn-chip" href="/odekake-navi/purpose/zoo/">🐼 動物園</a><a class="odk-bn-chip" href="/odekake-navi/purpose/ranch/">🐮 牧場</a><a class="odk-bn-chip" href="/odekake-navi/purpose/aquarium/">🐠 水族館</a><a class="odk-bn-chip" href="/odekake-navi/purpose/museum/">🔬 博物館・科学館</a><a class="odk-bn-chip" href="/odekake-navi/purpose/amusement/">🎡 遊園地</a><a class="odk-bn-chip" href="/odekake-navi/purpose/park/">🌳 公園</a><a class="odk-bn-chip" href="/odekake-navi/purpose/onsen/">♨️ 温泉</a><a class="odk-bn-chip" href="/odekake-navi/purpose/indoor/">🧸 室内遊び場</a></div>
+    <details class="odk-bn-more"><summary>ジャンルをもっと見る</summary><div class="odk-bn-chips"><a class="odk-bn-chip" href="/odekake-navi/purpose/pool/">🏊 プール・海</a><a class="odk-bn-chip" href="/odekake-navi/purpose/athletic/">🌲 アスレチック</a><a class="odk-bn-chip" href="/odekake-navi/purpose/fruit-picking/">🍓 果物狩り</a><a class="odk-bn-chip" href="/odekake-navi/purpose/craft/">🎨 ものづくり</a><a class="odk-bn-chip" href="/odekake-navi/purpose/flower/">🌼 花の名所</a><a class="odk-bn-chip" href="/odekake-navi/purpose/factory/">🏭 工場見学</a><a class="odk-bn-chip" href="/odekake-navi/purpose/snow/">⛄ 雪・スケート</a><a class="odk-bn-chip" href="/odekake-navi/purpose/other/">📍 その他</a></div></details></div>
+</section>
 <div class="mood-section">
   <div class="mood-title-row">
     <div class="mood-title" role="heading" aria-level="2">🧭 気分から探す</div>
@@ -2249,5 +2317,59 @@ html .plan-item-move-btn.plan-item-remove{opacity:.55;font-size:10px;font-weight
 </style>
 <script src="omikuji/banner.js" data-popup defer></script>
 <script src="xmas-banner.js" defer></script>
+<script id="odk-top-nav-js">(function(){"use strict";
+function $(i){return document.getElementById(i)}
+function ga(n,p){try{if(typeof window.gtag==="function")window.gtag("event",n,p||{})}catch(e){}}
+var rm=false;try{rm=window.matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){}
+function go(el,focus){if(!el)return;try{el.scrollIntoView({behavior:rm?"auto":"smooth",block:"center"})}catch(e){}if(focus){setTimeout(function(){try{el.focus({preventScroll:true})}catch(e){}},rm?0:350)}}
+function click(id){var b=$(id);if(b)b.click()}
+function bind(id,name,fn){var b=$(id);if(!b)return;b.addEventListener("click",function(){ga("top_cond_nav_click",{nav_target:name});fn()})}
+bind("odkCondOpenBtn","filter",function(){click("openFilterBtn")});
+bind("odkCondKeywordBtn","keyword",function(){go($("keywordInput"),true)});
+bind("odkCondMapBtn","map",function(){click("mapOpenBtn")});
+bind("odkCondGeoBtn","origin",function(){go(document.querySelector(".home-location-section"),false)});
+bind("odkRepFavBtn","repeat_fav",function(){click("favListBtn")});
+bind("odkRepPlanBtn","repeat_plan",function(){click("planListBtn")});
+bind("odkRepRecBtn","repeat_record",function(){click("calendarOpenBtn")});
+var bn=$("odkBrowseNav");if(bn)bn.addEventListener("click",function(e){var a=e.target&&e.target.closest?e.target.closest("a"):null;if(a)ga("top_browse_nav_click",{link_url:a.getAttribute("href")})});
+function num(id){var e=$(id);var n=e?parseInt((e.textContent||"").replace(/\D/g,""),10):0;return isNaN(n)?0:n}
+function sync(){try{var f=num("favCountLabel"),p=num("planCountLabel"),v=num("visitCountLabel");
+var row=$("odkRepeatRow");if(!row)return;
+$("odkRepFavCnt").textContent=f?"("+f+")":"";$("odkRepPlanCnt").textContent=p?"("+p+")":"";$("odkRepRecCnt").textContent=v?"("+v+")":"";
+var rec=$("recentChips"),has=f||p||v||(rec&&rec.children.length>0);row.hidden=!has}catch(e){}}
+window.addEventListener("odekakeAppReady",function(){sync();setTimeout(sync,800);setTimeout(sync,3000)});
+document.addEventListener("click",function(){setTimeout(sync,300)},true);
+sync();
+})();</script>
+<script id="odk-top-pop-js">(function(){"use strict";
+function $(i){return document.getElementById(i)}
+function ga(n,p){try{if(typeof window.gtag==="function")window.gtag("event",n,p||{})}catch(e){}}
+var sig="";
+function build(){try{
+var sec=$("odkPopNav"),box=$("odkPopChips");if(!sec||!box)return;
+if(typeof SPOTS==="undefined"||!SPOTS.length||typeof computeGeneralRecommendScore!=="function"||typeof openDetail!=="function"){sec.hidden=true;return}
+if(state.keyword&&state.keyword.trim()){sec.hidden=true;return}
+var ctx={weatherKind:(typeof todayWeatherKindCache==="undefined"||todayWeatherKindCache==null)?null:todayWeatherKindCache,selectedAges:wkAges(),homeLoc:state.homeLoc};
+var scored=[];
+SPOTS.forEach(function(sp){if(state.excluded.has(sp.name))return;try{if(spotRequiresReservation(sp))return}catch(e){}scored.push({sp:sp,s:computeGeneralRecommendScore(sp,ctx)})});
+scored.sort(function(a,b){return b.s-a.s});
+var out=[],gc={};
+for(var i=0;i<scored.length&&out.length<4;i++){var g=deriveCategory(scored[i].sp);if((gc[g]||0)>=1)continue;gc[g]=1;out.push(scored[i].sp)}
+var s=out.map(function(x){return x.name}).join("|");
+if(s===sig&&box.children.length)return;sig=s;
+box.textContent="";
+out.forEach(function(sp,idx){var b=document.createElement("button");b.type="button";b.className="odk-pop-card";
+var ic=document.createElement("span");ic.className="odk-pop-ic";ic.setAttribute("aria-hidden","true");try{ic.textContent=genreInfo(sp).icon}catch(e){}
+var nm=document.createElement("span");nm.className="odk-pop-name";nm.textContent=sp.name;
+var ar=document.createElement("span");ar.className="odk-pop-area";try{ar.textContent=fullAreaLabel(sp)}catch(e){ar.textContent=sp.area||""}
+b.appendChild(ic);b.appendChild(nm);b.appendChild(ar);
+b.addEventListener("click",function(){ga("top_popular_click",{facility_name:sp.name,position:idx+1});openDetail(sp)});
+box.appendChild(b)});
+sec.hidden=out.length===0;
+}catch(e){var s2=$("odkPopNav");if(s2)s2.hidden=true}}
+var more=$("odkPopMoreBtn");
+if(more)more.addEventListener("click",function(){ga("top_popular_more_click",{});try{var t=document.querySelector('.sort-toggle-btn[data-sort="recommend"]');if(t)t.click();var m=$("selfSearchZone")||$("main");if(m)m.scrollIntoView({behavior:"smooth",block:"start"})}catch(e){}});
+window.addEventListener("odekakeAppReady",function(){build();setTimeout(build,1500);setTimeout(build,4500)});
+})();</script>
 </body>
 </html>
