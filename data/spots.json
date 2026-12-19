@@ -5927,6 +5927,9 @@
         "動物園",
         "一部屋根あり"
       ]
+    },
+    "bookingLinks": {
+      "asoview": "https://www.asoview.com/item/ticket/ticket0000049215/"
     }
   },
   {
@@ -31609,7 +31612,10 @@
       ]
     },
     "address": "〒379-0301 群馬県安中市松井田町横川407-16",
-    "kidsToiletNote": "多目的トイレあり。授乳室・おむつ交換台は公式情報で確認できず"
+    "kidsToiletNote": "多目的トイレあり。授乳室・おむつ交換台は公式情報で確認できず",
+    "bookingLinks": {
+      "asoview": "https://www.asoview.com/base/159400/"
+    }
   },
   {
     "region": "群馬",
@@ -33881,6 +33887,9 @@
       "basis": [
         "室内遊び場"
       ]
+    },
+    "bookingLinks": {
+      "asoview": "https://www.asoview.com/item/ticket/ticket0000027128/"
     }
   },
   {
@@ -51784,7 +51793,10 @@
     "address": "神奈川県足柄下郡箱根町（3港）箱根町港：箱根161／元箱根港：元箱根6-40／桃源台港：元箱根164",
     "closedDays": [
       "固定休業日の記載なし（天候により運休あり）"
-    ]
+    ],
+    "bookingLinks": {
+      "asoview": "https://www.asoview.com/base/155919/"
+    }
   },
   {
     "region": "神奈川",
@@ -52163,7 +52175,10 @@
         "end": "2027-01-18",
         "reason": "メンテナンス休園"
       }
-    ]
+    ],
+    "bookingLinks": {
+      "asoview": "https://www.asoview.com/item/ticket/ticket0000031463/"
+    }
   },
   {
     "region": "静岡",
@@ -56911,6 +56926,9 @@
       "basis": [
         "温泉・スパ"
       ]
+    },
+    "bookingLinks": {
+      "asoview": "https://www.asoview.com/item/ticket/ticket0000036513/"
     }
   },
   {
@@ -62036,6 +62054,9 @@
       "basis": [
         "温泉・スパ"
       ]
+    },
+    "bookingLinks": {
+      "asoview": "https://www.asoview.com/item/ticket/ticket0000032683/"
     }
   },
   {
@@ -62827,6 +62848,9 @@
       }
     ],
     "verifiedAt": "2026年11月19日",
+    "bookingLinks": {
+      "asoview": "https://www.asoview.com/base/155083/"
+    },
     "comfort": {
       "hot": 2,
       "cold": 2,
@@ -66054,6 +66078,9 @@
       "basis": [
         "温泉・スパ"
       ]
+    },
+    "bookingLinks": {
+      "asoview": "https://www.asoview.com/item/ticket/ticket0000048620/"
     }
   },
   {
@@ -66694,6 +66721,9 @@
       "officialUrl": "https://foret-aventure.jp/park/fa-tarzania/"
     },
     "verifiedAt": "2026年12月2日",
+    "bookingLinks": {
+      "asoview": "https://www.asoview.com/base/150639/"
+    },
     "food": {
       "bento": "ask",
       "bentoNote": "公式FAQで予約・持ち物案内はあるが、弁当持ち込み可否は確認できず。来園前に公式サイトで確認してください。",
@@ -67673,6 +67703,9 @@
       "bentoNote": "公式サイトでゲレンデ内の飲食施設は確認できるが、弁当持ち込み可否は確認できず。来園前に公式サイトで確認してください。"
     },
     "verifiedAt": "2026年12月2日",
+    "bookingLinks": {
+      "asoview": "https://www.asoview.com/base/161068/"
+    },
     "closedDays": [
       "シーズン中無休"
     ],
@@ -67881,6 +67914,9 @@
       "officialUrl": "https://yeti-resort.com/"
     },
     "verifiedAt": "2026年12月2日",
+    "bookingLinks": {
+      "asoview": "https://www.asoview.com/base/152512/"
+    },
     "image": "img/spots/shizuoka-susono-yeti-resort.jpg",
     "imageCredit": "📷 Ski Mania / パブリックドメイン / Wikimedia Commons",
     "imageSourceUrl": "https://commons.wikimedia.org/wiki/File:Snowtown_Yeti.JPG",
@@ -75930,6 +75966,9 @@
         "室内遊び場",
         "沿岸で温暖"
       ]
+    },
+    "bookingLinks": {
+      "asoview": "https://www.asoview.com/item/ticket/ticket0000047903/"
     }
   },
   {
@@ -76173,6 +76212,9 @@
         "室内遊び場",
         "空調・全天候の記載"
       ]
+    },
+    "bookingLinks": {
+      "asoview": "https://www.asoview.com/item/ticket/ticket0000046204/"
     }
   },
   {
@@ -76648,6 +76690,9 @@
       "basis": [
         "室内遊び場"
       ]
+    },
+    "bookingLinks": {
+      "asoview": "https://www.asoview.com/item/ticket/ticket0000044395/"
     }
   },
   {
@@ -81080,6 +81125,9 @@
         "室内遊び場",
         "足湯・温泉あり"
       ]
+    },
+    "bookingLinks": {
+      "asoview": "https://www.asoview.com/item/ticket/ticket0000042945/"
     }
   },
   {
@@ -86145,7 +86193,10 @@
         "足湯・温泉あり"
       ]
     },
-    "address": "東京都大田区平和島1丁目1-1"
+    "address": "東京都大田区平和島1丁目1-1",
+    "bookingLinks": {
+      "asoview": "https://www.asoview.com/base/159472/"
+    }
   },
   {
     "region": "東京",
@@ -88935,7 +88986,10 @@
         "温泉・スパ"
       ]
     },
-    "address": "埼玉県上尾市中分2丁目180-1"
+    "address": "埼玉県上尾市中分2丁目180-1",
+    "bookingLinks": {
+      "asoview": "https://www.asoview.com/item/ticket/ticket0000020668/"
+    }
   },
   {
     "region": "埼玉",
@@ -98262,6 +98316,9 @@
         "沿岸で温暖",
         "夏季（暑い時期）は営業していない／見頃でないため、暑さは評価外"
       ]
+    },
+    "bookingLinks": {
+      "asoview": "https://www.asoview.com/base/1161/"
     }
   },
   {
@@ -98425,6 +98482,9 @@
       "期間中不定休"
     ],
     "verifiedAt": "2026年10月3日",
+    "bookingLinks": {
+      "asoview": "https://www.asoview.com/spot/12205cb3510136801/"
+    },
     "stayTime": {
       "minMinutes": 60,
       "maxMinutes": 120
@@ -99165,6 +99225,9 @@
       "春"
     ],
     "verifiedAt": "2026年11月19日",
+    "bookingLinks": {
+      "jalan": "https://www.jalan.net/kankou/spt_guide000000192211/"
+    },
     "price": "30分食べ放題（2026年）12/27〜1/4 大人2,600円・小学生2,000円・幼児1,400円／1/5〜3/22 2,500円・1,900円・1,300円／3/23〜5/6 2,400円・1,800円・1,200円／2歳以下無料。練乳使い放題",
     "parking": "yes",
     "access": "東武日光線「東武金崎」駅からタクシーで約5分／東北道「都賀西方スマートIC」から約10分。駐車場30台",
@@ -99180,7 +99243,6 @@
     },
     "desc": "鹿沼市の高設栽培のいちご園。スカイベリー、とちあいか、とちおとめなど栃木生まれの約11品種を、30分で食べ比べできる。",
     "tip": "品種は生育状況により収穫できないものもある。",
-    "bookingLinks": null,
     "familyPrice": {
       "yen": 10600,
       "type": "calc",
@@ -100007,7 +100069,9 @@
       "sourceUrl": "https://ichigos.jp/faq/"
     },
     "officialUrl": "https://ichigos.jp/",
-    "bookingLinks": null,
+    "bookingLinks": {
+      "asoview": "https://www.asoview.com/base/161459/"
+    },
     "businessHoursNote": "2026〜27年シーズンは12月〜2027年5月末頃予定。完全予約制。いちごの生育状況により早仕舞いあり",
     "closedDays": [
       "月曜日・金曜日（祝日の場合は営業し、前後の平日が休みの場合あり）"
@@ -100569,7 +100633,9 @@
     "access": "千葉都市モノレール「千城台」駅から約3km（タクシー約10分／バス約7分）／京葉道路・貝塚ICから約8km（約15分）／千葉東金道路・高田ICから約8km（約15分）",
     "baby": "千葉県観光公式サイトで共用トイレ・女性用トイレ双方にベビーシートあり。授乳室は確認できず。",
     "officialUrl": "https://ys-agri.jp/",
-    "bookingLinks": null,
+    "bookingLinks": {
+      "jalan": "https://www.jalan.net/kankou/spt_guide000000211993/"
+    },
     "businessHoursNote": "いちご狩りは季節営業。今シーズンの営業日程を確認できず／二次情報による（予約ページ）。シーズンや予約枠により変更の可能性あり",
     "closedDays": [
       "月曜日・金曜日"
@@ -103244,7 +103310,9 @@
       "sourceUrl": "https://nakagominouen.com/"
     },
     "officialUrl": "https://nakagominouen.com/",
-    "bookingLinks": null,
+    "bookingLinks": {
+      "asoview": "https://www.asoview.com/item/activity/pln3000051099/"
+    },
     "businessHoursNote": "営業時間：6〜9月9:00〜17:00／10〜11月10:00〜16:00。果物狩りは6〜11月を中心とする季節営業。桃・さくらんぼ・ぶどう・梨・りんごなど品目により開催時期が異なる",
     "closedDays": null,
     "verifiedAt": "2026年10月14日",
@@ -105556,7 +105624,9 @@
     "access": "京急本線「雑色」駅から徒歩約5分／JR蒲田駅東口からバス約9分「東六郷一丁目」下車徒歩約2分",
     "baby": "授乳室・おむつ替えは公式情報なし（未確認）",
     "officialUrl": "https://www.tokyo-glass.jp/",
-    "bookingLinks": null,
+    "bookingLinks": {
+      "asoview": "https://www.asoview.com/base/1670/"
+    },
     "businessHoursNote": "要確認",
     "closedDays": null,
     "verifiedAt": "2026年11月10日",
@@ -107282,7 +107352,9 @@
       "checkedAt": "2026年11月10日"
     },
     "officialUrl": null,
-    "bookingLinks": null,
+    "bookingLinks": {
+      "asoview": "https://www.asoview.com/item/activity/pln3000033399/"
+    },
     "businessHoursNote": "公式営業時間・定休日を確認できず",
     "closedDays": null,
     "verifiedAt": "2026年10月3日",
@@ -107377,7 +107449,9 @@
       "sourceUrl": "https://chikyuya.co.jp/"
     },
     "officialUrl": "https://chikyuya.co.jp/",
-    "bookingLinks": null,
+    "bookingLinks": {
+      "asoview": "https://www.asoview.com/base/149520/"
+    },
     "businessHoursNote": "要確認",
     "closedDays": [
       "火曜日（12月より。祝日の場合は営業）",
@@ -114484,6 +114558,9 @@
         "空調・全天候の記載",
         "高原・内陸で涼しい"
       ]
+    },
+    "bookingLinks": {
+      "asoview": "https://www.asoview.com/item/ticket/ticket0000041993/"
     }
   },
   {
@@ -115035,6 +115112,9 @@
       "basis": [
         "室内遊び場"
       ]
+    },
+    "bookingLinks": {
+      "asoview": "https://www.asoview.com/item/ticket/ticket0000060545/"
     }
   },
   {
@@ -115267,6 +115347,9 @@
       "basis": [
         "室内遊び場"
       ]
+    },
+    "bookingLinks": {
+      "asoview": "https://www.asoview.com/item/ticket/ticket0000037436/"
     }
   },
   {
@@ -115487,6 +115570,9 @@
       "basis": [
         "温泉・スパ"
       ]
+    },
+    "bookingLinks": {
+      "asoview": "https://www.asoview.com/item/ticket/ticket0000053288/"
     }
   },
   {
@@ -115600,6 +115686,9 @@
         "室内遊び場",
         "空調・全天候の記載"
       ]
+    },
+    "bookingLinks": {
+      "asoview": "https://www.asoview.com/item/ticket/ticket0000038213/"
     }
   },
   {
@@ -115714,6 +115803,9 @@
         "室内遊び場",
         "空調・全天候の記載"
       ]
+    },
+    "bookingLinks": {
+      "asoview": "https://www.asoview.com/item/ticket/ticket0000038215/"
     }
   },
   {
@@ -115825,6 +115917,9 @@
         "空調・全天候の記載",
         "沿岸で温暖"
       ]
+    },
+    "bookingLinks": {
+      "asoview": "https://www.asoview.com/item/ticket/ticket0000038211/"
     }
   },
   {
@@ -115939,6 +116034,9 @@
         "空調・全天候の記載",
         "沿岸で温暖"
       ]
+    },
+    "bookingLinks": {
+      "asoview": "https://www.asoview.com/item/ticket/ticket0000049868/"
     }
   },
   {
@@ -116052,6 +116150,9 @@
         "空調・全天候の記載",
         "高原・内陸で涼しい"
       ]
+    },
+    "bookingLinks": {
+      "asoview": "https://www.asoview.com/base/163115/"
     }
   },
   {
@@ -116994,6 +117095,9 @@
       "officialUrl": "https://www.saku-parada.jp/ski/"
     },
     "verifiedAt": "2026年12月2日",
+    "bookingLinks": {
+      "asoview": "https://www.asoview.com/base/155670/"
+    },
     "officialUrl": "https://www.saku-parada.jp/ski/",
     "stayTime": {
       "minMinutes": 120,
@@ -117464,7 +117568,10 @@
       ],
       "checkedAt": "2026年12月2日"
     },
-    "address": "〒399-0211 長野県諏訪郡富士見町富士見6666-703"
+    "address": "〒399-0211 長野県諏訪郡富士見町富士見6666-703",
+    "bookingLinks": {
+      "asoview": "https://www.asoview.com/item/ticket/ticket0000057616/"
+    }
   },
   {
     "region": "長野",
@@ -117626,6 +117733,9 @@
       "officialUrl": "https://sugadaira-snowresort.com/"
     },
     "verifiedAt": "2026年11月19日",
+    "bookingLinks": {
+      "asoview": "https://www.asoview.com/base/155598/"
+    },
     "officialUrl": "https://sugadaira-snowresort.com/",
     "stayTime": {
       "minMinutes": 120,
@@ -117864,6 +117974,9 @@
       "officialUrl": "https://www.norn.co.jp/"
     },
     "verifiedAt": "2026年12月2日",
+    "bookingLinks": {
+      "asoview": "https://www.asoview.com/base/162480/"
+    },
     "officialUrl": "https://www.norn.co.jp/",
     "stayTime": {
       "minMinutes": 120,
@@ -118060,7 +118173,10 @@
       ],
       "checkedAt": "2026年12月2日"
     },
-    "address": "〒401-0320 山梨県南都留郡鳴沢村字富士山8545-1"
+    "address": "〒401-0320 山梨県南都留郡鳴沢村字富士山8545-1",
+    "bookingLinks": {
+      "asoview": "https://www.asoview.com/base/162687/"
+    }
   },
   {
     "region": "栃木",
@@ -119064,6 +119180,9 @@
       "officialUrl": "https://www.nekoma.co.jp/"
     },
     "verifiedAt": "2026年12月2日",
+    "bookingLinks": {
+      "asoview": "https://www.asoview.com/base/160962/"
+    },
     "officialUrl": "https://www.nekoma.co.jp/",
     "stayTime": {
       "minMinutes": 120,
@@ -122568,6 +122687,9 @@
         "室内遊び場",
         "空調・全天候の記載"
       ]
+    },
+    "bookingLinks": {
+      "asoview": "https://www.asoview.com/item/ticket/ticket0000025325/"
     }
   },
   {
@@ -122675,6 +122797,9 @@
       "basis": [
         "室内遊び場"
       ]
+    },
+    "bookingLinks": {
+      "asoview": "https://www.asoview.com/base/161133/"
     }
   },
   {
@@ -131176,6 +131301,9 @@
       "basis": [
         "温泉・スパ"
       ]
+    },
+    "bookingLinks": {
+      "asoview": "https://www.asoview.com/item/ticket/ticket0000021730/"
     }
   },
   {
@@ -144737,6 +144865,9 @@
       "yen": 2000,
       "type": "calc",
       "note": "入館料400円×5人（大人2＋子3、いずれも1歳以上と仮定）。1歳未満は無料。運転体験300円・ジオラマ100円などは別料金"
+    },
+    "bookingLinks": {
+      "asoview": "https://www.asoview.com/item/ticket/ticket0000026679/"
     }
   },
   {
