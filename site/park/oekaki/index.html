@@ -94,7 +94,7 @@ h1{overflow:hidden;text-overflow:ellipsis}
 .drawtheme{flex:none;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--white);border:3px solid var(--edge);border-radius:16px;padding:8px 12px;margin:0 auto;font-weight:900;font-size:16px;width:min(100%,520px)}
 .minipill{border:3px solid var(--edge);background:var(--paper2);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:900;cursor:pointer;box-shadow:0 3px 0 var(--edge);white-space:nowrap}
 .minipill:active{transform:translateY(2px);box-shadow:0 1px 0 var(--edge)}
-.gallerygrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.gallerygrid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-content:start}
 .gthumb{background:var(--white);border:3px solid var(--edge);border-radius:16px;padding:4px;aspect-ratio:1/1;cursor:pointer;box-shadow:0 4px 0 var(--edge)}
 .gthumb img{width:100%;height:100%;object-fit:cover;border-radius:10px;display:block}
 .gthumb:active{transform:translateY(3px);box-shadow:0 1px 0 var(--edge)}
@@ -145,6 +145,12 @@ a.minipill{color:var(--ink);text-decoration:none}
 .col{display:grid;gap:10px}
 .col .btn{padding:14px 6px;font-size:16px}
 .rbox{max-height:calc(100dvh - 32px);overflow-y:auto}
+#screen-gallery{overflow:hidden}
+.gthumb{display:block;min-width:0;padding:0;overflow:hidden;aspect-ratio:1/1}
+.gthumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:0}
+#galPager{flex:none;display:flex;gap:10px;align-items:center}
+#galPager .btn{flex:0 0 72px;padding:10px 0;font-size:18px}
+#galPager .pg{flex:1;text-align:center;font-weight:900;font-size:18px}
 </style>
 </head>
 <body data-game="oekaki">
@@ -184,13 +190,14 @@ a.minipill{color:var(--ink);text-decoration:none}
 
   <div class="scr" id="screen-gallery" hidden>
     <div class="gallerygrid" id="galleryGrid"></div>
+    <div id="galPager"><button class="btn" id="galPrev" aria-label="まえ">◀</button><div class="pg" id="galPg"></div><button class="btn" id="galNext" aria-label="つぎ">▶</button></div>
   </div>
 </main>
 <div class="ren" id="galleryModal"><div class="rbox">
   <div class="gframe"><img id="gprevImg" alt="かいた え"></div>
   <div class="gdatebig" id="gdate"></div>
   <div class="row"><button class="btn" id="btnGDel">🗑 けす</button><button class="btn go" id="btnGClose">とじる</button></div>
-  <a id="gDownload" class="minipill" style="display:block;text-align:center" download="my-drawing.jpg">📥 がぞうを ほぞん</a>
+  <a id="gDownload" class="minipill" style="display:block;text-align:center" download="my-drawing.jpg">📷 しゃしんに ほぞん</a>
 </div></div>
 <div class="ren" id="msModal"><div class="rbox">
   <div class="rem" id="msEm">🎉</div><div class="rt" id="msT"></div>
@@ -852,6 +859,13 @@ function fmtDate(ts, short){
   var hm = z(d.getHours()) + ":" + z(d.getMinutes());
   return short ? (d.getMonth()+1) + "/" + d.getDate() + " " + hm : d.getFullYear() + "/" + (d.getMonth()+1) + "/" + d.getDate() + " " + hm;
 }
+var galFile = null;
+function dataURLtoFile(u, name){
+  var q = u.split(","), mime = (q[0].match(/:(.*?);/) || [])[1] || "image/jpeg";
+  var bin = atob(q[1]), n = bin.length, a = new Uint8Array(n);
+  while(n--) a[n] = bin.charCodeAt(n);
+  return new File([a], name, { type: mime });
+}
 var msTheme = 0;
 function setTheme(n){
   dr.themeIdx = n; var t = DRAW_THEMES[n];
@@ -881,6 +895,17 @@ document.getElementById("lvStay").addEventListener("click", function(){ closeLea
 window.addEventListener("beforeunload", function(e){ if(dr.dirty && !document.getElementById("screen-draw").hidden){ e.preventDefault(); e.returnValue = ""; } });
 
 var galleryOpenId = null, galleryDelArmed = false;
+var galPage = 0;
+function galPerPage(){
+  var grid = document.getElementById("galleryGrid"), gap = 10;
+  var cell = (grid.clientWidth - gap * 2) / 3;
+  if(!(cell > 20) || !(grid.clientHeight > 0)) return 6;
+  var rows = Math.max(1, Math.floor((grid.clientHeight + gap) / (cell + gap)));
+  return rows * 3;
+}
+document.getElementById("galPrev").addEventListener("click", function(){ galPage--; renderGallery(); });
+document.getElementById("galNext").addEventListener("click", function(){ galPage++; renderGallery(); });
+window.addEventListener("resize", function(){ if(!document.getElementById("screen-gallery").hidden) renderGallery(); });
 function renderGallery(){
   var grid = document.getElementById("galleryGrid"), c = state.child;
   grid.innerHTML = "";
@@ -891,7 +916,13 @@ function renderGallery(){
     grid.appendChild(d);
     return;
   }
-  c.gallery.forEach(function(g){
+  var per = galPerPage(), pages = Math.max(1, Math.ceil(c.gallery.length / per));
+  if(galPage >= pages) galPage = pages - 1;
+  document.getElementById("galPg").textContent = (galPage + 1) + " / " + pages;
+  document.getElementById("galPager").style.visibility = pages > 1 ? "visible" : "hidden";
+  document.getElementById("galPrev").disabled = galPage <= 0;
+  document.getElementById("galNext").disabled = galPage >= pages - 1;
+  c.gallery.slice(galPage * per, (galPage + 1) * per).forEach(function(g){
     var b = document.createElement("button");
     b.className = "gthumb";
     var im = document.createElement("img"); im.src = g.img; im.alt = "えかいた え";
@@ -909,6 +940,7 @@ function openGalleryModal(id){
   document.getElementById("gdate").textContent = "📅 " + fmtDate(g.id, false);
   document.getElementById("gDownload").href = g.img;
   document.getElementById("gDownload").setAttribute("download", "oekaki-" + fmtDate(g.id, false).replace(/[^0-9]/g, "").slice(0, 12) + ".jpg");
+  try { galFile = dataURLtoFile(g.img, document.getElementById("gDownload").getAttribute("download")); } catch(e){ galFile = null; }
   document.getElementById("btnGDel").textContent = "🗑 けす";
   document.getElementById("galleryModal").classList.add("show");
 }
@@ -917,6 +949,12 @@ function closeGalleryModal(){
   galleryOpenId = null;
 }
 document.getElementById("btnGClose").addEventListener("click", closeGalleryModal);
+// 「しゃしん」アプリに いれる（シェアのメニューから）。できない ブラウザでは ふつうの ダウンロード
+document.getElementById("gDownload").addEventListener("click", function(e){
+  if(galFile && navigator.canShare && navigator.canShare({ files: [galFile] })){
+    e.preventDefault(); navigator.share({ files: [galFile] }).catch(function(){});
+  }
+});
 document.getElementById("galleryModal").addEventListener("click", function(e){ if(e.target === this) closeGalleryModal(); });
 document.getElementById("btnGDel").addEventListener("click", function(){
   if(!galleryDelArmed){ galleryDelArmed = true; this.textContent = "ほんとに けす？"; return; }
@@ -928,7 +966,7 @@ document.getElementById("btnGDel").addEventListener("click", function(){
   toast("けしたよ");
 });
 document.getElementById("btnGallery").addEventListener("click", function(){
-  SFX.pop(); renderGallery(); showScreen("screen-gallery");
+  SFX.pop(); galPage = 0; showScreen("screen-gallery"); renderGallery();
 });
 document.getElementById("btnGalleryBack").addEventListener("click", openDrawHub);
 
