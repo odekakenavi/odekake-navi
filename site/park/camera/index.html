@@ -110,8 +110,8 @@ a.btn{display:grid;place-items:center;text-decoration:none;color:var(--ink)}
 </main>
 <div class="ren" id="photoModal"><div class="rbox">
   <img class="pimg" id="photoImg" alt="とった しゃしん">
-  <div class="row"><button class="btn" id="photoClose">とじる</button><a class="btn go" id="photoDl" download="henkao.png">📥 ほぞん</a></div>
-  <p class="msub">ながおしでも ほぞんできるよ</p>
+  <div class="row"><button class="btn" id="photoClose">とじる</button><button class="btn go" id="photoSave">📷 しゃしんに ほぞん</button></div>
+  <p class="msub">「がぞうを ほぞん」を えらぶと しゃしんに はいるよ</p>
 </div></div>
 
 <div id="scrim"></div>
@@ -254,11 +254,19 @@ $("shotBtn").onclick = function(){
     if(!b) return;
     if(S.url) URL.revokeObjectURL(S.url);
     S.url = URL.createObjectURL(b);
-    $("photoImg").src = S.url; $("photoDl").href = S.url;
+    $("photoImg").src = S.url;
     var d = new Date(), z = function(n){ return (n < 10 ? "0" : "") + n; };
-    $("photoDl").setAttribute("download", "henkao-" + d.getFullYear() + z(d.getMonth()+1) + z(d.getDate()) + "-" + z(d.getHours()) + z(d.getMinutes()) + ".png");
+    S.name = "henkao-" + d.getFullYear() + z(d.getMonth()+1) + z(d.getDate()) + "-" + z(d.getHours()) + z(d.getMinutes()) + ".png";
+    try { S.file = new File([b], S.name, { type: "image/png" }); } catch(e){ S.file = null; }
     $("photoModal").classList.add("show");
   }, "image/png");
+};
+// 「しゃしん」アプリに いれる（シェアのメニューから）。できない ブラウザでは ダウンロード
+$("photoSave").onclick = function(){
+  var f = S.file;
+  if(f && navigator.canShare && navigator.canShare({ files: [f] })){ navigator.share({ files: [f] }).catch(function(){}); return; }
+  var a = document.createElement("a"); a.href = S.url; a.download = S.name || "henkao.png";
+  document.body.appendChild(a); a.click(); a.remove();
 };
 $("photoClose").onclick = function(){ $("photoModal").classList.remove("show"); };
 // ほかの がめんに いくときは カメラを とめる
