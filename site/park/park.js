@@ -14,12 +14,20 @@
       desc: "ばんごうを おすだけ！ さいごに かおが わかるよ。ハズレが でると おもしろがおに！"
     },
     {
-      id: "thirty",
-      path: "thirty/",
-      icon: "🔢",
-      tint: "#CFEAFB",
-      name: "30いったらまけ",
-      desc: "30を いったら まけ！ ひとりでも ふたりでも"
+      id: "oekaki",
+      path: "oekaki/",
+      icon: "🖍️",
+      tint: "#FFE0F0",
+      name: "おえかき",
+      desc: "じゆうがき・ぬりえ・なぞりがき。かいた え は のこせるよ！"
+    },
+    {
+      id: "camera",
+      path: "camera/",
+      icon: "🤳",
+      tint: "#E3D8F5",
+      name: "へんがおカメラ",
+      desc: "カメラで ミラーや へんがおに へんしん！"
     },
     {
       id: "maru",
@@ -38,20 +46,12 @@
       desc: "3〜30びょうを ねらって ストップ！ だれが ちかいかな？"
     },
     {
-      id: "oekaki",
-      path: "oekaki/",
-      icon: "🖍️",
-      tint: "#FFE0F0",
-      name: "おえかき",
-      desc: "じゆうがき・ぬりえ・なぞりがき。かいた え は のこせるよ！"
-    },
-    {
-      id: "camera",
-      path: "camera/",
-      icon: "🤳",
-      tint: "#E3D8F5",
-      name: "へんがおカメラ",
-      desc: "カメラで ミラーや へんがおに へんしん！"
+      id: "thirty",
+      path: "thirty/",
+      icon: "🔢",
+      tint: "#CFEAFB",
+      name: "30いったらまけ",
+      desc: "30を いったら まけ！ ひとりでも ふたりでも"
     }
     // 次のゲームはここに追加:
     // { id: "bingo", path: "bingo/", icon: "🎱", name: "ビンゴ大会", desc: "ばんごうを おすだけ！ さいごに かおが わかるよ。ハズレが でると おもしろがおに！" }
