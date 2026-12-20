@@ -1,1 +1,966 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>おえかき｜おでかけパーク</title>
+<meta name="description" content="じゆうがき・おだいがき・ぬりえ・なぞりがき。保存した絵はギャラリーで見られます。">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FFF1B8">
+<link rel="icon" href="../../icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../../pwa-apple-touch-180.png">
+<link rel="stylesheet" href="../park.css">
+<style>
+:root{
+  --edge:#2B1B3D; --paper:#FFF1B8; --paper2:#FFD97A; --ink:#2B1B3D; --tomato:#FF5A3C; --mint:#3DD6B0; --sky:#5AB8FF; --white:#FFFDF6;
+  --font:"Hiragino Maru Gothic ProN","Yu Gothic UI","Yu Gothic","Meiryo",system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#FFE48F;--paper2:#F5C24C}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden;background-color:var(--paper)}
+body{font-family:var(--font);color:var(--ink);background:linear-gradient(180deg,var(--paper),var(--paper2));
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+button{font-family:inherit;color:inherit}
+[hidden]{display:none!important}
+main{height:100dvh;max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:10px;
+  padding:calc(16px + env(safe-area-inset-top,0px)) 14px calc(12px + env(safe-area-inset-bottom,0px));position:relative}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px;flex:none}
+.hl{display:flex;align-items:center;gap:10px;min-width:0}
+h1{margin:0;font-size:clamp(22px,6.4vw,30px);font-weight:900;letter-spacing:.04em;white-space:nowrap}
+.sq{flex:none;width:44px;height:44px;border-radius:14px;border:3px solid var(--edge);background:var(--white);font-size:20px;line-height:1;cursor:pointer;box-shadow:0 4px 0 var(--edge)}
+.sq:active{transform:translateY(3px);box-shadow:0 1px 0 var(--edge)}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.scr{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:12px;padding:2px 2px 8px}
+.scr.mid{justify-content:center}
+.btn{flex:1;border:3px solid var(--edge);border-radius:16px;background:var(--white);font-weight:900;font-size:14px;padding:12px 4px;cursor:pointer;box-shadow:0 4px 0 var(--edge);white-space:nowrap}
+.btn:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 var(--edge)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.big{flex:none;width:100%;padding:18px 8px;font-size:20px;box-shadow:0 5px 0 var(--edge)}
+.btn.go{background:var(--mint)}
+.btn.on{background:var(--paper2)}
+.row{flex:none;display:flex;gap:8px}
+.row .btn{padding:14px 4px;font-size:16px}
+.row .btn.go{flex:1.6}
+.chips2{display:flex;gap:8px}
+.chip{flex:1;border:3px solid var(--edge);border-radius:99px;background:var(--white);font-weight:900;font-size:16px;padding:10px 12px;cursor:pointer;box-shadow:0 3px 0 var(--edge)}
+.chip:active{transform:translateY(2px);box-shadow:0 1px 0 var(--edge)}
+.chip.sel{background:var(--tomato);color:#fff}
+.msg{flex:none;text-align:center;font-weight:900;font-size:20px;line-height:1.35;min-height:44px;display:grid;place-items:center}
+.opts{display:grid;grid-template-columns:repeat(var(--n,3),1fr);gap:8px}
+.opt{height:clamp(60px,10dvh,84px);border:3px solid var(--edge);border-radius:18px;background:var(--white);font-size:34px;font-weight:900;cursor:pointer;box-shadow:0 5px 0 var(--edge)}
+.opt:active:not(:disabled){transform:translateY(4px);box-shadow:0 1px 0 var(--edge)}
+.opt.sel{background:var(--sky)}
+.opt.sm{font-size:18px}
+.opt:disabled{opacity:.35;cursor:default}
+.lab{margin:2px 2px -4px;font-size:13px;font-weight:900;opacity:.75}
+/* けっか */
+.ren{position:fixed;inset:0;z-index:40;display:none;place-items:center;background:rgba(43,27,61,.55);padding:16px}
+.ren.open{display:grid}
+.rbox{width:min(100%,360px);background:var(--paper);border:4px solid var(--edge);border-radius:20px;padding:18px 16px;display:grid;gap:12px;text-align:center}
+.rem{font-size:64px;line-height:1.1}
+.rt{font-size:26px;font-weight:900}
+/* ハンバーガー */
+#scrim{position:fixed;inset:0;z-index:20;background:rgba(43,27,61,.55);opacity:0;pointer-events:none;transition:opacity .25s}
+#scrim.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;bottom:0;left:0;z-index:21;width:min(80vw,310px);transform:translateX(-105%);visibility:hidden;transition:transform .28s ease,visibility 0s .28s;
+  background:var(--paper);border-right:4px solid var(--edge);padding:calc(18px + env(safe-area-inset-top,0px)) 14px 16px;display:flex;flex-direction:column;gap:10px}
+.drawer.open{transform:none;visibility:visible;transition:transform .28s ease}
+.drawer h2{margin:0 0 4px;font-size:20px;font-weight:900}
+.drawer a{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);font-weight:900;font-size:16px;background:var(--white);border:3px solid var(--edge);border-radius:16px;padding:13px 12px;box-shadow:0 4px 0 var(--edge)}
+.drawer .em{font-size:26px}
+@keyframes pop{0%{transform:scale(.5)}70%{transform:scale(1.12)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.drawer,#scrim{transition:none}}
 
+.hr{display:flex;gap:8px;flex:none}
+h1{overflow:hidden;text-overflow:ellipsis}
+.hidden{display:none!important}
+.scr.c{align-items:stretch}
+.canvaswrap{position:relative;flex:none;width:min(100%,520px);aspect-ratio:1/1;margin:0 auto;background:#fff;border:3px solid var(--edge);border-radius:20px;box-shadow:0 5px 0 var(--edge);overflow:hidden;touch-action:none}
+.canvaswrap canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#cvGuide,#cvLines{pointer-events:none}
+#cvBase{touch-action:none;cursor:crosshair}
+.toolrow{flex:none;display:flex;gap:8px;overflow-x:auto;padding:4px 4px 8px;width:min(100%,520px);margin:0 auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.toolrow::-webkit-scrollbar{display:none}
+.tchip{flex:none;border:3px solid var(--edge);background:var(--white);border-radius:14px;min-width:50px;height:46px;padding:0 12px;font-size:14px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;gap:5px;box-shadow:0 3px 0 var(--edge);cursor:pointer;white-space:nowrap}
+.tchip.sel{background:var(--sky)}
+.tchip:active{transform:translateY(2px);box-shadow:0 1px 0 var(--edge)}
+.tchip.tall{flex-direction:column;height:64px;gap:0;font-size:11px;min-width:66px}
+.tchip.tall .ti{font-size:28px;line-height:1.15}
+.tchip .dotsz{display:inline-block;border-radius:50%;background:var(--ink)}
+.tchip.big{font-size:22px;min-width:52px}
+.swatch{flex:none;width:40px;height:40px;border-radius:50%;border:3px solid var(--edge);padding:0;cursor:pointer;box-shadow:0 3px 0 var(--edge)}
+.swatch.sel{box-shadow:0 0 0 4px var(--tomato),0 3px 0 var(--edge);transform:scale(1.12)}
+.drawtheme{flex:none;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--white);border:3px solid var(--edge);border-radius:16px;padding:8px 12px;margin:0 auto;font-weight:900;font-size:16px;width:min(100%,520px)}
+.minipill{border:3px solid var(--edge);background:var(--paper2);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:900;cursor:pointer;box-shadow:0 3px 0 var(--edge);white-space:nowrap}
+.minipill:active{transform:translateY(2px);box-shadow:0 1px 0 var(--edge)}
+.gallerygrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.gthumb{background:var(--white);border:3px solid var(--edge);border-radius:16px;padding:4px;aspect-ratio:1/1;cursor:pointer;box-shadow:0 4px 0 var(--edge)}
+.gthumb img{width:100%;height:100%;object-fit:cover;border-radius:10px;display:block}
+.gthumb:active{transform:translateY(3px);box-shadow:0 1px 0 var(--edge)}
+.galleryempty{text-align:center;font-weight:900;padding:30px 10px;line-height:1.7;opacity:.75}
+.ren.show{display:grid}
+.gprev{width:100%;border:3px solid var(--edge);border-radius:16px;background:#fff;display:block}
+a.minipill{color:var(--ink);text-decoration:none}
+.toast{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));left:50%;z-index:95;width:max-content;max-width:88vw;text-align:center;line-height:1.4;
+  transform:translateX(-50%) translateY(-20px);background:var(--ink);color:#fff;padding:10px 18px;border-radius:14px;font-size:15px;font-weight:900;opacity:0;transition:all .35s ease;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+#fx{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:60}
+.fxp{position:absolute;top:-30px;font-size:26px;animation:fall var(--dur,2.4s) cubic-bezier(.3,.6,.5,1) forwards}
+@keyframes fall{0%{transform:translate(0,0) rotate(0);opacity:1}100%{transform:translate(var(--dx,0),110vh) rotate(var(--rot,360deg));opacity:.9}}
+.fxburst{position:fixed;font-size:22px;animation:burst .9s ease-out forwards}
+@keyframes burst{0%{transform:translate(-50%,-50%) scale(.5);opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.2);opacity:0}}
+@media (prefers-reduced-motion:reduce){.fxp,.toast{display:none}}
+
+#screen-draw{overflow:hidden;gap:6px}
+#screen-draw .toolrow{padding:2px 4px 4px}
+#screen-draw .toolrow{overflow:visible;flex-wrap:wrap;justify-content:center;gap:6px;padding:2px 4px 4px}
+#screen-draw .tchip{flex:1 1 auto;min-width:0;height:42px;padding:0 8px;font-size:13px}
+#brushRow .tchip,#symRow .tchip{flex:1 1 0;padding:0 2px}
+#screen-draw .tchip.tall{height:52px;gap:0;font-size:11px}
+#screen-draw .tchip.tall .ti{font-size:22px;line-height:1.1}
+#tplChips .tchip.tall{flex:1 1 56px}
+#opRow .tchip.dot{flex:0 0 46px;padding:0}
+#tplChips .tchip.nav{flex:1 1 0;font-size:20px}
+#tplChips .tchip.cur{flex:2 1 0;font-size:26px;cursor:default}
+#tplChips .cur small{margin-left:4px;font-size:11px;opacity:.7}
+#stampRow{display:grid;grid-template-columns:repeat(6,1fr)}
+#stampRow .tchip{height:38px;padding:0;font-size:20px}
+#colorRow{display:grid;grid-template-columns:repeat(6,1fr);justify-items:center}
+#colorRow .swatch{width:34px;height:34px}
+#opRow .tchip.dot{flex:0 0 38px}
+#screen-draw .tchip{padding:0 6px}
+#screen-draw .tchip.tall{height:48px}
+#symRow .tchip{height:40px}
+#colorRow .swatch{width:32px;height:32px}
+#stampRow .tchip{height:34px}
+.drawtheme{font-size:14px;padding:6px 8px;gap:6px;white-space:nowrap}
+.drawtheme .minipill{font-size:12px;padding:5px 9px}
+.gframe{width:min(100%,max(160px,calc(100dvh - 300px)));aspect-ratio:1/1;margin:0 auto;border:3px solid var(--edge);border-radius:16px;background:#fff;overflow:hidden}
+.gframe img{display:block;width:100%;height:100%;object-fit:cover}
+.gdatebig{text-align:center;font-weight:900;font-size:15px}
+.gthumb{position:relative}
+.gdate{position:absolute;left:6px;bottom:6px;padding:1px 6px;border:2px solid var(--edge);border-radius:99px;background:rgba(255,253,246,.92);font-size:10px;font-weight:900;line-height:1.4}
+.msub{margin:0;font-weight:900;line-height:1.7}
+.col{display:grid;gap:10px}
+.col .btn{padding:14px 6px;font-size:16px}
+.rbox{max-height:calc(100dvh - 32px);overflow-y:auto}
+</style>
+</head>
+<body data-game="oekaki">
+<main>
+  <header>
+    <div class="hl"><button class="sq" id="menuBtn" aria-label="メニューを開く">☰</button><h1 id="drawTitle">おえかき</h1></div>
+    <div class="hr">
+      <button class="sq" id="btnDrawBack" aria-label="もどる" hidden>◀</button>
+      <button class="sq" id="btnGalleryBack" aria-label="もどる" hidden>◀</button>
+      <button class="sq" id="btnDrawSave" aria-label="できた！ ほぞんする" style="background:var(--mint)" hidden>💾</button>
+    </div>
+  </header>
+
+  <div class="scr mid" id="screen-drawhub">
+    <button class="btn big" style="background:var(--paper2)" data-dmode="free">🎨 じゆうに かこう</button>
+    <button class="btn big" style="background:var(--sky)" data-dmode="theme">🎲 おだいで かこう</button>
+    <button class="btn big" style="background:var(--tomato);color:#fff" data-dmode="coloring">🖍️ ぬりえ</button>
+    <button class="btn big" style="background:var(--mint)" data-dmode="trace">✏️ なぞりがき</button>
+    <button class="btn big" id="btnGallery">🖼️ ギャラリー<span id="galleryCount" style="font-size:14px;opacity:.7"></span></button>
+  </div>
+
+  <div class="scr c" id="screen-draw" hidden>
+    <div class="drawtheme hidden" id="drawTheme"><span id="drawThemeText"></span><button class="minipill" id="btnTheme">🎲 ちがう おだい</button></div>
+    <div class="toolrow hidden" id="tplTabs"></div>
+    <div class="toolrow hidden" id="tplChips"></div>
+    <div class="canvaswrap" id="canvasWrap">
+      <canvas id="cvGuide" width="512" height="512"></canvas>
+      <canvas id="cvBase" width="512" height="512"></canvas>
+      <canvas id="cvLines" width="512" height="512"></canvas>
+    </div>
+    <div class="toolrow" id="brushRow"></div>
+    <div class="toolrow hidden" id="stampRow"></div>
+    <div class="toolrow hidden" id="symRow"></div>
+    <div class="toolrow" id="colorRow"></div>
+    <div class="toolrow" id="opRow"></div>
+  </div>
+
+  <div class="scr" id="screen-gallery" hidden>
+    <div class="gallerygrid" id="galleryGrid"></div>
+  </div>
+</main>
+<div class="ren" id="galleryModal"><div class="rbox">
+  <div class="gframe"><img id="gprevImg" alt="かいた え"></div>
+  <div class="gdatebig" id="gdate"></div>
+  <div class="row"><button class="btn" id="btnGDel">🗑 けす</button><button class="btn go" id="btnGClose">とじる</button></div>
+  <a id="gDownload" class="minipill" style="display:block;text-align:center" download="my-drawing.jpg">📥 がぞうを ほぞん</a>
+</div></div>
+<div class="ren" id="msModal"><div class="rbox">
+  <div class="rem" id="msEm">🎉</div><div class="rt" id="msT"></div>
+  <p class="msub" id="msS"></p>
+  <div class="row"><button class="btn" id="msClose">あとで</button><button class="btn go" id="msNext">✏️ もう1まい かく</button></div>
+</div></div>
+<div class="ren" id="leaveModal"><div class="rbox">
+  <div class="rem">🖼️</div><div class="rt">ほぞん する？</div>
+  <p class="msub">かいた え が のこってるよ</p>
+  <div class="col">
+    <button class="btn go" id="lvSave">💾 ほぞんして すすむ</button>
+    <button class="btn" id="lvDrop">🗑 ほぞん しないで すすむ</button>
+    <button class="btn" id="lvStay" style="background:var(--paper2)">✏️ つづける</button>
+  </div>
+</div></div>
+<div class="toast" id="toast" role="status"></div>
+<div id="fx"></div>
+
+<div id="scrim"></div>
+<nav class="drawer" id="drawer" aria-label="おでかけパークメニュー" aria-hidden="true">
+  <!-- 通常は ../park.js が中身を作り直します。これはJSが動かない時の予備 -->
+  <h2>🎡 おでかけパーク</h2>
+  <a class="park-home" href="../../"><span class="em">🧭</span>おでかけナビにもどる</a>
+  <a href="../"><span class="em">🎡</span>パークのトップ</a>
+</nav>
+<script>
+(function () {
+"use strict";
+function $(id) { return document.getElementById(id); }
+/* ===== パーク用の土台（もとのアプリの関数のかわり） ===== */
+var STORE_PREFIX = "park_oekaki_v1_";
+var state = { childId: "main", child: null };
+try { state.child = JSON.parse(localStorage.getItem(STORE_PREFIX + "main")); } catch (e) {}
+if (!state.child || !state.child.gallery) state.child = { gallery: [], stars: 0, drawTotal: 0 };
+state.child.today = { drawStars: 3 };
+function saveChild() { try { localStorage.setItem(STORE_PREFIX + state.childId, JSON.stringify(state.child)); } catch (e) {} }
+var SFX = { pop: function () {}, clear: function () {} };   // おとは なし（まちじかんでも しずか）
+function stopSpeaking() {}
+function checkBadges() {}
+function centerOf(el) { var r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }
+var toastTimer = 0;
+function toast(msg) {
+  var t = $("toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.classList.remove("show"); }, 1800);
+}
+var FX_EMOJI = ["⭐", "🌈", "🎈", "🌸", "✨", "🍬"];
+function confetti(n) {
+  var box = $("fx");
+  for (var i = 0; i < n; i++) {
+    var sp = document.createElement("span");
+    sp.className = "fxp";
+    sp.textContent = FX_EMOJI[Math.floor(Math.random() * FX_EMOJI.length)];
+    sp.style.left = (Math.random() * 100) + "vw";
+    sp.style.fontSize = (18 + Math.random() * 20) + "px";
+    sp.style.setProperty("--dx", (Math.random() * 160 - 80) + "px");
+    sp.style.setProperty("--rot", (Math.random() * 720 - 360) + "deg");
+    sp.style.setProperty("--dur", (1.8 + Math.random() * 1.6) + "s");
+    sp.style.animationDelay = (Math.random() * 0.5) + "s";
+    box.appendChild(sp);
+    (function (el) { setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 4200); })(sp);
+  }
+}
+function burstAt(x, y, emojis, n) {
+  var box = $("fx");
+  for (var i = 0; i < n; i++) {
+    var sp = document.createElement("span");
+    sp.className = "fxburst";
+    sp.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    sp.style.left = x + "px"; sp.style.top = y + "px";
+    var ang = Math.random() * Math.PI * 2, dist = 50 + Math.random() * 70;
+    sp.style.setProperty("--dx", Math.cos(ang) * dist + "px");
+    sp.style.setProperty("--dy", Math.sin(ang) * dist + "px");
+    box.appendChild(sp);
+    (function (el) { setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 1000); })(sp);
+  }
+}
+function showScreen(id) {
+  ["screen-drawhub", "screen-draw", "screen-gallery"].forEach(function (k) { $(k).hidden = k !== id; });
+  $("btnDrawBack").hidden = id !== "screen-draw";
+  $("btnDrawSave").hidden = id !== "screen-draw";
+  $("btnGalleryBack").hidden = id !== "screen-gallery";
+  if (id === "screen-drawhub") $("drawTitle").textContent = "おえかき";
+  if (id === "screen-gallery") $("drawTitle").textContent = "ギャラリー";
+}
+
+/* ================= おえかき ================= */
+var DRAW_SIZE = 512;
+var DRAW_COLORS = ["#FF5A5F","#FF9F43","#FFD93D","#6BCB77","#4D96FF","#9B6BFF","#FF7EB6","#8B5E3C","#2D2A26","#FFFFFF","#7FD8E8","#B6E36B"];
+var DRAW_STAMPS = ["⭐","❤️","🌸","🐱","🐶","🦋","🌈","🍎","🚗","🎈","🐟","☀️"];
+var DRAW_THEMES = [
+  {e:"🐱",t:"ねこ"},{e:"🏠",t:"おうち"},{e:"☀️",t:"たいよう"},{e:"🌸",t:"おはな"},{e:"🚗",t:"くるま"},
+  {e:"🐟",t:"さかな"},{e:"🌈",t:"にじ"},{e:"🐶",t:"いぬ"},{e:"🎂",t:"ケーキ"},{e:"🚀",t:"ロケット"},
+  {e:"🐘",t:"ぞう"},{e:"🍎",t:"りんご"},{e:"🌳",t:"き"},{e:"⛵",t:"ふね"},{e:"🦄",t:"ユニコーン"},
+  {e:"😊",t:"えがお"},{e:"🍦",t:"アイス"},{e:"🌙",t:"おつきさま"},{e:"🐢",t:"かめ"},{e:"🎈",t:"ふうせん"}
+];
+var TRACE_SETS = {
+  hira: {label:"あいう", chars:"あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをん".split("")},
+  num:  {label:"123",   chars:"0123456789".split("")},
+  shape:{label:"かたち", chars:["○","△","□","☆","♡"]}
+};
+var dr = {mode:"free", brush:"pen", color:DRAW_COLORS[0], size:12, sym:"none", stamp:"⭐",
+          undo:[], drawing:false, last:null, acc:0, hue:0, tpl:0, themeIdx:0, dirty:false,
+          traceSet:"hira", traceIdx:0};
+var cvBase = document.getElementById("cvBase");
+var cvLines = document.getElementById("cvLines");
+var cvGuide = document.getElementById("cvGuide");
+var ctxB = cvBase.getContext("2d", {willReadFrequently:true});
+var ctxL = cvLines.getContext("2d", {willReadFrequently:true});
+var ctxG = cvGuide.getContext("2d");
+
+/* ---- ぬりえの見本（線画） ---- */
+function tplStyle(c){ c.lineWidth = 9; c.lineCap = "round"; c.lineJoin = "round"; c.strokeStyle = "#3a3128"; }
+function tShape(c, fn, erase){
+  if(erase){ c.save(); c.globalCompositeOperation = "destination-out"; c.beginPath(); fn(c); c.fill(); c.restore(); }
+  c.beginPath(); fn(c); c.stroke();
+}
+function pCirc(x,y,r){ return function(c){ c.arc(x,y,r,0,Math.PI*2); }; }
+function pEll(x,y,rx,ry,rot){ return function(c){ c.ellipse(x,y,rx,ry,rot||0,0,Math.PI*2); }; }
+function pPoly(pts){ return function(c){ c.moveTo(pts[0][0],pts[0][1]); for(var i=1;i<pts.length;i++) c.lineTo(pts[i][0],pts[i][1]); c.closePath(); }; }
+function pLine(pts){ return function(c){ c.moveTo(pts[0][0],pts[0][1]); for(var i=1;i<pts.length;i++) c.lineTo(pts[i][0],pts[i][1]); }; }
+function starPts(cx,cy,ro,ri){
+  var pts=[]; for(var i=0;i<10;i++){ var r=(i%2===0)?ro:ri, a=-Math.PI/2+i*Math.PI/5; pts.push([cx+r*Math.cos(a), cy+r*Math.sin(a)]); }
+  return pts;
+}
+var TEMPLATES = [
+  {icon:"🏠", name:"おうち", draw:function(c){
+    tShape(c,pCirc(90,80,36));
+    tShape(c,pPoly([[105,240],[256,105],[407,240]]));
+    tShape(c,function(c){ c.rect(130,240,252,200); });
+    tShape(c,pLine([[320,162],[320,120],[362,120],[362,200]]));
+    tShape(c,function(c){ c.rect(224,330,64,110); });
+    tShape(c,function(c){ c.rect(158,282,54,54); }); tShape(c,function(c){ c.rect(300,282,54,54); });
+    tShape(c,pLine([[185,282],[185,336]])); tShape(c,pLine([[158,309],[212,309]]));
+    tShape(c,pLine([[327,282],[327,336]])); tShape(c,pLine([[300,309],[354,309]]));
+    tShape(c,pLine([[30,440],[482,440]]));
+    tShape(c,function(c){ c.rect(430,385,22,55); });
+    tShape(c,pCirc(441,350,40),true);
+  }},
+  {icon:"🐱", name:"ねこ", draw:function(c){
+    tShape(c,pPoly([[112,240],[120,92],[235,168]]));
+    tShape(c,pPoly([[400,240],[392,92],[277,168]]));
+    tShape(c,pEll(256,290,160,135),true);
+    tShape(c,pCirc(195,268,22)); tShape(c,pCirc(317,268,22));
+    tShape(c,pCirc(195,270,8)); tShape(c,pCirc(317,270,8));
+    tShape(c,pPoly([[240,318],[272,318],[256,340]]));
+    tShape(c,function(c){ c.moveTo(256,340); c.lineTo(256,358); c.moveTo(256,358); c.quadraticCurveTo(238,388,212,364); c.moveTo(256,358); c.quadraticCurveTo(274,388,300,364); });
+    tShape(c,pLine([[100,300],[185,312]])); tShape(c,pLine([[102,338],[185,332]]));
+    tShape(c,pLine([[412,300],[327,312]])); tShape(c,pLine([[410,338],[327,332]]));
+  }},
+  {icon:"🌸", name:"おはな", draw:function(c){
+    tShape(c,pLine([[60,482],[452,482]]));
+    tShape(c,function(c){ c.rect(238,330,36,152); });
+    tShape(c,function(c){ c.moveTo(238,440); c.quadraticCurveTo(170,360,108,395); c.quadraticCurveTo(160,462,238,440); });
+    tShape(c,function(c){ c.moveTo(274,420); c.quadraticCurveTo(342,340,404,375); c.quadraticCurveTo(352,442,274,420); });
+    for(var k=0;k<6;k++){ var a=-Math.PI/2+k*Math.PI/3; tShape(c,pCirc(256+95*Math.cos(a),235+95*Math.sin(a),56),true); }
+    tShape(c,pCirc(256,235,50),true);
+    tShape(c,pCirc(238,228,6)); tShape(c,pCirc(274,228,6));
+    tShape(c,function(c){ c.arc(256,242,18,0.2*Math.PI,0.8*Math.PI); });
+  }},
+  {icon:"⭐", name:"ほし", draw:function(c){
+    tShape(c,pPoly(starPts(256,268,200,88)));
+    tShape(c,pCirc(215,262,13)); tShape(c,pCirc(297,262,13));
+    tShape(c,function(c){ c.arc(256,292,36,0.15*Math.PI,0.85*Math.PI); });
+    tShape(c,pCirc(184,296,15)); tShape(c,pCirc(328,296,15));
+  }},
+  {icon:"🚗", name:"くるま", draw:function(c){
+    tShape(c,pCirc(420,95,34));
+    tShape(c,pLine([[20,394],[492,394]]));
+    tShape(c,pPoly([[55,330],[55,262],[130,250],[188,175],[338,175],[398,250],[457,262],[457,330]]));
+    tShape(c,pPoly([[205,190],[258,190],[258,248],[158,248]]));
+    tShape(c,pPoly([[272,190],[330,190],[376,248],[272,248]]));
+    tShape(c,pLine([[236,282],[264,282]]));
+    tShape(c,pCirc(440,292,12));
+    tShape(c,pCirc(150,335,46),true); tShape(c,pCirc(150,335,18));
+    tShape(c,pCirc(365,335,46),true); tShape(c,pCirc(365,335,18));
+  }},
+  {icon:"🐟", name:"さかな", draw:function(c){
+    tShape(c,pPoly([[360,256],[470,168],[470,344]]));
+    tShape(c,pPoly([[190,180],[248,106],[312,180]]));
+    tShape(c,pEll(230,256,150,90),true);
+    tShape(c,pCirc(158,238,15)); tShape(c,pCirc(158,238,6));
+    tShape(c,pLine([[84,262],[116,274]]));
+    tShape(c,function(c){ c.arc(212,256,44,-1.0,1.0); });
+    tShape(c,function(c){ c.arc(290,236,22,Math.PI*0.5,Math.PI*1.5); });
+    tShape(c,function(c){ c.arc(290,282,22,Math.PI*0.5,Math.PI*1.5); });
+    tShape(c,pCirc(80,140,16)); tShape(c,pCirc(112,92,11)); tShape(c,pCirc(54,92,8));
+  }},
+  {icon:"🦋", name:"ちょうちょ", draw:function(c){
+    tShape(c,pEll(168,205,100,64,-0.45),true);
+    tShape(c,pEll(344,205,100,64,0.45),true);
+    tShape(c,pEll(188,325,72,52,0.55),true);
+    tShape(c,pEll(324,325,72,52,-0.55),true);
+    tShape(c,pCirc(150,196,22)); tShape(c,pCirc(362,196,22));
+    tShape(c,pCirc(186,326,16)); tShape(c,pCirc(326,326,16));
+    tShape(c,pEll(256,265,16,105),true);
+    tShape(c,function(c){ c.moveTo(250,162); c.quadraticCurveTo(225,110,200,100); c.moveTo(262,162); c.quadraticCurveTo(287,110,312,100); });
+    tShape(c,pCirc(198,98,7)); tShape(c,pCirc(314,98,7));
+  }},
+  {icon:"🌈", name:"にじ", draw:function(c){
+    [200,165,130,95].forEach(function(r){ tShape(c,function(c){ c.arc(256,400,r,Math.PI,0); }); });
+    tShape(c,pLine([[56,400],[456,400]]));
+    tShape(c,pCirc(410,90,34));
+    for(var k=0;k<8;k++){ var a=k*Math.PI/4; tShape(c,pLine([[410+46*Math.cos(a),90+46*Math.sin(a)],[410+62*Math.cos(a),90+62*Math.sin(a)]])); }
+    [[60,405,30],[105,392,38],[150,408,30],[452,405,30],[407,392,38],[362,408,30]].forEach(function(q){ tShape(c,pCirc(q[0],q[1],q[2]),true); });
+  }}
+];
+
+/* ---- 文字の「しん」（まんなか）をさがして 点線にする ---- */
+var GLYPH_FONT = '700 200px "Hiragino Maru Gothic ProN","Yu Gothic","Noto Sans JP","Noto Sans CJK JP",sans-serif';
+var glyphCache = {};
+function thinGlyph(m, N){
+  var changed = true, rm = [];
+  while(changed){
+    changed = false;
+    for(var pass = 0; pass < 2; pass++){
+      rm.length = 0;
+      for(var y = 1; y < N-1; y++) for(var x = 1; x < N-1; x++){
+        var i = y*N + x; if(!m[i]) continue;
+        var p2 = m[i-N], p3 = m[i-N+1], p4 = m[i+1], p5 = m[i+N+1], p6 = m[i+N], p7 = m[i+N-1], p8 = m[i-1], p9 = m[i-N-1];
+        var B = p2+p3+p4+p5+p6+p7+p8+p9; if(B < 2 || B > 6) continue;
+        var A = (!p2&&p3?1:0)+(!p3&&p4?1:0)+(!p4&&p5?1:0)+(!p5&&p6?1:0)+(!p6&&p7?1:0)+(!p7&&p8?1:0)+(!p8&&p9?1:0)+(!p9&&p2?1:0);
+        if(A !== 1) continue;
+        if(pass === 0){ if(p2*p4*p6 || p4*p6*p8) continue; } else { if(p2*p4*p8 || p2*p6*p8) continue; }
+        rm.push(i);
+      }
+      for(var k = 0; k < rm.length; k++) m[rm[k]] = 0;
+      if(rm.length) changed = true;
+    }
+  }
+}
+function nbrs(m, N, i){
+  var out = [], x = i % N, y = (i / N) | 0;
+  for(var dy = -1; dy <= 1; dy++) for(var dx = -1; dx <= 1; dx++){
+    if(!dx && !dy) continue;
+    var nx = x+dx, ny = y+dy;
+    if(nx < 0 || ny < 0 || nx >= N || ny >= N) continue;
+    var j = ny*N + nx; if(m[j]) out.push(j);
+  }
+  return out;
+}
+function pruneSpurs(m, N, maxLen){
+  var ends = [];
+  for(var i = 0; i < N*N; i++) if(m[i] && nbrs(m, N, i).length === 1) ends.push(i);
+  ends.forEach(function(e){
+    var path = [e], prev = -1, cur = e, hitJunction = false;
+    for(var s = 0; s < maxLen; s++){
+      var ns = nbrs(m, N, cur).filter(function(j){ return j !== prev; });
+      if(!ns.length) break;
+      prev = cur; cur = ns[0]; 
+      if(nbrs(m, N, cur).length >= 3){ hitJunction = true; break; }
+      path.push(cur);
+    }
+    if(hitJunction) path.forEach(function(j){ m[j] = 0; });
+  });
+}
+function glyphDots(ch){
+  if(glyphCache[ch]) return glyphCache[ch];
+  var N = 256, cv = document.createElement("canvas"); cv.width = cv.height = N;
+  var c = cv.getContext("2d", {willReadFrequently:true});
+  c.fillStyle = "#fff"; c.fillRect(0, 0, N, N);
+  c.font = GLYPH_FONT; c.textAlign = "center"; c.textBaseline = "middle";
+  c.fillStyle = "#000"; c.fillText(ch, 128, 135);
+  var d = c.getImageData(0, 0, N, N).data, m = new Uint8Array(N*N);
+  for(var i = 0; i < N*N; i++) m[i] = d[i*4] < 128 ? 1 : 0;
+  thinGlyph(m, N);
+  pruneSpurs(m, N, 7);
+  var gap = 11, dots = [], grid = {}, vis = new Uint8Array(N*N);
+  function near(x, y){
+    for(var gx = -1; gx <= 1; gx++) for(var gy = -1; gy <= 1; gy++){
+      var L = grid[((x/gap|0)+gx) + "," + ((y/gap|0)+gy)]; if(!L) continue;
+      for(var k = 0; k < L.length; k++) if(Math.hypot(L[k][0]-x, L[k][1]-y) < gap) return true;
+    }
+    return false;
+  }
+  function emit(j){
+    var x = j % N, y = (j / N) | 0; if(near(x, y)) return;
+    var key = (x/gap|0) + "," + (y/gap|0); (grid[key] = grid[key] || []).push([x, y]);
+    dots.push([x*2, y*2]);
+  }
+  function walk(st){
+    var stack = [st];
+    while(stack.length){
+      var j = stack.pop(); if(vis[j]) continue; vis[j] = 1; emit(j);
+      nbrs(m, N, j).forEach(function(q){ if(!vis[q]) stack.push(q); });
+    }
+  }
+  for(var a = 0; a < N*N; a++) if(m[a] && !vis[a] && nbrs(m, N, a).length === 1) walk(a);   // はしから
+  for(var b = 0; b < N*N; b++) if(m[b] && !vis[b]) walk(b);                                // わっか など
+  glyphCache[ch] = dots;
+  return dots;
+}
+/* ---- なぞりがきの見本 ---- */
+function drawTraceGuide(ch){
+  var g = ctxG; g.clearRect(0,0,DRAW_SIZE,DRAW_SIZE);
+  g.save();
+  g.lineCap = "round"; g.lineJoin = "round";
+  var shapes = {
+    "○": function(c){ c.arc(256,256,170,0,Math.PI*2); },
+    "△": function(c){ c.moveTo(256,80); c.lineTo(430,400); c.lineTo(82,400); c.closePath(); },
+    "□": function(c){ c.rect(92,92,328,328); },
+    "☆": function(c){ var pts=starPts(256,270,190,80); c.moveTo(pts[0][0],pts[0][1]); for(var i=1;i<pts.length;i++) c.lineTo(pts[i][0],pts[i][1]); c.closePath(); },
+    "♡": function(c){ c.moveTo(256,420); c.bezierCurveTo(50,290,110,100,256,200); c.bezierCurveTo(402,100,462,290,256,420); }
+  };
+  if(shapes[ch]){
+    g.beginPath(); shapes[ch](g); g.strokeStyle = "#EFE8DA"; g.lineWidth = 46; g.stroke();
+    g.beginPath(); shapes[ch](g); g.strokeStyle = "#BDB3A1"; g.lineWidth = 4; g.setLineDash([14,12]); g.stroke();
+  } else {
+    g.font = '700 400px "Hiragino Maru Gothic ProN","Yu Gothic","Noto Sans JP","Noto Sans CJK JP",sans-serif';
+    g.textAlign = "center"; g.textBaseline = "middle";
+    g.fillStyle = "#ECE5D8"; g.fillText(ch, 256, 270);
+    // 文字の ふちを2本の点線にせず、ふでの まんなかに 点線を1本だけ ひく
+    g.fillStyle = "#968B78";
+    glyphDots(ch).forEach(function(q){ g.beginPath(); g.arc(q[0], q[1], 4.4, 0, Math.PI*2); g.fill(); });
+  }
+  g.restore();
+}
+
+/* ---- キャンバス操作 ---- */
+function clearAllCanvases(){
+  ctxB.clearRect(0,0,DRAW_SIZE,DRAW_SIZE);
+  ctxL.clearRect(0,0,DRAW_SIZE,DRAW_SIZE);
+  ctxG.clearRect(0,0,DRAW_SIZE,DRAW_SIZE);
+}
+function pushUndo(){
+  try{
+    dr.undo.push(ctxB.getImageData(0,0,DRAW_SIZE,DRAW_SIZE));
+    if(dr.undo.length > 12) dr.undo.shift();
+  }catch(e){}
+}
+function undoDraw(){
+  if(!dr.undo.length){ toast("もどせる ものが ないよ"); return; }
+  ctxB.putImageData(dr.undo.pop(), 0, 0);
+  SFX.pop();
+}
+function clearDrawing(){
+  pushUndo();
+  ctxB.clearRect(0,0,DRAW_SIZE,DRAW_SIZE);
+  dr.dirty = false;
+  SFX.pop();
+  toast("まっしろに したよ（もどすで もとに もどるよ）");
+}
+function symPoints(x, y){
+  var W = DRAW_SIZE, c = W/2, out = [[x,y]];
+  if(dr.mode === "trace" || dr.mode === "coloring") return out;
+  if(dr.sym === "mirror"){ out.push([W-x, y]); }
+  else if(dr.sym === "spin"){
+    var dx = x-c, dy = y-c;
+    for(var k=1;k<6;k++){ var a = k*Math.PI/3; out.push([c + dx*Math.cos(a) - dy*Math.sin(a), c + dx*Math.sin(a) + dy*Math.cos(a)]); }
+  }
+  return out;
+}
+function stampPx(){ return Math.round(dr.size*4.4 + 10); }
+function sparkleAt(ctx, x, y, r, rot){
+  ctx.save(); ctx.translate(x,y); ctx.rotate(rot);
+  ctx.beginPath(); ctx.moveTo(0,-r);
+  ctx.quadraticCurveTo(0,0,r,0); ctx.quadraticCurveTo(0,0,0,r);
+  ctx.quadraticCurveTo(0,0,-r,0); ctx.quadraticCurveTo(0,0,0,-r);
+  ctx.closePath(); ctx.fill(); ctx.restore();
+}
+function stampAt(ctx, x, y){
+  if(dr.brush === "sparkle"){
+    ctx.fillStyle = dr.color; ctx.shadowColor = dr.color; ctx.shadowBlur = 10;
+    sparkleAt(ctx, x + (Math.random()-.5)*dr.size, y + (Math.random()-.5)*dr.size, dr.size*(0.9 + Math.random()*1.3), Math.random()*Math.PI);
+  } else {
+    ctx.font = stampPx() + 'px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText(dr.stamp, x, y);
+  }
+}
+function brushColor(){
+  return (dr.brush === "rainbow") ? ("hsl(" + Math.round(dr.hue) + ",90%,55%)") : dr.color;
+}
+function drawDot(p){
+  var pts = symPoints(p.x, p.y), ctx = ctxB;
+  ctx.save();
+  if(dr.brush === "sparkle" || dr.brush === "stamp"){
+    pts.forEach(function(q){ stampAt(ctx, q[0], q[1]); });
+  } else {
+    if(dr.brush === "eraser"){ ctx.globalCompositeOperation = "destination-out"; ctx.fillStyle = "#000"; }
+    else ctx.fillStyle = brushColor();
+    var r = (dr.brush === "eraser" ? dr.size*1.8 : dr.size) / 2;
+    pts.forEach(function(q){ ctx.beginPath(); ctx.arc(q[0], q[1], r, 0, Math.PI*2); ctx.fill(); });
+  }
+  ctx.restore();
+}
+function drawSegment(a, b){
+  var A = symPoints(a.x, a.y), B = symPoints(b.x, b.y), ctx = ctxB;
+  var dist = Math.hypot(b.x-a.x, b.y-a.y);
+  ctx.save();
+  if(dr.brush === "sparkle" || dr.brush === "stamp"){
+    dr.acc += dist;
+    var step = (dr.brush === "stamp") ? stampPx()*0.8 : dr.size*1.5 + 6;
+    if(dr.acc >= step){ dr.acc = 0; B.forEach(function(q){ stampAt(ctx, q[0], q[1]); }); }
+  } else {
+    ctx.lineCap = "round"; ctx.lineJoin = "round";
+    if(dr.brush === "eraser"){ ctx.globalCompositeOperation = "destination-out"; ctx.strokeStyle = "#000"; ctx.lineWidth = dr.size*1.8; }
+    else {
+      if(dr.brush === "rainbow") dr.hue = (dr.hue + dist*1.4) % 360;
+      ctx.strokeStyle = brushColor(); ctx.lineWidth = dr.size;
+    }
+    for(var i=0;i<A.length;i++){ ctx.beginPath(); ctx.moveTo(A[i][0], A[i][1]); ctx.lineTo(B[i][0], B[i][1]); ctx.stroke(); }
+  }
+  ctx.restore();
+}
+function hexToRgb(h){ var n = parseInt(h.slice(1),16); return {r:(n>>16)&255, g:(n>>8)&255, b:n&255}; }
+function doFill(p){
+  var W = DRAW_SIZE, x = Math.max(0,Math.min(W-1,Math.floor(p.x))), y = Math.max(0,Math.min(W-1,Math.floor(p.y)));
+  var ld = ctxL.getImageData(0,0,W,W).data;
+  var barrier = new Uint8Array(W*W);
+  for(var i=0;i<W*W;i++){ barrier[i] = ld[i*4+3] > 100 ? 1 : 0; }
+  if(barrier[y*W+x]) return;                 // 線の上をタップ → なにもしない
+  pushUndo();
+  var img = ctxB.getImageData(0,0,W,W), px = new Uint32Array(img.data.buffer);
+  var tc = hexToRgb(dr.color);
+  var newV = ((255<<24) | (tc.b<<16) | (tc.g<<8) | tc.r) >>> 0;
+  var seed = px[y*W+x];
+  if(seed === newV){ dr.undo.pop(); return; }
+  var stack = [x,y], filled = 0;
+  while(stack.length){
+    var cy = stack.pop(), cx = stack.pop();
+    var idx = cy*W + cx;
+    if(px[idx] !== seed || barrier[idx]) continue;
+    var l = cx, r = cx;
+    while(l>0 && px[cy*W+l-1] === seed && !barrier[cy*W+l-1]) l--;
+    while(r<W-1 && px[cy*W+r+1] === seed && !barrier[cy*W+r+1]) r++;
+    for(var xx=l; xx<=r; xx++){ px[cy*W+xx] = newV; filled++; }
+    for(var dy=-1; dy<=1; dy+=2){
+      var ny = cy+dy; if(ny<0 || ny>=W) continue;
+      var inRun = false;
+      for(var xx2=l; xx2<=r; xx2++){
+        var ok = px[ny*W+xx2] === seed && !barrier[ny*W+xx2];
+        if(ok && !inRun){ stack.push(xx2, ny); inRun = true; } else if(!ok){ inRun = false; }
+      }
+    }
+  }
+  ctxB.putImageData(img, 0, 0);
+  dr.dirty = true;
+  SFX.pop();
+  var c = centerOf(cvBase), rect = cvBase.getBoundingClientRect();
+  burstAt(rect.left + p.x*rect.width/W, rect.top + p.y*rect.height/W, ["✨","⭐"], 4);
+}
+function ptFromEvent(e){
+  var r = cvBase.getBoundingClientRect();
+  return {x:(e.clientX - r.left)*DRAW_SIZE/r.width, y:(e.clientY - r.top)*DRAW_SIZE/r.height};
+}
+cvBase.addEventListener("pointerdown", function(e){
+  if(!e.isPrimary) return;
+  e.preventDefault();
+  var p = ptFromEvent(e);
+  if(dr.mode === "coloring"){ doFill(p); return; }
+  try{ cvBase.setPointerCapture(e.pointerId); }catch(_){}
+  pushUndo();
+  dr.drawing = true; dr.last = p; dr.raw = p; dr.acc = 0; dr.dirty = true;
+  drawDot(p);
+});
+cvBase.addEventListener("pointermove", function(e){
+  if(!dr.drawing || !e.isPrimary) return;
+  e.preventDefault();
+  var evs = (e.getCoalescedEvents && e.getCoalescedEvents().length) ? e.getCoalescedEvents() : [e];
+  for(var i=0;i<evs.length;i++){
+    var p = ptFromEvent(evs[i]);
+    dr.raw = p;
+    var L = smoothLen();
+    if(L > 0){
+      var dx = p.x - dr.last.x, dy = p.y - dr.last.y, dd = Math.hypot(dx, dy);
+      if(dd <= L) continue;                       // ちいさな ブレは むし
+      var kk = (dd - L) / dd;
+      p = {x: dr.last.x + dx*kk, y: dr.last.y + dy*kk};
+    }
+    drawSegment(dr.last, p);
+    dr.last = p;
+  }
+});
+function smoothLen(){ return (dr.mode === "trace" && dr.brush !== "eraser") ? 9 : 0; }
+function endStroke(){
+  if(dr.drawing && dr.raw && dr.last && smoothLen() > 0 && (dr.raw.x !== dr.last.x || dr.raw.y !== dr.last.y)) drawSegment(dr.last, dr.raw);
+  dr.drawing = false; dr.last = null; dr.raw = null;
+}
+cvBase.addEventListener("pointerup", endStroke);
+cvBase.addEventListener("pointercancel", endStroke);
+cvBase.addEventListener("pointerleave", function(){ if(dr.drawing) endStroke(); });
+
+/* ---- ツール表示 ---- */
+function mkChip(parent, html, cls, onClick){
+  var b = document.createElement("button");
+  b.className = "tchip" + (cls ? " " + cls : "");
+  b.innerHTML = html;
+  b.addEventListener("click", onClick);
+  parent.appendChild(b);
+  return b;
+}
+function renderTools(){
+  var free = (dr.mode === "free" || dr.mode === "theme");
+  var showBrush = (dr.mode !== "coloring");
+  var brushRow = document.getElementById("brushRow");
+  brushRow.classList.toggle("hidden", !showBrush);
+  brushRow.innerHTML = "";
+  if(showBrush){
+    [["pen","🖌️ ふで"],["rainbow","🌈 にじ"],["sparkle","✨ きらきら"],["stamp","⭐ スタンプ"],["eraser","🧽 けしごむ"]].forEach(function(b){
+      if(!free && b[0] === "stamp") return;
+      var pt = b[1].split(" ");
+      var el = mkChip(brushRow, '<span class="ti">'+pt[0]+'</span><span>'+pt[1]+'</span>', "tall" + (dr.brush === b[0] ? " sel" : ""), function(){ dr.brush = b[0]; SFX.pop(); renderTools(); });
+    });
+  }
+  var stampRow = document.getElementById("stampRow");
+  stampRow.classList.toggle("hidden", !(free && dr.brush === "stamp"));
+  stampRow.innerHTML = "";
+  DRAW_STAMPS.forEach(function(st){
+    mkChip(stampRow, st, "big" + (dr.stamp === st ? " sel" : ""), function(){ dr.stamp = st; SFX.pop(); renderTools(); });
+  });
+  var symRow = document.getElementById("symRow");
+  symRow.classList.toggle("hidden", !free);
+  symRow.innerHTML = "";
+  if(free){
+    [["none","なし"],["mirror","🪞 ミラー"],["spin","🌀 くるくる"]].forEach(function(m){
+      mkChip(symRow, m[1], dr.sym === m[0] ? "sel" : "", function(){ dr.sym = m[0]; SFX.pop(); renderTools(); });
+    });
+  }
+  var colorRow = document.getElementById("colorRow");
+  colorRow.classList.toggle("hidden", free && dr.brush === "stamp");
+  colorRow.innerHTML = "";
+  DRAW_COLORS.forEach(function(col){
+    var b = document.createElement("button");
+    b.className = "swatch" + (dr.color === col ? " sel" : "");
+    b.style.background = col;
+    b.setAttribute("aria-label", "いろ");
+    b.addEventListener("click", function(){
+      dr.color = col;
+      if(dr.brush === "eraser" || dr.brush === "rainbow") dr.brush = "pen";
+      SFX.pop(); renderTools();
+    });
+    colorRow.appendChild(b);
+  });
+  var opRow = document.getElementById("opRow");
+  opRow.innerHTML = "";
+  if(dr.mode !== "coloring"){
+    [[5,8],[12,16],[24,26]].forEach(function(sz){
+      mkChip(opRow, '<span class="dotsz" style="width:'+sz[1]+'px;height:'+sz[1]+'px"></span>', "dot" + (dr.size === sz[0] ? " sel" : ""), function(){ dr.size = sz[0]; SFX.pop(); renderTools(); });
+    });
+  }
+  mkChip(opRow, "↩ もどす", "", undoDraw);
+  mkChip(opRow, "🗑 ぜんぶ けす", "", clearDrawing);
+  if(dr.mode === "theme"){ /* おだいは上のバーで変更 */ }
+}
+function renderTemplateChips(){
+  var tabs = document.getElementById("tplTabs"), chips = document.getElementById("tplChips");
+  tabs.innerHTML = ""; chips.innerHTML = "";
+  if(dr.mode === "coloring"){
+    tabs.classList.add("hidden"); chips.classList.remove("hidden");
+    TEMPLATES.forEach(function(t, i){
+      mkChip(chips, '<span class="ti">'+t.icon+'</span><span>'+t.name+'</span>', "tall" + (dr.tpl === i ? " sel" : ""), function(){ guard(function(){ loadTemplate(i); }); });
+    });
+  } else if(dr.mode === "trace"){
+    tabs.classList.remove("hidden"); chips.classList.remove("hidden");
+    Object.keys(TRACE_SETS).forEach(function(k){
+      mkChip(tabs, TRACE_SETS[k].label, dr.traceSet === k ? "sel" : "", function(){ guard(function(){ dr.traceSet = k; dr.traceIdx = 0; loadTraceChar(0); renderTemplateChips(); }); });
+    });
+    var tlist = TRACE_SETS[dr.traceSet].chars, nT = tlist.length;
+    mkChip(chips, "◀", "nav", function(){ guard(function(){ loadTraceChar((dr.traceIdx + nT - 1) % nT); renderTemplateChips(); SFX.pop(); }); });
+    mkChip(chips, tlist[dr.traceIdx] + " <small>" + (dr.traceIdx + 1) + "/" + nT + "</small>", "big sel cur", function(){});
+    mkChip(chips, "▶", "nav", function(){ guard(nextTraceChar); });
+  } else {
+    tabs.classList.add("hidden"); chips.classList.add("hidden");
+  }
+}
+function loadTemplate(i){
+  dr.tpl = i;
+  ctxL.clearRect(0,0,DRAW_SIZE,DRAW_SIZE);
+  ctxB.clearRect(0,0,DRAW_SIZE,DRAW_SIZE);
+  dr.undo = []; dr.dirty = false;
+  ctxL.save(); tplStyle(ctxL); TEMPLATES[i].draw(ctxL); ctxL.restore();
+  renderTemplateChips();
+  SFX.pop();
+}
+function loadTraceChar(i){
+  dr.traceIdx = i;
+  ctxB.clearRect(0,0,DRAW_SIZE,DRAW_SIZE);
+  dr.undo = []; dr.dirty = false;
+  drawTraceGuide(TRACE_SETS[dr.traceSet].chars[i]);
+}
+function nextTraceChar(){
+  var list = TRACE_SETS[dr.traceSet].chars;
+  loadTraceChar((dr.traceIdx + 1) % list.length);
+  renderTemplateChips();
+  SFX.pop();
+}
+function pickTheme(){
+  var n;
+  do { n = Math.floor(Math.random()*DRAW_THEMES.length); } while(n === dr.themeIdx && DRAW_THEMES.length > 1);
+  dr.themeIdx = n;
+  var t = DRAW_THEMES[n];
+  document.getElementById("drawThemeText").textContent = t.e + " " + t.t + "を かいてみよう！";
+}
+document.getElementById("btnTheme").addEventListener("click", function(){ pickTheme(); SFX.pop(); });
+
+/* ---- 画面の出し入れ ---- */
+var DRAW_TITLES = {free:"じゆうに かこう", theme:"おだいで かこう", coloring:"ぬりえ", trace:"なぞりがき"};
+function openDrawHub(){
+  stopSpeaking();
+  document.getElementById("galleryCount").textContent = state.child && state.child.gallery.length ? "（" + state.child.gallery.length + "まい）" : "";
+  showScreen("screen-drawhub");
+}
+function openDraw(mode){
+  dr.mode = mode; dr.undo = []; dr.dirty = false; dr.drawing = false;
+  if(mode === "trace" || mode === "coloring"){
+    if(dr.brush === "stamp" || dr.brush === "sparkle") dr.brush = "pen";
+  }
+  clearAllCanvases();
+  document.getElementById("drawTitle").textContent = DRAW_TITLES[mode];
+  document.getElementById("drawTheme").classList.toggle("hidden", mode !== "theme");
+  if(mode === "theme") pickTheme();
+  if(mode === "coloring"){ renderTemplateChips(); loadTemplate(dr.tpl); }
+  else if(mode === "trace"){ renderTemplateChips(); loadTraceChar(dr.traceIdx); }
+  else { renderTemplateChips(); }
+  renderTools();
+  showScreen("screen-draw");
+  if(mode === "free" || mode === "theme") toast("ゆびで なぞって かいてみよう！");
+  else if(mode === "coloring") toast("ぬりたい ところを タップ！");
+  else toast("うすい もじを なぞってね");
+}
+document.getElementById("btnDrawBack").addEventListener("click", function(){ guard(openDrawHub); });
+document.querySelectorAll("[data-dmode]").forEach(function(b){
+  b.addEventListener("click", function(){ SFX.pop(); openDraw(b.getAttribute("data-dmode")); });
+});
+
+/* ---- ほぞん・ギャラリー ---- */
+function exportDrawing(){
+  var out = document.createElement("canvas"); out.width = 384; out.height = 384;
+  var c = out.getContext("2d");
+  c.fillStyle = "#fff"; c.fillRect(0,0,384,384);
+  c.drawImage(cvBase, 0, 0, 384, 384);
+  c.drawImage(cvLines, 0, 0, 384, 384);
+  return out.toDataURL("image/jpeg", 0.82);
+}
+function saveDrawing(){
+  if(!dr.dirty){ toast("まだ なにも かいてないよ"); return; }
+  var c = state.child; if(!c) return;
+  var img = exportDrawing();
+  c.gallery.unshift({id: Date.now(), mode: dr.mode, img: img});
+  while(c.gallery.length > 30) c.gallery.pop();
+  c.drawTotal = (c.drawTotal || 0) + 1;
+  var gain = 0;
+  if((c.today.drawStars || 0) < 3){ c.today.drawStars += 1; c.stars += 1; gain = 1; }
+  try{ localStorage.setItem(STORE_PREFIX+state.childId, JSON.stringify(c)); }
+  catch(e){ while(c.gallery.length > 5){ c.gallery.pop(); try{ localStorage.setItem(STORE_PREFIX+state.childId, JSON.stringify(c)); break; }catch(e2){} } }
+  dr.dirty = false;
+  SFX.clear();
+  confetti(30);
+  toast(gain ? "🖼️ ギャラリーに ほぞん！ ⭐ +1" : "🖼️ ギャラリーに ほぞんしたよ！");
+  checkBadges();
+  afterSave(c.drawTotal);
+}
+document.getElementById("btnDrawSave").addEventListener("click", saveDrawing);
+
+
+/* ---- 日時・おいわい・ほぞんの かくにん ---- */
+function fmtDate(ts, short){
+  var d = new Date(ts), z = function(n){ return (n < 10 ? "0" : "") + n; };
+  var hm = z(d.getHours()) + ":" + z(d.getMinutes());
+  return short ? (d.getMonth()+1) + "/" + d.getDate() + " " + hm : d.getFullYear() + "/" + (d.getMonth()+1) + "/" + d.getDate() + " " + hm;
+}
+var msTheme = 0;
+function setTheme(n){
+  dr.themeIdx = n; var t = DRAW_THEMES[n];
+  document.getElementById("drawThemeText").textContent = t.e + " " + t.t + "を かいてみよう！";
+}
+function afterSave(total){
+  if(total !== 1 && total % 5 !== 0) return;          // 1まい目 と 5まいごと
+  document.getElementById("msEm").textContent = total === 1 ? "🎉" : "🏆";
+  document.getElementById("msT").textContent = total === 1 ? "はじめての え！" : total + "まい かいたよ！";
+  document.getElementById("msS").textContent = total === 1 ? "ギャラリーに のこったよ！ また かいてね" : "すごい！ もっと かいてみよう";
+  document.getElementById("msModal").classList.add("show");
+}
+document.getElementById("msClose").addEventListener("click", function(){ document.getElementById("msModal").classList.remove("show"); });
+document.getElementById("msNext").addEventListener("click", function(){
+  document.getElementById("msModal").classList.remove("show");
+  openDraw(dr.mode);
+});
+var leaveCont = null;
+function guard(fn){
+  if(!dr.dirty){ fn(); return; }
+  leaveCont = fn; document.getElementById("leaveModal").classList.add("show");
+}
+function closeLeave(){ document.getElementById("leaveModal").classList.remove("show"); }
+document.getElementById("lvSave").addEventListener("click", function(){ closeLeave(); saveDrawing(); var f = leaveCont; leaveCont = null; if(f) f(); });
+document.getElementById("lvDrop").addEventListener("click", function(){ closeLeave(); dr.dirty = false; var f = leaveCont; leaveCont = null; if(f) f(); });
+document.getElementById("lvStay").addEventListener("click", function(){ closeLeave(); leaveCont = null; });
+window.addEventListener("beforeunload", function(e){ if(dr.dirty && !document.getElementById("screen-draw").hidden){ e.preventDefault(); e.returnValue = ""; } });
+
+var galleryOpenId = null, galleryDelArmed = false;
+function renderGallery(){
+  var grid = document.getElementById("galleryGrid"), c = state.child;
+  grid.innerHTML = "";
+  if(!c || !c.gallery.length){
+    var d = document.createElement("div");
+    d.className = "galleryempty"; d.style.gridColumn = "1 / -1";
+    d.innerHTML = "まだ えが ないよ。<br>かいて「💾 できた！」を おすと ここに のこるよ！";
+    grid.appendChild(d);
+    return;
+  }
+  c.gallery.forEach(function(g){
+    var b = document.createElement("button");
+    b.className = "gthumb";
+    var im = document.createElement("img"); im.src = g.img; im.alt = "えかいた え";
+    b.appendChild(im);
+    var dt = document.createElement("span"); dt.className = "gdate"; dt.textContent = fmtDate(g.id, true); b.appendChild(dt);
+    b.addEventListener("click", function(){ openGalleryModal(g.id); });
+    grid.appendChild(b);
+  });
+}
+function openGalleryModal(id){
+  var g = state.child.gallery.filter(function(x){ return x.id === id; })[0];
+  if(!g) return;
+  galleryOpenId = id; galleryDelArmed = false;
+  document.getElementById("gprevImg").src = g.img;
+  document.getElementById("gdate").textContent = "📅 " + fmtDate(g.id, false);
+  document.getElementById("gDownload").href = g.img;
+  document.getElementById("gDownload").setAttribute("download", "oekaki-" + fmtDate(g.id, false).replace(/[^0-9]/g, "").slice(0, 12) + ".jpg");
+  document.getElementById("btnGDel").textContent = "🗑 けす";
+  document.getElementById("galleryModal").classList.add("show");
+}
+function closeGalleryModal(){
+  document.getElementById("galleryModal").classList.remove("show");
+  galleryOpenId = null;
+}
+document.getElementById("btnGClose").addEventListener("click", closeGalleryModal);
+document.getElementById("galleryModal").addEventListener("click", function(e){ if(e.target === this) closeGalleryModal(); });
+document.getElementById("btnGDel").addEventListener("click", function(){
+  if(!galleryDelArmed){ galleryDelArmed = true; this.textContent = "ほんとに けす？"; return; }
+  var c = state.child;
+  c.gallery = c.gallery.filter(function(x){ return x.id !== galleryOpenId; });
+  saveChild();
+  closeGalleryModal();
+  renderGallery();
+  toast("けしたよ");
+});
+document.getElementById("btnGallery").addEventListener("click", function(){
+  SFX.pop(); renderGallery(); showScreen("screen-gallery");
+});
+document.getElementById("btnGalleryBack").addEventListener("click", openDrawHub);
+
+
+/* ---- 1画面におさめる：のこりの高さに あわせて キャンバスを正方形にする ---- */
+function fitCanvas() {
+  var sc = $("screen-draw"); if (sc.hidden) return;
+  var wrap = $("canvasWrap"), cs = getComputedStyle(sc);
+  var gap = parseFloat(cs.rowGap) || 0;
+  var padV = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom), padH = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight);
+  var used = 0, n = 0;
+  for (var i = 0; i < sc.children.length; i++) {
+    var el = sc.children[i];
+    if (el.hidden || el.classList.contains("hidden")) continue;
+    n++; if (el !== wrap) used += el.offsetHeight;
+  }
+  var availH = sc.clientHeight - padV - used - gap * (n - 1);
+  var size = Math.floor(Math.max(120, Math.min(availH, sc.clientWidth - padH, 520)));
+  wrap.style.width = wrap.style.height = size + "px";
+}
+new MutationObserver(fitCanvas).observe($("screen-draw"), { subtree: true, childList: true, attributes: true, attributeFilter: ["class", "hidden"] });
+window.addEventListener("resize", fitCanvas);
+window.addEventListener("orientationchange", fitCanvas);
+openDrawHub();
+
+var _D = $("drawer"), _SC = $("scrim");
+function openM() { _D.classList.add("open"); _SC.classList.add("open"); _D.setAttribute("aria-hidden", "false"); }
+function closeM() { _D.classList.remove("open"); _SC.classList.remove("open"); _D.setAttribute("aria-hidden", "true"); }
+$("menuBtn").addEventListener("click", openM); _SC.addEventListener("click", closeM);
+document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeM(); });
+})();
+</script>
+<script src="../park.js" defer></script>
+</body>
+</html>
