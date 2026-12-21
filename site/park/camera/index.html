@@ -77,6 +77,8 @@ h1{margin:0;font-size:clamp(22px,6.4vw,30px);font-weight:900;letter-spacing:.04e
 .view{flex:1;min-height:0;position:relative;border:3px solid var(--edge);border-radius:20px;overflow:hidden;background:#2B1B3D;box-shadow:0 5px 0 var(--edge)}
 .view canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
 .hintp{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);padding:4px 12px;border:2px solid var(--edge);border-radius:99px;background:rgba(255,253,246,.92);font-size:12px;font-weight:900;pointer-events:none;white-space:nowrap}
+.zr{flex:none;display:flex;align-items:center;gap:10px;padding:0 6px;font-size:20px}
+.zr input{flex:1;min-width:0;height:32px;accent-color:var(--tomato)}
 .fxg{flex:none;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .fx{height:56px;padding:2px;border:3px solid var(--edge);border-radius:14px;background:var(--white);box-shadow:0 3px 0 var(--edge);display:grid;place-items:center;align-content:center;font-size:11px;font-weight:900;line-height:1.15;cursor:pointer;white-space:nowrap}
 .fx span{font-size:22px;line-height:1.1}
@@ -104,6 +106,7 @@ a.btn{display:grid;place-items:center;text-decoration:none;color:var(--ink)}
   </div>
   <div class="scr" id="play" hidden style="overflow:hidden">
     <div class="view" id="view"><canvas id="cv"></canvas><div class="hintp" id="hintp">ゆびで うごかせるよ</div></div>
+    <div class="zr"><span aria-hidden="true">🔍</span><input type="range" id="wide" min="0" max="1" step="0.05" aria-label="うつるはんい"><span aria-hidden="true">🖼️</span></div>
     <div class="fxg" id="fxg"></div>
     <div class="row"><button class="btn" id="flipBtn">🔄 きりかえ</button><button class="btn go" id="shotBtn">📸 とる</button></div>
   </div>
@@ -126,7 +129,7 @@ a.btn{display:grid;place-items:center;text-decoration:none;color:var(--ink)}
 "use strict";
 function $(id) { return document.getElementById(id); }
 var FX = [["🪞","ミラー"],["◀","ひだり"],["▶","みぎ"],["🎈","ふくらむ"],["🔍","ちぢむ"],["🌀","うずまき"],["🔮","まんげき"],["🌊","ぐにゃぐにゃ"]];
-var S = { fx: 0, facing: "user", ctr: [0.5, 0.45], stream: null, running: false, url: null };
+var S = { wide: 0, fx: 0, facing: "user", ctr: [0.5, 0.45], stream: null, running: false, url: null };
 var cv = $("cv"), gl = null, U = {}, tex = null;
 var video = document.createElement("video");
 video.setAttribute("playsinline", ""); video.muted = true; video.autoplay = true;
@@ -134,7 +137,7 @@ video.setAttribute("playsinline", ""); video.muted = true; video.autoplay = true
 var VS = "attribute vec2 aPos;varying vec2 vUv;void main(){vUv=vec2(aPos.x*0.5+0.5,0.5-aPos.y*0.5);gl_Position=vec4(aPos,0.0,1.0);}";
 var FS = [
 "precision mediump float;varying vec2 vUv;",
-"uniform sampler2D uTex;uniform vec2 uRes;uniform vec2 uVid;uniform vec2 uCtr;uniform float uT;uniform float uFx;uniform float uMir;",
+"uniform sampler2D uTex;uniform vec2 uRes;uniform vec2 uVid;uniform vec2 uCtr;uniform float uT;uniform float uFx;uniform float uMir;uniform float uWide;",
 "void main(){",
 " float sa=uRes.x/uRes.y;vec2 asp=vec2(sa,1.0);vec2 d=vUv;vec2 q=(d-uCtr)*asp;float r=length(q);",
 " if(uFx<0.5){}",
@@ -146,8 +149,8 @@ var FS = [
 " else if(uFx<6.5){float a=atan(q.y,q.x)+uT*0.3;float seg=1.0471976;a=mod(a,seg);a=abs(a-seg*0.5);d=uCtr+r*0.9*vec2(cos(a),sin(a))/asp;}",
 " else{d.x+=0.025*sin(d.y*16.0+uT*3.0);d.y+=0.025*sin(d.x*12.0+uT*2.4);}",
 " d=clamp(d,0.0,1.0);",
-" float va=uVid.x/uVid.y;vec2 v=d;",
-" if(sa<va)v.x=(d.x-0.5)*sa/va+0.5;else v.y=(d.y-0.5)*va/sa+0.5;",
+" float va=uVid.x/uVid.y;vec2 sc=(sa<va)?vec2(sa/va,1.0):vec2(1.0,va/sa);vec2 sn=(sa<va)?vec2(1.0,va/sa):vec2(sa/va,1.0);vec2 v=(d-0.5)*mix(sc,sn,uWide)+0.5;",
+" if(v.x<0.0||v.x>1.0||v.y<0.0||v.y>1.0){gl_FragColor=vec4(0.169,0.106,0.239,1.0);return;}",
 " if(uMir>0.5)v.x=1.0-v.x;",
 " gl_FragColor=texture2D(uTex,v);}"
 ].join("\n");
@@ -168,7 +171,7 @@ function initGL(){
   tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-  ["uTex","uRes","uVid","uCtr","uT","uFx","uMir"].forEach(function(n){ U[n] = gl.getUniformLocation(p, n); });
+  ["uTex","uRes","uVid","uCtr","uT","uFx","uMir","uWide"].forEach(function(n){ U[n] = gl.getUniformLocation(p, n); });
   return true;
 }
 function fit(){
@@ -184,7 +187,7 @@ function frame(t){
   gl.bindTexture(gl.TEXTURE_2D, tex);
   gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, video);
   gl.uniform1i(U.uTex, 0); gl.uniform2f(U.uRes, cv.width, cv.height); gl.uniform2f(U.uVid, video.videoWidth, video.videoHeight);
-  gl.uniform2f(U.uCtr, S.ctr[0], S.ctr[1]); gl.uniform1f(U.uT, t / 1000); gl.uniform1f(U.uFx, S.fx); gl.uniform1f(U.uMir, S.facing === "user" ? 1 : 0);
+  gl.uniform2f(U.uCtr, S.ctr[0], S.ctr[1]); gl.uniform1f(U.uT, t / 1000); gl.uniform1f(U.uFx, S.fx); gl.uniform1f(U.uMir, S.facing === "user" ? 1 : 0); gl.uniform1f(U.uWide, S.wide);
   gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
 }
 function loop(t){ if(!S.running) return; requestAnimationFrame(loop); frame(t); }
@@ -195,10 +198,14 @@ function stopCam(){
   video.srcObject = null;
 }
 function openCam(){
+  if(S.stream && S.streamFacing === S.facing && S.stream.getTracks().every(function(t){ return t.readyState === "live"; })){
+    video.srcObject = S.stream;
+    return video.play().then(function(){ S.running = true; requestAnimationFrame(loop); });
+  }
   stopCam();
   if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return Promise.reject({ name: "Unsupported" });
   return navigator.mediaDevices.getUserMedia({ video: { facingMode: S.facing, width: { ideal: 960 }, height: { ideal: 720 } }, audio: false })
-    .then(function(st){ S.stream = st; video.srcObject = st; return video.play(); })
+    .then(function(st){ S.stream = st; S.streamFacing = S.facing; video.srcObject = st; return video.play(); })
     .then(function(){ S.running = true; requestAnimationFrame(loop); });
 }
 function showErr(e){
@@ -209,7 +216,7 @@ function showErr(e){
   var el = $("err"); el.innerHTML = msg; el.hidden = false;
 }
 function goStart(){
-  stopCam();
+  S.running = false; // ストリームは止めずに保持（再許可を避ける）
   $("play").hidden = true; $("homeBtn").hidden = true; $("start").hidden = false;
 }
 $("startBtn").onclick = function(){
@@ -224,6 +231,14 @@ $("flipBtn").onclick = function(){
 };
 $("homeBtn").onclick = goStart;
 
+// うつる はんい（ひろく する ほど ぜんたいが うつる）
+(function(){
+  var w = $("wide"), saved = null;
+  try { saved = localStorage.getItem("henkao-wide"); } catch(e){}
+  S.wide = saved !== null && !isNaN(+saved) ? Math.min(1, Math.max(0, +saved)) : (Math.min(screen.width, screen.height) >= 700 ? 0.5 : 0);
+  w.value = S.wide;
+  w.oninput = function(){ S.wide = +w.value; try { localStorage.setItem("henkao-wide", String(S.wide)); } catch(e){} };
+})();
 // こうか
 var g = $("fxg");
 FX.forEach(function(f, i){
