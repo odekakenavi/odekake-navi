@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 // おでかけナビ イベント特集まとめ（代表）ページ生成ツール（/event/ だけを作る）
 //   node tools/build-event-hub.js --out _build   … _build/event/index.html を生成
+//   オプション：--site-dir <dir>（公開用フォルダ。既定は site/ があれば site/）／--og-image <site からの画像パス>（既定 ogp.png）
+//               --add-sitemap（sitemap.xml に /event/ が無ければ1行足す）／--strict（確認の警告が1件でもあればエラー終了）
 // 方針：
 //   ・各特集ページ（/event/<slug>/）の上に置く、入口のページ。今の時期のおすすめを上、ほかの特集を下に並べる。
 //   ・並べ替えはブラウザ側で、表示した日の日付から決める（再生成しなくても毎日入れ替わる）。
@@ -8,7 +10,10 @@
 //   ・特集の一覧と順番は site-header.js の EVENT_NAV から取る。EVENT_NAV にあるのに下の ITEMS に無い特集があると、エラーで止まる
 //     （特集を増やしたときに、このページへの追加を忘れないため）。
 //   ・時期（EV の s / e）は、index.html の promoActiveKeys と同じ区切り。変えるときはそろえる。
-//   ・sitemap.xml や他のページには一切触らない（sitemap.xml には /event/ を手で足す）。
+//   ・他のページには触らない。sitemap.xml は --add-sitemap を付けたときだけ /event/ を1行足す（すでにあれば何もしない）。
+//   ・公開用フォルダを見て、次を警告する（--strict で警告があればエラー終了）：
+//       特集ページの実在／各特集ページとトップからこのページへのリンク／sitemap.xml への登録／OGP画像の実在
+//   ・特集ページが /event/<slug>/ 以外にある場合は、ITEMS の該当行に path: 'season/xxx/' を足す。
 'use strict';
 const fs = require('fs');
 const path = require('path');
@@ -19,8 +24,17 @@ const { SITE_HEADER_CSS, SITE_HEADER, EVENT_NAV } = require('./site-header.js');
 const argv = process.argv.slice(2);
 const arg = (name, def) => { const i = argv.indexOf('--' + name); return i >= 0 && argv[i + 1] ? argv[i + 1] : def; };
 const OUT_DIR = arg('out', '_build');
+const has = name => argv.includes('--' + name);
+const SITE_DIR = arg('site-dir', fs.existsSync('site') ? 'site' : '');
+const OG_IMAGE_PATH = arg('og-image', 'ogp.png');
+const ADD_SITEMAP = has('add-sitemap');
+const STRICT = has('strict');
+const warns = [];
+const exists = rel => !!SITE_DIR && fs.existsSync(path.join(SITE_DIR, rel));
+let ogImageOk = true;
 
 // slug → 表示内容。s / e は例年の時期（月, 日）。e < s なら年をまたぐ。
+// 特集ページが /event/<slug>/ 以外にある場合だけ、path: 'season/xxx/' のように足す（site/ からの場所、末尾スラッシュ付き）。
 const ITEMS = {
   'ichigo-gari':         { emoji: '🍓', name: 'いちご狩り',             desc: '食べ放題で親子に人気。予約の要否や受付時間は農園ごとに確認しましょう。', meta: '見頃：1月〜4月ごろ',            s: [1, 4],   e: [4, 28] },
   'ohanami':             { emoji: '🌸', name: 'お花見（河津桜・桜）',   desc: '河津桜から桜まで、レジャーシートで過ごせる親子向けの名所。',           meta: '見頃：2月下旬〜4月上旬ごろ',    s: [2, 20],  e: [4, 10] },
@@ -62,22 +76,24 @@ if (missing.length || extra.length) {
   process.exit(1);
 }
 
+const itemPath = slug => ITEMS[slug].path || ('event/' + slug + '/');
+
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const pyJson = v => JSON.stringify(v).replace(/":/g, '": ').replace(/,"/g, ', "');
 
-const TITLE = '子連れイベント特集まとめ｜今のおすすめ・季節のお出かけ｜おでかけナビ';
-const DESC = 'いちご狩り・お花見・水遊び・夏祭り・紅葉・ハロウィン・クリスマス・イルミネーション・年末年始まで、子連れで楽しめるイベント特集をまとめました。今の時期のおすすめを上に表示します。';
+const TITLE = '関東の子供・子連れイベント特集まとめ｜おでかけナビ';
+const DESC = '関東で子供と楽しめるイベント特集をまとめました。いちご狩り・お花見・水遊び・夏祭り・紅葉・ハロウィン・クリスマス・イルミネーション・年末年始まで。今の時期のおすすめを上に表示します。';
 const URL = SITE + 'event/';
 
 const ld1 = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
   { '@type': 'ListItem', position: 1, name: 'おでかけナビ', item: SITE },
   { '@type': 'ListItem', position: 2, name: 'イベント特集' }] };
-const ld2 = { '@context': 'https://schema.org', '@type': 'ItemList', name: '子連れイベント特集', numberOfItems: navSlugs.length,
-  itemListElement: navSlugs.map((slug, k) => ({ '@type': 'ListItem', position: k + 1, name: ITEMS[slug].name, url: SITE + 'event/' + slug + '/' })) };
+const ld2 = { '@context': 'https://schema.org', '@type': 'ItemList', name: '関東の子供・子連れイベント特集', numberOfItems: navSlugs.length,
+  itemListElement: navSlugs.map((slug, k) => ({ '@type': 'ListItem', position: k + 1, name: ITEMS[slug].name, url: SITE + itemPath(slug) })) };
 
 const card = slug => {
   const it = ITEMS[slug];
-  return `<li data-slug="${slug}"><a class="ev-card" href="${BASE}event/${slug}/"><span class="ev-emoji" aria-hidden="true">${it.emoji}</span><span class="ev-body"><p class="ev-name">${esc(it.name)}</p><p class="ev-desc">${esc(it.desc)}</p><p class="ev-meta">${esc(it.meta)}</p></span><span class="ev-go" aria-hidden="true">›</span></a></li>`;
+  return `<li data-slug="${slug}"><a class="ev-card" href="${BASE}${itemPath(slug)}"><span class="ev-emoji" aria-hidden="true">${it.emoji}</span><span class="ev-body"><p class="ev-name">${esc(it.name)}</p><p class="ev-desc">${esc(it.desc)}</p><p class="ev-meta">${esc(it.meta)}</p></span><span class="ev-go" aria-hidden="true">›</span></a></li>`;
 };
 
 const CSS = `
@@ -152,7 +168,7 @@ const CLIENT_JS = `
       var b = document.createElement("span"); b.className = "ev-badge " + cls; b.textContent = text; name.appendChild(b);
     }
     var listNow = document.getElementById("listNow"), listNext = document.getElementById("listNext"), nowShown = 0;
-    res.active.forEach(function(a){ var li = items[a.slug]; if (!li) return; addBadge(li, "いま時期", "now"); listNow.appendChild(li); nowShown++; });
+    res.active.forEach(function(a){ var li = items[a.slug]; if (!li) return; addBadge(li, "今が時期", "now"); listNow.appendChild(li); nowShown++; });
     var upc = res.upcoming;
     if (nowShown === 0){
       document.getElementById("nowTitle").textContent = "📅 もうすぐ始まる特集";
@@ -173,6 +189,40 @@ const CLIENT_JS = `
 })();
 `;
 
+// ---- 公開用フォルダの確認（警告のみ。--strict で止める） ----
+const todayJst = new Date(Date.now() + 324e5).toISOString().slice(0, 10);
+const readSafe = p => { try { return fs.readFileSync(p, 'utf8'); } catch (e) { return null; } };
+const LINK_TO_HUB = /href="(?:[^"]*\/)?event\/"/;
+if (!SITE_DIR) {
+  warns.push('公開用フォルダ（site/）が見つからないため、リンク先・sitemap・OGP画像の確認は行っていません（--site-dir で指定できます）');
+} else {
+  navSlugs.filter(s => !exists(itemPath(s) + 'index.html'))
+    .forEach(s => warns.push(`特集ページが見つかりません: ${itemPath(s)}（別の場所にあるなら ITEMS の ${s} に path を足す）`));
+  const evDir = path.join(SITE_DIR, 'event');
+  if (fs.existsSync(evDir)) {
+    const noLink = fs.readdirSync(evDir, { withFileTypes: true }).filter(d => d.isDirectory()).map(d => d.name)
+      .filter(n => { const h = readSafe(path.join(evDir, n, 'index.html')); return h !== null && !LINK_TO_HUB.test(h); });
+    if (noLink.length) warns.push(`このページ（/event/）へのリンクが無い特集ページ: ${noLink.join(', ')}（パンくずなどに入れる。build-event-pages.js 側の修正）`);
+  }
+  const top = readSafe(path.join(SITE_DIR, 'index.html'));
+  if (top !== null && !LINK_TO_HUB.test(top)) warns.push('トップページ（index.html）から /event/ へのリンクが見つかりません');
+  const smPath = path.join(SITE_DIR, 'sitemap.xml');
+  const sm = readSafe(smPath);
+  if (sm === null) warns.push('sitemap.xml が見つかりません');
+  else if (!sm.includes('<loc>' + URL + '</loc>')) {
+    if (ADD_SITEMAP && sm.includes('</urlset>')) {
+      fs.writeFileSync(smPath, sm.replace('</urlset>', `  <url>\n    <loc>${URL}</loc>\n    <lastmod>${todayJst}</lastmod>\n  </url>\n</urlset>`));
+      console.log('sitemap.xml に /event/ を追加しました');
+    } else warns.push('sitemap.xml に /event/ がありません（--add-sitemap を付けると1行追加します）');
+  }
+  if (!exists(OG_IMAGE_PATH)) {
+    ogImageOk = false;
+    warns.push(`OGP画像が見つかりません: ${OG_IMAGE_PATH}（--og-image で site/ からの場所を指定。見つからない間は og:image を出しません）`);
+  }
+}
+const OG_IMAGE_URL = SITE + OG_IMAGE_PATH;
+const OG_TAGS = ogImageOk ? `<meta property="og:image" content="${OG_IMAGE_URL}">\n<meta name="twitter:image" content="${OG_IMAGE_URL}">` : '';
+
 const html = `<!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -182,12 +232,13 @@ const html = `<!DOCTYPE html>
 <meta name="description" content="${esc(DESC)}">
 <link rel="canonical" href="${URL}">
 <meta property="og:type" content="website">
-<meta property="og:title" content="子連れイベント特集まとめ｜おでかけナビ">
-<meta property="og:description" content="今の時期におすすめの子連れイベント特集と、これから始まる特集をまとめて見られます。">
+<meta property="og:title" content="関東の子供・子連れイベント特集まとめ｜おでかけナビ">
+<meta property="og:description" content="関東で子供と楽しめる、今の時期におすすめのイベント特集と、これから始まる特集をまとめて見られます。">
 <meta property="og:url" content="${URL}">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="子連れイベント特集まとめ｜おでかけナビ">
-<meta name="twitter:description" content="今の時期におすすめの子連れイベント特集と、これから始まる特集をまとめて見られます。">
+${OG_TAGS}
+<meta name="twitter:title" content="関東の子供・子連れイベント特集まとめ｜おでかけナビ">
+<meta name="twitter:description" content="関東で子供と楽しめる、今の時期におすすめのイベント特集と、これから始まる特集をまとめて見られます。">
 <script type="application/ld+json">${pyJson(ld1)}</script>
 <script type="application/ld+json">${pyJson(ld2)}</script>
 
@@ -197,8 +248,8 @@ const html = `<!DOCTYPE html>
 ${SITE_HEADER}
 <div class="wrap">
 <nav class="breadcrumb"><a href="${SITE}">おでかけナビ</a> ／ イベント特集</nav>
-<h1>🗓 子連れで楽しむ！イベント特集まとめ</h1>
-<p class="lead">季節のイベントごとに、親子で行けるおでかけ先をまとめた特集です。今の時期のおすすめを上に、これから始まる特集をその下に並べています。</p>
+<h1>🗓 関東の子供・子連れイベント特集まとめ</h1>
+<p class="lead">関東で子供と行ける、季節のイベントごとのおでかけ先をまとめた特集です。今の時期のおすすめを上に、これから始まる特集をその下に並べています。</p>
 
 <section id="secNow" hidden>
 <h2 id="nowTitle">🔥 今のおすすめ</h2>
@@ -236,3 +287,7 @@ const out = path.join(OUT_DIR, 'event', 'index.html');
 fs.mkdirSync(path.dirname(out), { recursive: true });
 fs.writeFileSync(out, html);
 console.log(`イベント特集まとめページを生成しました: ${out}（${navSlugs.length}特集）`);
+if (warns.length) {
+  console.warn(`\n⚠ 確認してください（${warns.length}件）\n` + warns.map(w => '  ・' + w).join('\n'));
+  if (STRICT) process.exit(1);
+}
