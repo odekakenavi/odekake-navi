@@ -121,6 +121,25 @@
     d.innerHTML = h;
   }
 
+  /* ゲームの がめんでは ピンチ・ダブルタップの ズームを とめる（トップ画面は そのまま）。
+     data-game が ついている ページ だけが たいしょう。 */
+  function noZoom() {
+    if (!document.body || !document.body.hasAttribute("data-game")) return;
+    var m = document.querySelector('meta[name="viewport"]');
+    if (m) m.setAttribute("content", "width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover");
+    var st = document.createElement("style");
+    // 「パン（うごかす）だけ」ゆるす＝ ピンチと ダブルタップの ズームは なし。キャンバスなどの touch-action:none は そのまま ゆうせん
+    st.textContent = "*{touch-action:pan-x pan-y}";
+    document.head.appendChild(st);
+    ["gesturestart", "gesturechange", "gestureend"].forEach(function (t) {      // iPhone の ピンチ
+      document.addEventListener(t, function (e) { e.preventDefault(); }, { passive: false });
+    });
+    document.addEventListener("touchmove", function (e) {                       // ゆび2ほん いじょう
+      if (e.touches && e.touches.length > 1) e.preventDefault();
+    }, { passive: false });
+  }
+
+  noZoom();
   renderHub();
   fillDrawer();
   shareUrl();
