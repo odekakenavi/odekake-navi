@@ -30,6 +30,14 @@
       desc: "カメラで ミラーや へんがおに へんしん！"
     },
     {
+      id: "meiro",
+      path: "meiro/",
+      icon: "🐥",
+      tint: "#CDEFE2",
+      name: "めいろ",
+      desc: "ゆびで なぞって ゴールへ！ タイムも はかれるよ"
+    },
+    {
       id: "maru",
       path: "maru/",
       icon: "⭕",
