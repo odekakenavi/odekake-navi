@@ -1,324 +1,120 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>めいろ｜おでかけパーク</title>
-<meta name="description" content="指でなぞってゴールを目指す迷路。4段階の難しさで、ベストタイムも記録されます。">
-<meta name="robots" content="noindex">
-<meta name="theme-color" content="#FFF1B8">
-<link rel="icon" href="../../icon-192.png" type="image/png" sizes="192x192">
-<link rel="apple-touch-icon" href="../../pwa-apple-touch-180.png">
-<link rel="stylesheet" href="../park.css">
-<style>
-:root{
-  --edge:#2B1B3D; --paper:#FFF1B8; --paper2:#FFD97A; --ink:#2B1B3D; --tomato:#FF5A3C; --mint:#3DD6B0; --sky:#5AB8FF; --white:#FFFDF6;
-  --font:"Hiragino Maru Gothic ProN","Yu Gothic UI","Yu Gothic","Meiryo",system-ui,sans-serif;
-  color-scheme:light;
-}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#FFE48F;--paper2:#F5C24C}}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;margin:0;overflow:hidden;background-color:var(--paper)}
-body{font-family:var(--font);color:var(--ink);background:linear-gradient(180deg,var(--paper),var(--paper2));
-  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-button{font-family:inherit;color:inherit}
-[hidden]{display:none!important}
-main{height:100dvh;max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:10px;
-  padding:calc(16px + env(safe-area-inset-top,0px)) 14px calc(12px + env(safe-area-inset-bottom,0px));position:relative}
-header{display:flex;align-items:center;justify-content:space-between;gap:8px;flex:none}
-.hl{display:flex;align-items:center;gap:10px;min-width:0}
-h1{margin:0;font-size:clamp(22px,6.4vw,30px);font-weight:900;letter-spacing:.04em;white-space:nowrap}
-.sq{flex:none;width:44px;height:44px;border-radius:14px;border:3px solid var(--edge);background:var(--white);font-size:20px;line-height:1;cursor:pointer;box-shadow:0 4px 0 var(--edge)}
-.sq:active{transform:translateY(3px);box-shadow:0 1px 0 var(--edge)}
-:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
-.scr{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:12px;padding:2px 2px 8px}
-.scr.mid{justify-content:center}
-.btn{flex:1;border:3px solid var(--edge);border-radius:16px;background:var(--white);font-weight:900;font-size:14px;padding:12px 4px;cursor:pointer;box-shadow:0 4px 0 var(--edge);white-space:nowrap}
-.btn:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 var(--edge)}
-.btn:disabled{opacity:.45;cursor:default}
-.btn.big{flex:none;width:100%;padding:18px 8px;font-size:20px;box-shadow:0 5px 0 var(--edge)}
-.btn.go{background:var(--mint)}
-.btn.on{background:var(--paper2)}
-.row{flex:none;display:flex;gap:8px}
-.row .btn{padding:14px 4px;font-size:16px}
-.row .btn.go{flex:1.6}
-.chips2{display:flex;gap:8px}
-.chip{flex:1;border:3px solid var(--edge);border-radius:99px;background:var(--white);font-weight:900;font-size:16px;padding:10px 12px;cursor:pointer;box-shadow:0 3px 0 var(--edge)}
-.chip:active{transform:translateY(2px);box-shadow:0 1px 0 var(--edge)}
-.chip.sel{background:var(--tomato);color:#fff}
-.msg{flex:none;text-align:center;font-weight:900;font-size:20px;line-height:1.35;min-height:44px;display:grid;place-items:center}
-.opts{display:grid;grid-template-columns:repeat(var(--n,3),1fr);gap:8px}
-.opt{height:clamp(60px,10dvh,84px);border:3px solid var(--edge);border-radius:18px;background:var(--white);font-size:34px;font-weight:900;cursor:pointer;box-shadow:0 5px 0 var(--edge)}
-.opt:active:not(:disabled){transform:translateY(4px);box-shadow:0 1px 0 var(--edge)}
-.opt.sel{background:var(--sky)}
-.opt.sm{font-size:18px}
-.opt:disabled{opacity:.35;cursor:default}
-.lab{margin:2px 2px -4px;font-size:13px;font-weight:900;opacity:.75}
-/* けっか */
-.ren{position:fixed;inset:0;z-index:40;display:none;place-items:center;background:rgba(43,27,61,.55);padding:16px}
-.ren.open{display:grid}
-.rbox{width:min(100%,360px);background:var(--paper);border:4px solid var(--edge);border-radius:20px;padding:18px 16px;display:grid;gap:12px;text-align:center}
-.rem{font-size:64px;line-height:1.1}
-.rt{font-size:26px;font-weight:900}
-/* ハンバーガー */
-#scrim{position:fixed;inset:0;z-index:20;background:rgba(43,27,61,.55);opacity:0;pointer-events:none;transition:opacity .25s}
-#scrim.open{opacity:1;pointer-events:auto}
-.drawer{position:fixed;top:0;bottom:0;left:0;z-index:21;width:min(80vw,310px);transform:translateX(-105%);visibility:hidden;transition:transform .28s ease,visibility 0s .28s;
-  background:var(--paper);border-right:4px solid var(--edge);padding:calc(18px + env(safe-area-inset-top,0px)) 14px 16px;display:flex;flex-direction:column;gap:10px}
-.drawer.open{transform:none;visibility:visible;transition:transform .28s ease}
-.drawer h2{margin:0 0 4px;font-size:20px;font-weight:900}
-.drawer a{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);font-weight:900;font-size:16px;background:var(--white);border:3px solid var(--edge);border-radius:16px;padding:13px 12px;box-shadow:0 4px 0 var(--edge)}
-.drawer .em{font-size:26px}
-@keyframes pop{0%{transform:scale(.5)}70%{transform:scale(1.12)}100%{transform:scale(1)}}
-@media (prefers-reduced-motion:reduce){.drawer,#scrim{transition:none}}
-
-.tm{flex:none;text-align:center;font-weight:900;font-size:22px;min-height:36px;display:grid;place-items:center;font-variant-numeric:tabular-nums}
-.view{flex:1;min-height:0;display:grid;place-items:center}
-#cv{display:block;background:var(--white);border:3px solid var(--edge);border-radius:14px;box-shadow:0 5px 0 var(--edge);touch-action:none}
-.btn small{display:block;margin-top:2px;font-size:12px;font-weight:700;opacity:.7}
-.msub{margin:0;font-weight:900;line-height:1.6}
-#play .row .btn{padding:17px 4px;font-size:16px}
-.ren.show{display:grid}
-#fx{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:60}
-.fxp{position:absolute;top:-30px;animation:fall var(--dur,2.4s) cubic-bezier(.3,.6,.5,1) forwards}
-@keyframes fall{0%{transform:translate(0,0) rotate(0);opacity:1}100%{transform:translate(var(--dx,0),110vh) rotate(var(--rot,360deg));opacity:.9}}
-@media (prefers-reduced-motion:reduce){.fxp{display:none}}
-
-</style>
+<title>子供向け無料ゲーム｜親子の暇つぶし・待ち時間遊び【おでかけパーク】</title>
+<meta name="description" content="子どもと一緒に楽しめる無料のミニゲーム！待ち時間や移動中、お出かけ先の暇つぶしに。アプリ不要で、スマホからすぐ遊べる親子向けゲームを紹介しています。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://odekakenavi.github.io/odekake-navi/park/">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="おでかけナビ">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:url" content="https://odekakenavi.github.io/odekake-navi/park/">
+<meta property="og:title" content="子供向け無料ゲーム｜親子の暇つぶし・待ち時間遊び【おでかけパーク】">
+<meta property="og:description" content="子どもと一緒に楽しめる無料のミニゲーム！待ち時間や移動中、お出かけ先の暇つぶしに。アプリ不要で、スマホからすぐ遊べる親子向けゲームを紹介しています。">
+<meta property="og:image" content="https://odekakenavi.github.io/odekake-navi/og-image.png">
+<meta property="og:image:alt" content="おでかけナビ 〜今日は、子どもとどこ行く？〜">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="子供向け無料ゲーム｜親子の暇つぶし・待ち時間遊び【おでかけパーク】">
+<meta name="twitter:description" content="子どもと一緒に楽しめる無料のミニゲーム！待ち時間や移動中、お出かけ先の暇つぶしに。アプリ不要で、スマホからすぐ遊べる親子向けゲームを紹介しています。">
+<meta name="twitter:image" content="https://odekakenavi.github.io/odekake-navi/og-image.png">
+<meta name="twitter:image:alt" content="おでかけナビ 〜今日は、子どもとどこ行く？〜">
+<link rel="icon" href="../icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../pwa-apple-touch-180.png">
+<link rel="stylesheet" href="park.css">
 </head>
-<body data-game="meiro">
-<main>
-  <header>
-    <div class="hl"><button class="sq" id="menuBtn" aria-label="メニューを開く">☰</button><h1>めいろ</h1></div>
-    <button class="sq" id="homeBtn" aria-label="やめる" hidden>🏠</button>
-  </header>
-  <div class="scr mid" id="start">
-    <button class="btn big" style="background:var(--mint)" data-lv="0">🐣 かんたん<small id="b0"></small></button>
-    <button class="btn big" style="background:var(--paper2)" data-lv="1">🦊 ふつう<small id="b1"></small></button>
-    <button class="btn big" style="background:var(--sky)" data-lv="2">🐲 むずかしい<small id="b2"></small></button>
-    <button class="btn big" style="background:var(--tomato);color:#fff" data-lv="3">👹 おに<small id="b3"></small></button>
+<body class="park-hub">
+<header class="site sd-header">
+  <img class="sd-banner" src="../img/header.webp" alt="おでかけナビ 今日は、子どもとどこ行く？">
+  <a id="sdBack" class="sd-btn" href="../" aria-label="おでかけナビへもどる" title="おでかけナビへもどる">←</a>
+  <button id="sdShare" class="sd-btn" type="button" aria-label="URLを共有する" title="URLを共有する">🔗</button>
+</header>
+<main class="ah-main">
+  <section class="ph-hero">
+    <svg class="ph-wheel" viewBox="0 0 220 226" aria-hidden="true">
+      <path d="M110 112 L72 214 M110 112 L148 214" stroke="#2B2620" stroke-width="6" stroke-linecap="round" fill="none"/>
+      <path d="M40 216 H180" stroke="#2B2620" stroke-width="6" stroke-linecap="round"/>
+      <g class="ph-rot">
+        <circle cx="110" cy="110" r="78" fill="none" stroke="#2B2620" stroke-width="5"/>
+        <path d="M32 110H188M110 32V188M54.8 54.8L165.2 165.2M165.2 54.8L54.8 165.2" stroke="#2B2620" stroke-width="3"/>
+        <circle cx="110" cy="110" r="9" fill="#E2603A" stroke="#2B2620" stroke-width="3"/>
+        <g transform="translate(188 110)"><g class="ph-gon"><circle r="15" fill="#FFD9CC" stroke="#2B2620" stroke-width="3"/><text y="6" text-anchor="middle" font-size="16">🐼</text></g></g>
+        <g transform="translate(165.2 165.2)"><g class="ph-gon"><circle r="15" fill="#CFEAFB" stroke="#2B2620" stroke-width="3"/><text y="6" text-anchor="middle" font-size="16">🐠</text></g></g>
+        <g transform="translate(110 188)"><g class="ph-gon"><circle r="15" fill="#FBE7A6" stroke="#2B2620" stroke-width="3"/><text y="6" text-anchor="middle" font-size="16">🚂</text></g></g>
+        <g transform="translate(54.8 165.2)"><g class="ph-gon"><circle r="15" fill="#CDEFE2" stroke="#2B2620" stroke-width="3"/><text y="6" text-anchor="middle" font-size="16">🍓</text></g></g>
+        <g transform="translate(32 110)"><g class="ph-gon"><circle r="15" fill="#E3D8F5" stroke="#2B2620" stroke-width="3"/><text y="6" text-anchor="middle" font-size="16">🎈</text></g></g>
+        <g transform="translate(54.8 54.8)"><g class="ph-gon"><circle r="15" fill="#FFD9CC" stroke="#2B2620" stroke-width="3"/><text y="6" text-anchor="middle" font-size="16">🐘</text></g></g>
+        <g transform="translate(110 32)"><g class="ph-gon"><circle r="15" fill="#CFEAFB" stroke="#2B2620" stroke-width="3"/><text y="6" text-anchor="middle" font-size="16">🌸</text></g></g>
+        <g transform="translate(165.2 54.8)"><g class="ph-gon"><circle r="15" fill="#FBE7A6" stroke="#2B2620" stroke-width="3"/><text y="6" text-anchor="middle" font-size="16">⭐</text></g></g>
+      </g>
+    </svg>
+    <h1 class="ph-title" aria-label="おでかけパーク"><span style="--c:#E2603A;--r:-6deg">お</span><span style="--c:#2F86B8;--r:4deg">で</span><span style="--c:#C98F00;--r:-3deg">か</span><span style="--c:#2E9E7A;--r:5deg">け</span><span style="--c:#8A5CC9;--r:-5deg">パ</span><span style="--c:#E2603A;--r:3deg">ー</span><span style="--c:#2F86B8;--r:-4deg">ク</span></h1>
+    <p class="ah-lead">移動中や待ち時間に、子どもとあそぼう！</p>
+  </section>
+  <div id="games" class="ah-grid">
+    <!-- JSが読み込めない時の予備（通常は park.js が置き換えます） -->
+    <a class="ah-card" href="kao/"><span class="ah-ic" aria-hidden="true">🙂</span><span class="ah-tx"><b>へんがおメーカー</b></span><span class="ah-go">あそぶ ▶</span></a>
+    <a class="ah-card" href="thirty/"><span class="ah-ic" aria-hidden="true">🔢</span><span class="ah-tx"><b>30いったらまけ</b></span><span class="ah-go">あそぶ ▶</span></a>
+    <a class="ah-card" href="maru/"><span class="ah-ic" aria-hidden="true">⭕</span><span class="ah-tx"><b>みっつならべて！</b></span><span class="ah-go">あそぶ ▶</span></a>
+    <a class="ah-card" href="pitari/"><span class="ah-ic" aria-hidden="true">⏱️</span><span class="ah-tx"><b>ぴったりとめて！</b></span><span class="ah-go">あそぶ ▶</span></a>
   </div>
-  <div class="scr" id="play" hidden style="overflow:hidden">
-    <div class="tm" id="tm">⏱ 0.0</div>
-    <div class="view" id="view"><canvas id="cv"></canvas></div>
-    <div class="row"><button class="btn" id="hintBtn">💡 ヒント</button><button class="btn go" id="newBtn">🔄 べつの めいろ</button></div>
-  </div>
+  <a class="ah-home" href="../">🧭 おでかけナビにもどる</a>
+
+  <!-- ===== SEO用コンテンツ（ページ下部）。ゲーム表示エリアの外・ah-home の後ろ ===== -->
+  <section class="ps-sec" aria-labelledby="ps-wait">
+    <h2 id="ps-wait">子どもとの待ち時間に、ちょっとした遊びを。</h2>
+    <p>お出かけ先での順番待ち、お買い物中、レストランで料理を待っているとき。「まだかな？」と退屈してしまう子どもと、ちょっとしたゲームで遊んでみませんか？</p>
+    <p>おでかけパークでは、小さな子どもと一緒に楽しめるミニゲームを用意しています。</p>
+    <ul class="ps-list">
+      <li>子どもと一緒に楽しめる</li>
+      <li>スマホから手軽に遊べる</li>
+      <li>ちょっとした空き時間に楽しめる</li>
+    </ul>
+  </section>
+
+  <section class="ps-sec" aria-labelledby="ps-scene">
+    <h2 id="ps-scene">こんなときにおすすめ</h2>
+    <ul class="ps-list ps-plain">
+      <li>外食中の待ち時間</li>
+      <li>お出かけ先での順番待ち・待ち時間</li>
+      <li>車や電車での移動中</li>
+      <li>お買い物中のちょっとした暇つぶし</li>
+      <li>親子で一緒に遊びたいとき</li>
+    </ul>
+  </section>
+
+  <section class="ps-sec ps-faq" aria-labelledby="ps-faq">
+    <h2 id="ps-faq">よくある質問</h2>
+    <details>
+      <summary><h3>何歳から遊べますか？</h3></summary>
+      <p>対象年齢は特に決めていません。画面はひらがな中心で、タップして遊べる簡単なゲームです。小さなお子さんは、保護者の方と一緒に遊んでみてください。</p>
+    </details>
+    <details>
+      <summary><h3>無料で遊べますか？</h3></summary>
+      <p>はい、遊ぶのに料金はかかりません。</p>
+    </details>
+    <details>
+      <summary><h3>アプリのダウンロードは必要ですか？</h3></summary>
+      <p>いいえ、アプリのダウンロードやインストールは必要ありません。ブラウザでこのページを開くだけで遊べます。</p>
+    </details>
+    <details>
+      <summary><h3>スマートフォンでも遊べますか？</h3></summary>
+      <p>はい。スマートフォンの画面で遊びやすいように作っています。</p>
+    </details>
+    <details>
+      <summary><h3>親子で一緒に遊べますか？</h3></summary>
+      <p>はい。「30いったらまけ」と「みっつならべて！」は、ひとりでも、ふたりでも遊べます。順番にタップして、親子で対戦してみてください。</p>
+    </details>
+  </section>
+
+  <section class="ps-sec ps-cta" aria-labelledby="ps-next">
+    <h2 id="ps-next">遊んだあとは、次のお出かけ先を探そう！</h2>
+    <p>年齢・天気・料金・距離などから、子どもと楽しめるお出かけスポットを探せます。</p>
+    <a class="ps-btn" href="../">🚗 おでかけナビで行き先を探す</a>
+  </section>
 </main>
-<div class="ren" id="goal"><div class="rbox">
-  <div class="rem">🎉</div><div class="rt">ゴール！</div>
-  <p class="msub" id="goalS"></p>
-  <div class="row"><button class="btn" id="goalHome">🏠 もどる</button><button class="btn go" id="goalNext">➡ つぎの めいろ</button></div>
-</div></div>
-<div id="fx"></div>
-
-<div id="scrim"></div>
-<nav class="drawer" id="drawer" aria-label="おでかけパークメニュー" aria-hidden="true">
-  <!-- 通常は ../park.js が中身を作り直します。これはJSが動かない時の予備 -->
-  <h2>🎡 おでかけパーク</h2>
-  <a class="park-home" href="../../"><span class="em">🧭</span>おでかけナビにもどる</a>
-  <a href="../"><span class="em">🎡</span>パークのトップ</a>
-</nav>
-<script>
-(function () {
-"use strict";
-function $(id) { return document.getElementById(id); }
-var LV = [{ n: "かんたん", c: 5, r: 7 }, { n: "ふつう", c: 7, r: 10 }, { n: "むずかしい", c: 9, r: 13 }, { n: "おに", c: 12, r: 17 }];
-var GOALS = ["🍎","🍓","🏠","⭐","🍙","🎈","🍩"];
-var B = [1, 2, 4, 8], DX = [0, 1, 0, -1], DY = [-1, 0, 1, 0];       // 上・右・下・左
-var G = { lv: 0, cols: 5, rows: 7, open: null, path: [0], cell: 40, goalE: "🍎", t0: 0, run: false, done: false, hint: null, hintUntil: 0, drag: false, last: null };
-var cv = $("cv"), ctx = cv.getContext("2d");
-var PREF = "park_maze_v1", best = {};
-try { best = JSON.parse(localStorage.getItem(PREF)) || {}; } catch(e){ best = {}; }
-function saveBest(){ try { localStorage.setItem(PREF, JSON.stringify(best)); } catch(e){} }
-function rnd(n){ return Math.floor(Math.random() * n); }
-function fmt(ms){ return (ms / 1000).toFixed(1); }
-function paintBest(){ for(var i = 0; i < 4; i++) $("b" + i).textContent = best[i] ? "🏆 ベスト " + fmt(best[i]) + "びょう" : ""; }
-
-// ---- めいろを つくる（あなほり法）----
-function gen(cols, rows){
-  var open = new Uint8Array(cols * rows), vis = new Uint8Array(cols * rows), st = [0]; vis[0] = 1;
-  while(st.length){
-    var c = st[st.length - 1], x = c % cols, y = (c / cols) | 0, nb = [];
-    for(var d = 0; d < 4; d++){
-      var nx = x + DX[d], ny = y + DY[d];
-      if(nx >= 0 && ny >= 0 && nx < cols && ny < rows && !vis[ny * cols + nx]) nb.push(d);
-    }
-    if(!nb.length){ st.pop(); continue; }
-    var k = nb[rnd(nb.length)], n = (y + DY[k]) * cols + x + DX[k];
-    open[c] |= B[k]; open[n] |= B[(k + 2) % 4]; vis[n] = 1; st.push(n);
-  }
-  return open;
-}
-function solve(from){
-  var cols = G.cols, N = cols * G.rows, prev = new Int32Array(N).fill(-1), q = [from]; prev[from] = from;
-  while(q.length){
-    var c = q.shift(); if(c === N - 1) break;
-    var x = c % cols, y = (c / cols) | 0;
-    for(var d = 0; d < 4; d++) if(G.open[c] & B[d]){
-      var n = (y + DY[d]) * cols + x + DX[d]; if(prev[n] < 0){ prev[n] = c; q.push(n); }
-    }
-  }
-  var p = [], c2 = N - 1; if(prev[c2] < 0) return [];
-  while(c2 !== from){ p.push(c2); c2 = prev[c2]; } p.push(from); return p.reverse();
-}
-
-// ---- えがく ----
-function layout(){
-  var v = $("view"), W = v.clientWidth - 8, H = v.clientHeight - 14;
-  var cell = Math.max(8, Math.floor(Math.min(W / G.cols, H / G.rows)));
-  G.cell = cell;
-  var dpr = Math.min(window.devicePixelRatio || 1, 2), w = cell * G.cols, h = cell * G.rows;
-  cv.width = w * dpr; cv.height = h * dpr; cv.style.width = w + "px"; cv.style.height = h + "px";
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-}
-function ctr(c){ return [(c % G.cols + 0.5) * G.cell, (((c / G.cols) | 0) + 0.5) * G.cell]; }
-function line(list, color, width, dash){
-  if(list.length < 2) return;
-  ctx.strokeStyle = color; ctx.lineWidth = width; ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.setLineDash(dash || []);
-  ctx.beginPath(); list.forEach(function(c, i){ var p = ctr(c); if(i) ctx.lineTo(p[0], p[1]); else ctx.moveTo(p[0], p[1]); }); ctx.stroke(); ctx.setLineDash([]);
-}
-function draw(){
-  var c = G.cell, cols = G.cols, rows = G.rows;
-  ctx.clearRect(0, 0, c * cols, c * rows);
-  ctx.fillStyle = "rgba(61,214,176,.35)"; ctx.fillRect(0, 0, c, c);
-  ctx.fillStyle = "rgba(255,217,122,.8)"; ctx.fillRect((cols - 1) * c, (rows - 1) * c, c, c);
-  line(G.path, "rgba(255,90,60,.7)", c * 0.42);
-  if(G.hint && performance.now() < G.hintUntil) line(G.hint, "rgba(90,184,255,.9)", c * 0.22, [c * 0.3, c * 0.3]);
-  ctx.strokeStyle = "#2B1B3D"; ctx.lineWidth = Math.max(2, c * 0.1); ctx.lineCap = "round";
-  ctx.beginPath();
-  for(var y = 0; y < rows; y++) for(var x = 0; x < cols; x++){
-    var o = G.open[y * cols + x], x0 = x * c, y0 = y * c;
-    if(!(o & 1)){ ctx.moveTo(x0, y0); ctx.lineTo(x0 + c, y0); }
-    if(!(o & 8)){ ctx.moveTo(x0, y0); ctx.lineTo(x0, y0 + c); }
-    if(y === rows - 1 && !(o & 4)){ ctx.moveTo(x0, y0 + c); ctx.lineTo(x0 + c, y0 + c); }
-    if(x === cols - 1 && !(o & 2)){ ctx.moveTo(x0 + c, y0); ctx.lineTo(x0 + c, y0 + c); }
-  }
-  ctx.stroke();
-  ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.font = Math.floor(c * 0.7) + "px sans-serif";
-  var g = ctr(cols * rows - 1); ctx.fillText(G.goalE, g[0], g[1] + c * 0.04);
-  var h = ctr(G.path[G.path.length - 1]);
-  ctx.beginPath(); ctx.arc(h[0], h[1], c * 0.46, 0, Math.PI * 2); ctx.fillStyle = "#fffdf6"; ctx.fill(); ctx.lineWidth = Math.max(2, c * 0.08); ctx.strokeStyle = "#FF5A3C"; ctx.stroke();
-  ctx.fillText("🐥", h[0], h[1] + c * 0.04);
-}
-
-// ---- あそぶ ----
-function newMaze(){
-  var L = LV[G.lv]; G.cols = L.c; G.rows = L.r; G.open = gen(L.c, L.r);
-  G.path = [0]; G.goalE = GOALS[rnd(GOALS.length)]; G.run = false; G.done = false; G.hint = null; G.drag = false;
-  $("tm").textContent = "⏱ 0.0"; $("goal").classList.remove("show");
-  layout(); draw();
-}
-function tick(){
-  if(!G.run) return;
-  $("tm").textContent = "⏱ " + fmt(performance.now() - G.t0);
-  requestAnimationFrame(tick);
-}
-function cellAt(px, py){
-  var x = Math.floor(px / G.cell), y = Math.floor(py / G.cell);
-  if(x < 0 || y < 0 || x >= G.cols || y >= G.rows) return -1;
-  return y * G.cols + x;
-}
-// ひとマス すすめる（かべ・ゴール・もどる を まとめて あつかう）
-function step(h, d){
-  if(!(G.open[h] & B[d])) return false;
-  var n = ((h / G.cols) | 0) * G.cols + DY[d] * G.cols + h % G.cols + DX[d], p = G.path;
-  if(p.length > 1 && n === p[p.length - 2]){ p.pop(); return true; }                 // もどる
-  if(p.indexOf(n) >= 0) return false;
-  p.push(n);
-  if(!G.run){ G.run = true; G.t0 = performance.now(); requestAnimationFrame(tick); }
-  if(n === G.cols * G.rows - 1) win();
-  return true;
-}
-// ゆびの ちかくの「みちの つづき」を ついかけて すすむ。
-// かべを はさんだ となりの みちは むし、ゆびが かべに かさなっても だいじょうぶ。
-function bfs(h, cap){
-  var N = G.cols * G.rows, prev = new Int16Array(N).fill(-1), dep = new Int16Array(N).fill(-1), q = [h]; dep[h] = 0;
-  while(q.length){
-    var c = q.shift(); if(dep[c] >= cap) continue;
-    var x = c % G.cols, y = (c / G.cols) | 0;
-    for(var d = 0; d < 4; d++) if(G.open[c] & B[d]){
-      var n = (y + DY[d]) * G.cols + x + DX[d];
-      if(dep[n] < 0){ dep[n] = dep[c] + 1; prev[n] = c; q.push(n); }
-    }
-  }
-  return { prev: prev, dep: dep };
-}
-function follow(q){
-  for(var g = 0; g < 14 && !G.done; g++){
-    var h = G.path[G.path.length - 1], cell = G.cell, m = cell * 0.3;
-    var x0 = Math.floor((q[0] - m) / cell), x1 = Math.floor((q[0] + m) / cell), y0 = Math.floor((q[1] - m) / cell), y1 = Math.floor((q[1] + m) / cell);
-    var info = bfs(h, 3), best = -1, bd = 1e9;
-    for(var y = y0; y <= y1; y++) for(var x = x0; x <= x1; x++){
-      if(x < 0 || y < 0 || x >= G.cols || y >= G.rows) continue;
-      var c = y * G.cols + x; if(info.dep[c] < 0) continue;
-      var cc = ctr(c), dd = Math.hypot(q[0] - cc[0], q[1] - cc[1]);
-      if(dd < bd){ bd = dd; best = c; }
-    }
-    if(best < 0 || best === h) break;
-    var n = best; while(info.prev[n] !== h) n = info.prev[n];
-    var hx = h % G.cols, hy = (h / G.cols) | 0, d = (n % G.cols) > hx ? 1 : (n % G.cols) < hx ? 3 : ((n / G.cols) | 0) > hy ? 2 : 0;
-    if(!step(h, d)) break;
-  }
-}
-function pos(e){ var r = cv.getBoundingClientRect(); return [e.clientX - r.left - 3, e.clientY - r.top - 3]; }
-cv.addEventListener("pointerdown", function(e){
-  if(G.done) return;
-  var q = pos(e), c = cellAt(q[0], q[1]), h = ctr(G.path[G.path.length - 1]);
-  var i = c < 0 ? -1 : G.path.indexOf(c);
-  if(i >= 0) G.path.length = i + 1;                                                     // あかい みちの うえ → そこから
-  else if(Math.hypot(q[0] - h[0], q[1] - h[1]) > G.cell * 2.5) return;                  // ひよこの ちかく ならOK
-  G.drag = true; G.last = q; cv.setPointerCapture(e.pointerId); follow(q); draw();
-});
-cv.addEventListener("pointermove", function(e){
-  if(!G.drag) return;
-  var q = pos(e), dx = q[0] - G.last[0], dy = q[1] - G.last[1], n = Math.max(1, Math.ceil(Math.hypot(dx, dy) / (G.cell * 0.4)));
-  for(var i = 1; i <= n; i++) follow([G.last[0] + dx * i / n, G.last[1] + dy * i / n]);
-  G.last = q; draw();
-});
-function up(){ G.drag = false; }
-cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", up);
-
-function confetti(){
-  var box = $("fx"), E = ["⭐","🌈","🎈","🌸","✨","🍬"];
-  for(var i = 0; i < 28; i++){
-    var sp = document.createElement("span"); sp.className = "fxp"; sp.textContent = E[rnd(E.length)];
-    sp.style.left = Math.random() * 100 + "vw"; sp.style.fontSize = 18 + Math.random() * 20 + "px";
-    sp.style.setProperty("--dx", Math.random() * 160 - 80 + "px"); sp.style.setProperty("--rot", Math.random() * 720 - 360 + "deg");
-    sp.style.setProperty("--dur", 1.8 + Math.random() * 1.6 + "s"); sp.style.animationDelay = Math.random() * 0.5 + "s";
-    box.appendChild(sp); (function(el){ setTimeout(function(){ if(el.parentNode) el.parentNode.removeChild(el); }, 4200); })(sp);
-  }
-}
-function win(){
-  G.done = true; G.run = false; G.drag = false;
-  var t = performance.now() - G.t0, isBest = !best[G.lv] || t < best[G.lv];
-  if(isBest){ best[G.lv] = t; saveBest(); paintBest(); }
-  $("tm").textContent = "⏱ " + fmt(t);
-  $("goalS").innerHTML = "⏱ " + fmt(t) + " びょう<br>" + (isBest ? "✨ あたらしい ベスト！" : "🏆 ベスト " + fmt(best[G.lv]) + " びょう");
-  confetti(); draw();
-  setTimeout(function(){ $("goal").classList.add("show"); }, 450);
-}
-function begin(lv){
-  G.lv = lv; $("start").hidden = true; $("play").hidden = false; $("homeBtn").hidden = false; newMaze();
-}
-function toStart(){ G.run = false; G.done = false; $("goal").classList.remove("show"); $("play").hidden = true; $("homeBtn").hidden = true; $("start").hidden = false; paintBest(); }
-[].forEach.call(document.querySelectorAll("[data-lv]"), function(b){ b.onclick = function(){ begin(+b.getAttribute("data-lv")); }; });
-$("newBtn").onclick = newMaze;
-$("hintBtn").onclick = function(){
-  if(G.done) return;
-  G.hint = solve(G.path[G.path.length - 1]); G.hintUntil = performance.now() + 1800; draw();
-  setTimeout(draw, 1850);
-};
-$("homeBtn").onclick = toStart; $("goalHome").onclick = toStart; $("goalNext").onclick = newMaze;
-window.addEventListener("resize", function(){ if(!$("play").hidden){ layout(); draw(); } });
-paintBest();
-
-var _D = $("drawer"), _SC = $("scrim");
-function openM() { _D.classList.add("open"); _SC.classList.add("open"); _D.setAttribute("aria-hidden", "false"); }
-function closeM() { _D.classList.remove("open"); _SC.classList.remove("open"); _D.setAttribute("aria-hidden", "true"); }
-$("menuBtn").addEventListener("click", openM); _SC.addEventListener("click", closeM);
-document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeM(); });
-})();
-</script>
-<script src="../park.js" defer></script>
+<script src="park.js" defer></script>
 </body>
 </html>
