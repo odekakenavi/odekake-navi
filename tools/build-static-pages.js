@@ -357,7 +357,7 @@ function facilityPage(row) {
   h = h.replace('</head>', toApp + '</head>');
   const g = s.guide || {};
   const sgList = a => `<ul class="sg-list">${a.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
-  if (s.guide) h = h.replace('</head>', '<style>.sg-ticket{margin:10px 0}.sg-ticket .dg-ticket{display:flex;width:100%;box-sizing:border-box;justify-content:center;min-height:48px;align-items:center}.sg-catch{font-size:16px;font-weight:700;line-height:1.6;margin:12px 0 6px}.sg-list{margin:4px 0 8px;padding-left:1.3em;line-height:1.7;font-size:13px}.sg-h{font-size:14px;margin:8px 0 2px}.sg-row{font-size:13px;line-height:1.6;margin-top:6px}</style>\n</head>');
+  if (s.guide) h = h.replace('</head>', '<style>.sg-pick{border:2px solid #E8A33D;border-radius:14px;padding:12px;margin:12px 0;font-size:13px;line-height:1.7}.sg-pick h2{font-size:14px;margin:0 0 4px}.sg-pick summary{font-weight:700;cursor:pointer;padding:6px 0}.sg-pick small{color:#6b6259}.sg-ticket{margin:10px 0}.sg-ticket .dg-ticket{display:flex;width:100%;box-sizing:border-box;justify-content:center;min-height:48px;align-items:center}.sg-catch{font-size:16px;font-weight:700;line-height:1.6;margin:12px 0 6px}.sg-list{margin:4px 0 8px;padding-left:1.3em;line-height:1.7;font-size:13px}.sg-h{font-size:14px;margin:8px 0 2px}.sg-row{font-size:13px;line-height:1.6;margin-top:6px}</style>\n</head>');
   h += `<nav class="breadcrumb">
   <a href="${BASE}">おでかけナビ</a> ／ <a href="${BASE}${row.prefSlug}/">${esc(row.prefFull)}</a> ／ <a href="${BASE}${row.prefSlug}/${row.citySlug}/">${esc(row.city)}</a> ／ ${esc(s.name)}
 </nav>
@@ -366,6 +366,10 @@ function facilityPage(row) {
 <div class="area-line">📍 ${esc(row.prefFull)}${esc(s.area)}</div>
 <div class="desc">${esc(s.desc)}</div>
 `;
+  if (g.pick) {
+    const p = g.pick, row = (t, v) => v ? `<div><b>${esc(t)}</b>：${esc(v)}</div>` : '';
+    h += `<div class="sg-pick"><h2>⭐ おすすめ施設のくわしい楽しみ方</h2>${row('見どころ', p.see)}${row('遊び方', p.play)}${row('子連れに嬉しい', p.good)}${row('季節・天気', p.season)}<details><summary>年齢別の楽しみ方</summary>${(p.ages || []).map(a => row(a[0], a[1])).join('')}</details>${row('注意', p.note)}<small>${esc(p.checked)}時点の公開情報をもとに作成</small></div>\n`;
+  }
   if (g.catch) h += `<p class="sg-catch">${esc(g.catch)}</p>\n`;
   if (g.enjoy) h += `<h2 class="sg-h">どんな楽しみ方ができる？</h2>${sgList(g.enjoy)}\n`;
   if (s.tip) h += `<div class="tip">💡 ${esc(s.tip)}</div>\n`;
