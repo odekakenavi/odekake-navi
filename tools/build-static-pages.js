@@ -355,6 +355,9 @@ function facilityPage(row) {
   const appUrl = BASE + '?spot=' + encodeURIComponent(s.name);
   const toApp = `<script>(function(){try{if(/bot|crawl|spider|slurp|facebookexternalhit|line-poker|twitterbot|slackbot|discordbot|preview/i.test(navigator.userAgent||''))return;if(location.search.indexOf('static=1')!==-1)return;location.replace(${JSON.stringify(appUrl)});}catch(e){}})();</script>\n`;
   h = h.replace('</head>', toApp + '</head>');
+  const g = s.guide || {};
+  const sgList = a => `<ul class="sg-list">${a.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
+  if (s.guide) h = h.replace('</head>', '<style>.sg-catch{font-size:16px;font-weight:700;line-height:1.6;margin:12px 0 6px}.sg-list{margin:4px 0 8px;padding-left:1.3em;line-height:1.7;font-size:13px}.sg-h{font-size:14px;margin:8px 0 2px}.sg-row{font-size:13px;line-height:1.6;margin-top:6px}</style>\n</head>');
   h += `<nav class="breadcrumb">
   <a href="${BASE}">おでかけナビ</a> ／ <a href="${BASE}${row.prefSlug}/">${esc(row.prefFull)}</a> ／ <a href="${BASE}${row.prefSlug}/${row.citySlug}/">${esc(row.city)}</a> ／ ${esc(s.name)}
 </nav>
@@ -363,6 +366,8 @@ function facilityPage(row) {
 <div class="area-line">📍 ${esc(row.prefFull)}${esc(s.area)}</div>
 <div class="desc">${esc(s.desc)}</div>
 `;
+  if (g.catch) h += `<p class="sg-catch">${esc(g.catch)}</p>\n`;
+  if (g.enjoy) h += `<h2 class="sg-h">どんな楽しみ方ができる？</h2>${sgList(g.enjoy)}\n`;
   if (s.tip) h += `<div class="tip">💡 ${esc(s.tip)}</div>\n`;
   const block = (title, inner) => `\n<div class="detail-block">\n  <h2>${title}</h2>\n  ${inner}\n</div>`;
   const parts = [];
@@ -383,6 +388,9 @@ function facilityPage(row) {
   parts.push(block('🕐 営業時間', hours));
   parts.push(block('🚫 定休日', s.closedDays && s.closedDays.length ? `<ul>${s.closedDays.map(d => `<li>${esc(d)}</li>`).join('')}</ul>` : '<p>情報なし</p>'));
   parts.push(block('🔗 公式サイト', s.officialUrl ? `<p><a href="${esc(s.officialUrl)}" target="_blank" rel="noopener nofollow">公式サイトを見る</a></p>` : '<p>公式サイト情報なし（施設名で検索してご確認ください）</p>'));
+  const fam = [['兄弟で', g.siblings], ['屋内・屋外', g.place]].filter(r => r[1]);
+  if (fam.length) parts.push(block('🧒 兄弟・屋内外', fam.map(r => `<p>${r[0]}：${esc(r[1])}</p>`).join('')));
+  if (g.check) parts.push(block('📝 行く前に確認したいこと', sgList(g.check)));
   h += parts.join('');
   const BK = { asoview: 'あそびゅー！', jalan: 'じゃらん' };
   const bl = s.bookingLinks ? Object.keys(s.bookingLinks).filter(k => BK[k] && s.bookingLinks[k]) : [];
