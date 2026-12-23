@@ -137,7 +137,7 @@
   {
     "region": "東京",
     "name": "サンシャイン水族館",
-    "slug": "tokyo/toshima/sunshinecity",
+    "slug": "tokyo/toshima/sunshinecity","guide":{"catch":"空を飛ぶようなペンギンに会える、屋上の水族館","enjoy":["ペンギンが空を飛ぶような姿を見上げる","都会のビルの上で、海の生き物をめぐる"]},
     "area": "豊島区・池袋",
     "lat": 35.728454,
     "lng": 139.719902,
@@ -294,7 +294,7 @@
   {
     "region": "東京",
     "name": "すみだ水族館",
-    "slug": "tokyo/sumida/sumida-aquarium",
+    "slug": "tokyo/sumida/sumida-aquarium","guide":{"catch":"落ち着いた明かりの中で、ゆったり過ごせる水族館","enjoy":["クラゲの水槽を、ベンチに座ってのんびり眺める","スカイツリーのおでかけと一緒に立ち寄る"]},
     "area": "墨田区・東京スカイツリータウン",
     "lat": 35.710119,
     "lng": 139.809976,
@@ -448,7 +448,7 @@
   {
     "region": "東京",
     "name": "キッザニア東京",
-    "slug": "tokyo/koto/kidzania",
+    "slug": "tokyo/koto/kidzania","guide":{"catch":"「やってみたい！」が叶う、お仕事体験の街","enjoy":["約100種の仕事や社会体験に挑戦する","時間をかけて、気になる仕事を次々と体験する"],"check":["人気の体験は、開始直後の枠を狙うのがコツ"]},
     "area": "江東区・豊洲",
     "lat": 35.6556632,
     "lng": 139.7924528,
@@ -570,7 +570,7 @@
   {
     "region": "東京",
     "name": "レゴランド・ディスカバリーセンター東京",
-    "slug": "tokyo/minato/legolanddiscoverycenter",
+    "slug": "tokyo/minato/legolanddiscoverycenter","guide":{"catch":"レゴづくしの屋内で、作って乗って楽しむ","enjoy":["レゴブロックの世界にひたる","4Dシネマを親子で体感する","小さめのライドに乗る"],"check":["大人だけでは入れません（子どもの同伴が条件）"]},
     "area": "港区・お台場",
     "lat": 35.629188,
     "lng": 139.775938,
@@ -686,7 +686,7 @@
   {
     "region": "東京",
     "name": "国立科学博物館",
-    "slug": "tokyo/taito/kahaku",
+    "slug": "tokyo/taito/kahaku","guide":{"catch":"恐竜から宇宙まで、「すごい！」に出会う博物館","enjoy":["大迫力の恐竜の骨格標本を見上げる","宇宙や人体の展示をじっくり探る"],"check":["シアター360は整理券制"]},
     "area": "台東区・上野公園",
     "lat": 35.7161,
     "lng": 139.7745,
@@ -999,7 +999,7 @@
   {
     "region": "東京",
     "name": "サンリオピューロランド",
-    "slug": "tokyo/tama/puroland",
+    "slug": "tokyo/tama/puroland","guide":{"catch":"天気を気にせず楽しめる、屋内のテーマパーク","enjoy":["パレードを親子で楽しむ","キャラクターとのふれあいを楽しむ"]},
     "area": "多摩市",
     "lat": 35.624556,
     "lng": 139.4294,
@@ -1176,7 +1176,7 @@
   {
     "region": "東京",
     "name": "よみうりランド",
-    "slug": "tokyo/inagi/yomiuriland",
+    "slug": "tokyo/inagi/yomiuriland","guide":{"catch":"小さい子の乗り物から絶叫系まで、家族で遊べる遊園地","enjoy":["緩やかな乗り物で遊園地デビュー","「グッジョバ」エリアで体を動かす","季節ごとのプールやイルミネーションを楽しむ"]},
     "area": "稲城市・川崎市にまたがる",
     "lat": 35.625756,
     "lng": 139.517875,
@@ -1510,7 +1510,7 @@
   {
     "region": "東京",
     "name": "多摩動物公園",
-    "slug": "tokyo/hino/tama",
+    "slug": "tokyo/hino/tama","guide":{"catch":"広い園内で、世界の動物と昆虫に会いに行く","enjoy":["コアラ館でコアラに会う","昆虫生態園で、舞うチョウに囲まれる","坂道は無料のシャトルバスも使って回る"],"check":["水曜は休園。専用駐車場はありません"]},
     "area": "日野市",
     "lat": 35.6499,
     "lng": 139.4116,
@@ -1769,7 +1769,7 @@
   {
     "region": "東京",
     "name": "ハリー・ポッター スタジオツアー東京",
-    "slug": "tokyo/nerima/wbstudiotour",
+    "slug": "tokyo/nerima/wbstudiotour","guide":{"catch":"映画の世界に入り込むスタジオツアー","enjoy":["撮影セットの中を歩く","衣装を間近で見る"],"check":["事前に日時指定チケットが必須"]},
     "area": "練馬区（としまえん跡地）",
     "lat": 35.7469,
     "lng": 139.6535,
@@ -2486,7 +2486,7 @@
   {
     "region": "埼玉",
     "name": "東武動物公園",
-    "slug": "saitama/miyashiro/tobuzoo",
+    "slug": "saitama/miyashiro/tobuzoo","guide":{"catch":"動物園も遊園地も、1か所で楽しめる","enjoy":["動物に会いに行く","遊園地の乗り物で遊ぶ","夏はプール、冬はイルミネーションへ"]},
     "area": "南埼玉郡宮代町",
     "lat": 36.020083,
     "lng": 139.71972,
@@ -2928,7 +2928,7 @@
   {
     "region": "神奈川",
     "name": "横浜・八景島シーパラダイス",
-    "slug": "kanagawa/yokohama-kanazawa/seaparadise",
+    "slug": "kanagawa/yokohama-kanazawa/seaparadise","guide":{"catch":"島まるごとで遊ぶ、海辺のテーマパーク","enjoy":["水族館で海の生き物に会う","遊園地の乗り物を楽しむ","海辺を親子で散歩する"],"check":["島まで距離があるので、小さい子はベビーカーがおすすめ"]},
     "area": "横浜市金沢区",
     "lat": 35.3346,
     "lng": 139.644,
@@ -3140,7 +3140,7 @@
   {
     "region": "神奈川",
     "name": "アンパンマンこどもミュージアム＆モール横浜",
-    "slug": "kanagawa/yokohama-nishi/yokohama-anpanman",
+    "slug": "kanagawa/yokohama-nishi/yokohama-anpanman","guide":{"catch":"アニメの世界で、親子一緒に遊べる","enjoy":["おなじみのパン工場などを遊びながら体験する","毎日あるステージを楽しむ","1階のショップやフードをのぞく（入場無料）"],"check":["2・3階は日時指定のWEBチケットを事前に購入（1歳以上が有料）"]},
     "area": "横浜市西区",
     "lat": 35.463248,
     "lng": 139.628916,
@@ -3283,7 +3283,7 @@
   {
     "region": "神奈川",
     "name": "カップヌードルミュージアム横浜",
-    "slug": "kanagawa/yokohama-naka/cupnoodles-museum",
+    "slug": "kanagawa/yokohama-naka/cupnoodles-museum","guide":{"catch":"世界にひとつのカップヌードルを作れる","enjoy":["自分だけのカップヌードル作りに挑戦する","展示でカップヌードルの歴史にふれる"],"check":["体験は当日整理券制。早めの確保が安心"]},
     "area": "横浜市中区・みなとみらい",
     "lat": 35.455438,
     "lng": 139.638813,
@@ -3398,7 +3398,7 @@
   {
     "region": "神奈川",
     "name": "新江ノ島水族館",
-    "slug": "kanagawa/fujisawa/enosui",
+    "slug": "kanagawa/fujisawa/enosui","guide":{"catch":"イワシの大群とクラゲの光に出会う水族館","enjoy":["約8,000匹のイワシが泳ぐ大水槽を眺める","幻想的なクラゲのホールを歩く","江の島を背景にイルカ・アシカのショーを楽しむ"],"check":["水族館の駐車場はありません"]},
     "area": "藤沢市・江の島",
     "lat": 35.309643,
     "lng": 139.479869,
@@ -4162,7 +4162,7 @@
   {
     "region": "千葉",
     "name": "マザー牧場",
-    "slug": "chiba/futtsu/motherfarm",
+    "slug": "chiba/futtsu/motherfarm","guide":{"catch":"高原の牧場で、動物と花に囲まれる1日","enjoy":["動物とふれあう","羊の追い込みショーを見る","季節の花畑を散歩する"],"check":["起伏があるので、抱っこ紐が便利なエリアも"]},
     "area": "富津市",
     "lat": 35.245385,
     "lng": 139.934097,
@@ -4333,7 +4333,7 @@
   {
     "region": "千葉",
     "name": "鴨川シーワールド",
-    "slug": "chiba/kamogawa/kamogawa-seaworld",
+    "slug": "chiba/kamogawa/kamogawa-seaworld","guide":{"catch":"大迫力のシャチに会える、海沿いの水族館","enjoy":["シャチのパフォーマンスに歓声をあげる","屋内の展示で海の生き物をじっくり見る"],"check":["休館日があるので、行く前に公式サイトで確認を"]},
     "area": "鴨川市",
     "lat": 35.1122,
     "lng": 140.1064,
@@ -4491,7 +4491,7 @@
   {
     "region": "千葉",
     "name": "ふなばしアンデルセン公園",
-    "slug": "chiba/funabashi/andersen",
+    "slug": "chiba/funabashi/andersen","guide":{"catch":"年齢に合わせて遊び場を選べる公園","enjoy":["大型遊具のゾーンで思いきり遊ぶ","小さい子は「わんぱく王国」へ","夏はじゃぶじゃぶ池で水遊び"],"check":["水遊びをするなら着替えを多めに"]},
     "area": "船橋市",
     "lat": 35.7328,
     "lng": 140.0134,
@@ -4625,7 +4625,7 @@
   {
     "region": "千葉",
     "name": "東京ドイツ村",
-    "slug": "chiba/sodegaura/tokyo-doitsumura",
+    "slug": "chiba/sodegaura/tokyo-doitsumura","guide":{"catch":"広い芝生で、のんびり過ごせる","enjoy":["芝生でのびのび走り回る","動物とのふれあいや小さな乗り物を楽しむ","冬の期間はイルミネーションを眺める"],"check":["車での来園が前提の立地です"]},
     "area": "袖ケ浦市",
     "lat": 35.4102,
     "lng": 140.0339,
@@ -5145,7 +5145,7 @@
   {
     "region": "茨城",
     "name": "アクアワールド茨城県大洗水族館",
-    "slug": "ibaraki/oarai/aquaworld-oarai",
+    "slug": "ibaraki/oarai/aquaworld-oarai","guide":{"catch":"サメとマンボウに会える、海辺の大きな水族館","enjoy":["いろいろな種類のサメを観察する","専用水槽のマンボウをじっくり眺める","太平洋を背にしたイルカ・アシカのショーを楽しむ"],"check":["冬の平日は閉館が早い日があり、6月と12月はメンテナンス休館も"]},
     "area": "東茨城郡大洗町",
     "lat": 36.333562,
     "lng": 140.594063,
@@ -5294,7 +5294,7 @@
   {
     "region": "栃木",
     "name": "那須どうぶつ王国",
-    "slug": "tochigi/nasu/nasu-oukoku",
+    "slug": "tochigi/nasu/nasu-oukoku","guide":{"catch":"高原で、動物とぐっと近づく","enjoy":["いろいろなふれあいを体験する","屋内と屋外、2つの王国をめぐる"],"check":["朝晩は羽織るものがあると安心"]},
     "area": "那須郡那須町",
     "lat": 37.128881,
     "lng": 140.037472,
@@ -5547,7 +5547,7 @@
   {
     "region": "群馬",
     "name": "群馬サファリパーク",
-    "slug": "gunma/tomioka/safari",
+    "slug": "gunma/tomioka/safari","guide":{"catch":"車の中から、動物を間近に観察","enjoy":["自家用車やサファリバスで動物に近づく","雨の日も、車内から動物探しを楽しむ"]},
     "area": "富岡市",
     "lat": 36.2321,
     "lng": 138.8814,
@@ -5812,7 +5812,7 @@
   {
     "region": "東京",
     "name": "井の頭自然文化園",
-    "slug": "tokyo/musashino/inokashira-2",
+    "slug": "tokyo/musashino/inokashira-2","guide":{"catch":"半日でゆったり回れる、小さな動物園","enjoy":["放し飼いのリスを近くで観察する","分園の水生物館で水の生き物を見る"]},
     "area": "武蔵野市",
     "lat": 35.701,
     "lng": 139.5763,
@@ -5935,7 +5935,7 @@
   {
     "region": "東京",
     "name": "しながわ水族館",
-    "slug": "tokyo/shinagawa/shinagawa-aquarium",
+    "slug": "tokyo/shinagawa/shinagawa-aquarium","guide":{"catch":"小さい子とゆったり回れる水族館","enjoy":["イルカ・アシカのショーを楽しむ","海底トンネルを歩いて魚を見上げる"],"check":["トンネルを怖がる子は、様子を見ながら"]},
     "area": "品川区・大井町",
     "lat": 35.588588,
     "lng": 139.737265,
@@ -6059,7 +6059,7 @@
   {
     "region": "東京",
     "name": "マクセル アクアパーク品川",
-    "slug": "tokyo/minato/aqua-park",
+    "slug": "tokyo/minato/aqua-park","guide":{"catch":"光と音のイルカショーが待つ都会の水族館","enjoy":["円形プールのドルフィンパフォーマンスを楽しむ","海中トンネルでナンヨウマンタを探す","メリーゴーラウンドなどの屋内アトラクションで遊ぶ"],"check":["営業時間とショーの時刻は行く日ごとに確認"]},
     "area": "港区・品川駅前",
     "lat": 35.627827,
     "lng": 139.7352,
@@ -6195,7 +6195,7 @@
   {
     "region": "東京",
     "name": "東京ジョイポリス",
-    "slug": "tokyo/minato/tokyo-joypolis",
+    "slug": "tokyo/minato/tokyo-joypolis","guide":{"catch":"屋内で思いきり遊べるアミューズメント施設","enjoy":["VRの世界を体験する","ライド系アトラクションに挑戦する"],"check":["未就学児が乗れる乗り物は限られます"]},
     "area": "港区・お台場",
     "lat": 35.629,
     "lng": 139.7757,
@@ -7013,7 +7013,7 @@
   {
     "region": "東京",
     "name": "東京ドームシティアトラクションズ",
-    "slug": "tokyo/bunkyo/attraction",
+    "slug": "tokyo/bunkyo/attraction","guide":{"catch":"都心で気軽に遊園地デビュー","enjoy":["幼児向けの乗り物に乗る","絶叫系に挑戦する"]},
     "area": "文京区・後楽園",
     "lat": 35.706,
     "lng": 139.7522,
@@ -7222,7 +7222,7 @@
   {
     "region": "東京",
     "name": "東京サマーランド",
-    "slug": "tokyo/akiruno/summerland",
+    "slug": "tokyo/akiruno/summerland","guide":{"catch":"一年中プールで遊べる","enjoy":["屋内の「アドベンチャードーム」で水遊び","夏は屋外の流れるプールへ","屋外の遊園地エリアも楽しむ"],"check":["幼児は単独で泳げません。専用の遊泳用オムツと水着が必要"]},
     "area": "あきる野市",
     "lat": 35.714405,
     "lng": 139.262833,
@@ -10155,7 +10155,7 @@
   {
     "region": "千葉",
     "name": "千葉市動物公園",
-    "slug": "chiba/chiba-wakaba/chiba-zoo",
+    "slug": "chiba/chiba-wakaba/chiba-zoo","guide":{"catch":"レッサーパンダの「風太」で知られる動物園","enjoy":["レッサーパンダを観察する","モノレールに乗って行く道のりも楽しむ"]},
     "area": "千葉市若葉区",
     "address": "千葉県千葉市若葉区源町280",
     "lat": 35.64545,
@@ -10279,7 +10279,7 @@
   {
     "region": "千葉",
     "name": "市原ぞうの国",
-    "slug": "chiba/ichihara/zounokuni",
+    "slug": "chiba/ichihara/zounokuni","guide":{"catch":"ゾウとの距離の近さにわくわく","enjoy":["ゾウの絵画パフォーマンスを見る","ゾウとのふれあいを体験する"],"check":["ゾウのショーは時間を先にチェック"]},
     "area": "市原市",
     "lat": 35.354814,
     "lng": 140.182146,
@@ -10971,7 +10971,7 @@
   {
     "region": "千葉",
     "name": "成田ゆめ牧場",
-    "slug": "chiba/narita/yumebokujo",
+    "slug": "chiba/narita/yumebokujo","guide":{"catch":"牧場体験で、体も心もめいっぱい","enjoy":["乳搾りやポニー乗馬に挑戦する","芝そりで斜面をすべる","夏はトロッコ列車からひまわり畑を眺める"],"check":["収穫体験は時期が決まっています"]},
     "area": "成田市",
     "lat": 35.869391,
     "lng": 140.396687,
@@ -11125,7 +11125,7 @@
   {
     "region": "埼玉",
     "name": "西武園ゆうえんち",
-    "slug": "saitama/tokorozawa/seibuen",
+    "slug": "saitama/tokorozawa/seibuen","guide":{"catch":"昭和の街並みで、親子でタイムスリップ","enjoy":["昭和の商店街を歩く","幼児向けの乗り物を楽しむ","夏は隣接のプールへ"]},
     "area": "所沢市",
     "lat": 35.768306,
     "lng": 139.442194,
@@ -11360,7 +11360,7 @@
   {
     "region": "埼玉",
     "name": "埼玉県こども動物自然公園",
-    "slug": "saitama/higashimatsuyama/sczoo",
+    "slug": "saitama/higashimatsuyama/sczoo","guide":{"catch":"コアラにも乳しぼりにも出会える広い動物園","enjoy":["コアラに会う","牛の乳しぼりや乗馬を体験する","冒険の森アスレチックで体を動かす"],"check":["月曜休園（祝日は開園）。冬は閉園が早め"]},
     "area": "東松山市",
     "lat": 36.001062,
     "lng": 139.374688,
@@ -11747,7 +11747,7 @@
   {
     "region": "埼玉",
     "name": "むさしの村",
-    "slug": "saitama/kazo/musashinomura",
+    "slug": "saitama/kazo/musashinomura","guide":{"catch":"0歳から乗り物デビューできる遊園地","enjoy":["赤ちゃんも乗れるアトラクションを楽しむ","ふれあい牧場で動物にエサをあげる","農園で収穫体験をする"],"check":["年齢により保護者の付き添い（有料）が必要"]},
     "area": "加須市",
     "lat": 36.137512,
     "lng": 139.550462,
@@ -12300,7 +12300,7 @@
   {
     "region": "茨城",
     "name": "かみね動物園",
-    "slug": "ibaraki/hitachi/kamine-zoo",
+    "slug": "ibaraki/hitachi/kamine-zoo","guide":{"catch":"海を見渡す丘の上の動物園","enjoy":["アジアゾウやライオンに会う","ふれあいやエサやりを体験する","「はちゅウるい館」をのぞく"],"check":["月曜は休園日（例外あり）"]},
     "area": "日立市",
     "lat": 36.606813,
     "lng": 140.658313,
@@ -12529,7 +12529,7 @@
   {
     "region": "栃木",
     "name": "那須ハイランドパーク",
-    "slug": "tochigi/nasu/nasuhighlandpark",
+    "slug": "tochigi/nasu/nasuhighlandpark","guide":{"catch":"高原で乗り物三昧の遊園地","enjoy":["幼児向けの乗り物を楽しむ","絶叫系に挑戦する","動物ふれあいエリアへ"]},
     "area": "那須郡那須町",
     "lat": 37.065541,
     "lng": 139.963558,
@@ -12750,7 +12750,7 @@
   {
     "region": "栃木",
     "name": "日光江戸村",
-    "slug": "tochigi/nikko/edowonderland",
+    "slug": "tochigi/nikko/edowonderland","guide":{"catch":"侍や忍者になりきる、江戸の町","enjoy":["忍者ショーや演芸を見る","衣装を借りて侍や忍者に変身する","忍者や捕物のお仕事を体験する"],"check":["原則水曜定休。冬は営業時間が短くなります"]},
     "area": "日光市",
     "address": "栃木県日光市柄倉470-2",
     "lat": 36.7909,
@@ -12877,7 +12877,7 @@
   {
     "region": "栃木",
     "name": "とちのきファミリーランド",
-    "slug": "tochigi/utsunomiya/tochinoki-family-land",
+    "slug": "tochigi/utsunomiya/tochinoki-family-land","guide":{"catch":"入園無料で、気軽に遊べる遊園地","enjoy":["新幹線型のジェットコースターに乗る","豆汽車や大観覧車を楽しむ","池でボート遊びをする"],"check":["乗り物は別料金。火曜休園（祝日は翌日）"]},
     "area": "宇都宮市",
     "lat": 36.512389,
     "lng": 139.858528,
@@ -13442,7 +13442,7 @@
   {
     "region": "神奈川",
     "name": "カワスイ 川崎水族館",
-    "slug": "kanagawa/kawasaki-saiwai/kawasu-kawasaki-aquarium",
+    "slug": "kanagawa/kawasaki-saiwai/kawasu-kawasaki-aquarium","guide":{"catch":"駅直結で、雨の日も行きやすい水族館","enjoy":["世界の淡水魚を見くらべる","色とりどりの熱帯魚を探す"]},
     "area": "川崎市川崎区",
     "lat": 35.529565,
     "lng": 139.696656,
@@ -17228,7 +17228,7 @@
   {
     "region": "神奈川",
     "name": "三溪園",
-    "slug": "kanagawa/yokohama-naka/sankeien",
+    "slug": "kanagawa/yokohama-naka/sankeien","guide":{"catch":"歴史ある建物と季節の景色を歩く日本庭園","enjoy":["合掌造りの民家を訪ねる","三重塔を探しながら散歩する","桜・ホタル・紅葉など季節を感じる"],"check":["1周の目安は90〜120分"]},
     "area": "横浜市中区",
     "lat": 35.416474,
     "lng": 139.65925,
@@ -22366,7 +22366,7 @@
   {
     "region": "栃木",
     "name": "宇都宮動物園",
-    "slug": "tochigi/utsunomiya/utsunomiya-zoo",
+    "slug": "tochigi/utsunomiya/utsunomiya-zoo","guide":{"catch":"キリンやゾウに直接エサをあげられる","enjoy":["園内で買ったエサをあげる","乗馬や小動物とのふれあいを楽しむ","観覧車などの乗り物で遊ぶ"],"check":["乗り物は別料金"]},
     "area": "宇都宮市",
     "address": "栃木県宇都宮市上金井町552-2",
     "lat": 36.6328,
@@ -22978,7 +22978,7 @@
   {
     "region": "群馬",
     "name": "伊香保グリーン牧場",
-    "slug": "gunma/shibukawa/ikaho-green-bokujo",
+    "slug": "gunma/shibukawa/ikaho-green-bokujo","guide":{"catch":"羊の群れが走る、榛名山ふもとの牧場","enjoy":["牧羊犬のシープドッグショーを見る","ひつじ・やぎとおさんぽする","ポニー乗馬や手づくりバターに挑戦する"],"check":["1月上旬〜2月末の平日は休業"]},
     "area": "渋川市",
     "lat": 36.498984,
     "lng": 138.945012,
@@ -23590,7 +23590,7 @@
   {
     "region": "東京",
     "name": "江戸東京たてもの園",
-    "slug": "tokyo/koganei/edo-tokyo-open-air-architectural-museum",
+    "slug": "tokyo/koganei/edo-tokyo-open-air-architectural-museum","guide":{"catch":"昔の町並みを歩く、野外の博物館","enjoy":["昔の銭湯や交番、商家の中を見学する","レトロな下町の通りを散策する","公園の芝生や遊具でも遊ぶ"],"check":["建物内は靴を脱ぎます。月曜休園（祝日は翌日）"]},
     "area": "小金井市",
     "lat": 35.715822,
     "lng": 139.512614,
@@ -26942,7 +26942,7 @@
   {
     "region": "埼玉",
     "name": "ムーミンバレーパーク",
-    "slug": "saitama/hanno/metsa-hanno",
+    "slug": "saitama/hanno/metsa-hanno","guide":{"catch":"ムーミンの物語の世界を、親子で歩く","enjoy":["4つのエリアをめぐる","湖畔の自然の中をのんびり散歩する","メッツァビレッジにも立ち寄る"]},
     "area": "飯能市",
     "lat": 35.8712481,
     "lng": 139.3243931,
@@ -30304,7 +30304,7 @@
   {
     "region": "栃木",
     "name": "日光猿軍団",
-    "slug": "tochigi/nikko/nikko-sarugundan",
+    "slug": "tochigi/nikko/nikko-sarugundan","guide":{"catch":"おさるのショーに笑う、ふれあいの施設","enjoy":["おさるのショーを見る","おさるとサッカーで対決する","カピバラやウサギとふれあう"],"check":["料金とショーの時間は公式情報で確認を"]},
     "area": "日光市",
     "address": "栃木県日光市柄倉763",
     "lat": 36.783,
@@ -30481,7 +30481,7 @@
   {
     "region": "栃木",
     "name": "りんどう湖ファミリー牧場",
-    "slug": "tochigi/nasu/rindo-lake-family-ranch",
+    "slug": "tochigi/nasu/rindo-lake-family-ranch","guide":{"catch":"湖を囲む牧場で、動物にも乗り物にも","enjoy":["アルパカやヤギにエサをあげる","乳しぼりやポニー乗馬（3歳から）を体験する","大観覧車から景色を眺める"],"check":["12〜2月は休園日があります"]},
     "area": "那須郡那須町",
     "lat": 37.046076,
     "lng": 140.046475,
@@ -31075,7 +31075,7 @@
   {
     "region": "群馬",
     "name": "谷川岳ロープウェイ",
-    "slug": "gunma/minakami/tanigawadake-ropeway",
+    "slug": "gunma/minakami/tanigawadake-ropeway","guide":{"catch":"ロープウェイで、山の空の上へ","enjoy":["窓から谷川岳の山並みを眺める","天神平からリフトで展望台へ"],"check":["11月中旬〜12月下旬と4月上〜中旬は休業"]},
     "area": "利根郡みなかみ町",
     "lat": 36.835455,
     "lng": 138.961138,
@@ -31514,7 +31514,7 @@
   {
     "region": "群馬",
     "name": "碓氷峠鉄道文化むら",
-    "slug": "gunma/annaka/usui-toge-railway-culture-village",
+    "slug": "gunma/annaka/usui-toge-railway-culture-village","guide":{"catch":"本物の機関車がずらりと並ぶ鉄道の広場","enjoy":["30両以上の車両を間近で見る","ミニSL「あぷとくん」に乗る","シンボル広場の列車の遊具で遊ぶ"],"check":["電気機関車の実車運転体験は18歳以上"]},
     "area": "安中市",
     "lat": 36.336389,
     "lng": 138.733889,
@@ -31743,7 +31743,7 @@
   {
     "region": "群馬",
     "name": "渋川スカイランドパーク",
-    "slug": "gunma/shibukawa/shibukawa-skyland-park",
+    "slug": "gunma/shibukawa/shibukawa-skyland-park","guide":{"catch":"高台の遊園地で、空と山を一望","enjoy":["コースターやメリーゴーランドに乗る","高さ50mの観覧車から景色を眺める","夏はウォーターランドで水遊び"],"check":["火曜休園（祝日は翌日）"]},
     "area": "渋川市",
     "lat": 36.504687,
     "lng": 138.961812,
@@ -33765,7 +33765,7 @@
   {
     "region": "東京",
     "name": "東京あそびマーレ",
-    "slug": "tokyo/hachioji/tokyo-asobimare",
+    "slug": "tokyo/hachioji/tokyo-asobimare","guide":{"catch":"雨でも雪遊びができる屋内遊園地","enjoy":["ゴーカートや室内電車に乗る","「スノータウン」で雪遊びをする"]},
     "area": "八王子市",
     "address": "東京都八王子市別所2-1-2 ビア長池新館2階",
     "lat": 35.6236,
@@ -34322,7 +34322,7 @@
   {
     "region": "神奈川",
     "name": "ハピピランド横浜アソビル店",
-    "slug": "kanagawa/yokohama-nishi/hapipiland",
+    "slug": "kanagawa/yokohama-nishi/hapipiland","guide":{"catch":"駅からすぐ、宇宙がテーマの遊び場","enjoy":["カラフルな遊具で体を動かす","親子一緒に宇宙の世界を楽しむ"]},
     "area": "横浜市西区・横浜駅前",
     "lat": 35.466,
     "lng": 139.622,
@@ -34435,7 +34435,7 @@
   {
     "region": "東京",
     "name": "キッズランドUS mini 東京浅草店",
-    "slug": "tokyo/taito/kidsland-us",
+    "slug": "tokyo/taito/kidsland-us","guide":{"catch":"ジャングルジムで思いきり遊べる屋内遊び場","enjoy":["スーパージャングルジムに挑戦する","乗り物コーナーで遊ぶ","セルフ写真館で記念撮影"],"check":["対象は小学4年生までの子どもと保護者"]},
     "area": "台東区・浅草",
     "lat": 35.711,
     "lng": 139.799,
@@ -34548,7 +34548,7 @@
   {
     "region": "東京",
     "name": "ザキッズ お台場デックス東京ビーチ店",
-    "slug": "tokyo/minato/the-kids-odaiba-decks-tokyo-beach",
+    "slug": "tokyo/minato/the-kids-odaiba-decks-tokyo-beach","guide":{"catch":"天気を気にせず、体を動かせる遊び場","enjoy":["エアースライダーをすべる","ボールプールやボルダリングで遊ぶ","小さい子は知育玩具でじっくり"]},
     "area": "港区・お台場",
     "lat": 35.629,
     "lng": 139.774,
@@ -34794,7 +34794,7 @@
   {
     "region": "神奈川",
     "name": "あそびパークPLUS みなとみらい東急スクエア店",
-    "slug": "kanagawa/yokohama-nishi/asobipark",
+    "slug": "kanagawa/yokohama-nishi/asobipark","guide":{"catch":"ごっこ遊びが広がる室内遊園地","enjoy":["屋内砂浜で遊ぶ","電車の運転手になりきる"]},
     "area": "横浜市西区・みなとみらい",
     "lat": 35.456,
     "lng": 139.631,
@@ -35238,7 +35238,7 @@
   {
     "region": "栃木",
     "name": "栃木県なかがわ水遊園",
-    "slug": "tochigi/otawara/tochigi-nakagawa",
+    "slug": "tochigi/otawara/tochigi-nakagawa","guide":{"catch":"アマゾンの巨大魚に出会う水族館","enjoy":["ピラルクーの大きさに驚く","那珂川の淡水魚を観察する","水遊び広場や釣り池も楽しむ"]},
     "area": "大田原市",
     "lat": 36.78929,
     "lng": 140.12863,
@@ -35381,7 +35381,7 @@
   {
     "region": "東京",
     "name": "東京タワー",
-    "slug": "tokyo/minato/tokyotower",
+    "slug": "tokyo/minato/tokyotower","guide":{"catch":"東京の景色を見渡すシンボルタワー","enjoy":["展望デッキから街を一望する","土日祝は約600段の外階段に挑戦する"],"check":["外階段は天候により中止あり。歩きやすい靴で"]},
     "area": "港区",
     "lat": 35.6586,
     "lng": 139.7454,
@@ -35531,7 +35531,7 @@
   {
     "region": "東京",
     "name": "東京スカイツリー",
-    "slug": "tokyo/sumida/tokyo-skytree",
+    "slug": "tokyo/sumida/tokyo-skytree","guide":{"catch":"日本一の高さから、街を見下ろす","enjoy":["展望台から絶景を眺める","ソラマチで買い物や食事を楽しむ"]},
     "area": "墨田区",
     "lat": 35.7101,
     "lng": 139.8107,
@@ -35697,7 +35697,7 @@
   {
     "region": "東京",
     "name": "ミニチュアミュージアム スモールワールズ",
-    "slug": "tokyo/koto/smallworlds",
+    "slug": "tokyo/koto/smallworlds","guide":{"catch":"小さな世界をのぞきこむ、ミニチュアの街","enjoy":["飛行機が離着陸する空港を眺める","ロケットの打ち上がる宇宙センターを見る","作り込まれた街並みから発見を探す"],"check":["営業時間は日によって変わります"]},
     "area": "江東区・有明",
     "lat": 35.628,
     "lng": 139.793,
@@ -35798,7 +35798,7 @@
   {
     "region": "東京",
     "name": "うんこミュージアム TOKYO",
-    "slug": "tokyo/minato/unko-museum",
+    "slug": "tokyo/minato/unko-museum","guide":{"catch":"笑いが止まらない体験型ミュージアム","enjoy":["自分だけのうんこを作る","うんこを投げるゲームに挑戦する","ダンスルームで踊る"],"check":["時間指定制で、再入場はできません"]},
     "area": "江東区・お台場",
     "lat": 35.627,
     "lng": 139.7745,
@@ -35886,7 +35886,7 @@
   {
     "region": "東京",
     "name": "東京国立博物館",
-    "slug": "tokyo/taito/tnm",
+    "slug": "tokyo/taito/tnm","guide":{"catch":"本物の宝物に出会う、歴史ある博物館","enjoy":["国宝や重要文化財を見る","ファミリースペースで絵本やおもちゃを楽しむ","庭園を散策する"],"check":["駐車場はありません"]},
     "area": "台東区・上野公園",
     "lat": 35.7188,
     "lng": 139.7765,
@@ -36004,7 +36004,7 @@
   {
     "region": "神奈川",
     "name": "さがみ湖MORI MORI",
-    "slug": "kanagawa/sagamihara-midori/sagamiko-resort",
+    "slug": "kanagawa/sagamihara-midori/sagamiko-resort","guide":{"catch":"高原でアスレチックに挑戦","enjoy":["アスレチックや巨大迷路で遊ぶ","ジップラインに挑戦する","夏は水遊び、冬はイルミネーションへ"]},
     "area": "相模原市緑区",
     "lat": 35.605365,
     "lng": 139.202886,
@@ -36274,7 +36274,7 @@
   {
     "region": "神奈川",
     "name": "箱根ガラスの森美術館",
-    "slug": "kanagawa/hakone/hakone-garasunomori",
+    "slug": "kanagawa/hakone/hakone-garasunomori","guide":{"catch":"光にきらめくガラスの庭を歩く","enjoy":["ヴェネチアン・グラスを鑑賞する","庭園のクリスタルガラスのアーチをくぐる","ガラス体験工房でものづくりに挑戦する"]},
     "area": "足柄下郡箱根町",
     "lat": 35.266321,
     "lng": 139.017783,
@@ -36423,7 +36423,7 @@
   {
     "region": "神奈川",
     "name": "横浜イングリッシュガーデン",
-    "slug": "kanagawa/yokohama-nishi/y-eg",
+    "slug": "kanagawa/yokohama-nishi/y-eg","guide":{"catch":"花に囲まれて、親子でのんびり散歩","enjoy":["季節のバラや桜、アジサイを楽しむ","お気に入りの花を親子で探す"],"check":["園内は飲食できません"]},
     "area": "横浜市西区",
     "lat": 35.455938,
     "lng": 139.611437,
@@ -36572,7 +36572,7 @@
   {
     "region": "神奈川",
     "name": "アニタッチみなとみらい",
-    "slug": "kanagawa/yokohama-nishi/anitouch-minatomirai",
+    "slug": "kanagawa/yokohama-nishi/anitouch-minatomirai","guide":{"catch":"街なかで、カピバラやナマケモノに会える","enjoy":["約20種類の動物を間近で見る","おやつあげを体験する"],"check":["土日祝・長期休みは料金が高め"]},
     "area": "横浜市西区・みなとみらい",
     "lat": 35.45356,
     "lng": 139.63994,
@@ -36673,7 +36673,7 @@
   {
     "region": "埼玉",
     "name": "狭山スキー場",
-    "slug": "saitama/tokorozawa/seibu-leisure",
+    "slug": "saitama/tokorozawa/seibu-leisure","guide":{"catch":"一年中、雪遊びやスキーができる屋内ゲレンデ","enjoy":["スキーやスノーボードに挑戦する","夏はウォーターアトラクションで遊ぶ"],"check":["手袋・帽子などの防寒具があると安心。営業内容は時期で変わります"]},
     "area": "所沢市",
     "lat": 35.768445,
     "lng": 139.418714,
@@ -36798,7 +36798,7 @@
   {
     "region": "千葉",
     "name": "航空科学博物館",
-    "slug": "chiba/shibayama/aeromuseum",
+    "slug": "chiba/shibayama/aeromuseum","guide":{"catch":"飛行機を見て、乗った気分になれる博物館","enjoy":["実機の展示を見る","フライトシミュレーターを体験する","展望室から離着陸する飛行機を眺める"]},
     "area": "山武郡芝山町",
     "lat": 35.740419,
     "lng": 140.397796,
@@ -36932,7 +36932,7 @@
   {
     "region": "千葉",
     "name": "蓮沼ウォーターガーデン",
-    "slug": "chiba/sanmu/watergarden",
+    "slug": "chiba/sanmu/watergarden","guide":{"catch":"夏いっぱい水で遊ぶ、大型プール","enjoy":["19種類のプールをめぐる","スライダーをすべる"],"check":["7月〜9月の夏季限定営業"]},
     "area": "山武市",
     "lat": 35.597297,
     "lng": 140.512948,
@@ -37055,7 +37055,7 @@
   {
     "region": "茨城",
     "name": "つくばわんわんランド",
-    "slug": "ibaraki/ishioka/wanwan",
+    "slug": "ibaraki/ishioka/wanwan","guide":{"catch":"たくさんの犬とふれあえるテーマパーク","enjoy":["いろいろな犬種の犬を見る","ふれあいコーナーで犬と遊ぶ","ドッグランを楽しむ"]},
     "area": "つくば市沼田",
     "address": "茨城県つくば市沼田579",
     "lat": 36.203914,
@@ -37166,7 +37166,7 @@
   {
     "region": "茨城",
     "name": "かみねレジャーランド",
-    "slug": "ibaraki/hitachi/facility-03",
+    "slug": "ibaraki/hitachi/facility-03","guide":{"catch":"昭和レトロな小さな遊園地","enjoy":["観覧車に乗る","ゴーカートを楽しむ","かみね動物園とあわせて回る"]},
     "area": "日立市",
     "lat": 36.610437,
     "lng": 140.655813,
@@ -37327,7 +37327,7 @@
   {
     "region": "茨城",
     "name": "大洗マリンタワー",
-    "slug": "ibaraki/oarai/oarai-marine-tower",
+    "slug": "ibaraki/oarai/oarai-marine-tower","guide":{"catch":"海と街を一望するタワー","enjoy":["展望室から港と太平洋を眺める","晴れた日は遠くの山を探す"]},
     "area": "東茨城郡大洗町",
     "lat": 36.310472,
     "lng": 140.570639,
@@ -37432,7 +37432,7 @@
   {
     "region": "栃木",
     "name": "モビリティリゾートもてぎ",
-    "slug": "tochigi/motegi/mobilityresort",
+    "slug": "tochigi/motegi/mobilityresort","guide":{"catch":"森の中で、体を動かして遊ぶ","enjoy":["アスレチックやジップラインに挑戦する","キッズ向けの乗り物を楽しむ"]},
     "area": "芳賀郡茂木町",
     "address": "栃木県芳賀郡茂木町桧山120-1",
     "lat": 36.5326,
@@ -37625,7 +37625,7 @@
   {
     "region": "栃木",
     "name": "那須サファリパーク",
-    "slug": "tochigi/nasu/nasu-safari-park",
+    "slug": "tochigi/nasu/nasu-safari-park","guide":{"catch":"バスやマイカーから、動物にエサやり","enjoy":["ライオンバスやマイカーで園内をめぐる","野生動物にエサをあげる"]},
     "area": "那須郡那須町",
     "lat": 37.058928,
     "lng": 140.00446,
@@ -37719,7 +37719,7 @@
   {
     "region": "栃木",
     "name": "那須ワールドモンキーパーク",
-    "slug": "tochigi/nasu/nasu-world-monkey-park",
+    "slug": "tochigi/nasu/nasu-world-monkey-park","guide":{"catch":"サルとのふれあいを楽しむ動物園","enjoy":["キツネザルやリスザルにエサをあげる","アニマルシアターのショーを見る","ゾウライドに挑戦する（別料金）"],"check":["水曜定休（長期休みは営業）"]},
     "area": "那須郡那須町",
     "lat": 37.03507,
     "lng": 140.04848,
@@ -37835,7 +37835,7 @@
   {
     "region": "栃木",
     "name": "那須テディベア・ミュージアム",
-    "slug": "tochigi/nasu/nasu-teddy-bear-museum",
+    "slug": "tochigi/nasu/nasu-teddy-bear-museum","guide":{"catch":"いろいろなテディベアに会えるレンガの館","enjoy":["歴史あるアンティークベアを見る","動く展示を楽しむ","ぬいぐるみ作りのワークショップに挑戦する"],"check":["ワークショップは別料金"]},
     "area": "那須郡那須町",
     "lat": 37.049241,
     "lng": 140.039417,
@@ -37949,7 +37949,7 @@
   {
     "region": "栃木",
     "name": "那須オルゴール美術館",
-    "slug": "tochigi/nasu/nasu-music-box-museum",
+    "slug": "tochigi/nasu/nasu-music-box-museum","guide":{"catch":"やさしいオルゴールの音色に耳をすます","enjoy":["毎時の実演で音色を聴く","自分だけのオルゴールを作る"],"check":["オルゴール作りは別料金で約60分〜"]},
     "area": "那須郡那須町",
     "lat": 37.043889,
     "lng": 140.027778,
@@ -38044,7 +38044,7 @@
   {
     "region": "栃木",
     "name": "那須ステンドグラス美術館",
-    "slug": "tochigi/nasu/nasu-stained-glass-museum",
+    "slug": "tochigi/nasu/nasu-stained-glass-museum","guide":{"catch":"ステンドグラスとオルガンに包まれる時間","enjoy":["アンティークステンドグラスを眺める","パイプオルガンの演奏を聴く"],"check":["静かに鑑賞する施設です"]},
     "area": "那須郡那須町",
     "lat": 37.065522,
     "lng": 140.024889,
@@ -38152,7 +38152,7 @@
   {
     "region": "栃木",
     "name": "那須とりっくあーとぴあ",
-    "slug": "tochigi/nasu/nasu-trick-art-pia",
+    "slug": "tochigi/nasu/nasu-trick-art-pia","guide":{"catch":"絵の中に飛び込んだような写真が撮れる","enjoy":["3つの館をめぐる","トリックアートで家族写真を撮る"]},
     "area": "那須郡那須町",
     "address": "栃木県那須郡那須町高久甲5760",
     "lat": 37.031387,
@@ -38276,7 +38276,7 @@
   {
     "region": "栃木",
     "name": "とりっくあーとぴあ日光",
-    "slug": "tochigi/nikko/trick-art-pia-nikko",
+    "slug": "tochigi/nikko/trick-art-pia-nikko","guide":{"catch":"さわって撮って楽しむトリックアート","enjoy":["絵と一緒に写真を撮る","ホログラフィーの立体画像を見る"]},
     "area": "日光市",
     "address": "栃木県日光市小佐越1-4",
     "lat": 36.789,
@@ -38392,7 +38392,7 @@
   {
     "region": "群馬",
     "name": "軽井沢おもちゃ王国",
-    "slug": "gunma/tsumagoi/karuizawa",
+    "slug": "gunma/tsumagoi/karuizawa","guide":{"catch":"おもちゃに囲まれて思いきり遊ぶ","enjoy":["おもちゃの部屋で遊ぶ","アスレチックで体を動かす","アトラクションに乗る"],"check":["冬季はメンテナンス休園があります"]},
     "area": "吾妻郡嬬恋村",
     "lat": 36.47306,
     "lng": 138.542685,
@@ -38558,7 +38558,7 @@
   {
     "region": "群馬",
     "name": "世界の名犬牧場",
-    "slug": "gunma/maebashi/meiken-bokujo",
+    "slug": "gunma/maebashi/meiken-bokujo","guide":{"catch":"犬とのふれあいを楽しむ公園","enjoy":["犬とふれあう","愛犬と一緒にドッグランで遊ぶ"]},
     "area": "前橋市富士見町",
     "lat": 36.470118,
     "lng": 139.087369,
@@ -41950,7 +41950,7 @@
   {
     "region": "東京",
     "name": "サンシャイン60展望台 てんぼうパーク",
-    "slug": "tokyo/toshima/observatory",
+    "slug": "tokyo/toshima/observatory","guide":{"catch":"空から見るような東京の大パノラマ","enjoy":["360度の景色から知っている場所を探す","人工芝の上でくつろぐ"]},
     "area": "豊島区・池袋",
     "lat": 35.729,
     "lng": 139.719,
@@ -42085,7 +42085,7 @@
   {
     "region": "東京",
     "name": "コニカミノルタプラネタリウム“満天” in Sunshine City",
-    "slug": "tokyo/toshima/manten",
+    "slug": "tokyo/toshima/manten","guide":{"catch":"街なかで星空を見上げるプラネタリウム","enjoy":["子ども向けの投影を楽しむ","寝転んで星空を眺める"],"check":["寝転べる席は人気なので早めの予約を"]},
     "area": "豊島区・池袋",
     "lat": 35.7288,
     "lng": 139.7185,
@@ -42296,7 +42296,7 @@
   {
     "region": "神奈川",
     "name": "江の島シーキャンドル（展望灯台）",
-    "slug": "kanagawa/fujisawa/enoshima-seacandle",
+    "slug": "kanagawa/fujisawa/enoshima-seacandle","guide":{"catch":"江の島の上から、海と空を一望","enjoy":["展望灯台から360度の景色を眺める","晴れた日は富士山を探す"],"check":["坂道は有料のエスカーを使うと楽"]},
     "area": "藤沢市・江ノ島",
     "lat": 35.299747,
     "lng": 139.478411,
@@ -42431,7 +42431,7 @@
   {
     "region": "千葉",
     "name": "千葉ポートタワー",
-    "slug": "chiba/chiba-chuo/chiba-port-tower",
+    "slug": "chiba/chiba-chuo/chiba-port-tower","guide":{"catch":"東京湾と街を見渡すタワー","enjoy":["展望室から海と街並みを眺める","天気のよい日は富士山を探す"],"check":["偶数月の第4月曜は休館"]},
     "area": "千葉市中央区・千葉みなと",
     "address": "千葉県千葉市中央区中央港1",
     "lat": 35.597222,
@@ -42747,7 +42747,7 @@
   {
     "region": "東京",
     "name": "チームラボプラネッツ TOKYO（豊洲）",
-    "slug": "tokyo/koto/planets",
+    "slug": "tokyo/koto/planets","guide":{"catch":"水と光のアートに、全身で飛び込む","enjoy":["裸足で水の中を歩く","光のアートに包まれる"],"check":["タオル・着替えがあると安心。小さい子には深く感じる場所も"]},
     "area": "江東区豊洲",
     "lat": 35.64935,
     "lng": 139.789789,
@@ -42853,7 +42853,7 @@
   {
     "region": "東京",
     "name": "ナンジャタウン（サンシャインシティ）",
-    "slug": "tokyo/toshima/namja",
+    "slug": "tokyo/toshima/namja","guide":{"catch":"屋内で一日遊べるテーマパーク","enjoy":["猫の街「ニャンジャタウン」を楽しむ","忍者の街を冒険する"]},
     "area": "豊島区・池袋",
     "lat": 35.7295,
     "lng": 139.7191,
@@ -43365,7 +43365,7 @@
   {
     "region": "茨城",
     "name": "いばらきフラワーパーク",
-    "slug": "ibaraki/ishioka/flowerpark",
+    "slug": "ibaraki/ishioka/flowerpark","guide":{"catch":"花を五感で楽しむフラワーパーク","enjoy":["季節の花やバラを眺める","花摘みやアロマミストづくりに挑戦する"]},
     "area": "石岡市",
     "lat": 36.212301,
     "lng": 140.169705,
@@ -44048,7 +44048,7 @@
   {
     "region": "静岡",
     "name": "掛川花鳥園",
-    "slug": "shizuoka/kakegawa/k-hana-tori",
+    "slug": "shizuoka/kakegawa/k-hana-tori","guide":{"catch":"鳥がすぐそばに来る花の楽園","enjoy":["フクロウやインコを間近で見る","餌やりを体験する","バードショーを楽しむ"]},
     "area": "掛川市南西郷",
     "lat": 34.761704,
     "lng": 138.015363,
@@ -44287,7 +44287,7 @@
   {
     "region": "福島",
     "name": "スパリゾートハワイアンズ",
-    "slug": "fukushima/iwaki/hawaiians",
+    "slug": "fukushima/iwaki/hawaiians","guide":{"catch":"南国気分で、プールと温泉を満喫","enjoy":["屋内の温水プールで遊ぶ","温泉でゆったりする","フラダンスショーを見る"]},
     "area": "いわき市常磐藤原町",
     "lat": 36.994039,
     "lng": 140.816077,
@@ -44417,7 +44417,7 @@
   {
     "region": "福島",
     "name": "アクアマリンふくしま",
-    "slug": "fukushima/iwaki/aquamarine",
+    "slug": "fukushima/iwaki/aquamarine","guide":{"catch":"海の出会いを体感する大きな水族館","enjoy":["親潮と黒潮の大水槽を眺める","屋外の「はじまりの森」で自然にふれる"]},
     "area": "いわき市小名浜",
     "lat": 36.942908,
     "lng": 140.90136,
@@ -46430,7 +46430,7 @@
   {
     "region": "静岡",
     "name": "伊豆シャボテン動物公園",
-    "slug": "shizuoka/ito/izushaboten",
+    "slug": "shizuoka/ito/izushaboten","guide":{"catch":"カピバラやリスザルと近くで会える","enjoy":["放し飼いの動物とふれあう","いろいろな形のサボテンを見る","冬はカピバラの露天風呂を眺める"]},
     "area": "伊東市富戸",
     "lat": 34.907306,
     "lng": 139.100682,
@@ -46665,7 +46665,7 @@
   {
     "region": "静岡",
     "name": "熱川バナナワニ園",
-    "slug": "shizuoka/higashiizu/bananawani",
+    "slug": "shizuoka/higashiizu/bananawani","guide":{"catch":"ワニとレッサーパンダに会える動植物園","enjoy":["たくさんの種類のワニを観察する","ニシレッサーパンダやマナティーに会う","熱帯植物を見る"]},
     "area": "賀茂郡東伊豆町奈良本",
     "lat": 34.816581,
     "lng": 139.06793,
@@ -46789,7 +46789,7 @@
   {
     "region": "静岡",
     "name": "浜名湖パルパル",
-    "slug": "shizuoka/hamamatsu/pal2",
+    "slug": "shizuoka/hamamatsu/pal2","guide":{"catch":"湖畔の遊園地で、乗り物三昧","enjoy":["小さい子向けの乗り物を楽しむ","絶叫マシンに挑戦する","夏は流水プールへ"]},
     "area": "浜松市中央区舘山寺町",
     "lat": 34.764511,
     "lng": 137.617327,
@@ -47142,7 +47142,7 @@
   {
     "region": "山梨",
     "name": "河口湖 音楽と森の美術館",
-    "slug": "yamanashi/fujikawaguchiko/kawaguchikomusicforest",
+    "slug": "yamanashi/fujikawaguchiko/kawaguchikomusicforest","guide":{"catch":"富士山とオルゴールの音色を楽しむ","enjoy":["自動演奏楽器の実演を聴く","庭園を散歩する","オルゴール作りに挑戦する"]},
     "area": "南都留郡富士河口湖町",
     "lat": 35.522414,
     "lng": 138.768648,
@@ -47726,7 +47726,7 @@
   {
     "region": "静岡",
     "name": "伊豆ぐらんぱる公園",
-    "slug": "shizuoka/ito/granpal",
+    "slug": "shizuoka/ito/granpal","guide":{"catch":"広い公園で、冒険気分","enjoy":["ジップラインや立体迷路に挑戦する","恐竜エリアをゴーカートで走る","無料の遊具エリアで遊ぶ"],"check":["夜のイルミネーションは別料金"]},
     "area": "伊東市富戸",
     "lat": 34.905392,
     "lng": 139.121587,
@@ -47926,7 +47926,7 @@
   {
     "region": "静岡",
     "name": "下田海中水族館",
-    "slug": "shizuoka/shimoda/shimoda-aquarium",
+    "slug": "shizuoka/shimoda/shimoda-aquarium","guide":{"catch":"海の上でイルカに会える水族館","enjoy":["海上ショーを見る","イルカとのふれあいプログラムに参加する"],"check":["ふれあいは事前予約がおすすめ"]},
     "area": "下田市",
     "lat": 34.666144,
     "lng": 138.945966,
@@ -48048,7 +48048,7 @@
   {
     "region": "静岡",
     "name": "体感型動物園 iZoo",
-    "slug": "shizuoka/kawazu/izoo",
+    "slug": "shizuoka/kawazu/izoo","guide":{"catch":"爬虫類と至近距離で出会う","enjoy":["ゾウガメと記念撮影する","ふれあいコーナーで生き物にさわる"],"check":["爬虫類が苦手な子は様子を見ながら"]},
     "area": "賀茂郡河津町",
     "lat": 34.730938,
     "lng": 138.994937,
@@ -48167,7 +48167,7 @@
   {
     "region": "静岡",
     "name": "修善寺 虹の郷",
-    "slug": "shizuoka/izu-city/nijinosato",
+    "slug": "shizuoka/izu-city/nijinosato","guide":{"catch":"SLに乗って、異国の村をめぐる","enjoy":["ロムニー鉄道に乗る","英国村やカナダ村を歩く","季節の花や紅葉を楽しむ"],"check":["起伏が多いので歩きやすい靴で"]},
     "area": "伊豆市修善寺",
     "lat": 34.97652,
     "lng": 138.905134,
@@ -48329,7 +48329,7 @@
   {
     "region": "静岡",
     "name": "伊豆パノラマパーク",
-    "slug": "shizuoka/izunokuni/panoramapark",
+    "slug": "shizuoka/izunokuni/panoramapark","guide":{"catch":"ロープウェイで富士山の見えるテラスへ","enjoy":["空中散歩を楽しむ","「碧テラス」で富士山と駿河湾を眺める"]},
     "area": "伊豆の国市長岡",
     "lat": 35.026575,
     "lng": 138.928436,
@@ -48466,7 +48466,7 @@
   {
     "region": "静岡",
     "name": "伊豆・三津シーパラダイス",
-    "slug": "shizuoka/numazu/mitosea",
+    "slug": "shizuoka/numazu/mitosea","guide":{"catch":"イルカもセイウチも近くに感じる水族館","enjoy":["セイウチの食事タイムを見る","カワウソとふれあう","富士山を背景にイルカショーを楽しむ"]},
     "area": "沼津市内浦",
     "lat": 35.019539,
     "lng": 138.895989,
@@ -48706,7 +48706,7 @@
   {
     "region": "静岡",
     "name": "伊豆アニマルキングダム",
-    "slug": "shizuoka/higashiizu/izu-animal-kingdom",
+    "slug": "shizuoka/higashiizu/izu-animal-kingdom","guide":{"catch":"動物園と遊園地をまるごと楽しむ","enjoy":["ウォーキングサファリで動物を観察する","ホワイトタイガーに餌をあげる","観覧車などの乗り物に乗る"]},
     "area": "賀茂郡東伊豆町稲取",
     "lat": 34.796964,
     "lng": 139.039637,
@@ -48977,7 +48977,7 @@
   {
     "region": "静岡",
     "name": "酪農王国オラッチェ",
-    "slug": "shizuoka/kannami/soshiki",
+    "slug": "shizuoka/kannami/soshiki","guide":{"catch":"動物に餌をあげて、バターも作れる牧場","enjoy":["ヒツジやウシに餌をあげる","乳搾りやバター作りに挑戦する","ソフトクリームを味わう"],"check":["レストランは土日祝のみ"]},
     "area": "田方郡函南町丹那",
     "lat": 35.103467,
     "lng": 139.014676,
@@ -49236,7 +49236,7 @@
   {
     "region": "静岡",
     "name": "体感型カエル館 KawaZoo",
-    "slug": "shizuoka/kawazu/kawazoo",
+    "slug": "shizuoka/kawazu/kawazoo","guide":{"catch":"色も形もさまざまなカエルを探そう","enjoy":["世界の珍しいカエルを観察する","隠れているカエルを親子で探す"]},
     "area": "賀茂郡河津町梨本",
     "lat": 34.794063,
     "lng": 138.934696,
@@ -49451,7 +49451,7 @@
   {
     "region": "静岡",
     "name": "伊豆テディベア・ミュージアム",
-    "slug": "shizuoka/ito/teddynet",
+    "slug": "shizuoka/ito/teddynet","guide":{"catch":"歴史あるテディベアに会える","enjoy":["アンティークベアを鑑賞する","お気に入りのテディベアを探す"]},
     "area": "伊東市八幡野",
     "lat": 34.877732,
     "lng": 139.111591,
@@ -49702,7 +49702,7 @@
   {
     "region": "静岡",
     "name": "伊豆海洋公園",
-    "slug": "shizuoka/ito/izuoceanpark",
+    "slug": "shizuoka/ito/izuoceanpark","guide":{"catch":"海辺の公園で、夏の水遊び","enjoy":["磯プールで遊ぶ","城ヶ崎海岸の景色を楽しむ"],"check":["磯プールは夏季限定"]},
     "area": "伊東市富戸",
     "lat": 34.885711,
     "lng": 139.13216,
@@ -49895,7 +49895,7 @@
   {
     "region": "栃木",
     "name": "日光東照宮",
-    "slug": "tochigi/nikko/toshogu",
+    "slug": "tochigi/nikko/toshogu","guide":{"catch":"豪華な彫刻を探しながら歩く世界遺産","enjoy":["陽明門を見上げる","「眠り猫」を親子で探す"],"check":["石段が多いので歩きやすい靴で"]},
     "area": "日光市山内",
     "lat": 36.758077,
     "lng": 139.598836,
@@ -50510,7 +50510,7 @@
   {
     "region": "栃木",
     "name": "那須の森の空中アスレチック NOZARU",
-    "slug": "tochigi/nasu/nozaru",
+    "slug": "tochigi/nasu/nozaru","guide":{"catch":"森の上を進む、空中アスレチック","enjoy":["木の上のアクティビティに挑戦する","ジップラインで森を駆け抜ける"],"check":["身長制限あり。事前に公式サイトで確認を"]},
     "area": "那須郡那須町高久乙",
     "lat": 37.065643,
     "lng": 139.966779,
@@ -51089,7 +51089,7 @@
   {
     "region": "神奈川",
     "name": "箱根園水族館",
-    "slug": "kanagawa/hakone/hakonenavi",
+    "slug": "kanagawa/hakone/hakonenavi","guide":{"catch":"富士山と湖を望む、高原の水族館","enjoy":["バイカルアザラシのショーを見る","いろいろな魚を観察する"]},
     "area": "足柄下郡箱根町元箱根",
     "lat": 35.212255,
     "lng": 139.00913,
@@ -51700,7 +51700,7 @@
   {
     "region": "神奈川",
     "name": "箱根海賊船",
-    "slug": "kanagawa/hakone/hakone-kankosen",
+    "slug": "kanagawa/hakone/hakone-kankosen","guide":{"catch":"海賊船で芦ノ湖をクルーズ","enjoy":["帆船型の船で湖を渡る","船内の海賊のオブジェを探す","水中鳥居や富士山を眺める"]},
     "area": "足柄下郡箱根町（芦ノ湖）",
     "lat": 35.23803,
     "lng": 138.994736,
@@ -52019,7 +52019,7 @@
   {
     "region": "神奈川",
     "name": "箱根強羅公園",
-    "slug": "kanagawa/hakone/gorapark",
+    "slug": "kanagawa/hakone/gorapark","guide":{"catch":"花の庭園で、ものづくりにも挑戦","enjoy":["バラやあじさいを楽しむ","吹きガラスや陶芸などを体験する"],"check":["体験は事前予約がおすすめ"]},
     "area": "足柄下郡箱根町強羅",
     "lat": 35.248688,
     "lng": 139.045187,
@@ -52638,7 +52638,7 @@
   {
     "region": "静岡",
     "name": "マリンスパあたみ",
-    "slug": "shizuoka/atami/marinespa",
+    "slug": "shizuoka/atami/marinespa","guide":{"catch":"水着で一年中遊べる温泉スパ","enjoy":["ウォータースライダーをすべる","流水プールや幼児用プールで遊ぶ","水着のまま温泉に入る"]},
     "area": "熱海市和田浜南町",
     "lat": 35.093,
     "lng": 139.075,
@@ -52958,7 +52958,7 @@
   {
     "region": "静岡",
     "name": "遊園地 ぐりんぱ",
-    "slug": "shizuoka/susono/grinpa",
+    "slug": "shizuoka/susono/grinpa","guide":{"catch":"富士山の高原で、体を動かす冒険","enjoy":["水上アスレチックに挑戦する","忍者修行のアトラクションで遊ぶ","屋内でおもちゃ遊び"],"check":["冬季は休園期間があります"]},
     "area": "裾野市須山",
     "lat": 35.290971,
     "lng": 138.782635,
@@ -53739,7 +53739,7 @@
   {
     "region": "山梨",
     "name": "富士すばるランド",
-    "slug": "yamanashi/fujikawaguchiko/pages",
+    "slug": "yamanashi/fujikawaguchiko/pages","guide":{"catch":"自然の地形で遊ぶ高原テーマパーク","enjoy":["ツリーハウスやロープネットで遊ぶ","ロールグライダーで空中散歩する","愛犬とドッグランへ"]},
     "area": "南都留郡富士河口湖町",
     "lat": 35.457755,
     "lng": 138.759762,
@@ -54366,7 +54366,7 @@
   {
     "region": "山梨",
     "name": "白州・尾白の森名水公園べるが",
-    "slug": "yamanashi/hokuto/verga",
+    "slug": "yamanashi/hokuto/verga","guide":{"catch":"名水の川で、ひんやり水遊び","enjoy":["親水公園の浅い水辺で遊ぶ","大きい子はえん堤で水すべり","日帰り温泉に立ち寄る"]},
     "area": "北杜市白州町",
     "lat": 35.799594,
     "lng": 138.313014,
@@ -54485,7 +54485,7 @@
   {
     "region": "山梨",
     "name": "忍野 しのびの里",
-    "slug": "yamanashi/oshino/oshino-shinobinosato",
+    "slug": "yamanashi/oshino/oshino-shinobinosato","guide":{"catch":"忍者になりきって修行の旅","enjoy":["忍者ショーを見る","アスレチックや手裏剣に挑戦する","からくり屋敷を探検する"]},
     "area": "南都留郡忍野村",
     "lat": 35.457077,
     "lng": 138.818467,
@@ -56828,7 +56828,7 @@
   {
     "region": "群馬",
     "name": "西の河原露天風呂",
-    "slug": "gunma/kusatsu/sainokawara-rotenburo",
+    "slug": "gunma/kusatsu/sainokawara-rotenburo","guide":{"catch":"森に囲まれた大きな露天風呂","enjoy":["開放的な露天風呂につかる","四季の景色を楽しむ"],"check":["強酸性のお湯。肌が弱い子は短めに"]},
     "area": "吾妻郡草津町",
     "lat": 36.624223,
     "lng": 138.588324,
@@ -57031,7 +57031,7 @@
   {
     "region": "群馬",
     "name": "草津温泉 大滝乃湯",
-    "slug": "gunma/kusatsu/kusatsu-onsen-otakinoyu",
+    "slug": "gunma/kusatsu/kusatsu-onsen-otakinoyu","guide":{"catch":"草津の「合わせ湯」を体験","enjoy":["温度の違う湯船に順に入る","休憩スペースでひと休み"],"check":["無理せず自分のペースで"]},
     "area": "吾妻郡草津町",
     "lat": 36.622,
     "lng": 138.591,
@@ -57355,7 +57355,7 @@
   {
     "region": "群馬",
     "name": "鬼押出し園",
-    "slug": "gunma/tsumagoi/onioshidashi-park",
+    "slug": "gunma/tsumagoi/onioshidashi-park","guide":{"catch":"溶岩の奇観を歩く、高原の自然公園","enjoy":["溶岩の遊歩道を歩く","浅間山観音堂をめぐる"],"check":["足場が悪いので歩きやすい靴で"]},
     "area": "吾妻郡嬬恋村",
     "lat": 36.4448,
     "lng": 138.5373,
@@ -61095,7 +61095,7 @@
   {
     "region": "埼玉",
     "name": "キッズランドUS 埼玉熊谷店",
-    "slug": "saitama/kumagaya/kidsland-us",
+    "slug": "saitama/kumagaya/kidsland-us","guide":{"catch":"雨の日も体を動かせる屋内キッズパーク","enjoy":["巨大ジャングルジムに挑戦する","ボールプールやトランポリンで遊ぶ","メリーゴーランドに乗る"]},
     "area": "熊谷市本石",
     "lat": 36.146259,
     "lng": 139.378683,
@@ -61425,7 +61425,7 @@
   {
     "region": "東京",
     "name": "万葉の湯 町田",
-    "slug": "tokyo/machida/machida",
+    "slug": "tokyo/machida/machida","guide":{"catch":"赤ちゃん連れにも配慮された温泉施設","enjoy":["湯河原から運ぶ温泉につかる","屋上の足湯庭園でくつろぐ","キッズコーナーで遊ぶ"],"check":["おむつが外れていない子は大浴場を利用できません"]},
     "area": "町田市鶴間",
     "address": "東京都町田市鶴間7-3-1",
     "lat": 35.5075,
@@ -61537,7 +61537,7 @@
   {
     "region": "東京",
     "name": "竜泉寺の湯 八王子みなみ野店",
-    "slug": "tokyo/hachioji/hachioji-2",
+    "slug": "tokyo/hachioji/hachioji-2","guide":{"catch":"お風呂もごはんも、家族でのんびり","enjoy":["炭酸泉などのお風呂を楽しむ","「ちびっこの湯」に入る","畳スペースでごろごろする"],"check":["中学生未満は保護者の同伴が必要"]},
     "area": "八王子市片倉町",
     "address": "東京都八王子市片倉町3505",
     "lat": 35.6408,
@@ -61648,7 +61648,7 @@
   {
     "region": "千葉",
     "name": "極楽湯 千葉稲毛店",
-    "slug": "chiba/chiba-inage/chibainage",
+    "slug": "chiba/chiba-inage/chibainage","guide":{"catch":"中庭がキッズスペースの銭湯","enjoy":["露天岩風呂や炭酸風呂につかる","中庭のキッズスペースで遊ぶ"]},
     "area": "千葉市稲毛区園生町",
     "lat": 35.650635,
     "lng": 140.119767,
@@ -61749,7 +61749,7 @@
   {
     "region": "千葉",
     "name": "東京湯楽城",
-    "slug": "chiba/tomisato/chi-hotelsresorts",
+    "slug": "chiba/tomisato/chi-hotelsresorts","guide":{"catch":"昭和の街並みを歩いて、お風呂へ","enjoy":["いろいろなお風呂につかる","噴水ショーを見る","キッズスペースやゲームコーナーで遊ぶ"],"check":["月曜定休"]},
     "area": "富里市七栄",
     "lat": 35.7440599,
     "lng": 140.3438158,
@@ -61950,7 +61950,7 @@
   {
     "region": "埼玉",
     "name": "おふろcafé utatane",
-    "slug": "saitama/saitama-kita/ofurocafe-utatane",
+    "slug": "saitama/saitama-kita/ofurocafe-utatane","guide":{"catch":"お風呂と漫画とボードゲームでごろごろ","enjoy":["露天風呂につかる","漫画を読みふける","親子でボードゲーム対決"],"check":["おむつが外れていない3歳未満は大浴場に入れません"]},
     "area": "さいたま市北区大成町",
     "lat": 35.912,
     "lng": 139.633,
@@ -62062,7 +62062,7 @@
   {
     "region": "千葉",
     "name": "龍宮城スパ・ホテル三日月",
-    "slug": "chiba/kisarazu/mikazuki",
+    "slug": "chiba/kisarazu/mikazuki","guide":{"catch":"プールと温泉を一日で満喫","enjoy":["屋内の温水プールで遊ぶ","浅いキッズプールで水に慣れる","温泉でひと休み"]},
     "area": "木更津市北浜町",
     "address": "千葉県木更津市北浜町1",
     "lat": 35.420733,
@@ -62168,7 +62168,7 @@
   {
     "region": "埼玉",
     "name": "東武スーパープール",
-    "slug": "saitama/miyashiro/pool",
+    "slug": "saitama/miyashiro/pool","guide":{"catch":"波とスライダーの夏限定プール","enjoy":["波のプールで遊ぶ","スライダーをすべる","東武動物公園とあわせて楽しむ"],"check":["夏季限定。期間と料金は公式サイトで確認を"]},
     "area": "南埼玉郡宮代町須賀",
     "lat": 36.025559,
     "lng": 139.704191,
@@ -62319,7 +62319,7 @@
   {
     "region": "神奈川",
     "name": "フォレストアドベンチャー・よこはま",
-    "slug": "kanagawa/yokohama-aoba/foret-aventure",
+    "slug": "kanagawa/yokohama-aoba/foret-aventure","guide":{"catch":"木の上を進むアスレチック","enjoy":["樹上のアクティビティに挑戦する","小さい子はキッズコースへ"],"check":["身長・年齢制限あり。予約前に確認を"]},
     "area": "横浜市旭区",
     "lat": 35.504562,
     "lng": 139.523063,
@@ -62447,7 +62447,7 @@
   {
     "region": "神奈川",
     "name": "フォレストアドベンチャー・小田原",
-    "slug": "kanagawa/odawara/foret-aventure",
+    "slug": "kanagawa/odawara/foret-aventure","guide":{"catch":"自然の中で、樹上の冒険","enjoy":["ジップラインで風を切る","樹上のアスレチックに挑戦する"],"check":["身長・年齢制限あり。動きやすい服と靴で"]},
     "area": "小田原市",
     "lat": 35.258938,
     "lng": 139.121563,
@@ -62691,7 +62691,7 @@
   {
     "region": "茨城",
     "name": "フォレストアドベンチャー・つくば",
-    "slug": "ibaraki/tsukuba/foret-aventure",
+    "slug": "ibaraki/tsukuba/foret-aventure","guide":{"catch":"筑波山のふもとで樹上アスレチック","enjoy":["家族向けの「キャノピーコース」に挑戦する","ジップラインを楽しむ"],"check":["身長・年齢の条件はコースごとに確認を"]},
     "area": "つくば市",
     "address": "茨城県つくば市沼田1688",
     "lat": 36.212927,
@@ -62988,7 +62988,7 @@
   {
     "region": "群馬",
     "name": "果実の里 原田農園",
-    "slug": "gunma/numata/harada-nouen",
+    "slug": "gunma/numata/harada-nouen","guide":{"catch":"季節の果物をその場で味わう","enjoy":["旬の味覚狩りを楽しむ","いちご・ぶどう・りんごなど季節で選ぶ"],"check":["時期で品目が変わります"]},
     "area": "沼田市横塚町",
     "lat": 36.6605,
     "lng": 139.0774,
@@ -63279,7 +63279,7 @@
   {
     "region": "神奈川",
     "name": "服部牧場",
-    "slug": "kanagawa/aikawa/hattori-ranch",
+    "slug": "kanagawa/aikawa/hattori-ranch","guide":{"catch":"入場無料で、気軽に牧場体験","enjoy":["乳搾りやバター作りに挑戦する","乗馬を体験する"],"check":["11〜2月は金曜定休"]},
     "area": "愛甲郡愛川町半原",
     "lat": 35.548128,
     "lng": 139.258134,
@@ -63408,7 +63408,7 @@
   {
     "region": "茨城",
     "name": "ダチョウ王国 石岡ファーム",
-    "slug": "ibaraki/ishioka/dacho",
+    "slug": "ibaraki/ishioka/dacho","guide":{"catch":"大きなダチョウを間近で観察","enjoy":["ダチョウにエサをあげる","いろいろな動物とふれあう"]},
     "area": "石岡市半ノ木",
     "lat": 36.241159,
     "lng": 140.263762,
@@ -63642,7 +63642,7 @@
   {
     "region": "神奈川",
     "name": "横濱スパヒルズ 竜泉寺の湯",
-    "slug": "kanagawa/yokohama-asahi/tsurugamine",
+    "slug": "kanagawa/yokohama-asahi/tsurugamine","guide":{"catch":"小さい子も温泉に入れる「ちびっこ湯」","enjoy":["天然温泉のお風呂につかる","「ちびっこ湯」で親子のんびり","漫画を読んでくつろぐ"]},
     "area": "横浜市旭区白根",
     "lat": 35.5027,
     "lng": 139.5561,
@@ -63744,7 +63744,7 @@
   {
     "region": "千葉",
     "name": "湯楽の里 松戸店",
-    "slug": "chiba/matsudo/matsudo",
+    "slug": "chiba/matsudo/matsudo","guide":{"catch":"気軽に立ち寄れる大きなお風呂","enjoy":["炭酸泉の露天風呂につかる","いろいろなお風呂を試す"]},
     "area": "松戸市和名ヶ谷",
     "lat": 35.8102,
     "lng": 139.9036,
@@ -64189,7 +64189,7 @@
   {
     "region": "神奈川",
     "name": "大磯ロングビーチ",
-    "slug": "kanagawa/oiso/oiso",
+    "slug": "kanagawa/oiso/oiso","guide":{"catch":"海辺の夏の定番プール","enjoy":["ウォータースライダーをすべる","波のプールで遊ぶ"],"check":["夏季限定。料金は日によって変動"]},
     "area": "中郡大磯町国府本郷",
     "lat": 35.301812,
     "lng": 139.283438,
@@ -65756,7 +65756,7 @@
   {
     "region": "神奈川",
     "name": "極楽湯 横浜芹が谷店",
-    "slug": "kanagawa/yokohama-konan/serigaya",
+    "slug": "kanagawa/yokohama-konan/serigaya","guide":{"catch":"珍しい「黒湯」の温泉を体験","enjoy":["黒湯の露天風呂につかる","ジェットバスでくつろぐ"],"check":["おむつが外れていない子はベビーバスを利用"]},
     "area": "横浜市港南区芹が谷",
     "lat": 35.4177,
     "lng": 139.5642,
@@ -65971,7 +65971,7 @@
   {
     "region": "東京",
     "name": "おふろの王様 大井町店",
-    "slug": "tokyo/shinagawa/ofuro-no-osama-oimachi",
+    "slug": "tokyo/shinagawa/ofuro-no-osama-oimachi","guide":{"catch":"駅近で、ふらっと温浴","enjoy":["お風呂でさっぱりする","お出かけ帰りに立ち寄る"],"check":["宿泊はできません"]},
     "area": "品川区大井",
     "lat": 35.6039,
     "lng": 139.7328,
@@ -66086,7 +66086,7 @@
   {
     "region": "東京",
     "name": "東京荻窪天然温泉 なごみの湯",
-    "slug": "tokyo/suginami/nagomino-yu",
+    "slug": "tokyo/suginami/nagomino-yu","guide":{"catch":"駅からすぐの天然温泉","enjoy":["露天風呂で運び湯の温泉につかる","小学生の子とお風呂でのんびり"],"check":["未就学児は利用できません（小学生は利用できます）"]},
     "area": "杉並区上荻",
     "lat": 35.7042,
     "lng": 139.6197,
@@ -66102,17 +66102,17 @@
     "duration": [
       "半日"
     ],
-    "price": "平日：大人2300円／小学生以下1500円。土日祝＋400円、特定日＋500円。2026年10月1日から未就学児の利用不可。岩盤浴は大人650円追加。深夜1時以降の滞在は2200円追加",
+    "price": "平日：大人2300円／小学生以下1500円。土日祝＋400円、特定日＋500円。未就学児は利用不可。岩盤浴は大人650円追加。深夜1時以降の滞在は2200円追加",
     "parking": "yes",
     "access": "JR「荻窪」駅から徒歩1〜2分",
-    "baby": "※2026年10月1日より未就学児の利用不可になる予定（9月時点ではまだ利用可）",
+    "baby": "未就学児は利用できません",
     "officialUrl": "https://www.nagomino-yu.com/",
     "stayTime": {
       "minMinutes": 120,
       "maxMinutes": 240
     },
     "desc": "荻窪駅から徒歩1〜2分の駅近日帰り温泉。西多摩「つるつる温泉」の湯をタンクローリーで運搬する露天風呂が名物。岩盤浴は中学生以上が対象。",
-    "tip": "2026年10月1日から未就学児の利用ができなくなる予定のため、乳幼児連れでの利用を検討している場合は公式サイトで最新の年齢制限を必ず確認すること。小学生以上の子連れには引き続き駅近で使いやすい。",
+    "tip": "未就学児は利用できません。小学生以上の子連れには駅近で使いやすい施設です。",
     "bookingLinks": {
       "jalan": "https://www.jalan.net/kankou/spt_guide000000191423/",
       "asoview": "https://www.asoview.com/base/150229/"
@@ -66120,7 +66120,7 @@
     "familyPrice": {
       "yen": 7600,
       "type": "calc",
-      "note": "平日：大人2,300円×2＋小学生1,500円×2＋幼児0円×1／特定日：大人2,800円×2＋小学生2,000円×2＋幼児0円×1（未就学児は利用不可のため除く。特定日は大人・小学生とも加算と仮定）"
+      "note": "平日：大人2,300円×2＋小学生1,500円×2／特定日：大人2,800円×2＋小学生2,000円×2（未就学児は利用不可のため除く。特定日は大人・小学生とも加算と仮定）"
     },
     "verifiedAt": "2026年12月2日",
     "food": {
@@ -66549,7 +66549,7 @@
   {
     "region": "神奈川",
     "name": "ツリークロスアドベンチャー 厚木・七沢",
-    "slug": "kanagawa/atsugi/treecross-advtr",
+    "slug": "kanagawa/atsugi/treecross-advtr","guide":{"catch":"樹の上の難関に挑む森の冒険","enjoy":["谷越えのジップラインに挑戦する","小さい子は体験コースやトランポリンへ"],"check":["中学生以下は保護者同伴"]},
     "area": "厚木市七沢",
     "lat": 35.448437,
     "lng": 139.288313,
@@ -66659,7 +66659,7 @@
   {
     "region": "千葉",
     "name": "Sport & Do Resort リソルの森 フォレストアドベンチャー・ターザニア",
-    "slug": "chiba/nagara/resol-no-mori-tarzania",
+    "slug": "chiba/nagara/resol-no-mori-tarzania","guide":{"catch":"樹から樹へ渡る自然の冒険","enjoy":["ハーネスを着けて樹上を移動する","多彩なアクティビティに挑戦する"],"check":["原則木曜定休（時期により異なります）"]},
     "area": "長生郡長柄町",
     "lat": 35.4775,
     "lng": 140.2443,
@@ -66896,7 +66896,7 @@
   {
     "region": "千葉",
     "name": "九十九里海釣りセンター",
-    "slug": "chiba/kujukuri/kujukuri-sea-fishing-center",
+    "slug": "chiba/kujukuri/kujukuri-sea-fishing-center","guide":{"catch":"陸の釣り堀で、海の魚を釣る","enjoy":["親子で海の魚釣りに挑戦する","季節の魚を狙う"]},
     "area": "山武郡九十九里町",
     "lat": 35.5145,
     "lng": 140.439,
@@ -67375,7 +67375,7 @@
   {
     "region": "群馬",
     "name": "たんばらスキーパーク「たんばランド」",
-    "slug": "gunma/numata/tambara",
+    "slug": "gunma/numata/tambara","guide":{"catch":"雪遊び専用で、初めてでも安心","enjoy":["そりやチュービングで雪の上をすべる","小さい子と雪遊びデビュー"],"check":["営業は例年12月下旬〜4月上旬"]},
     "area": "沼田市玉原高原",
     "address": "群馬県沼田市玉原高原",
     "lat": 36.7795,
@@ -67512,7 +67512,7 @@
   {
     "region": "群馬",
     "name": "軽井沢スノーパーク キッズパーク",
-    "slug": "gunma/naganohara/karuizawa-snowpark",
+    "slug": "gunma/naganohara/karuizawa-snowpark","guide":{"catch":"滑らなくても楽しい雪のキッズパーク","enjoy":["チュービングコースをすべる","ふわふわ遊具やそりで遊ぶ"]},
     "area": "吾妻郡長野原町北軽井沢",
     "address": "群馬県吾妻郡長野原町北軽井沢2032-16",
     "lat": 36.423063,
@@ -67643,7 +67643,7 @@
   {
     "region": "長野",
     "name": "黒姫高原スノーパーク「黒姫ファミリーパーク」",
-    "slug": "nagano/shinano/kurohime-kogen",
+    "slug": "nagano/shinano/kurohime-kogen","guide":{"catch":"長靴のまま、雪あそび","enjoy":["そり専用ゲレンデですべる","いろいろな雪遊びアイテムを試す","屋内プレイランドで遊ぶ"]},
     "area": "上水内郡信濃町野尻",
     "address": "〒389-1303 長野県上水内郡信濃町大字野尻3807",
     "lat": 36.826,
@@ -67872,7 +67872,7 @@
   {
     "region": "静岡",
     "name": "スノーパーク イエティ",
-    "slug": "shizuoka/susono/yeti-resort",
+    "slug": "shizuoka/susono/yeti-resort","guide":{"catch":"富士山2合目で、ひと足早い雪遊び","enjoy":["雪だるま作りや雪合戦をする","そり専用ゲレンデですべる","寒くなったらキッズルームで休憩"]},
     "area": "裾野市（富士山2合目）",
     "lat": 35.30112,
     "lng": 138.77218,
@@ -68007,7 +68007,7 @@
   {
     "region": "埼玉",
     "name": "あそびのせかい コクーンシティさいたま新都心店",
-    "slug": "saitama/saitama-omiya/kidokid",
+    "slug": "saitama/saitama-omiya/kidokid","guide":{"catch":"裸足で思いきり遊ぶ屋内あそび場","enjoy":["ボールプールやトランポリンで遊ぶ","小さい子はやさしい遊具でじっくり"]},
     "area": "さいたま市大宮区吉敷町",
     "lat": 35.906,
     "lng": 139.635,
@@ -68552,7 +68552,7 @@
   {
     "region": "埼玉",
     "name": "ノーラ名栗",
-    "slug": "saitama/hanno/nolla-naguri",
+    "slug": "saitama/hanno/nolla-naguri","guide":{"catch":"森の中で、北欧気分のアウトドア","enjoy":["芝生の広場でバーベキュー","隣の温泉で汗を流す"],"check":["日帰りバーベキューは4〜12月"]},
     "area": "飯能市下名栗",
     "lat": 35.868259,
     "lng": 139.149704,
@@ -69682,7 +69682,7 @@
   {
     "region": "東京",
     "name": "東大和スケートセンター（BIGBOX東大和）",
-    "slug": "tokyo/higashiyamato/iceskate",
+    "slug": "tokyo/higashiyamato/iceskate","guide":{"catch":"氷の上で遊ぶ、スケートデビュー","enjoy":["幼児向け「アイスキッズエリア」で氷にふれる","スケートに挑戦する"],"check":["アイスキッズエリアの開催日を確認"]},
     "area": "東大和市桜が丘",
     "lat": 35.752,
     "lng": 139.426,
@@ -71088,7 +71088,7 @@
   {
     "region": "千葉",
     "name": "ドラゴンファーム",
-    "slug": "chiba/chiba-wakaba/doragonfaamu",
+    "slug": "chiba/chiba-wakaba/doragonfaamu","guide":{"catch":"親子で味わう果物狩り","enjoy":["いちご狩りやブルーベリー狩りを楽しむ","旬の実をその場で味わう"],"check":["品目ごとの時期を公式サイトで確認を"]},
     "area": "千葉市若葉区小倉町",
     "lat": 35.637318,
     "lng": 140.187896,
@@ -71855,7 +71855,7 @@
   {
     "region": "神奈川",
     "name": "小田原お堀端 万葉の湯",
-    "slug": "kanagawa/odawara/odawara-ohoribata-manyo-no-yu",
+    "slug": "kanagawa/odawara/odawara-ohoribata-manyo-no-yu","guide":{"catch":"小田原観光の合間に温泉","enjoy":["ひのき風呂や露天風呂につかる","食事処で家族ごはん"]},
     "area": "小田原市栄町",
     "lat": 35.2543,
     "lng": 139.1572,
@@ -71967,7 +71967,7 @@
   {
     "region": "埼玉",
     "name": "ビオリゾート ホテル＆スパ オーパークおごせ",
-    "slug": "saitama/ogose/opark-ogose",
+    "slug": "saitama/ogose/opark-ogose","guide":{"catch":"水着で家族一緒に遊べるスパ","enjoy":["浅瀬エリアで水遊び","浮き輪でぷかぷか浮かぶ","水着で一緒に温まる"],"check":["おむつの子は専用スイミングパンツを着用"]},
     "area": "入間郡越生町上野",
     "lat": 35.9466,
     "lng": 139.2948,
@@ -72180,7 +72180,7 @@
   {
     "region": "神奈川",
     "name": "黒湯天然温泉 みうら湯",
-    "slug": "kanagawa/yokohama-minami/黒湯天然温泉-みうら湯",
+    "slug": "kanagawa/yokohama-minami/黒湯天然温泉-みうら湯","guide":{"catch":"黒湯とコミックでのんびり","enjoy":["黒湯の炭酸泉につかる","漫画を読んでくつろぐ"],"check":["おむつが取れていない子は浴槽に入れません。7歳以上は混浴不可"]},
     "area": "横浜市南区中里",
     "lat": 35.420201,
     "lng": 139.597795,
@@ -72550,7 +72550,7 @@
   {
     "region": "山梨",
     "name": "一古園",
-    "slug": "yamanashi/koshu/ichikoen",
+    "slug": "yamanashi/koshu/ichikoen","guide":{"catch":"ぶどう棚の下でごはん","enjoy":["ぶどう棚の下で「ほうとう」やバーベキューを味わう"],"check":["園内にトイレがないため、事前に済ませて"]},
     "area": "甲州市勝沼町等々力",
     "lat": 35.6674105,
     "lng": 138.7113689,
@@ -72685,7 +72685,7 @@
   {
     "region": "山梨",
     "name": "グレープガーデン 安全農園",
-    "slug": "yamanashi/yamanashi-city/grape-garden-anzai-farm",
+    "slug": "yamanashi/yamanashi-city/grape-garden-anzai-farm","guide":{"catch":"桃とぶどうを思いきり味わう","enjoy":["旬の桃やぶどうの食べ放題を楽しむ"],"check":["食べ放題のみで、収穫体験はできません"]},
     "area": "山梨市",
     "lat": 35.6504,
     "lng": 138.7221,
@@ -73198,7 +73198,7 @@
   {
     "region": "神奈川",
     "name": "the BERRY YOKOHAMA",
-    "slug": "kanagawa/yokohama-totsuka/the-berry-yokohama",
+    "slug": "kanagawa/yokohama-totsuka/the-berry-yokohama","guide":{"catch":"横浜でいちご狩り","enjoy":["いちごの香りと味を楽しむ","赤く熟した実を親子で探す"],"check":["月・水・金は定休"]},
     "area": "横浜市戸塚区汲沢町",
     "lat": 35.3941,
     "lng": 139.5055,
@@ -73663,7 +73663,7 @@
   {
     "region": "神奈川",
     "name": "相模原ミヤコブルーベリー狩り園",
-    "slug": "kanagawa/sagamihara-midori/sagamihara-miyako-blueberry-farm",
+    "slug": "kanagawa/sagamihara-midori/sagamihara-miyako-blueberry-farm","guide":{"catch":"ブルーベリーをつまんで味わう","enjoy":["自分の手でブルーベリーを摘む"],"check":["営業は6月上旬〜8月中旬。月・火は定休"]},
     "area": "相模原市緑区大島",
     "lat": 35.5779,
     "lng": 139.3235,
@@ -73772,7 +73772,7 @@
   {
     "region": "神奈川",
     "name": "みどりやファーム",
-    "slug": "kanagawa/hadano/midoriya-farm",
+    "slug": "kanagawa/hadano/midoriya-farm","guide":{"catch":"いちごもヤギも楽しめる農園","enjoy":["いちご狩りを楽しむ","ヤギとふれあう","テラスで手ぶらバーベキュー"]},
     "area": "秦野市落合",
     "lat": 35.3887,
     "lng": 139.2316,
@@ -73896,7 +73896,7 @@
   {
     "region": "千葉",
     "name": "山万ユーカリファーム",
-    "slug": "chiba/sakura/yamaman-yukari-farm",
+    "slug": "chiba/sakura/yamaman-yukari-farm","guide":{"catch":"いちごの食べ比べができる農園","enjoy":["6種類のいちごを食べ比べる","季節には芋掘りに挑戦"],"check":["平日限定プランは曜日を確認"]},
     "area": "佐倉市青菅",
     "lat": 35.745725,
     "lng": 140.143328,
@@ -75842,7 +75842,7 @@
   {
     "region": "千葉",
     "name": "ファンタジーキッズリゾート ららぽーとTOKYO-BAY North Gate 船橋店",
-    "slug": "chiba/funabashi/fantasy-kids-resort-lalaport-tokyo-bay-north-gate",
+    "slug": "chiba/funabashi/fantasy-kids-resort-lalaport-tokyo-bay-north-gate","guide":{"catch":"買い物ついでに思いきり室内遊び","enjoy":["ボールプールや砂場で遊ぶ","コンビニごっこでなりきる"],"check":["混雑時は待ち時間が出ることがあります"]},
     "area": "船橋市浜町",
     "lat": 35.6975,
     "lng": 139.9825,
@@ -76094,7 +76094,7 @@
   {
     "region": "東京",
     "name": "リトルプラネット ダイバーシティ東京 プラザ",
-    "slug": "tokyo/koto/little-planet-divercity-tokyo-plaza",
+    "slug": "tokyo/koto/little-planet-divercity-tokyo-plaza","guide":{"catch":"光と映像の中で遊ぶデジタル遊び場","enjoy":["お絵かきや砂遊びをデジタル演出で楽しむ","ボールプールで体を動かす"]},
     "area": "江東区青海",
     "lat": 35.6255,
     "lng": 139.7755,
@@ -76569,7 +76569,7 @@
   {
     "region": "神奈川",
     "name": "ボーネルンドあそびのせかい たまプラーザ テラス店",
-    "slug": "kanagawa/yokohama-aoba/bornelund-asobi-no-sekai-tama-plaza-terrace",
+    "slug": "kanagawa/yokohama-aoba/bornelund-asobi-no-sekai-tama-plaza-terrace","guide":{"catch":"赤ちゃんから遊べる駅直結の遊び場","enjoy":["「アクティブオーシャン」で体を動かす","ごっこ遊びや組み立て遊びに熱中","赤ちゃんは専用エリアでのんびり"]},
     "area": "横浜市青葉区美しが丘",
     "lat": 35.57836853,
     "lng": 139.5575511,
@@ -81013,7 +81013,7 @@
   {
     "region": "神奈川",
     "name": "湘南あそびマーレ",
-    "slug": "kanagawa/hiratsuka/湘南あそびマーレ",
+    "slug": "kanagawa/hiratsuka/湘南あそびマーレ","guide":{"catch":"一年中雪あそびができる室内遊園地","enjoy":["「スノータウン」でそり遊び","ボールプールやボルダリングで体を動かす"]},
     "area": "平塚市代官町",
     "address": "神奈川県平塚市代官町33-1 OSC湘南シティC棟1階",
     "lat": 35.3285,
@@ -81278,7 +81278,7 @@
   {
     "region": "神奈川",
     "name": "横浜釣り堀王国",
-    "slug": "kanagawa/yokohama-kanazawa/yokohama-tsuribori-okoku",
+    "slug": "kanagawa/yokohama-kanazawa/yokohama-tsuribori-okoku","guide":{"catch":"屋内で釣りと縁日を楽しむ","enjoy":["タイやヒラメ釣りに挑戦する","縁日ゲームで遊ぶ","宝探しに挑戦する"],"check":["料金は魚種やコースで変わります"]},
     "area": "横浜市金沢区鳥浜町",
     "address": "神奈川県横浜市金沢区鳥浜町3-5",
     "lat": 35.3808,
@@ -83740,7 +83740,7 @@
   {
     "region": "神奈川",
     "name": "さがみ湖温泉 うるり",
-    "slug": "kanagawa/sagamihara-midori/さがみ湖温泉-うるり",
+    "slug": "kanagawa/sagamihara-midori/さがみ湖温泉-うるり","guide":{"catch":"森を眺めながらの温泉","enjoy":["露天風呂で景色を楽しむ","炭酸泉につかる"],"check":["おむつが外れていない子はベビーバスを利用"]},
     "area": "相模原市緑区・さがみ湖リゾート プレジャーフォレスト内",
     "lat": 35.60283,
     "lng": 139.20075,
@@ -84004,7 +84004,7 @@
   {
     "region": "千葉",
     "name": "カンドゥー幕張",
-    "slug": "chiba/chiba-mihama/makuhari",
+    "slug": "chiba/chiba-mihama/makuhari","guide":{"catch":"約30種類の仕事になりきる","enjoy":["警察官やパイロットの仕事に挑戦する","気になる仕事を次々と体験する"],"check":["第1部・第2部の入替制"]},
     "area": "千葉市美浜区・イオンモール幕張新都心",
     "lat": 35.6459,
     "lng": 140.0328,
@@ -84259,7 +84259,7 @@
   {
     "region": "千葉",
     "name": "トンデミ幕張 イオンモール幕張新都心店",
-    "slug": "chiba/chiba-mihama/トンデミ幕張-イオンモール幕張新都心店",
+    "slug": "chiba/chiba-mihama/トンデミ幕張-イオンモール幕張新都心店","guide":{"catch":"全身で跳んで登る屋内アスレチック","enjoy":["トランポリンで思いきり跳ぶ","クライミングウォールやロープウォークに挑戦する"],"check":["動きやすい服と靴で。会員登録料が別途必要"]},
     "area": "千葉市美浜区・イオンモール幕張新都心",
     "lat": 35.6459,
     "lng": 140.0328,
@@ -86075,7 +86075,7 @@
   {
     "region": "東京",
     "name": "トンデミ平和島",
-    "slug": "tokyo/ota/トンデミ平和島",
+    "slug": "tokyo/ota/トンデミ平和島","guide":{"catch":"跳ねて遊ぶ、大きなトランポリン場","enjoy":["トランポリンで跳びはねる","エア障害物のコースに挑戦する"]},
     "area": "大田区・平和島",
     "lat": 35.5765,
     "lng": 139.7407,
@@ -87920,7 +87920,7 @@
   {
     "region": "千葉",
     "name": "千葉こどもの国キッズダム",
-    "slug": "chiba/ichihara/千葉こどもの国キッズダム",
+    "slug": "chiba/ichihara/千葉こどもの国キッズダム","guide":{"catch":"乗って走って一日遊べる","enjoy":["長いコースのゴーカートに乗る","家族で4人乗り自転車をこぐ","夏はじゃぶじゃぶプール"]},
     "area": "市原市・山倉",
     "lat": 35.4272,
     "lng": 140.1339,
@@ -88064,7 +88064,7 @@
   {
     "region": "東京",
     "name": "東京都江戸東京博物館",
-    "slug": "tokyo/sumida/東京都江戸東京博物館",
+    "slug": "tokyo/sumida/東京都江戸東京博物館","guide":{"catch":"江戸から今の東京まで歩いて学ぶ","enjoy":["実物資料や復元模型を見る","原寸大の服部時計店を見上げる"],"check":["特別展は別料金・会期限定"]},
     "area": "墨田区・両国",
     "lat": 35.6964028,
     "lng": 139.7961028,
@@ -88428,7 +88428,7 @@
   {
     "region": "埼玉",
     "name": "おふろcafé ハレニワの湯",
-    "slug": "saitama/kumagaya/ofurocafe-hareniwa",
+    "slug": "saitama/kumagaya/ofurocafe-hareniwa","guide":{"catch":"お風呂とキッズパークで一日のんびり","enjoy":["デジタルボールプールやツリーハウス風の遊具で遊ぶ","露天風呂や炭酸泉につかる","ラウンジでくつろぐ"]},
     "area": "熊谷市久保島",
     "lat": 36.171,
     "lng": 139.3449,
@@ -88884,7 +88884,7 @@
   {
     "region": "埼玉",
     "name": "日々喜の湯",
-    "slug": "saitama/ageo/日々喜の湯",
+    "slug": "saitama/ageo/日々喜の湯","guide":{"catch":"しゅわしゅわの「ラムネの湯」","enjoy":["高濃度炭酸泉につかる","漫画やゲームコーナーでひと休み"],"check":["営業は11時から"]},
     "area": "上尾市中分",
     "lat": 35.9737,
     "lng": 139.5575,
@@ -93128,7 +93128,7 @@
   {
     "region": "静岡",
     "name": "PICA初島",
-    "slug": "shizuoka/atami/PICA初島",
+    "slug": "shizuoka/atami/PICA初島","guide":{"catch":"船で渡る、島の一日","enjoy":["アスレチックに挑戦する","海辺の遊びを楽しむ"],"check":["船の時刻と欠航を事前に確認"]},
     "area": "熱海市初島",
     "lat": 35.039687,
     "lng": 139.171313,
@@ -98193,7 +98193,7 @@
   {
     "region": "静岡",
     "name": "収穫体験農園ふたつぼり（二ツ堀みかん園）",
-    "slug": "shizuoka/higashiizu/収穫体験農園ふたつぼり（二ツ堀みかん園）",
+    "slug": "shizuoka/higashiizu/収穫体験農園ふたつぼり（二ツ堀みかん園）","guide":{"catch":"海を眺めながら、みかん狩り","enjoy":["旬の柑橘を食べ比べる","生ジュース搾りやジャム作りを体験する"],"check":["時期で品種が変わります。体験は予約が必要な場合も"]},
     "area": "賀茂郡東伊豆町稲取",
     "lat": 34.771221822,
     "lng": 139.034186836,
@@ -99842,7 +99842,7 @@
   {
     "region": "神奈川",
     "name": "EcoArtis（エコアーティス）",
-    "slug": "kanagawa/kamakura/EcoArtis（エコアーティス）",
+    "slug": "kanagawa/kamakura/EcoArtis（エコアーティス）","guide":{"catch":"鎌倉で、世界にひとつの作品づくり","enjoy":["陶芸の手びねりに挑戦する","バッグやサンダルに絵を描く"]},
     "area": "鎌倉市雪ノ下",
     "lat": 35.322572,
     "lng": 139.553974,
@@ -100034,7 +100034,7 @@
   {
     "region": "神奈川",
     "name": "イチゴス横浜",
-    "slug": "kanagawa/yokohama-totsuka/イチゴス横浜",
+    "slug": "kanagawa/yokohama-totsuka/イチゴス横浜","guide":{"catch":"立ったまま摘める「空中いちご狩り」","enjoy":["白いいちごも食べ比べる","目の高さの実を親子で摘む"],"check":["完全予約制。専用駐車場はありません"]},
     "area": "横浜市戸塚区",
     "lat": 35.386009680264216,
     "lng": 139.50032761564998,
@@ -103275,7 +103275,7 @@
   {
     "region": "山梨",
     "name": "中込農園",
-    "slug": "yamanashi/minami-alps/中込農園",
+    "slug": "yamanashi/minami-alps/中込農園","guide":{"catch":"富士山の見える広い果樹園","enjoy":["季節の果物狩りを楽しむ","2種類の果物を味わうコースも"],"check":["品目ごとに時期が違います"]},
     "area": "南アルプス市",
     "lat": null,
     "lng": null,
@@ -105596,7 +105596,7 @@
   {
     "region": "東京",
     "name": "東京ガラス工芸研究所",
-    "slug": "tokyo/ota/東京ガラス工芸研究所",
+    "slug": "tokyo/ota/東京ガラス工芸研究所","guide":{"catch":"吹きガラスに挑戦する工房","enjoy":["グラスや小鉢を自分で作る"],"check":["作品は後日郵送（送料別）。対象年齢は予約時に確認を"]},
     "area": "大田区",
     "lat": 35.55284367423767,
     "lng": 139.70553397280946,
@@ -107316,7 +107316,7 @@
   {
     "region": "山梨",
     "name": "ガラス工房りゅう",
-    "slug": "yamanashi/minami-alps/ガラス工房りゅう",
+    "slug": "yamanashi/minami-alps/ガラス工房りゅう","guide":{"catch":"小さな子も参加できるガラス作り","enjoy":["ガラスのかけらを並べて模様を作る","アクセサリーやお皿に仕上げる"]},
     "area": "南アルプス市",
     "lat": null,
     "lng": null,
@@ -107412,7 +107412,7 @@
   {
     "region": "群馬",
     "name": "地球屋（サンドブラスト・グラスアート）",
-    "slug": "gunma/shinto/地球屋（サンドブラスト-グラスアート）",
+    "slug": "gunma/shinto/地球屋（サンドブラスト-グラスアート）","guide":{"catch":"ものづくりとパンを一緒に楽しむ","enjoy":["ガラスや陶芸などの体験に挑戦する","焼きたてパンを味わう"]},
     "area": "榛東村",
     "lat": null,
     "lng": null,
@@ -107990,7 +107990,7 @@
   {
     "region": "静岡",
     "name": "土肥金山",
-    "slug": "shizuoka/izu-city/toi-kinzan",
+    "slug": "shizuoka/izu-city/toi-kinzan","guide":{"catch":"金山の坑道を探検して砂金採り","enjoy":["坑道を歩いて昔の仕事を知る","砂金採りに挑戦する"],"check":["未就学児の砂金採りは保護者と一緒に"]},
     "area": "伊豆市土肥",
     "lat": 34.908257,
     "lng": 138.79292,
@@ -108209,7 +108209,7 @@
   {
     "region": "静岡",
     "name": "ちびまる子ちゃんランド",
-    "slug": "shizuoka/shizuoka-city/chibimaruko-land",
+    "slug": "shizuoka/shizuoka-city/chibimaruko-land","guide":{"catch":"まる子の世界に入り込む","enjoy":["さくら家のお茶の間や教室を訪ねる","まる子たちと記念撮影する"]},
     "area": "静岡市清水区入船町（エスパルスドリームプラザ3階）",
     "lat": 35.01058,
     "lng": 138.49292,
@@ -108434,7 +108434,7 @@
   {
     "region": "静岡",
     "name": "静岡市立日本平動物園",
-    "slug": "shizuoka/shizuoka-city/nihondaira-zoo",
+    "slug": "shizuoka/shizuoka-city/nihondaira-zoo","guide":{"catch":"ホッキョクグマもレッサーパンダも会える","enjoy":["「猛獣館299」の動物を観察する","大きな鳥のケージを歩く","ふれあい動物園に立ち寄る"]},
     "area": "静岡市駿河区池田",
     "lat": 35.0019,
     "lng": 138.4458,
@@ -114459,7 +114459,7 @@
   {
     "region": "栃木",
     "name": "キッズランドUS 栃木宇都宮店",
-    "slug": "tochigi/utsunomiya/kidsland-us",
+    "slug": "tochigi/utsunomiya/kidsland-us","guide":{"catch":"全天候型の室内遊園地","enjoy":["ボールプールやジャングルジムで遊ぶ","パンダのメリーゴーラウンドに乗る"]},
     "area": "宇都宮市豊郷台",
     "address": "栃木県宇都宮市豊郷台2丁目87 豊郷台ショッピングセンターミュゼ2F",
     "lat": 36.604687,
@@ -114566,7 +114566,7 @@
   {
     "region": "神奈川",
     "name": "いきもの探検隊 OSC湘南シティ店",
-    "slug": "kanagawa/hiratsuka/ikimono-tankentai",
+    "slug": "kanagawa/hiratsuka/ikimono-tankentai","guide":{"catch":"いきものを見て触ってエサやり","enjoy":["海・陸・空のいきものとふれあう","エサやりを体験する"],"check":["店内にトイレがないとの口コミあり。先に済ませて"]},
     "area": "平塚市代官町",
     "address": "神奈川県平塚市代官町33-1 OSC湘南シティ2F",
     "lat": 35.3284109,
@@ -115001,7 +115001,7 @@
   {
     "region": "東京",
     "name": "PLAY! PARK ERIC CARLE",
-    "slug": "tokyo/setagaya/play-park-eric-carle",
+    "slug": "tokyo/setagaya/play-park-eric-carle","guide":{"catch":"絵本の世界に入り込む遊び場","enjoy":["アートの部屋で創作する","生け垣の迷路やすべり台で遊ぶ","月と星の空間を楽しむ"]},
     "area": "世田谷区玉川（二子玉川）",
     "address": "東京都世田谷区玉川2-21-1 二子玉川ライズ・ショッピングセンター Town Front",
     "lat": 35.6123325,
@@ -115120,7 +115120,7 @@
   {
     "region": "埼玉",
     "name": "いきもの探検隊 上尾店",
-    "slug": "saitama/ageo/ikimono-tankentai",
+    "slug": "saitama/ageo/ikimono-tankentai","guide":{"catch":"身近ないきものとのふれあい体験","enjoy":["いきものを間近で観察する","エサやりに挑戦する"]},
     "area": "上尾市緑丘",
     "address": "埼玉県上尾市緑丘3-3-11 P・A・P・A上尾ショッピングアヴェニュー プリンス棟1F",
     "lat": 35.987437,
@@ -115229,7 +115229,7 @@
   {
     "region": "神奈川",
     "name": "VS PARK 横浜ワールドポーターズ店",
-    "slug": "kanagawa/yokohama-naka/vs-park-world-porters",
+    "slug": "kanagawa/yokohama-naka/vs-park-world-porters","guide":{"catch":"テレビ番組のような体感ゲーム","enjoy":["動物と競走する","的を狙うゲームに挑戦する"],"check":["着替えがあると安心"]},
     "area": "横浜市中区新港（横浜ワールドポーターズ）",
     "address": "神奈川県横浜市中区新港2-2-1 横浜ワールドポーターズ4F",
     "lat": 35.4544425,
@@ -115462,7 +115462,7 @@
   {
     "region": "神奈川",
     "name": "港北天然温泉 ゆったりCOco",
-    "slug": "kanagawa/yokohama-tsuzuki/yuttari-coco",
+    "slug": "kanagawa/yokohama-tsuzuki/yuttari-coco","guide":{"catch":"温泉でゆっくりひと休み","enjoy":["天然温泉の露天風呂につかる","食事処で家族ごはん"],"check":["入れ墨・タトゥーは断られることがあります"]},
     "area": "横浜市都筑区中川中央（港北みなも3F）",
     "address": "神奈川県横浜市都筑区中川中央2-7-1 港北みなも3F",
     "lat": 35.5506199,
@@ -115578,7 +115578,7 @@
   {
     "region": "埼玉",
     "name": "キッズランドUS 埼玉越谷店",
-    "slug": "saitama/koshigaya/kidsland-us",
+    "slug": "saitama/koshigaya/kidsland-us","guide":{"catch":"雨の日も思いきり遊べる","enjoy":["ジャングルジムに挑戦する","ボールプールや乗り物で遊ぶ"]},
     "area": "越谷市南越谷",
     "address": "埼玉県越谷市南越谷1-2876-1 越谷サンシティ5F",
     "lat": 35.873761,
@@ -115694,7 +115694,7 @@
   {
     "region": "神奈川",
     "name": "キッズランドUS 横浜希望が丘店",
-    "slug": "kanagawa/yokohama-asahi/kidsland-us",
+    "slug": "kanagawa/yokohama-asahi/kidsland-us","guide":{"catch":"室内で一日たっぷり遊ぶ","enjoy":["ボールプールで遊ぶ","乗り物やゲームを楽しむ"],"check":["休日はオープン直後が混みやすい"]},
     "area": "横浜市旭区中希望が丘",
     "address": "神奈川県横浜市旭区中希望が丘177-1 K1ショッピングセンター3F",
     "lat": 35.4601454,
@@ -115811,7 +115811,7 @@
   {
     "region": "千葉",
     "name": "キッズランドUS 千葉柏店",
-    "slug": "chiba/kashiwa/kidsland-us",
+    "slug": "chiba/kashiwa/kidsland-us","guide":{"catch":"赤ちゃんも小学生も遊べる室内遊園地","enjoy":["0〜3歳向けスペースでのんびり","ジャングルジムや乗り物で遊ぶ"]},
     "area": "柏市十余二",
     "address": "千葉県柏市十余二249-5 M.E.M柏店2F",
     "lat": 35.8822046,
@@ -115925,7 +115925,7 @@
   {
     "region": "千葉",
     "name": "キッズランドUS 松戸常盤平店",
-    "slug": "chiba/matsudo/kidsland-us",
+    "slug": "chiba/matsudo/kidsland-us","guide":{"catch":"買い物ついでに室内遊び","enjoy":["ボールプールやジャングルジムで遊ぶ","乗り物に乗る"]},
     "area": "松戸市常盤平",
     "address": "千葉県松戸市常盤平3-11-1 西友常盤平4F",
     "lat": 35.8019546,
@@ -116042,7 +116042,7 @@
   {
     "region": "群馬",
     "name": "キッズランドUS 群馬渋川店",
-    "slug": "gunma/shibukawa/kidsland-us",
+    "slug": "gunma/shibukawa/kidsland-us","guide":{"catch":"休憩をはさみながら遊べる","enjoy":["体を動かす遊具で遊ぶ","飲食スペースでひと休み"]},
     "area": "渋川市御幸田（ベイシア渋川店2F）",
     "address": "群馬県渋川市御幸田 字砂田296 ベイシア渋川店2F",
     "lat": 36.4721637,
@@ -117053,7 +117053,7 @@
   {
     "region": "長野",
     "name": "佐久スキーガーデン パラダ",
-    "slug": "nagano/saku/saku-ski-garden-parada",
+    "slug": "nagano/saku/saku-ski-garden-parada","guide":{"catch":"雪と屋内の両方で遊べる","enjoy":["そりやチュービングに挑戦する","屋内キッズ施設で遊ぶ"],"check":["積雪と営業日、雪遊びエリアの内容を公式サイトで確認"]},
     "area": "佐久市",
     "lat": 36.294187,
     "lng": 138.510312,
@@ -117086,7 +117086,7 @@
       "checkedAt": "2026年11月1日",
       "sourceUrl": "https://saku-parada.jp/ski/"
     },
-    "desc": "雪遊びスポット候補。そり・チュービング・屋内キッズ施設。スキーをしない子どもも雪遊びで楽しめるかは、公式サイトで最新の内容を確認してから出かけると安心。",
+    "desc": "そり・チュービング・屋内キッズ施設がある雪遊びスポット。スキーをしない子どもが楽しめる内容は、公式サイトで最新情報を確認してから出かけると安心です。",
     "tip": "積雪状況や営業日は年・天候で変わるため、出かける前に公式サイトで確認を。",
     "familyPrice": {
       "yen": 19800,
@@ -117182,7 +117182,7 @@
   {
     "region": "長野",
     "name": "池の平スノーパーク",
-    "slug": "nagano/tateshina/ikenotaira-snowpark",
+    "slug": "nagano/tateshina/ikenotaira-snowpark","guide":{"catch":"雪の上を思いきりすべる","enjoy":["そり遊びを楽しむ","ふわふわ遊具で跳ねる"],"check":["積雪と営業日、雪遊びエリアの内容を公式サイトで確認"]},
     "area": "北佐久郡立科町",
     "lat": 36.109187,
     "lng": 138.244687,
@@ -117215,7 +117215,7 @@
       "checkedAt": "2026年11月1日",
       "sourceUrl": "https://www.kogen-hotel.co.jp/snowpark/about/"
     },
-    "desc": "雪遊びスポット候補。そり・スノーエスカレーター・ふわふわ遊具。スキーをしない子どもも雪遊びで楽しめるかは、公式サイトで最新の内容を確認してから出かけると安心。",
+    "desc": "そり・スノーエスカレーター・ふわふわ遊具がある雪遊びスポット。スキーをしない子どもが楽しめる内容は、公式サイトで最新情報を確認してから出かけると安心です。",
     "tip": "積雪状況や営業日は年・天候で変わるため、出かける前に公式サイトで確認を。",
     "familyPrice": {
       "yen": 5000,
@@ -117354,7 +117354,7 @@
       "checkedAt": "2026年11月1日",
       "sourceUrl": "https://www.princehotels.co.jp/ski/karuizawa/"
     },
-    "desc": "雪遊びスポット候補。そり・チュービング。スキーをしない子どもも雪遊びで楽しめるかは、公式サイトで最新の内容を確認してから出かけると安心。",
+    "desc": "そり・チュービングがある雪遊びスポット。スキーをしない子どもが楽しめる内容は、公式サイトで最新情報を確認してから出かけると安心です。",
     "tip": "積雪状況や営業日は年・天候で変わるため、出かける前に公式サイトで確認を。",
     "familyPrice": {
       "yen": null,
@@ -117446,7 +117446,7 @@
   {
     "region": "長野",
     "name": "富士見パノラマリゾート",
-    "slug": "nagano/fujimi/fujimi-panorama",
+    "slug": "nagano/fujimi/fujimi-panorama","guide":{"catch":"山の上の雪遊び","enjoy":["キッズパークで雪にふれる","そりですべる"],"check":["積雪と営業日、雪遊びエリアの内容を公式サイトで確認"]},
     "area": "諏訪郡富士見町",
     "lat": 35.910687,
     "lng": 138.206938,
@@ -117479,7 +117479,7 @@
       "checkedAt": "2026年11月10日",
       "sourceUrl": "https://www.fujimipanorama.com/"
     },
-    "desc": "雪遊びスポット候補。キッズパーク・そり。スキーをしない子どもも雪遊びで楽しめるかは、公式サイトで最新の内容を確認してから出かけると安心。",
+    "desc": "キッズパーク・そりがある雪遊びスポット。スキーをしない子どもが楽しめる内容は、公式サイトで最新情報を確認してから出かけると安心です。",
     "tip": "積雪状況や営業日は年・天候で変わるため、出かける前に公式サイトで確認を。",
     "familyPrice": {
       "yen": 16000,
@@ -117609,7 +117609,7 @@
       "checkedAt": "2026年11月1日",
       "sourceUrl": "https://yachiho-kogen.com/ski/info.html"
     },
-    "desc": "雪遊びスポット候補。ジュニアランド・雪遊び。スキーをしない子どもも雪遊びで楽しめるかは、公式サイトで最新の内容を確認してから出かけると安心。",
+    "desc": "ジュニアランド・雪遊びがある雪遊びスポット。スキーをしない子どもが楽しめる内容は、公式サイトで最新情報を確認してから出かけると安心です。",
     "tip": "積雪状況や営業日は年・天候で変わるため、出かける前に公式サイトで確認を。",
     "familyPrice": {
       "yen": null,
@@ -117691,7 +117691,7 @@
   {
     "region": "長野",
     "name": "菅平高原スノーリゾート",
-    "slug": "nagano/ueda/sugadaira-snowresort",
+    "slug": "nagano/ueda/sugadaira-snowresort","guide":{"catch":"高原で雪あそび","enjoy":["キッズ向けの雪遊びエリアで過ごす","親子で雪にふれる"],"check":["積雪と営業日、雪遊びエリアの内容を公式サイトで確認"]},
     "area": "上田市菅平高原",
     "lat": 36.531687,
     "lng": 138.330063,
@@ -117724,7 +117724,7 @@
       "checkedAt": "2026年11月10日",
       "sourceUrl": "https://sugadaira-snowresort.com/facility/"
     },
-    "desc": "雪遊びスポット候補。スマイルパーク・キッズ向け雪遊び。スキーをしない子どもも雪遊びで楽しめるかは、公式サイトで最新の内容を確認してから出かけると安心。",
+    "desc": "スマイルパーク・キッズ向け雪遊びがある雪遊びスポット。スキーをしない子どもが楽しめる内容は、公式サイトで最新情報を確認してから出かけると安心です。",
     "tip": "積雪状況や営業日は年・天候で変わるため、出かける前に公式サイトで確認を。",
     "familyPrice": {
       "yen": 12400,
@@ -117850,7 +117850,7 @@
       "checkedAt": "2026年11月10日",
       "sourceUrl": "https://www.minakami-ski.jp/customer/"
     },
-    "desc": "雪遊びスポット候補。キンダーガーテン・スノーパレット・チュービング。スキーをしない子どもも雪遊びで楽しめるかは、公式サイトで最新の内容を確認してから出かけると安心。",
+    "desc": "キンダーガーテン・スノーパレット・チュービングがある雪遊びスポット。スキーをしない子どもが楽しめる内容は、公式サイトで最新情報を確認してから出かけると安心です。",
     "tip": "積雪状況や営業日は年・天候で変わるため、出かける前に公式サイトで確認を。",
     "familyPrice": {
       "yen": null,
@@ -117932,7 +117932,7 @@
   {
     "region": "群馬",
     "name": "ノルンみなかみスキー場",
-    "slug": "gunma/minakami/norn-minakami",
+    "slug": "gunma/minakami/norn-minakami","guide":{"catch":"そりもチュービングも楽しめる雪の遊び場","enjoy":["スノーランドでそり遊び","チュービングですべる"],"check":["積雪と営業日、雪遊びエリアの内容を公式サイトで確認"]},
     "area": "利根郡みなかみ町",
     "lat": 36.743312,
     "lng": 138.942188,
@@ -117965,7 +117965,7 @@
       "checkedAt": "2026年11月10日",
       "sourceUrl": "https://www.norn.co.jp/winter/safety/"
     },
-    "desc": "雪遊びスポット候補。スノーランド・そり・チュービング。スキーをしない子どもも雪遊びで楽しめるかは、公式サイトで最新の内容を確認してから出かけると安心。",
+    "desc": "スノーランド・そり・チュービングがある雪遊びスポット。スキーをしない子どもが楽しめる内容は、公式サイトで最新情報を確認してから出かけると安心です。",
     "tip": "積雪状況や営業日は年・天候で変わるため、出かける前に公式サイトで確認を。",
     "familyPrice": {
       "yen": 12200,
@@ -118056,7 +118056,7 @@
   {
     "region": "山梨",
     "name": "ふじてんスノーリゾート",
-    "slug": "yamanashi/narusawa/fujiten",
+    "slug": "yamanashi/narusawa/fujiten","guide":{"catch":"富士山エリアで雪あそび","enjoy":["「ちびっこ愛ランド」で雪にふれる","そりですべる"],"check":["積雪と営業日、雪遊びエリアの内容を公式サイトで確認"]},
     "area": "南都留郡鳴沢村",
     "lat": 35.442062,
     "lng": 138.687938,
@@ -118089,7 +118089,7 @@
       "checkedAt": "2026年11月10日",
       "sourceUrl": "https://www.fujiten.net/faq/"
     },
-    "desc": "雪遊びスポット候補。ちびっこ愛ランド・そり。スキーをしない子どもも雪遊びで楽しめるかは、公式サイトで最新の内容を確認してから出かけると安心。",
+    "desc": "ちびっこ愛ランド・そりがある雪遊びスポット。スキーをしない子どもが楽しめる内容は、公式サイトで最新情報を確認してから出かけると安心です。",
     "tip": "積雪状況や営業日は年・天候で変わるため、出かける前に公式サイトで確認を。",
     "familyPrice": {
       "yen": 23600,
@@ -118181,7 +118181,7 @@
   {
     "region": "栃木",
     "name": "ハンターマウンテン塩原",
-    "slug": "tochigi/nasushiobara/hunter-mountain-shiobara",
+    "slug": "tochigi/nasushiobara/hunter-mountain-shiobara","guide":{"catch":"塩原の山で雪デビュー","enjoy":["キッズパークで遊ぶ","そりですべる"],"check":["積雪と営業日、雪遊びエリアの内容を公式サイトで確認"]},
     "area": "那須塩原市",
     "lat": 36.938187,
     "lng": 139.753938,
@@ -118214,7 +118214,7 @@
       "checkedAt": "2026年11月10日",
       "sourceUrl": "https://www.hunter.co.jp/winter/faq/"
     },
-    "desc": "雪遊びスポット候補。キッズパーク・そり。スキーをしない子どもも雪遊びで楽しめるかは、公式サイトで最新の内容を確認してから出かけると安心。",
+    "desc": "キッズパーク・そりがある雪遊びスポット。スキーをしない子どもが楽しめる内容は、公式サイトで最新情報を確認してから出かけると安心です。",
     "tip": "積雪状況や営業日は年・天候で変わるため、出かける前に公式サイトで確認を。",
     "familyPrice": {
       "yen": null,
@@ -118444,7 +118444,7 @@
       "checkedAt": "2026年11月10日",
       "sourceUrl": "https://edelsnow.com/information/"
     },
-    "desc": "雪遊びスポット候補。キッズパーク・雪遊び。スキーをしない子どもも雪遊びで楽しめるかは、公式サイトで最新の内容を確認してから出かけると安心。",
+    "desc": "キッズパーク・雪遊びがある雪遊びスポット。スキーをしない子どもが楽しめる内容は、公式サイトで最新情報を確認してから出かけると安心です。",
     "tip": "積雪状況や営業日は年・天候で変わるため、出かける前に公式サイトで確認を。",
     "familyPrice": {
       "yen": null,
@@ -118535,7 +118535,7 @@
   {
     "region": "福島",
     "name": "沼尻スキー場",
-    "slug": "fukushima/inawashiro/numajiri-ski",
+    "slug": "fukushima/inawashiro/numajiri-ski","guide":{"catch":"磐梯エリアの雪の広場","enjoy":["「どんぐり広場」で雪遊び","そりですべる"],"check":["積雪と営業日、雪遊びエリアの内容を公式サイトで確認"]},
     "area": "耶麻郡猪苗代町",
     "lat": 37.622563,
     "lng": 140.227937,
@@ -118568,7 +118568,7 @@
       "checkedAt": "2026年11月10日",
       "sourceUrl": "https://www.numajiri-ski.jp/faq.html"
     },
-    "desc": "雪遊びスポット候補。どんぐり広場・そり・キッズ向け設備。スキーをしない子どもも雪遊びで楽しめるかは、公式サイトで最新の内容を確認してから出かけると安心。",
+    "desc": "どんぐり広場・そり・キッズ向け設備がある雪遊びスポット。スキーをしない子どもが楽しめる内容は、公式サイトで最新情報を確認してから出かけると安心です。",
     "tip": "積雪状況や営業日は年・天候で変わるため、出かける前に公式サイトで確認を。",
     "familyPrice": {
       "yen": null,
@@ -118701,7 +118701,7 @@
       "checkedAt": "2026年11月10日",
       "sourceUrl": "https://www.inawashiro-ski.com/faq/"
     },
-    "desc": "雪遊びスポット候補。キッズパーク・そり・チュービング。スキーをしない子どもも雪遊びで楽しめるかは、公式サイトで最新の内容を確認してから出かけると安心。",
+    "desc": "キッズパーク・そり・チュービングがある雪遊びスポット。スキーをしない子どもが楽しめる内容は、公式サイトで最新情報を確認してから出かけると安心です。",
     "tip": "積雪状況や営業日は年・天候で変わるため、出かける前に公式サイトで確認を。",
     "familyPrice": {
       "yen": null,
@@ -118799,7 +118799,7 @@
   {
     "region": "福島",
     "name": "グランデコスノーリゾート",
-    "slug": "fukushima/kitashiobara/grandeco",
+    "slug": "fukushima/kitashiobara/grandeco","guide":{"catch":"雪にふれて遊べる高原のゲレンデ","enjoy":["キッズパークで雪遊び","親子で雪にふれる"],"check":["積雪と営業日、雪遊びエリアの内容を公式サイトで確認"]},
     "area": "耶麻郡北塩原村",
     "lat": 37.695563,
     "lng": 140.132688,
@@ -118832,7 +118832,7 @@
       "checkedAt": "2026年11月10日",
       "sourceUrl": "https://grandecoresort.co.jp/snow/hall_map/"
     },
-    "desc": "雪遊びスポット候補。キッズパーク・雪遊び。スキーをしない子どもも雪遊びで楽しめるかは、公式サイトで最新の内容を確認してから出かけると安心。",
+    "desc": "キッズパーク・雪遊びがある雪遊びスポット。スキーをしない子どもが楽しめる内容は、公式サイトで最新情報を確認してから出かけると安心です。",
     "tip": "積雪状況や営業日は年・天候で変わるため、出かける前に公式サイトで確認を。",
     "familyPrice": {
       "yen": 14600,
@@ -118962,7 +118962,7 @@
       "checkedAt": "2026年11月10日",
       "sourceUrl": "https://www.listel-inawashiro.jp/"
     },
-    "desc": "雪遊びスポット候補。ファミリー向け雪遊び・宿泊。スキーをしない子どもも雪遊びで楽しめるかは、公式サイトで最新の内容を確認してから出かけると安心。",
+    "desc": "ファミリー向け雪遊び・宿泊がある雪遊びスポット。スキーをしない子どもが楽しめる内容は、公式サイトで最新情報を確認してから出かけると安心です。",
     "tip": "積雪状況や営業日は年・天候で変わるため、出かける前に公式サイトで確認を。",
     "familyPrice": {
       "yen": 21000,
@@ -119070,7 +119070,7 @@
       "checkedAt": "2026年11月10日",
       "sourceUrl": "https://www.urabandai-ski.jp/rule/"
     },
-    "desc": "雪遊びスポット候補。ファミリーゲレンデ・キッズ向け雪遊び。スキーをしない子どもも雪遊びで楽しめるかは、公式サイトで最新の内容を確認してから出かけると安心。",
+    "desc": "ファミリーゲレンデ・キッズ向け雪遊びがある雪遊びスポット。スキーをしない子どもが楽しめる内容は、公式サイトで最新情報を確認してから出かけると安心です。",
     "tip": "積雪状況や営業日は年・天候で変わるため、出かける前に公式サイトで確認を。",
     "familyPrice": {
       "yen": null,
@@ -119138,7 +119138,7 @@
   {
     "region": "福島",
     "name": "星野リゾート ネコマ マウンテン",
-    "slug": "fukushima/kitashiobara/nekoma-mountain",
+    "slug": "fukushima/kitashiobara/nekoma-mountain","guide":{"catch":"磐梯の雪を家族で楽しむ","enjoy":["雪にふれて遊ぶ","親子でスキーに挑戦する"],"check":["積雪と営業日、雪遊びエリアの内容を公式サイトで確認"]},
     "area": "耶麻郡磐梯町・北塩原村",
     "lat": 37.627187,
     "lng": 140.037937,
@@ -119171,7 +119171,7 @@
       "checkedAt": "2026年11月10日",
       "sourceUrl": "https://www.nekoma.co.jp/access/"
     },
-    "desc": "雪遊びスポット候補。ファミリー向けスキー・雪遊び候補。スキーをしない子どもも雪遊びで楽しめるかは、公式サイトで最新の内容を確認してから出かけると安心。",
+    "desc": "ファミリー向けのスキーや雪遊びを楽しめる雪遊びスポット。スキーをしない子どもが楽しめる内容は、公式サイトで最新情報を確認してから出かけると安心です。",
     "tip": "積雪状況や営業日は年・天候で変わるため、出かける前に公式サイトで確認を。",
     "familyPrice": {
       "yen": 19000,
@@ -119954,7 +119954,7 @@
   {
     "region": "神奈川",
     "name": "Muchu Planet ユニクロパーク 横浜ベイサイド",
-    "slug": "kanagawa/yokohama-kanazawa/muchu-planet-uniqlo-park-yokohama-bayside",
+    "slug": "kanagawa/yokohama-kanazawa/muchu-planet-uniqlo-park-yokohama-bayside","guide":{"catch":"本とデジタル遊びの屋内パーク","enjoy":["描いた乗り物でレースする","光と音のボールプールで遊ぶ","地形が変わる砂遊びに熱中する"],"check":["利用には会員登録が必要（年会費あり）"]},
     "area": "横浜市金沢区白帆",
     "address": "神奈川県横浜市金沢区白帆6-5 UNIQLO PARK 横浜ベイサイド 3F",
     "lat": 35.379951,
@@ -120301,7 +120301,7 @@
   {
     "region": "東京",
     "name": "キッズランドUS 東京青梅店",
-    "slug": "tokyo/ome/kidsland-us",
+    "slug": "tokyo/ome/kidsland-us","guide":{"catch":"お世話ごっこも楽しい室内遊園地","enjoy":["牧場コーナーで子牛のお世話ごっこ","宇宙のようなボールプールで遊ぶ","衣装を着て写真を撮る"],"check":["休日のパックは3時間"]},
     "area": "青梅市河辺町",
     "address": "東京都青梅市河辺町10-9-1 トライアル西友 河辺店 3F",
     "lat": 35.785997,
@@ -120416,7 +120416,7 @@
   {
     "region": "埼玉",
     "name": "キッズランドUS MAX 川越南古谷店",
-    "slug": "saitama/kawagoe/kidsland-us-max-minamifuruya",
+    "slug": "saitama/kawagoe/kidsland-us-max-minamifuruya","guide":{"catch":"広いフロアで思いきり遊ぶ","enjoy":["二階建ての大きなジャングルジムに挑戦する","40種類以上の遊具を試す"],"check":["昼食は持参が安心（口コミ）"]},
     "area": "川越市南古谷",
     "lat": 35.904687,
     "lng": 139.511938,
@@ -120963,7 +120963,7 @@
   {
     "region": "東京",
     "name": "KAWAII MONSTER LAND - HARAJUKU -",
-    "slug": "tokyo/shibuya/kawaii-monster-land-harajuku",
+    "slug": "tokyo/shibuya/kawaii-monster-land-harajuku","guide":{"catch":"原宿の「KAWAII」の世界へ","enjoy":["ショーや音楽を楽しむ","ティーカップのライドに乗る","デコ体験に挑戦する"],"check":["60分入替制。時間指定チケットを事前に購入"]},
     "area": "渋谷区神宮前",
     "address": "東京都渋谷区神宮前1-16-4 竹下通りスクエア地下1階",
     "lat": 35.671188,
@@ -121160,7 +121160,7 @@
   {
     "region": "栃木",
     "name": "オフロードツーリング RINDO BIKE／KIDS BIKE Field（モビリティリゾートもてぎ）",
-    "slug": "tochigi/motegi/rindo-bike-kids-bike-field",
+    "slug": "tochigi/motegi/rindo-bike-kids-bike-field","guide":{"catch":"子どももバイクや自転車に挑戦","enjoy":["里山コースをEVバイクで走る","補助輪なしの自転車に挑戦する"],"check":["年齢・学年の条件あり。雨天は中止の場合も"]},
     "area": "芳賀郡茂木町",
     "address": "栃木県芳賀郡茂木町桧山120-1 モビリティリゾートもてぎ パーク内",
     "lat": 36.5326,
@@ -122125,7 +122125,7 @@
   {
     "region": "神奈川",
     "name": "キッズランドUS 神奈川厚木店",
-    "slug": "kanagawa/atsugi/kidsland-us",
+    "slug": "kanagawa/atsugi/kidsland-us","guide":{"catch":"遊びがぎゅっと詰まった室内遊園地","enjoy":["スーパージャングルジムに挑戦する","エアートランポリンで跳ぶ","卓球やカラオケで盛り上がる"]},
     "area": "厚木市中町",
     "address": "神奈川県厚木市中町1-5-10 厚木ガーデンシティー6F",
     "lat": 35.4421816,
@@ -122244,7 +122244,7 @@
   {
     "region": "千葉",
     "name": "キッズランドUS 千葉富里店",
-    "slug": "chiba/tomisato/kidsland-us",
+    "slug": "chiba/tomisato/kidsland-us","guide":{"catch":"車で行きやすい室内遊園地","enjoy":["ボールプールやトランポリンで遊ぶ","牧場コーナーでごっこ遊び"]},
     "area": "富里市七栄",
     "address": "千葉県富里市七栄532 ベイシア富里店内 1F",
     "lat": 35.751575,
@@ -122358,7 +122358,7 @@
   {
     "region": "千葉",
     "name": "キッズランドUS 千葉ユーカリが丘店",
-    "slug": "chiba/sakura/kidsland-us-yukarigaoka",
+    "slug": "chiba/sakura/kidsland-us-yukarigaoka","guide":{"catch":"大きな室内遊園地で体を動かす","enjoy":["ふわふわドームで跳ねる","ボルダリングに挑戦する","癒し動物園でお世話遊び"]},
     "area": "佐倉市ユーカリが丘",
     "address": "千葉県佐倉市ユーカリが丘3-2-1 アクアユーカリ 1F",
     "lat": 35.724116,
@@ -122577,7 +122577,7 @@
   {
     "region": "神奈川",
     "name": "ザキッズ 横浜ノースポートモール店",
-    "slug": "kanagawa/yokohama-tsuzuki/the-kids-northport-mall",
+    "slug": "kanagawa/yokohama-tsuzuki/the-kids-northport-mall","guide":{"catch":"0歳から遊べる室内の遊び場","enjoy":["巨大ジャングルジムで遊ぶ","ボールプールや乗り物を楽しむ"],"check":["休日や雨の日は混みやすい（口コミ）"]},
     "area": "横浜市都筑区中川中央",
     "address": "神奈川県横浜市都筑区中川中央1-25-1 ノースポート・モール 3F",
     "lat": 35.552062,
@@ -122695,7 +122695,7 @@
   {
     "region": "東京",
     "name": "HADO ARENA お台場店",
-    "slug": "tokyo/minato/hado-arena-odaiba",
+    "slug": "tokyo/minato/hado-arena-odaiba","guide":{"catch":"エナジーボールを撃ち合うARスポーツ","enjoy":["親子チームで対戦する","体を動かしてボールを撃つ"],"check":["予約制"]},
     "area": "港区台場",
     "address": "東京都港区台場1-7-1 アクアシティお台場 東エリア5F",
     "lat": 35.628063,
@@ -122921,7 +122921,7 @@
   {
     "region": "東京",
     "name": "JOYPOLIS SPORTS X",
-    "slug": "tokyo/minato/joypolis-sports-x",
+    "slug": "tokyo/minato/joypolis-sports-x","guide":{"catch":"光と映像の中で体を動かす","enjoy":["デジタルスポーツに挑戦する","家族で得点を競う"],"check":["再入場はできません"]},
     "area": "港区台場",
     "address": "東京都港区台場1-6-1 デックス東京ビーチ アイランドモール 5F",
     "lat": 35.6290767,
@@ -123032,7 +123032,7 @@
   {
     "region": "神奈川",
     "name": "THE MOVEUM YOKOHAMA",
-    "slug": "kanagawa/yokohama-naka/the-moveum-yokohama",
+    "slug": "kanagawa/yokohama-naka/the-moveum-yokohama","guide":{"catch":"映像と音楽に包まれるアート体験","enjoy":["360度の映像に包まれる","大きな画面で名画の世界を味わう"],"check":["上映作品と時間は公式サイトで確認を"]},
     "area": "横浜市中区山下町",
     "address": "神奈川県横浜市中区山下町279-9 山下ふ頭4号上屋",
     "lat": 35.4500792,
@@ -123479,7 +123479,7 @@
   {
     "region": "茨城",
     "name": "霞ケ浦 どうぶつとみんなのいえ",
-    "slug": "ibaraki/namegata/kasumigaura-doubutsu-to-minna-no-ie",
+    "slug": "ibaraki/namegata/kasumigaura-doubutsu-to-minna-no-ie","guide":{"catch":"湖畔で動物とふれあう","enjoy":["キリンやカピバラに会う","ヤギにおやつをあげる","手ぶらバーベキューを楽しむ"]},
     "area": "行方市玉造",
     "address": "〒311-3512 茨城県行方市玉造甲1234",
     "lat": 36.0964428,
@@ -123697,7 +123697,7 @@
   {
     "region": "千葉",
     "name": "トランポランドTOKYO BAYSIDE",
-    "slug": "chiba/urayasu/trampoland-tokyo-bayside",
+    "slug": "chiba/urayasu/trampoland-tokyo-bayside","guide":{"catch":"思いきり跳べるトランポリンパーク","enjoy":["ビッグトランポリンで跳ぶ","壁を駆け上がるように跳ぶ","小さい子は「園児さんエリア」へ"],"check":["専用ソックスが必須"]},
     "area": "浦安市日の出",
     "address": "〒279-0013 千葉県浦安市日の出5-7-7 マリナガーデン新浦安内",
     "lat": 35.6418552,
@@ -123928,7 +123928,7 @@
   {
     "region": "東京",
     "name": "ASOBono!（アソボーノ）",
-    "slug": "tokyo/bunkyo/asobono-tokyo-dome-city",
+    "slug": "tokyo/bunkyo/asobono-tokyo-dome-city","guide":{"catch":"赤ちゃんから遊べる大型の室内施設","enjoy":["約4万個のボールプールで遊ぶ","おままごとの街でごっこ遊び","プラレールに熱中する"],"check":["受付は閉館の70分前まで"]},
     "area": "文京区後楽",
     "address": "東京都文京区後楽1-3-61 東京ドームシティ内",
     "lat": 35.703938,
@@ -124654,7 +124654,7 @@
   {
     "region": "東京",
     "name": "東京メガイルミ",
-    "slug": "tokyo/shinagawa/tokyo-mega-illumi",
+    "slug": "tokyo/shinagawa/tokyo-mega-illumi","guide":{"catch":"冬の夜を彩る大きなイルミネーション","enjoy":["光のトンネルを歩く","噴水ショーを見る","ポニーとふれあう"],"check":["営業日がとびとび。公式カレンダーで確認を"]},
     "area": "品川区勝島",
     "address": "東京都品川区勝島2-1-2（大井競馬場）",
     "lat": 35.5926918,
@@ -128686,7 +128686,7 @@
   {
     "region": "山梨",
     "name": "スパランド ホテル内藤",
-    "slug": "yamanashi/fuefuki/スパランド-ホテル内藤",
+    "slug": "yamanashi/fuefuki/スパランド-ホテル内藤","guide":{"catch":"お風呂とキッズルームで一日ゆっくり","enjoy":["いろいろなお風呂につかる","キッズルームやゲームコーナーで遊ぶ"],"check":["おむつが外れていない子はベビーバスを利用"]},
     "area": "笛吹市石和町四日市場",
     "lat": 35.642937,
     "lng": 138.625813,
@@ -131191,7 +131191,7 @@
   {
     "region": "静岡",
     "name": "おふろcafé bijinyu（美肌湯）",
-    "slug": "shizuoka/shizuoka-city/ofurocafe-bijinyu",
+    "slug": "shizuoka/shizuoka-city/ofurocafe-bijinyu","guide":{"catch":"お風呂と本とカフェでごろごろ","enjoy":["2種類の温泉につかる","漫画を読んでくつろぐ","和カフェでひと息"]},
     "area": "静岡市葵区籠上",
     "address": "静岡県静岡市葵区籠上15-15",
     "lat": 34.9897569,
@@ -144780,7 +144780,7 @@
   {
     "region": "東京",
     "name": "京王れーるランド",
-    "slug": "tokyo/hino/keio-rail-land",
+    "slug": "tokyo/hino/keio-rail-land","guide":{"catch":"電車好きの子が夢中になる施設","enjoy":["運転シミュレーターに挑戦する","ジオラマや実車を眺める","屋外のミニ電車に乗る"],"check":["専用駐車場はありません"]},
     "area": "日野市程久保（多摩動物公園駅前）",
     "address": "東京都日野市程久保3-36-39",
     "lat": 35.648938,
@@ -145089,7 +145089,7 @@
   {
     "region": "東京",
     "name": "ICHIGO HOUSE.MITAKA",
-    "slug": "tokyo/mitaka/ichigo-house-mitaka",
+    "slug": "tokyo/mitaka/ichigo-house-mitaka","guide":{"catch":"小さな子も摘みやすいいちご狩り","enjoy":["赤いいちごを自分で摘む","2種類の栽培方法の違いを見る"],"check":["園内にトイレと駐車場はありません"]},
     "area": "三鷹市牟礼",
     "address": "東京都三鷹市牟礼1-8-8（東八道路沿い）",
     "lat": 35.684812,
