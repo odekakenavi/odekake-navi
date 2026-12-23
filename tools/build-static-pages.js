@@ -368,10 +368,10 @@ function facilityPage(row) {
 `;
   if (g.pick) {
     const p = g.pick, row = (t, v) => v ? `<div><b>${esc(t)}</b>：${esc(v)}</div>` : '';
-    h += `<div class="sg-pick"><h2>⭐ おすすめ施設のくわしい楽しみ方</h2>${row('見どころ', p.see)}${row('遊び方', p.play)}${row('子連れに嬉しい', p.good)}${row('季節・天気', p.season)}<details><summary>年齢別の楽しみ方</summary>${(p.ages || []).map(a => row(a[0], a[1])).join('')}</details>${row('注意', p.note)}<small>${esc(p.checked)}時点の公開情報をもとに作成</small></div>\n`;
+    h += `<div class="sg-pick"><h2>⭐ どんな楽しみ方ができる？</h2>${row('見どころ', p.see)}${row('遊び方', p.play)}<details><summary>年齢別の楽しみ方・子連れメモ</summary>${(p.ages || []).map(a => row(a[0], a[1])).join('')}${row('子連れに嬉しい', p.good)}${row('季節・天気', p.season)}</details><small>${esc(p.checked)}時点の公開情報をもとに作成</small></div>\n`;
   }
   if (g.catch) h += `<p class="sg-catch">${esc(g.catch)}</p>\n`;
-  if (g.enjoy) h += `<h2 class="sg-h">どんな楽しみ方ができる？</h2>${sgList(g.enjoy)}\n`;
+  if (g.enjoy && !g.pick) h += `<h2 class="sg-h">どんな楽しみ方ができる？</h2>${sgList(g.enjoy)}\n`;
   if (s.tip) h += `<div class="tip">💡 ${esc(s.tip)}</div>\n`;
   const block = (title, inner) => `\n<div class="detail-block">\n  <h2>${title}</h2>\n  ${inner}\n</div>`;
   const parts = [];
