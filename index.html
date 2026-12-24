@@ -1236,12 +1236,12 @@ function ticketTrackAttrs(info,source){return`data-act="booking-click" data-prov
     ${guideTopHtml(spot)}
     ${guidePickHtml(spot)}
     <div class="detail-desc">${spot.desc}</div>
+    ${facilityIconsHtml(spot)}${rideLimitsHtml(spot)}
+    ${familyCostHtml(spot)}
     ${eventDetailHtml(spot)}
     ${ichigoDetailHtml(spot)}
     ${kidsPointHtml(spot)}
     ${todayGoHtml(spot)}
-    ${familyCostHtml(spot)}
-    ${facilityIconsHtml(spot)}${rideLimitsHtml(spot)}
     ${guideCheckHtml(spot)}
     ${guideCourseHtml(spot)}
     ${detailActionGridHtml(spot,bookingInfo)}
