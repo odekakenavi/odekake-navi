@@ -448,7 +448,7 @@
   {
     "region": "東京",
     "name": "キッザニア東京",
-    "slug": "tokyo/koto/kidzania","guide":{"catch":"「やってみたい！」が叶う、お仕事体験の街","enjoy":["約100種の仕事や社会体験に挑戦する","時間をかけて、気になる仕事を次々と体験する"],"check":["人気の体験は、開始直後の枠を狙うのがコツ"]},
+    "slug": "tokyo/koto/kidzania","guide":{"catch": "「やってみたい！」が叶う、お仕事体験の街", "enjoy": ["約100種の仕事や社会体験に挑戦する", "時間をかけて、気になる仕事を次々と体験する"], "check": ["人気の体験は、開始直後の枠を狙うのがコツ"], "course": {"stay": "入替制の1部でじっくり過ごす", "steps": [{"t": "午前", "text": "人気の仕事から順に体験"}, {"t": "昼", "text": "施設内や周辺でランチ"}, {"t": "午後", "text": "豊洲の公園で外の空気を吸う", "spot": "豊洲ぐるり公園", "km": 0.9, "route": "https://www.google.com/maps/dir/?api=1&origin=35.6556632,139.7924528&destination=35.6477,139.7947"}, {"t": "帰り", "text": "温浴施設でひと休み", "spot": "東京豊洲 万葉倶楽部", "km": 1.6, "route": "https://www.google.com/maps/dir/?api=1&origin=35.6556632,139.7924528&destination=35.6443,139.781"}], "rain": {"t": "雨の日", "text": "屋内の展示へ", "spot": "チームラボプラネッツ TOKYO（豊洲）", "km": 0.7, "route": "https://www.google.com/maps/dir/?api=1&origin=35.6556632,139.7924528&destination=35.64935,139.789789"}}},
     "area": "江東区・豊洲",
     "lat": 35.6556632,
     "lng": 139.7924528,
@@ -570,7 +570,7 @@
   {
     "region": "東京",
     "name": "レゴランド・ディスカバリーセンター東京",
-    "slug": "tokyo/minato/legolanddiscoverycenter","guide":{"catch":"レゴづくしの屋内で、作って乗って楽しむ","enjoy":["レゴブロックの世界にひたる","4Dシネマを親子で体感する","小さめのライドに乗る"],"check":["大人だけでは入れません（子どもの同伴が条件）"]},
+    "slug": "tokyo/minato/legolanddiscoverycenter","guide":{"catch": "レゴづくしの屋内で、作って乗って楽しむ", "enjoy": ["レゴブロックの世界にひたる", "4Dシネマを親子で体感する", "小さめのライドに乗る"], "check": ["大人だけでは入れません（子どもの同伴が条件）"], "course": {"stay": "館内は2〜3時間が目安", "steps": [{"t": "午前", "text": "ライドとシアターを楽しむ"}, {"t": "昼", "text": "施設内や周辺でランチ"}, {"t": "午後", "text": "同じお台場の屋内施設へ", "spot": "うんこミュージアム TOKYO", "km": 0.3, "route": "https://www.google.com/maps/dir/?api=1&origin=35.629188,139.775938&destination=35.627,139.7745"}, {"t": "帰り", "text": "混む前に早めに出発"}]}},
     "area": "港区・お台場",
     "lat": 35.629188,
     "lng": 139.775938,
@@ -1386,7 +1386,7 @@
   {
     "region": "東京",
     "name": "ハリー・ポッター スタジオツアー東京",
-    "slug": "tokyo/nerima/wbstudiotour","guide":{"catch":"映画の世界に入り込むスタジオツアー","enjoy":["撮影セットの中を歩く","衣装を間近で見る"],"check":["事前に日時指定チケットが必須"]},
+    "slug": "tokyo/nerima/wbstudiotour","guide":{"catch": "映画の世界に入り込むスタジオツアー", "enjoy": ["撮影セットの中を歩く", "衣装を間近で見る"], "check": ["事前に日時指定チケットが必須"], "course": {"stay": "滞在は3〜5時間が目安", "steps": [{"t": "午前", "text": "まずはこの施設でたっぷり過ごす"}, {"t": "昼", "text": "施設内や周辺でランチ"}, {"t": "午後", "text": "時間と体力があれば近くへ", "spot": "城北中央公園", "km": 2.1, "route": "https://www.google.com/maps/dir/?api=1&origin=35.7469,139.6535&destination=35.756667,139.672778"}, {"t": "帰り", "text": "もう1か所寄るなら", "spot": "江古田の森公園", "km": 2.1, "route": "https://www.google.com/maps/dir/?api=1&origin=35.7469,139.6535&destination=35.7308959,139.665864"}], "rain": {"t": "雨の日", "text": "屋内の施設に切り替えるなら", "spot": "板橋区立教育科学館", "km": 3.0, "route": "https://www.google.com/maps/dir/?api=1&origin=35.7469,139.6535&destination=35.7633905,139.6796353"}}},
     "area": "練馬区（としまえん跡地）",
     "lat": 35.7469,
     "lng": 139.6535,
@@ -4242,7 +4242,7 @@
   {
     "region": "千葉",
     "name": "東京ドイツ村",
-    "slug": "chiba/sodegaura/tokyo-doitsumura","guide":{"catch":"広い芝生で、のんびり過ごせる","enjoy":["芝生でのびのび走り回る","動物とのふれあいや小さな乗り物を楽しむ","冬の期間はイルミネーションを眺める"],"check":["車での来園が前提の立地です"]},
+    "slug": "chiba/sodegaura/tokyo-doitsumura","guide":{"catch": "広い芝生で、のんびり過ごせる", "enjoy": ["芝生でのびのび走り回る", "動物とのふれあいや小さな乗り物を楽しむ", "冬の期間はイルミネーションを眺める"], "check": ["車での来園が前提の立地です"], "course": {"stay": "滞在は3〜5時間が目安", "steps": [{"t": "午前", "text": "まずはこの施設でたっぷり過ごす"}, {"t": "昼", "text": "施設内や周辺でランチ"}, {"t": "午後", "text": "時間と体力があれば近くへ", "spot": "ふれあいどうぶつ縁", "km": 2.5, "route": "https://www.google.com/maps/dir/?api=1&origin=35.4102,140.0339&destination=35.4160806,140.0604079"}]}},
     "area": "袖ケ浦市",
     "lat": 35.4102,
     "lng": 140.0339,
@@ -5164,7 +5164,7 @@
   {
     "region": "群馬",
     "name": "群馬サファリパーク",
-    "slug": "gunma/tomioka/safari","guide":{"catch":"車の中から、動物を間近に観察","enjoy":["自家用車やサファリバスで動物に近づく","雨の日も、車内から動物探しを楽しむ"]},
+    "slug": "gunma/tomioka/safari","guide":{"catch": "車の中から、動物を間近に観察", "enjoy": ["自家用車やサファリバスで動物に近づく", "雨の日も、車内から動物探しを楽しむ"], "course": {"stay": "滞在は1〜2時間が目安", "steps": [{"t": "午前", "text": "まずはこの施設でたっぷり過ごす"}, {"t": "昼", "text": "施設内や周辺でランチ"}, {"t": "午後", "text": "時間と体力があれば近くへ", "spot": "富岡製糸場", "km": 2.6, "route": "https://www.google.com/maps/dir/?api=1&origin=36.2321,138.8814&destination=36.255192,138.88758"}], "rain": {"t": "雨の日", "text": "屋内の施設に切り替えるなら", "spot": "こんにゃくパーク", "km": 3.7, "route": "https://www.google.com/maps/dir/?api=1&origin=36.2321,138.8814&destination=36.246,138.845"}}},
     "area": "富岡市",
     "lat": 36.2321,
     "lng": 138.8814,
@@ -5429,7 +5429,7 @@
   {
     "region": "東京",
     "name": "井の頭自然文化園",
-    "slug": "tokyo/musashino/inokashira-2","guide":{"catch":"半日でゆったり回れる、小さな動物園","enjoy":["放し飼いのリスを近くで観察する","分園の水生物館で水の生き物を見る"]},
+    "slug": "tokyo/musashino/inokashira-2","guide":{"catch": "半日でゆったり回れる、小さな動物園", "enjoy": ["放し飼いのリスを近くで観察する", "分園の水生物館で水の生き物を見る"], "course": {"stay": "滞在は2〜4時間が目安", "steps": [{"t": "午前", "text": "まずはこの施設でたっぷり過ごす"}, {"t": "昼", "text": "施設内や周辺でランチ"}, {"t": "午後", "text": "時間と体力があれば近くへ", "spot": "善福寺公園", "km": 1.9, "route": "https://www.google.com/maps/dir/?api=1&origin=35.701,139.5763&destination=35.715,139.588"}], "rain": {"t": "雨の日", "text": "屋内の施設に切り替えるなら", "spot": "マヨテラス", "km": 4.4, "route": "https://www.google.com/maps/dir/?api=1&origin=35.701,139.5763&destination=35.6615562,139.5809927"}}},
     "area": "武蔵野市",
     "lat": 35.701,
     "lng": 139.5763,
@@ -5552,7 +5552,7 @@
   {
     "region": "東京",
     "name": "しながわ水族館",
-    "slug": "tokyo/shinagawa/shinagawa-aquarium","guide":{"catch":"小さい子とゆったり回れる水族館","enjoy":["イルカ・アシカのショーを楽しむ","海底トンネルを歩いて魚を見上げる"],"check":["トンネルを怖がる子は、様子を見ながら"]},
+    "slug": "tokyo/shinagawa/shinagawa-aquarium","guide":{"catch": "小さい子とゆったり回れる水族館", "enjoy": ["イルカ・アシカのショーを楽しむ", "海底トンネルを歩いて魚を見上げる"], "check": ["トンネルを怖がる子は、様子を見ながら"], "course": {"stay": "水族館は1時間半〜2時間半が目安", "steps": [{"t": "午前", "text": "ショーの時刻を確認して回る"}, {"t": "昼", "text": "施設内や周辺でランチ"}, {"t": "午後", "text": "隣の公園で外遊び", "spot": "しながわ区民公園", "km": 0.4, "route": "https://www.google.com/maps/dir/?api=1&origin=35.588588,139.737265&destination=35.592062,139.739062"}, {"t": "帰り", "text": "混む前に早めに出発"}], "rain": {"t": "雨の日", "text": "午後は室内遊び場へ", "spot": "キッズランドUS mini 東京大森店", "km": 0.6, "route": "https://www.google.com/maps/dir/?api=1&origin=35.588588,139.737265&destination=35.588312,139.730312"}}},
     "area": "品川区・大井町",
     "lat": 35.588588,
     "lng": 139.737265,
@@ -5676,7 +5676,7 @@
   {
     "region": "東京",
     "name": "マクセル アクアパーク品川",
-    "slug": "tokyo/minato/aqua-park","guide":{"catch":"光と音のイルカショーが待つ都会の水族館","enjoy":["円形プールのドルフィンパフォーマンスを楽しむ","海中トンネルでナンヨウマンタを探す","メリーゴーラウンドなどの屋内アトラクションで遊ぶ"],"check":["営業時間とショーの時刻は行く日ごとに確認"]},
+    "slug": "tokyo/minato/aqua-park","guide":{"catch": "光と音のイルカショーが待つ都会の水族館", "enjoy": ["円形プールのドルフィンパフォーマンスを楽しむ", "海中トンネルでナンヨウマンタを探す", "メリーゴーラウンドなどの屋内アトラクションで遊ぶ"], "check": ["営業時間とショーの時刻は行く日ごとに確認"], "course": {"stay": "水族館は2〜3時間が目安", "steps": [{"t": "午前", "text": "ショーの時刻を確認して回る"}, {"t": "昼", "text": "施設内や周辺でランチ"}, {"t": "午後", "text": "展示やアトラクションを楽しむ"}, {"t": "帰り", "text": "駅が近いので疲れる前に帰宅"}]}},
     "area": "港区・品川駅前",
     "lat": 35.627827,
     "lng": 139.7352,
@@ -5812,7 +5812,7 @@
   {
     "region": "東京",
     "name": "東京ジョイポリス",
-    "slug": "tokyo/minato/tokyo-joypolis","guide":{"catch":"屋内で思いきり遊べるアミューズメント施設","enjoy":["VRの世界を体験する","ライド系アトラクションに挑戦する"],"check":["未就学児が乗れる乗り物は限られます"]},
+    "slug": "tokyo/minato/tokyo-joypolis","guide":{"catch": "屋内で思いきり遊べるアミューズメント施設", "enjoy": ["VRの世界を体験する", "ライド系アトラクションに挑戦する"], "check": ["未就学児が乗れる乗り物は限られます"], "course": {"stay": "滞在は3〜5時間が目安", "steps": [{"t": "午前", "text": "まずはこの施設でたっぷり過ごす"}, {"t": "昼", "text": "施設内や周辺でランチ"}, {"t": "午後", "text": "時間と体力があれば近くへ", "spot": "動物たちが暮らす森 アニミル お台場店", "km": 0.0, "route": "https://www.google.com/maps/dir/?api=1&origin=35.629,139.7757&destination=35.6290905,139.775797"}, {"t": "帰り", "text": "もう1か所寄るなら", "spot": "JOYPOLIS SPORTS X", "km": 0.0, "route": "https://www.google.com/maps/dir/?api=1&origin=35.629,139.7757&destination=35.6290767,139.7758997"}], "rain": {"t": "雨の日", "text": "屋内の施設に切り替えるなら", "spot": "レゴランド・ディスカバリーセンター東京", "km": 0.0, "route": "https://www.google.com/maps/dir/?api=1&origin=35.629,139.7757&destination=35.629188,139.775938"}}},
     "area": "港区・お台場",
     "lat": 35.629,
     "lng": 139.7757,
@@ -6630,7 +6630,7 @@
   {
     "region": "東京",
     "name": "東京ドームシティアトラクションズ",
-    "slug": "tokyo/bunkyo/attraction","guide":{"catch":"都心で気軽に遊園地デビュー","enjoy":["幼児向けの乗り物に乗る","絶叫系に挑戦する"]},
+    "slug": "tokyo/bunkyo/attraction","guide":{"catch": "都心で気軽に遊園地デビュー", "enjoy": ["幼児向けの乗り物に乗る", "絶叫系に挑戦する"], "course": {"stay": "滞在は3〜5時間が目安", "steps": [{"t": "午前", "text": "まずはこの施設でたっぷり過ごす"}, {"t": "昼", "text": "施設内や周辺でランチ"}, {"t": "午後", "text": "時間と体力があれば近くへ", "spot": "Space Travelium TeNQ（スペーストラベリウム テンキュー）", "km": 0.1, "route": "https://www.google.com/maps/dir/?api=1&origin=35.706,139.7522&destination=35.7056,139.7519"}, {"t": "帰り", "text": "もう1か所寄るなら", "spot": "印刷博物館", "km": 1.1, "route": "https://www.google.com/maps/dir/?api=1&origin=35.706,139.7522&destination=35.709331,139.741354"}], "rain": {"t": "雨の日", "text": "屋内の施設に切り替えるなら", "spot": "科学技術館", "km": 1.6, "route": "https://www.google.com/maps/dir/?api=1&origin=35.706,139.7522&destination=35.69144,139.752799"}}},
     "area": "文京区・後楽園",
     "lat": 35.706,
     "lng": 139.7522,
@@ -9607,7 +9607,7 @@
   {
     "region": "千葉",
     "name": "千葉市動物公園",
-    "slug": "chiba/chiba-wakaba/chiba-zoo","guide":{"catch":"レッサーパンダの「風太」で知られる動物園","enjoy":["レッサーパンダを観察する","モノレールに乗って行く道のりも楽しむ"]},
+    "slug": "chiba/chiba-wakaba/chiba-zoo","guide":{"catch": "レッサーパンダの「風太」で知られる動物園", "enjoy": ["レッサーパンダを観察する", "モノレールに乗って行く道のりも楽しむ"], "course": {"stay": "園内は3〜4時間が目安", "steps": [{"t": "午前", "text": "見たい動物から回る"}, {"t": "昼", "text": "施設内や周辺でランチ"}, {"t": "午後", "text": "園内の乗り物や体験を楽しむ"}, {"t": "帰り", "text": "車なら温泉でひと休み", "spot": "極楽湯 千葉稲毛店", "km": 0.9, "route": "https://www.google.com/maps/dir/?api=1&origin=35.64545,140.126927&destination=35.650635,140.119767"}], "rain": {"t": "雨の日", "text": "午後は屋内の施設へ", "spot": "千葉市科学館（きぼーる）", "km": 4.2, "route": "https://www.google.com/maps/dir/?api=1&origin=35.64545,140.126927&destination=35.607394,140.123113"}}},
     "area": "千葉市若葉区",
     "address": "千葉県千葉市若葉区源町280",
     "lat": 35.64545,
@@ -10577,7 +10577,7 @@
   {
     "region": "埼玉",
     "name": "西武園ゆうえんち",
-    "slug": "saitama/tokorozawa/seibuen","guide":{"catch":"昭和の街並みで、親子でタイムスリップ","enjoy":["昭和の商店街を歩く","幼児向けの乗り物を楽しむ","夏は隣接のプールへ"]},
+    "slug": "saitama/tokorozawa/seibuen","guide":{"catch": "昭和の街並みで、親子でタイムスリップ", "enjoy": ["昭和の商店街を歩く", "幼児向けの乗り物を楽しむ", "夏は隣接のプールへ"], "course": {"stay": "園内は4〜6時間が目安", "steps": [{"t": "午前", "text": "商店街の雰囲気を楽しみながら回る"}, {"t": "昼", "text": "施設内や周辺でランチ"}, {"t": "午後", "text": "乗り物をまとめて楽しむ"}, {"t": "帰り", "text": "時間があれば公園へ", "spot": "所沢航空記念公園", "km": 4.3, "route": "https://www.google.com/maps/dir/?api=1&origin=35.768306,139.442194&destination=35.798828,139.471223"}], "rain": {"t": "雨の日", "text": "雨の日は運休する乗り物もあるので公式サイトで確認"}}},
     "area": "所沢市",
     "lat": 35.768306,
     "lng": 139.442194,
@@ -11199,7 +11199,7 @@
   {
     "region": "埼玉",
     "name": "むさしの村",
-    "slug": "saitama/kazo/musashinomura","guide":{"catch":"0歳から乗り物デビューできる遊園地","enjoy":["赤ちゃんも乗れるアトラクションを楽しむ","ふれあい牧場で動物にエサをあげる","農園で収穫体験をする"],"check":["年齢により保護者の付き添い（有料）が必要"]},
+    "slug": "saitama/kazo/musashinomura","guide":{"catch": "0歳から乗り物デビューできる遊園地", "enjoy": ["赤ちゃんも乗れるアトラクションを楽しむ", "ふれあい牧場で動物にエサをあげる", "農園で収穫体験をする"], "check": ["年齢により保護者の付き添い（有料）が必要"], "course": {"stay": "滞在は4〜6時間が目安", "steps": [{"t": "午前", "text": "まずはこの施設でたっぷり過ごす"}, {"t": "昼", "text": "施設内や周辺でランチ"}, {"t": "午後", "text": "時間と体力があれば近くへ", "spot": "ちきゅうのにわ 羽生店（イオンモール羽生）", "km": 0.9, "route": "https://www.google.com/maps/dir/?api=1&origin=36.137512,139.550462&destination=36.142812,139.543062"}], "rain": {"t": "雨の日", "text": "屋内の施設に切り替えるなら", "spot": "さいたま水族館", "km": 5.9, "route": "https://www.google.com/maps/dir/?api=1&origin=36.137512,139.550462&destination=36.173139,139.597861"}}},
     "area": "加須市",
     "lat": 36.137512,
     "lng": 139.550462,
@@ -11752,7 +11752,7 @@
   {
     "region": "茨城",
     "name": "かみね動物園",
-    "slug": "ibaraki/hitachi/kamine-zoo","guide":{"catch":"海を見渡す丘の上の動物園","enjoy":["アジアゾウやライオンに会う","ふれあいやエサやりを体験する","「はちゅウるい館」をのぞく"],"check":["月曜は休園日（例外あり）"]},
+    "slug": "ibaraki/hitachi/kamine-zoo","guide":{"catch": "海を見渡す丘の上の動物園", "enjoy": ["アジアゾウやライオンに会う", "ふれあいやエサやりを体験する", "「はちゅウるい館」をのぞく"], "check": ["月曜は休園日（例外あり）"], "course": {"stay": "滞在は2〜4時間が目安", "steps": [{"t": "午前", "text": "まずはこの施設でたっぷり過ごす"}, {"t": "昼", "text": "施設内や周辺でランチ"}, {"t": "午後", "text": "時間と体力があれば近くへ", "spot": "かみねレジャーランド", "km": 0.5, "route": "https://www.google.com/maps/dir/?api=1&origin=36.606813,140.658313&destination=36.610437,140.655813"}, {"t": "帰り", "text": "もう1か所寄るなら", "spot": "日立シビックセンター", "km": 1.9, "route": "https://www.google.com/maps/dir/?api=1&origin=36.606813,140.658313&destination=36.590134,140.65963"}]}},
     "area": "日立市",
     "lat": 36.606813,
     "lng": 140.658313,
@@ -11981,7 +11981,7 @@
   {
     "region": "栃木",
     "name": "那須ハイランドパーク",
-    "slug": "tochigi/nasu/nasuhighlandpark","guide":{"catch":"高原で乗り物三昧の遊園地","enjoy":["幼児向けの乗り物を楽しむ","絶叫系に挑戦する","動物ふれあいエリアへ"]},
+    "slug": "tochigi/nasu/nasuhighlandpark","guide":{"catch": "高原で乗り物三昧の遊園地", "enjoy": ["幼児向けの乗り物を楽しむ", "絶叫系に挑戦する", "動物ふれあいエリアへ"], "course": {"stay": "滞在は4〜6時間が目安", "steps": [{"t": "午前", "text": "まずはこの施設でたっぷり過ごす"}, {"t": "昼", "text": "施設内や周辺でランチ"}, {"t": "午後", "text": "時間と体力があれば近くへ", "spot": "那須の森の空中アスレチック NOZARU", "km": 0.3, "route": "https://www.google.com/maps/dir/?api=1&origin=37.065541,139.963558&destination=37.065643,139.966779"}, {"t": "帰り", "text": "もう1か所寄るなら", "spot": "パワーショベルパーク", "km": 2.6, "route": "https://www.google.com/maps/dir/?api=1&origin=37.065541,139.963558&destination=37.042687,139.960562"}], "rain": {"t": "雨の日", "text": "屋内の施設に切り替えるなら", "spot": "那須ステンドグラス美術館", "km": 5.6, "route": "https://www.google.com/maps/dir/?api=1&origin=37.065541,139.963558&destination=37.065522,140.024889"}}},
     "area": "那須郡那須町",
     "lat": 37.065541,
     "lng": 139.963558,
@@ -12202,7 +12202,7 @@
   {
     "region": "栃木",
     "name": "日光江戸村",
-    "slug": "tochigi/nikko/edowonderland","guide":{"catch":"侍や忍者になりきる、江戸の町","enjoy":["忍者ショーや演芸を見る","衣装を借りて侍や忍者に変身する","忍者や捕物のお仕事を体験する"],"check":["原則水曜定休。冬は営業時間が短くなります"]},
+    "slug": "tochigi/nikko/edowonderland","guide":{"catch": "侍や忍者になりきる、江戸の町", "enjoy": ["忍者ショーや演芸を見る", "衣装を借りて侍や忍者に変身する", "忍者や捕物のお仕事を体験する"], "check": ["原則水曜定休。冬は営業時間が短くなります"], "course": {"stay": "村内は4〜5時間が目安", "steps": [{"t": "午前", "text": "ショーの時刻を確認して回る"}, {"t": "昼", "text": "施設内や周辺でランチ"}, {"t": "午後", "text": "衣装体験やお仕事体験"}, {"t": "帰り", "text": "混む前に早めに出発"}], "rain": {"t": "雨の日", "text": "午後は屋内の施設へ", "spot": "とりっくあーとぴあ日光", "km": 0.4, "route": "https://www.google.com/maps/dir/?api=1&origin=36.7909,139.6975&destination=36.789,139.7017"}}},
     "area": "日光市",
     "address": "栃木県日光市柄倉470-2",
     "lat": 36.7909,
@@ -12329,7 +12329,7 @@
   {
     "region": "栃木",
     "name": "とちのきファミリーランド",
-    "slug": "tochigi/utsunomiya/tochinoki-family-land","guide":{"catch":"入園無料で、気軽に遊べる遊園地","enjoy":["新幹線型のジェットコースターに乗る","豆汽車や大観覧車を楽しむ","池でボート遊びをする"],"check":["乗り物は別料金。火曜休園（祝日は翌日）"]},
+    "slug": "tochigi/utsunomiya/tochinoki-family-land","guide":{"catch": "入園無料で、気軽に遊べる遊園地", "enjoy": ["新幹線型のジェットコースターに乗る", "豆汽車や大観覧車を楽しむ", "池でボート遊びをする"], "check": ["乗り物は別料金。火曜休園（祝日は翌日）"], "course": {"stay": "滞在は3〜5時間が目安", "steps": [{"t": "午前", "text": "まずはこの施設でたっぷり過ごす"}, {"t": "昼", "text": "施設内や周辺でランチ"}, {"t": "午後", "text": "時間と体力があれば近くへ", "spot": "コジマ子どもサイエンスパーク（栃木県子ども総合科学館）", "km": 2.0, "route": "https://www.google.com/maps/dir/?api=1&origin=36.512389,139.858528&destination=36.5137,139.8371"}], "rain": {"t": "雨の日", "text": "屋内の施設に切り替えるなら", "spot": "遊LABO 宇都宮", "km": 4.8, "route": "https://www.google.com/maps/dir/?api=1&origin=36.512389,139.858528&destination=36.5446,139.893"}}},
     "area": "宇都宮市",
     "lat": 36.512389,
     "lng": 139.858528,
@@ -12894,7 +12894,7 @@
   {
     "region": "神奈川",
     "name": "カワスイ 川崎水族館",
-    "slug": "kanagawa/kawasaki-saiwai/kawasu-kawasaki-aquarium","guide":{"catch":"駅直結で、雨の日も行きやすい水族館","enjoy":["世界の淡水魚を見くらべる","色とりどりの熱帯魚を探す"]},
+    "slug": "kanagawa/kawasaki-saiwai/kawasu-kawasaki-aquarium","guide":{"catch": "駅直結で、雨の日も行きやすい水族館", "enjoy": ["世界の淡水魚を見くらべる", "色とりどりの熱帯魚を探す"], "course": {"stay": "滞在は1.5〜2.5時間が目安", "steps": [{"t": "午前", "text": "まずはこの施設でたっぷり過ごす"}, {"t": "昼", "text": "施設内や周辺でランチ"}, {"t": "午後", "text": "時間と体力があれば近くへ", "spot": "ラゾーナ川崎プラザ あそびパークPLUS", "km": 0.1, "route": "https://www.google.com/maps/dir/?api=1&origin=35.529565,139.696656&destination=35.5308,139.696"}, {"t": "帰り", "text": "もう1か所寄るなら", "spot": "南河原公園", "km": 1.1, "route": "https://www.google.com/maps/dir/?api=1&origin=35.529565,139.696656&destination=35.537062,139.689188"}]}},
     "area": "川崎市川崎区",
     "lat": 35.529565,
     "lng": 139.696656,
@@ -16680,7 +16680,7 @@
   {
     "region": "神奈川",
     "name": "三溪園",
-    "slug": "kanagawa/yokohama-naka/sankeien","guide":{"catch":"歴史ある建物と季節の景色を歩く日本庭園","enjoy":["合掌造りの民家を訪ねる","三重塔を探しながら散歩する","桜・ホタル・紅葉など季節を感じる"],"check":["1周の目安は90〜120分"]},
+    "slug": "kanagawa/yokohama-naka/sankeien","guide":{"catch": "歴史ある建物と季節の景色を歩く日本庭園", "enjoy": ["合掌造りの民家を訪ねる", "三重塔を探しながら散歩する", "桜・ホタル・紅葉など季節を感じる"], "check": ["1周の目安は90〜120分"], "course": {"stay": "時間に余裕をもって回るのがおすすめ", "steps": [{"t": "午前", "text": "まずはこの施設でたっぷり過ごす"}, {"t": "昼", "text": "施設内や周辺でランチ"}, {"t": "午後", "text": "時間と体力があれば近くへ", "spot": "陶芸教室ダルン", "km": 1.8, "route": "https://www.google.com/maps/dir/?api=1&origin=35.416474,139.65925&destination=35.429577,139.647376"}, {"t": "帰り", "text": "もう1か所寄るなら", "spot": "柏葉公園こどもログハウス", "km": 2.2, "route": "https://www.google.com/maps/dir/?api=1&origin=35.416474,139.65925&destination=35.430534,139.641511"}], "rain": {"t": "雨の日", "text": "屋内の施設に切り替えるなら", "spot": "Muchu Planet ユニクロパーク 横浜ベイサイド", "km": 4.2, "route": "https://www.google.com/maps/dir/?api=1&origin=35.416474,139.65925&destination=35.379951,139.646271"}}},
     "area": "横浜市中区",
     "lat": 35.416474,
     "lng": 139.65925,
@@ -23042,7 +23042,7 @@
   {
     "region": "東京",
     "name": "江戸東京たてもの園",
-    "slug": "tokyo/koganei/edo-tokyo-open-air-architectural-museum","guide":{"catch":"昔の町並みを歩く、野外の博物館","enjoy":["昔の銭湯や交番、商家の中を見学する","レトロな下町の通りを散策する","公園の芝生や遊具でも遊ぶ"],"check":["建物内は靴を脱ぎます。月曜休園（祝日は翌日）"]},
+    "slug": "tokyo/koganei/edo-tokyo-open-air-architectural-museum","guide":{"catch": "昔の町並みを歩く、野外の博物館", "enjoy": ["昔の銭湯や交番、商家の中を見学する", "レトロな下町の通りを散策する", "公園の芝生や遊具でも遊ぶ"], "check": ["建物内は靴を脱ぎます。月曜休園（祝日は翌日）"], "course": {"stay": "滞在は1.5〜2.5時間が目安", "steps": [{"t": "午前", "text": "まずはこの施設でたっぷり過ごす"}, {"t": "昼", "text": "施設内や周辺でランチ"}, {"t": "午後", "text": "時間と体力があれば近くへ", "spot": "都立小金井公園", "km": 0.0, "route": "https://www.google.com/maps/dir/?api=1&origin=35.715822,139.512614&destination=35.715822,139.512614"}, {"t": "帰り", "text": "もう1か所寄るなら", "spot": "多摩六都科学館", "km": 2.3, "route": "https://www.google.com/maps/dir/?api=1&origin=35.715822,139.512614&destination=35.734806,139.522861"}]}},
     "area": "小金井市",
     "lat": 35.715822,
     "lng": 139.512614,
@@ -26394,7 +26394,7 @@
   {
     "region": "埼玉",
     "name": "ムーミンバレーパーク",
-    "slug": "saitama/hanno/metsa-hanno","guide":{"catch":"ムーミンの物語の世界を、親子で歩く","enjoy":["4つのエリアをめぐる","湖畔の自然の中をのんびり散歩する","メッツァビレッジにも立ち寄る"]},
+    "slug": "saitama/hanno/metsa-hanno","guide":{"catch": "ムーミンの物語の世界を、親子で歩く", "enjoy": ["4つのエリアをめぐる", "湖畔の自然の中をのんびり散歩する", "メッツァビレッジにも立ち寄る"], "course": {"stay": "パークは3〜4時間が目安", "steps": [{"t": "午前", "text": "4つのエリアをめぐる"}, {"t": "昼", "text": "施設内や周辺でランチ"}, {"t": "午後", "text": "隣の施設で買い物や散歩", "spot": "メッツァビレッジ", "km": 0.0, "route": "https://www.google.com/maps/dir/?api=1&origin=35.8712481,139.3243931&destination=35.8712481,139.3243931"}, {"t": "帰り", "text": "時期が合えば花の名所へ", "spot": "巾着田曼珠沙華公園", "km": 1.7, "route": "https://www.google.com/maps/dir/?api=1&origin=35.8712481,139.3243931&destination=35.882482,139.311453"}], "rain": {"t": "雨の日", "text": "雨具を用意し、屋内の展示を中心に"}}},
     "area": "飯能市",
     "lat": 35.8712481,
     "lng": 139.3243931,
@@ -29756,7 +29756,7 @@
   {
     "region": "栃木",
     "name": "日光猿軍団",
-    "slug": "tochigi/nikko/nikko-sarugundan","guide":{"catch":"おさるのショーに笑う、ふれあいの施設","enjoy":["おさるのショーを見る","おさるとサッカーで対決する","カピバラやウサギとふれあう"],"check":["料金とショーの時間は公式情報で確認を"]},
+    "slug": "tochigi/nikko/nikko-sarugundan","guide":{"catch": "おさるのショーに笑う、ふれあいの施設", "enjoy": ["おさるのショーを見る", "おさるとサッカーで対決する", "カピバラやウサギとふれあう"], "check": ["料金とショーの時間は公式情報で確認を"], "course": {"stay": "滞在は1〜2時間が目安", "steps": [{"t": "午前", "text": "まずはこの施設でたっぷり過ごす"}, {"t": "昼", "text": "施設内や周辺でランチ"}, {"t": "午後", "text": "時間と体力があれば近くへ", "spot": "とりっくあーとぴあ日光", "km": 0.7, "route": "https://www.google.com/maps/dir/?api=1&origin=36.783,139.7022&destination=36.789,139.7017"}, {"t": "帰り", "text": "もう1か所寄るなら", "spot": "巨大迷路パラディアム", "km": 0.8, "route": "https://www.google.com/maps/dir/?api=1&origin=36.783,139.7022&destination=36.788938,139.697563"}]}},
     "area": "日光市",
     "address": "栃木県日光市柄倉763",
     "lat": 36.783,
@@ -29933,7 +29933,7 @@
   {
     "region": "栃木",
     "name": "りんどう湖ファミリー牧場",
-    "slug": "tochigi/nasu/rindo-lake-family-ranch","guide":{"catch":"湖を囲む牧場で、動物にも乗り物にも","enjoy":["アルパカやヤギにエサをあげる","乳しぼりやポニー乗馬（3歳から）を体験する","大観覧車から景色を眺める"],"check":["12〜2月は休園日があります（最新は公式サイトで確認を）"]},
+    "slug": "tochigi/nasu/rindo-lake-family-ranch","guide":{"catch": "湖を囲む牧場で、動物にも乗り物にも", "enjoy": ["アルパカやヤギにエサをあげる", "乳しぼりやポニー乗馬（3歳から）を体験する", "大観覧車から景色を眺める"], "check": ["12〜2月は休園日があります（最新は公式サイトで確認を）"], "course": {"stay": "滞在は1.5〜2.5時間が目安", "steps": [{"t": "午前", "text": "まずはこの施設でたっぷり過ごす"}, {"t": "昼", "text": "施設内や周辺でランチ"}, {"t": "午後", "text": "時間と体力があれば近くへ", "spot": "那須テディベア・ミュージアム", "km": 0.7, "route": "https://www.google.com/maps/dir/?api=1&origin=37.046076,140.046475&destination=37.049241,140.039417"}, {"t": "帰り", "text": "もう1か所寄るなら", "spot": "那須ワールドモンキーパーク", "km": 1.2, "route": "https://www.google.com/maps/dir/?api=1&origin=37.046076,140.046475&destination=37.03507,140.04848"}], "rain": {"t": "雨の日", "text": "屋内の施設に切り替えるなら", "spot": "那須ステンドグラス美術館", "km": 2.9, "route": "https://www.google.com/maps/dir/?api=1&origin=37.046076,140.046475&destination=37.065522,140.024889"}}},
     "area": "那須郡那須町",
     "lat": 37.046076,
     "lng": 140.046475,
@@ -30527,7 +30527,7 @@
   {
     "region": "群馬",
     "name": "谷川岳ロープウェイ",
-    "slug": "gunma/minakami/tanigawadake-ropeway","guide":{"catch":"ロープウェイで、山の空の上へ","enjoy":["窓から谷川岳の山並みを眺める","天神平からリフトで展望台へ"],"check":["11月中旬〜12月下旬と4月上〜中旬は休業（最新は公式サイトで確認を）"]},
+    "slug": "gunma/minakami/tanigawadake-ropeway","guide":{"catch": "ロープウェイで、山の空の上へ", "enjoy": ["窓から谷川岳の山並みを眺める", "天神平からリフトで展望台へ"], "check": ["11月中旬〜12月下旬と4月上〜中旬は休業（最新は公式サイトで確認を）"], "course": {"stay": "時間に余裕をもって回るのがおすすめ", "steps": [{"t": "午前", "text": "まずはこの施設でたっぷり過ごす"}, {"t": "昼", "text": "施設内や周辺でランチ"}, {"t": "午後", "text": "時間と体力があれば近くへ", "spot": "土合駅", "km": 0.7, "route": "https://www.google.com/maps/dir/?api=1&origin=36.835455,138.961138&destination=36.831437,138.967062"}]}},
     "area": "利根郡みなかみ町",
     "lat": 36.835455,
     "lng": 138.961138,
@@ -33217,7 +33217,7 @@
   {
     "region": "東京",
     "name": "東京あそびマーレ",
-    "slug": "tokyo/hachioji/tokyo-asobimare","guide":{"catch":"雨でも雪遊びができる屋内遊園地","enjoy":["ゴーカートや室内電車に乗る","「スノータウン」で雪遊びをする"]},
+    "slug": "tokyo/hachioji/tokyo-asobimare","guide":{"catch": "雨でも雪遊びができる屋内遊園地", "enjoy": ["ゴーカートや室内電車に乗る", "「スノータウン」で雪遊びをする"], "course": {"stay": "滞在は1.5〜2.5時間が目安", "steps": [{"t": "午前", "text": "まずはこの施設でたっぷり過ごす"}, {"t": "昼", "text": "施設内や周辺でランチ"}, {"t": "午後", "text": "時間と体力があれば近くへ", "spot": "BOOTVERSE（ブートバース）多摩センター新丘の上パティオ店", "km": 2.4, "route": "https://www.google.com/maps/dir/?api=1&origin=35.6236,139.4001&destination=35.62289,139.426361"}, {"t": "帰り", "text": "もう1か所寄るなら", "spot": "京王れーるランド", "km": 2.8, "route": "https://www.google.com/maps/dir/?api=1&origin=35.6236,139.4001&destination=35.648938,139.404562"}]}},
     "area": "八王子市",
     "address": "東京都八王子市別所2-1-2 ビア長池新館2階",
     "lat": 35.6236,
@@ -33774,7 +33774,7 @@
   {
     "region": "神奈川",
     "name": "ハピピランド横浜アソビル店",
-    "slug": "kanagawa/yokohama-nishi/hapipiland","guide":{"catch":"駅からすぐ、宇宙がテーマの遊び場","enjoy":["カラフルな遊具で体を動かす","親子一緒に宇宙の世界を楽しむ"]},
+    "slug": "kanagawa/yokohama-nishi/hapipiland","guide":{"catch": "駅からすぐ、宇宙がテーマの遊び場", "enjoy": ["カラフルな遊具で体を動かす", "親子一緒に宇宙の世界を楽しむ"], "course": {"stay": "滞在は1.5〜2.5時間が目安", "steps": [{"t": "午前", "text": "まずはこの施設でたっぷり過ごす"}, {"t": "昼", "text": "施設内や周辺でランチ"}, {"t": "午後", "text": "時間と体力があれば近くへ", "spot": "原鉄道模型博物館", "km": 0.1, "route": "https://www.google.com/maps/dir/?api=1&origin=35.466,139.622&destination=35.465,139.622"}, {"t": "帰り", "text": "もう1か所寄るなら", "spot": "京急ミュージアム", "km": 0.6, "route": "https://www.google.com/maps/dir/?api=1&origin=35.466,139.622&destination=35.462379,139.6261938"}]}},
     "area": "横浜市西区・横浜駅前",
     "lat": 35.466,
     "lng": 139.622,
@@ -33887,7 +33887,7 @@
   {
     "region": "東京",
     "name": "キッズランドUS mini 東京浅草店",
-    "slug": "tokyo/taito/kidsland-us","guide":{"catch":"ジャングルジムで思いきり遊べる屋内遊び場","enjoy":["スーパージャングルジムに挑戦する","乗り物コーナーで遊ぶ","セルフ写真館で記念撮影"],"check":["対象は小学4年生までの子どもと保護者（最新は公式サイトで確認を）"]},
+    "slug": "tokyo/taito/kidsland-us","guide":{"catch": "ジャングルジムで思いきり遊べる屋内遊び場", "enjoy": ["スーパージャングルジムに挑戦する", "乗り物コーナーで遊ぶ", "セルフ写真館で記念撮影"], "check": ["対象は小学4年生までの子どもと保護者（最新は公式サイトで確認を）"], "course": {"stay": "滞在は1.5〜2.5時間が目安", "steps": [{"t": "午前", "text": "まずはこの施設でたっぷり過ごす"}, {"t": "昼", "text": "施設内や周辺でランチ"}, {"t": "午後", "text": "時間と体力があれば近くへ", "spot": "東京都江戸東京博物館", "km": 1.6, "route": "https://www.google.com/maps/dir/?api=1&origin=35.711,139.799&destination=35.6964028,139.7961028"}, {"t": "帰り", "text": "もう1か所寄るなら", "spot": "堤通公園内交通公園", "km": 1.8, "route": "https://www.google.com/maps/dir/?api=1&origin=35.711,139.799&destination=35.724562,139.810688"}]}},
     "area": "台東区・浅草",
     "lat": 35.711,
     "lng": 139.799,
@@ -34000,7 +34000,7 @@
   {
     "region": "東京",
     "name": "ザキッズ お台場デックス東京ビーチ店",
-    "slug": "tokyo/minato/the-kids-odaiba-decks-tokyo-beach","guide":{"catch":"天気を気にせず、体を動かせる遊び場","enjoy":["エアースライダーをすべる","ボールプールやボルダリングで遊ぶ","小さい子は知育玩具でじっくり"]},
+    "slug": "tokyo/minato/the-kids-odaiba-decks-tokyo-beach","guide":{"catch": "天気を気にせず、体を動かせる遊び場", "enjoy": ["エアースライダーをすべる", "ボールプールやボルダリングで遊ぶ", "小さい子は知育玩具でじっくり"], "course": {"stay": "滞在は1.5〜2.5時間が目安", "steps": [{"t": "午前", "text": "まずはこの施設でたっぷり過ごす"}, {"t": "昼", "text": "施設内や周辺でランチ"}, {"t": "午後", "text": "時間と体力があれば近くへ", "spot": "HADO ARENA お台場店", "km": 0.1, "route": "https://www.google.com/maps/dir/?api=1&origin=35.629,139.774&destination=35.628063,139.774563"}, {"t": "帰り", "text": "もう1か所寄るなら", "spot": "動物たちが暮らす森 アニミル お台場店", "km": 0.2, "route": "https://www.google.com/maps/dir/?api=1&origin=35.629,139.774&destination=35.6290905,139.775797"}]}},
     "area": "港区・お台場",
     "lat": 35.629,
     "lng": 139.774,
@@ -34246,7 +34246,7 @@
   {
     "region": "神奈川",
     "name": "あそびパークPLUS みなとみらい東急スクエア店",
-    "slug": "kanagawa/yokohama-nishi/asobipark","guide":{"catch":"ごっこ遊びが広がる室内遊園地","enjoy":["屋内砂浜で遊ぶ","電車の運転手になりきる"]},
+    "slug": "kanagawa/yokohama-nishi/asobipark","guide":{"catch": "ごっこ遊びが広がる室内遊園地", "enjoy": ["屋内砂浜で遊ぶ", "電車の運転手になりきる"], "course": {"stay": "滞在は1.5〜2.5時間が目安", "steps": [{"t": "午前", "text": "まずはこの施設でたっぷり過ごす"}, {"t": "昼", "text": "施設内や周辺でランチ"}, {"t": "午後", "text": "時間と体力があれば近くへ", "spot": "あそびのせかい マークイズみなとみらい店", "km": 0.4, "route": "https://www.google.com/maps/dir/?api=1&origin=35.456,139.631&destination=35.457,139.635"}, {"t": "帰り", "text": "もう1か所寄るなら", "spot": "VS PARK 横浜ワールドポーターズ店", "km": 0.7, "route": "https://www.google.com/maps/dir/?api=1&origin=35.456,139.631&destination=35.4544425,139.6379093"}]}},
     "area": "横浜市西区・みなとみらい",
     "lat": 35.456,
     "lng": 139.631,
@@ -34833,7 +34833,7 @@
   {
     "region": "東京",
     "name": "東京タワー",
-    "slug": "tokyo/minato/tokyotower","guide":{"catch":"東京の景色を見渡すシンボルタワー","enjoy":["展望デッキから街を一望する","土日祝は約600段の外階段に挑戦する"],"check":["外階段は天候により中止あり。歩きやすい靴で"]},
+    "slug": "tokyo/minato/tokyotower","guide":{"catch": "東京の景色を見渡すシンボルタワー", "enjoy": ["展望デッキから街を一望する", "土日祝は約600段の外階段に挑戦する"], "check": ["外階段は天候により中止あり。歩きやすい靴で"], "course": {"stay": "時間に余裕をもって回るのがおすすめ", "steps": [{"t": "午前", "text": "まずはこの施設でたっぷり過ごす"}, {"t": "昼", "text": "施設内や周辺でランチ"}, {"t": "午後", "text": "時間と体力があれば近くへ", "spot": "港区立新浜公園", "km": 1.4, "route": "https://www.google.com/maps/dir/?api=1&origin=35.6586,139.7454&destination=35.652437,139.758688"}, {"t": "帰り", "text": "もう1か所寄るなら", "spot": "晴海ふ頭公園", "km": 2.6, "route": "https://www.google.com/maps/dir/?api=1&origin=35.6586,139.7454&destination=35.64847,139.771066"}], "rain": {"t": "雨の日", "text": "屋内の施設に切り替えるなら", "spot": "グロースリンクかちどき", "km": 2.9, "route": "https://www.google.com/maps/dir/?api=1&origin=35.6586,139.7454&destination=35.660937,139.777313"}}},
     "area": "港区",
     "lat": 35.6586,
     "lng": 139.7454,
@@ -34983,7 +34983,7 @@
   {
     "region": "東京",
     "name": "東京スカイツリー",
-    "slug": "tokyo/sumida/tokyo-skytree","guide":{"catch":"日本一の高さから、街を見下ろす","enjoy":["展望台から絶景を眺める","ソラマチで買い物や食事を楽しむ"]},
+    "slug": "tokyo/sumida/tokyo-skytree","guide":{"catch": "日本一の高さから、街を見下ろす", "enjoy": ["展望台から絶景を眺める", "ソラマチで買い物や食事を楽しむ"], "course": {"stay": "滞在は1〜2時間が目安", "steps": [{"t": "午前", "text": "まずはこの施設でたっぷり過ごす"}, {"t": "昼", "text": "施設内や周辺でランチ"}, {"t": "午後", "text": "時間と体力があれば近くへ", "spot": "キッズランドUS mini 東京浅草店", "km": 1.1, "route": "https://www.google.com/maps/dir/?api=1&origin=35.7101,139.8107&destination=35.711,139.799"}, {"t": "帰り", "text": "もう1か所寄るなら", "spot": "堤通公園内交通公園", "km": 1.6, "route": "https://www.google.com/maps/dir/?api=1&origin=35.7101,139.8107&destination=35.724562,139.810688"}], "rain": {"t": "雨の日", "text": "屋内の施設に切り替えるなら", "spot": "東京都江戸東京博物館", "km": 2.0, "route": "https://www.google.com/maps/dir/?api=1&origin=35.7101,139.8107&destination=35.6964028,139.7961028"}}},
     "area": "墨田区",
     "lat": 35.7101,
     "lng": 139.8107,
@@ -35149,7 +35149,7 @@
   {
     "region": "東京",
     "name": "ミニチュアミュージアム スモールワールズ",
-    "slug": "tokyo/koto/smallworlds","guide":{"catch":"小さな世界をのぞきこむ、ミニチュアの街","enjoy":["飛行機が離着陸する空港を眺める","ロケットの打ち上がる宇宙センターを見る","作り込まれた街並みから発見を探す"],"check":["営業時間は日によって変わります"]},
+    "slug": "tokyo/koto/smallworlds","guide":{"catch": "小さな世界をのぞきこむ、ミニチュアの街", "enjoy": ["飛行機が離着陸する空港を眺める", "ロケットの打ち上がる宇宙センターを見る", "作り込まれた街並みから発見を探す"], "check": ["営業時間は日によって変わります"], "course": {"stay": "滞在は1〜2時間が目安", "steps": [{"t": "午前", "text": "まずはこの施設でたっぷり過ごす"}, {"t": "昼", "text": "施設内や周辺でランチ"}, {"t": "午後", "text": "時間と体力があれば近くへ", "spot": "有明親水海浜公園", "km": 0.1, "route": "https://www.google.com/maps/dir/?api=1&origin=35.628,139.793&destination=35.628,139.794"}, {"t": "帰り", "text": "もう1か所寄るなら", "spot": "TOKYO DREAM PARK", "km": 0.5, "route": "https://www.google.com/maps/dir/?api=1&origin=35.628,139.793&destination=35.62934,139.78778"}]}},
     "area": "江東区・有明",
     "lat": 35.628,
     "lng": 139.793,
@@ -35250,7 +35250,7 @@
   {
     "region": "東京",
     "name": "うんこミュージアム TOKYO",
-    "slug": "tokyo/minato/unko-museum","guide":{"catch":"笑いが止まらない体験型ミュージアム","enjoy":["自分だけのうんこを作る","うんこを投げるゲームに挑戦する","ダンスルームで踊る"],"check":["時間指定制で、再入場はできません"]},
+    "slug": "tokyo/minato/unko-museum","guide":{"catch": "笑いが止まらない体験型ミュージアム", "enjoy": ["自分だけのうんこを作る", "うんこを投げるゲームに挑戦する", "ダンスルームで踊る"], "check": ["時間指定制で、再入場はできません"], "course": {"stay": "滞在は1〜2時間が目安", "steps": [{"t": "午前", "text": "まずはこの施設でたっぷり過ごす"}, {"t": "昼", "text": "施設内や周辺でランチ"}, {"t": "午後", "text": "時間と体力があれば近くへ", "spot": "HADO ARENA お台場店", "km": 0.1, "route": "https://www.google.com/maps/dir/?api=1&origin=35.627,139.7745&destination=35.628063,139.774563"}, {"t": "帰り", "text": "もう1か所寄るなら", "spot": "ザキッズ お台場デックス東京ビーチ店", "km": 0.2, "route": "https://www.google.com/maps/dir/?api=1&origin=35.627,139.7745&destination=35.629,139.774"}]}},
     "area": "江東区・お台場",
     "lat": 35.627,
     "lng": 139.7745,
@@ -35338,7 +35338,7 @@
   {
     "region": "東京",
     "name": "東京国立博物館",
-    "slug": "tokyo/taito/tnm","guide":{"catch":"本物の宝物に出会う、歴史ある博物館","enjoy":["国宝や重要文化財を見る","ファミリースペースで絵本やおもちゃを楽しむ","庭園を散策する"],"check":["駐車場はありません"]},
+    "slug": "tokyo/taito/tnm","guide":{"catch": "本物の宝物に出会う、歴史ある博物館", "enjoy": ["国宝や重要文化財を見る", "ファミリースペースで絵本やおもちゃを楽しむ", "庭園を散策する"], "check": ["駐車場はありません"], "course": {"stay": "滞在は1.5〜3時間が目安", "steps": [{"t": "午前", "text": "まずはこの施設でたっぷり過ごす"}, {"t": "昼", "text": "施設内や周辺でランチ"}, {"t": "午後", "text": "時間と体力があれば近くへ", "spot": "国立科学博物館", "km": 0.4, "route": "https://www.google.com/maps/dir/?api=1&origin=35.7188,139.7765&destination=35.7161,139.7745"}, {"t": "帰り", "text": "もう1か所寄るなら", "spot": "上野動物園", "km": 0.6, "route": "https://www.google.com/maps/dir/?api=1&origin=35.7188,139.7765&destination=35.716,139.7712"}]}},
     "area": "台東区・上野公園",
     "lat": 35.7188,
     "lng": 139.7765,
@@ -35726,7 +35726,7 @@
   {
     "region": "神奈川",
     "name": "箱根ガラスの森美術館",
-    "slug": "kanagawa/hakone/hakone-garasunomori","guide":{"catch":"光にきらめくガラスの庭を歩く","enjoy":["ヴェネチアン・グラスを鑑賞する","庭園のクリスタルガラスのアーチをくぐる","ガラス体験工房でものづくりに挑戦する"]},
+    "slug": "kanagawa/hakone/hakone-garasunomori","guide":{"catch": "光にきらめくガラスの庭を歩く", "enjoy": ["ヴェネチアン・グラスを鑑賞する", "庭園のクリスタルガラスのアーチをくぐる", "ガラス体験工房でものづくりに挑戦する"], "course": {"stay": "滞在は1〜2時間が目安", "steps": [{"t": "午前", "text": "まずはこの施設でたっぷり過ごす"}, {"t": "昼", "text": "施設内や周辺でランチ"}, {"t": "午後", "text": "時間と体力があれば近くへ", "spot": "箱根ロープウェイ", "km": 2.7, "route": "https://www.google.com/maps/dir/?api=1&origin=35.266321,139.017783&destination=35.246428,139.035628"}, {"t": "帰り", "text": "もう1か所寄るなら", "spot": "箱根クラフトハウス（強羅公園内）", "km": 2.8, "route": "https://www.google.com/maps/dir/?api=1&origin=35.266321,139.017783&destination=35.247044,139.037338"}]}},
     "area": "足柄下郡箱根町",
     "lat": 35.266321,
     "lng": 139.017783,
@@ -36024,7 +36024,7 @@
   {
     "region": "神奈川",
     "name": "アニタッチみなとみらい",
-    "slug": "kanagawa/yokohama-nishi/anitouch-minatomirai","guide":{"catch":"街なかで、カピバラやナマケモノに会える","enjoy":["約20種類の動物を間近で見る","おやつあげを体験する"],"check":["土日祝・長期休みは料金が高め"]},
+    "slug": "kanagawa/yokohama-nishi/anitouch-minatomirai","guide":{"catch": "街なかで、カピバラやナマケモノに会える", "enjoy": ["約20種類の動物を間近で見る", "おやつあげを体験する"], "check": ["土日祝・長期休みは料金が高め"], "course": {"stay": "滞在は2〜4時間が目安", "steps": [{"t": "午前", "text": "まずはこの施設でたっぷり過ごす"}, {"t": "昼", "text": "施設内や周辺でランチ"}, {"t": "午後", "text": "時間と体力があれば近くへ", "spot": "VS PARK 横浜ワールドポーターズ店", "km": 0.2, "route": "https://www.google.com/maps/dir/?api=1&origin=35.45356,139.63994&destination=35.4544425,139.6379093"}, {"t": "帰り", "text": "もう1か所寄るなら", "spot": "カップヌードルミュージアム横浜", "km": 0.2, "route": "https://www.google.com/maps/dir/?api=1&origin=35.45356,139.63994&destination=35.455438,139.638813"}], "rain": {"t": "雨の日", "text": "屋内の施設に切り替えるなら", "spot": "あそびのせかい マークイズみなとみらい店", "km": 0.6, "route": "https://www.google.com/maps/dir/?api=1&origin=35.45356,139.63994&destination=35.457,139.635"}}},
     "area": "横浜市西区・みなとみらい",
     "lat": 35.45356,
     "lng": 139.63994,
@@ -36250,7 +36250,7 @@
   {
     "region": "千葉",
     "name": "航空科学博物館",
-    "slug": "chiba/shibayama/aeromuseum","guide":{"catch":"飛行機を見て、乗った気分になれる博物館","enjoy":["実機の展示を見る","フライトシミュレーターを体験する","展望室から離着陸する飛行機を眺める"]},
+    "slug": "chiba/shibayama/aeromuseum","guide":{"catch": "飛行機を見て、乗った気分になれる博物館", "enjoy": ["実機の展示を見る", "フライトシミュレーターを体験する", "展望室から離着陸する飛行機を眺める"], "course": {"stay": "滞在は1〜2時間が目安", "steps": [{"t": "午前", "text": "まずはこの施設でたっぷり過ごす"}, {"t": "昼", "text": "施設内や周辺でランチ"}, {"t": "午後", "text": "時間と体力があれば近くへ", "spot": "フレーベル館 Kinder Platz 成田空港店", "km": 2.9, "route": "https://www.google.com/maps/dir/?api=1&origin=35.740419,140.397796&destination=35.764063,140.384438"}]}},
     "area": "山武郡芝山町",
     "lat": 35.740419,
     "lng": 140.397796,
@@ -36507,7 +36507,7 @@
   {
     "region": "茨城",
     "name": "つくばわんわんランド",
-    "slug": "ibaraki/ishioka/wanwan","guide":{"catch":"たくさんの犬とふれあえるテーマパーク","enjoy":["いろいろな犬種の犬を見る","ふれあいコーナーで犬と遊ぶ","ドッグランを楽しむ"]},
+    "slug": "ibaraki/ishioka/wanwan","guide":{"catch": "たくさんの犬とふれあえるテーマパーク", "enjoy": ["いろいろな犬種の犬を見る", "ふれあいコーナーで犬と遊ぶ", "ドッグランを楽しむ"], "course": {"stay": "時間に余裕をもって回るのがおすすめ", "steps": [{"t": "午前", "text": "まずはこの施設でたっぷり過ごす"}, {"t": "昼", "text": "施設内や周辺でランチ"}, {"t": "午後", "text": "時間と体力があれば近くへ", "spot": "フォレストアドベンチャー・つくば", "km": 1.7, "route": "https://www.google.com/maps/dir/?api=1&origin=36.203914,140.075236&destination=36.212927,140.090318"}]}},
     "area": "つくば市沼田",
     "address": "茨城県つくば市沼田579",
     "lat": 36.203914,
@@ -36618,7 +36618,7 @@
   {
     "region": "茨城",
     "name": "かみねレジャーランド",
-    "slug": "ibaraki/hitachi/facility-03","guide":{"catch":"昭和レトロな小さな遊園地","enjoy":["観覧車に乗る","ゴーカートを楽しむ","かみね動物園とあわせて回る"]},
+    "slug": "ibaraki/hitachi/facility-03","guide":{"catch": "昭和レトロな小さな遊園地", "enjoy": ["観覧車に乗る", "ゴーカートを楽しむ", "かみね動物園とあわせて回る"], "course": {"stay": "滞在は3〜5時間が目安", "steps": [{"t": "午前", "text": "まずはこの施設でたっぷり過ごす"}, {"t": "昼", "text": "施設内や周辺でランチ"}, {"t": "午後", "text": "時間と体力があれば近くへ", "spot": "日立シビックセンター", "km": 2.3, "route": "https://www.google.com/maps/dir/?api=1&origin=36.610437,140.655813&destination=36.590134,140.65963"}]}},
     "area": "日立市",
     "lat": 36.610437,
     "lng": 140.655813,
@@ -36779,7 +36779,7 @@
   {
     "region": "茨城",
     "name": "大洗マリンタワー",
-    "slug": "ibaraki/oarai/oarai-marine-tower","guide":{"catch":"海と街を一望するタワー","enjoy":["展望室から港と太平洋を眺める","晴れた日は遠くの山を探す"]},
+    "slug": "ibaraki/oarai/oarai-marine-tower","guide":{"catch": "海と街を一望するタワー", "enjoy": ["展望室から港と太平洋を眺める", "晴れた日は遠くの山を探す"], "course": {"stay": "時間に余裕をもって回るのがおすすめ", "steps": [{"t": "午前", "text": "まずはこの施設でたっぷり過ごす"}, {"t": "昼", "text": "施設内や周辺でランチ"}, {"t": "午後", "text": "時間と体力があれば近くへ", "spot": "かねふく めんたいパーク大洗", "km": 0.7, "route": "https://www.google.com/maps/dir/?api=1&origin=36.310472,140.570639&destination=36.311437,140.578188"}]}},
     "area": "東茨城郡大洗町",
     "lat": 36.310472,
     "lng": 140.570639,
@@ -37077,7 +37077,7 @@
   {
     "region": "栃木",
     "name": "那須サファリパーク",
-    "slug": "tochigi/nasu/nasu-safari-park","guide":{"catch":"バスやマイカーから、動物にエサやり","enjoy":["ライオンバスやマイカーで園内をめぐる","野生動物にエサをあげる"]},
+    "slug": "tochigi/nasu/nasu-safari-park","guide":{"catch": "バスやマイカーから、動物にエサやり", "enjoy": ["ライオンバスやマイカーで園内をめぐる", "野生動物にエサをあげる"], "course": {"stay": "滞在は1〜2時間が目安", "steps": [{"t": "午前", "text": "まずはこの施設でたっぷり過ごす"}, {"t": "昼", "text": "施設内や周辺でランチ"}, {"t": "午後", "text": "時間と体力があれば近くへ", "spot": "那須ステンドグラス美術館", "km": 2.0, "route": "https://www.google.com/maps/dir/?api=1&origin=37.058928,140.00446&destination=37.065522,140.024889"}, {"t": "帰り", "text": "もう1か所寄るなら", "spot": "宝石探し トレジャーストーンパーク", "km": 2.6, "route": "https://www.google.com/maps/dir/?api=1&origin=37.058928,140.00446&destination=37.0498,140.0312"}], "rain": {"t": "雨の日", "text": "屋内の施設に切り替えるなら", "spot": "那須テディベア・ミュージアム", "km": 3.4, "route": "https://www.google.com/maps/dir/?api=1&origin=37.058928,140.00446&destination=37.049241,140.039417"}}},
     "area": "那須郡那須町",
     "lat": 37.058928,
     "lng": 140.00446,
@@ -37171,7 +37171,7 @@
   {
     "region": "栃木",
     "name": "那須ワールドモンキーパーク",
-    "slug": "tochigi/nasu/nasu-world-monkey-park","guide":{"catch":"サルとのふれあいを楽しむ動物園","enjoy":["キツネザルやリスザルにエサをあげる","アニマルシアターのショーを見る","ゾウライドに挑戦する（別料金）"],"check":["水曜定休（長期休みは営業）"]},
+    "slug": "tochigi/nasu/nasu-world-monkey-park","guide":{"catch": "サルとのふれあいを楽しむ動物園", "enjoy": ["キツネザルやリスザルにエサをあげる", "アニマルシアターのショーを見る", "ゾウライドに挑戦する（別料金）"], "check": ["水曜定休（長期休みは営業）"], "course": {"stay": "滞在は2〜4時間が目安", "steps": [{"t": "午前", "text": "まずはこの施設でたっぷり過ごす"}, {"t": "昼", "text": "施設内や周辺でランチ"}, {"t": "午後", "text": "時間と体力があれば近くへ", "spot": "那須とりっくあーとぴあ", "km": 1.2, "route": "https://www.google.com/maps/dir/?api=1&origin=37.03507,140.04848&destination=37.031387,140.035986"}, {"t": "帰り", "text": "もう1か所寄るなら", "spot": "那須テディベア・ミュージアム", "km": 1.8, "route": "https://www.google.com/maps/dir/?api=1&origin=37.03507,140.04848&destination=37.049241,140.039417"}], "rain": {"t": "雨の日", "text": "屋内の施設に切り替えるなら", "spot": "那須ステンドグラス美術館", "km": 4.0, "route": "https://www.google.com/maps/dir/?api=1&origin=37.03507,140.04848&destination=37.065522,140.024889"}}},
     "area": "那須郡那須町",
     "lat": 37.03507,
     "lng": 140.04848,
@@ -37287,7 +37287,7 @@
   {
     "region": "栃木",
     "name": "那須テディベア・ミュージアム",
-    "slug": "tochigi/nasu/nasu-teddy-bear-museum","guide":{"catch":"いろいろなテディベアに会えるレンガの館","enjoy":["歴史あるアンティークベアを見る","動く展示を楽しむ","ぬいぐるみ作りのワークショップに挑戦する"],"check":["ワークショップは別料金"]},
+    "slug": "tochigi/nasu/nasu-teddy-bear-museum","guide":{"catch": "いろいろなテディベアに会えるレンガの館", "enjoy": ["歴史あるアンティークベアを見る", "動く展示を楽しむ", "ぬいぐるみ作りのワークショップに挑戦する"], "check": ["ワークショップは別料金"], "course": {"stay": "滞在は1〜2時間が目安", "steps": [{"t": "午前", "text": "まずはこの施設でたっぷり過ごす"}, {"t": "昼", "text": "施設内や周辺でランチ"}, {"t": "午後", "text": "時間と体力があれば近くへ", "spot": "宝石探し トレジャーストーンパーク", "km": 0.8, "route": "https://www.google.com/maps/dir/?api=1&origin=37.049241,140.039417&destination=37.0498,140.0312"}, {"t": "帰り", "text": "もう1か所寄るなら", "spot": "那須ワールドモンキーパーク", "km": 1.8, "route": "https://www.google.com/maps/dir/?api=1&origin=37.049241,140.039417&destination=37.03507,140.04848"}]}},
     "area": "那須郡那須町",
     "lat": 37.049241,
     "lng": 140.039417,
@@ -37401,7 +37401,7 @@
   {
     "region": "栃木",
     "name": "那須オルゴール美術館",
-    "slug": "tochigi/nasu/nasu-music-box-museum","guide":{"catch":"やさしいオルゴールの音色に耳をすます","enjoy":["毎時の実演で音色を聴く","自分だけのオルゴールを作る"],"check":["オルゴール作りは別料金で約60分〜"]},
+    "slug": "tochigi/nasu/nasu-music-box-museum","guide":{"catch": "やさしいオルゴールの音色に耳をすます", "enjoy": ["毎時の実演で音色を聴く", "自分だけのオルゴールを作る"], "check": ["オルゴール作りは別料金で約60分〜"], "course": {"stay": "滞在は1〜2時間が目安", "steps": [{"t": "午前", "text": "まずはこの施設でたっぷり過ごす"}, {"t": "昼", "text": "施設内や周辺でランチ"}, {"t": "午後", "text": "時間と体力があれば近くへ", "spot": "宝石探し トレジャーストーンパーク", "km": 0.7, "route": "https://www.google.com/maps/dir/?api=1&origin=37.043889,140.027778&destination=37.0498,140.0312"}, {"t": "帰り", "text": "もう1か所寄るなら", "spot": "那須テディベア・ミュージアム", "km": 1.2, "route": "https://www.google.com/maps/dir/?api=1&origin=37.043889,140.027778&destination=37.049241,140.039417"}]}},
     "area": "那須郡那須町",
     "lat": 37.043889,
     "lng": 140.027778,
@@ -37496,7 +37496,7 @@
   {
     "region": "栃木",
     "name": "那須ステンドグラス美術館",
-    "slug": "tochigi/nasu/nasu-stained-glass-museum","guide":{"catch":"ステンドグラスとオルガンに包まれる時間","enjoy":["アンティークステンドグラスを眺める","パイプオルガンの演奏を聴く"],"check":["静かに鑑賞する施設です"]},
+    "slug": "tochigi/nasu/nasu-stained-glass-museum","guide":{"catch": "ステンドグラスとオルガンに包まれる時間", "enjoy": ["アンティークステンドグラスを眺める", "パイプオルガンの演奏を聴く"], "check": ["静かに鑑賞する施設です"], "course": {"stay": "滞在は1〜2時間が目安", "steps": [{"t": "午前", "text": "まずはこの施設でたっぷり過ごす"}, {"t": "昼", "text": "施設内や周辺でランチ"}, {"t": "午後", "text": "時間と体力があれば近くへ", "spot": "宝石探し トレジャーストーンパーク", "km": 1.8, "route": "https://www.google.com/maps/dir/?api=1&origin=37.065522,140.024889&destination=37.0498,140.0312"}, {"t": "帰り", "text": "もう1か所寄るなら", "spot": "那須サファリパーク", "km": 2.0, "route": "https://www.google.com/maps/dir/?api=1&origin=37.065522,140.024889&destination=37.058928,140.00446"}]}},
     "area": "那須郡那須町",
     "lat": 37.065522,
     "lng": 140.024889,
@@ -37604,7 +37604,7 @@
   {
     "region": "栃木",
     "name": "那須とりっくあーとぴあ",
-    "slug": "tochigi/nasu/nasu-trick-art-pia","guide":{"catch":"絵の中に飛び込んだような写真が撮れる","enjoy":["3つの館をめぐる","トリックアートで家族写真を撮る"]},
+    "slug": "tochigi/nasu/nasu-trick-art-pia","guide":{"catch": "絵の中に飛び込んだような写真が撮れる", "enjoy": ["3つの館をめぐる", "トリックアートで家族写真を撮る"], "course": {"stay": "滞在は2〜4時間が目安", "steps": [{"t": "午前", "text": "まずはこの施設でたっぷり過ごす"}, {"t": "昼", "text": "施設内や周辺でランチ"}, {"t": "午後", "text": "時間と体力があれば近くへ", "spot": "那須ワールドモンキーパーク", "km": 1.2, "route": "https://www.google.com/maps/dir/?api=1&origin=37.031387,140.035986&destination=37.03507,140.04848"}, {"t": "帰り", "text": "もう1か所寄るなら", "spot": "お菓子の城 那須ハートランド", "km": 1.7, "route": "https://www.google.com/maps/dir/?api=1&origin=37.031387,140.035986&destination=37.0172,140.0303"}], "rain": {"t": "雨の日", "text": "屋内の施設に切り替えるなら", "spot": "那須テディベア・ミュージアム", "km": 2.0, "route": "https://www.google.com/maps/dir/?api=1&origin=37.031387,140.035986&destination=37.049241,140.039417"}}},
     "area": "那須郡那須町",
     "address": "栃木県那須郡那須町高久甲5760",
     "lat": 37.031387,
@@ -37728,7 +37728,7 @@
   {
     "region": "栃木",
     "name": "とりっくあーとぴあ日光",
-    "slug": "tochigi/nikko/trick-art-pia-nikko","guide":{"catch":"さわって撮って楽しむトリックアート","enjoy":["絵と一緒に写真を撮る","ホログラフィーの立体画像を見る"]},
+    "slug": "tochigi/nikko/trick-art-pia-nikko","guide":{"catch": "さわって撮って楽しむトリックアート", "enjoy": ["絵と一緒に写真を撮る", "ホログラフィーの立体画像を見る"], "course": {"stay": "滞在は1〜2時間が目安", "steps": [{"t": "午前", "text": "まずはこの施設でたっぷり過ごす"}, {"t": "昼", "text": "施設内や周辺でランチ"}, {"t": "午後", "text": "時間と体力があれば近くへ", "spot": "巨大迷路パラディアム", "km": 0.4, "route": "https://www.google.com/maps/dir/?api=1&origin=36.789,139.7017&destination=36.788938,139.697563"}, {"t": "帰り", "text": "もう1か所寄るなら", "spot": "日光猿軍団", "km": 0.7, "route": "https://www.google.com/maps/dir/?api=1&origin=36.789,139.7017&destination=36.783,139.7022"}]}},
     "area": "日光市",
     "address": "栃木県日光市小佐越1-4",
     "lat": 36.789,
@@ -41402,7 +41402,7 @@
   {
     "region": "東京",
     "name": "サンシャイン60展望台 てんぼうパーク",
-    "slug": "tokyo/toshima/observatory","guide":{"catch":"空から見るような東京の大パノラマ","enjoy":["360度の景色から知っている場所を探す","人工芝の上でくつろぐ"]},
+    "slug": "tokyo/toshima/observatory","guide":{"catch": "空から見るような東京の大パノラマ", "enjoy": ["360度の景色から知っている場所を探す", "人工芝の上でくつろぐ"], "course": {"stay": "滞在は1〜2時間が目安", "steps": [{"t": "午前", "text": "まずはこの施設でたっぷり過ごす"}, {"t": "昼", "text": "施設内や周辺でランチ"}, {"t": "午後", "text": "時間と体力があれば近くへ", "spot": "コニカミノルタプラネタリウム“満天” in Sunshine City", "km": 0.1, "route": "https://www.google.com/maps/dir/?api=1&origin=35.729,139.719&destination=35.7288,139.7185"}, {"t": "帰り", "text": "もう1か所寄るなら", "spot": "トランポリン・パーク トランポランド東京", "km": 2.3, "route": "https://www.google.com/maps/dir/?api=1&origin=35.729,139.719&destination=35.7491216,139.7125633"}], "rain": {"t": "雨の日", "text": "屋内の施設に切り替えるなら", "spot": "北区飛鳥山博物館", "km": 2.9, "route": "https://www.google.com/maps/dir/?api=1&origin=35.729,139.719&destination=35.7495899,139.7389375"}}},
     "area": "豊島区・池袋",
     "lat": 35.729,
     "lng": 139.719,
@@ -41537,7 +41537,7 @@
   {
     "region": "東京",
     "name": "コニカミノルタプラネタリウム“満天” in Sunshine City",
-    "slug": "tokyo/toshima/manten","guide":{"catch":"街なかで星空を見上げるプラネタリウム","enjoy":["子ども向けの投影を楽しむ","寝転んで星空を眺める"],"check":["寝転べる席は人気なので早めの予約を"]},
+    "slug": "tokyo/toshima/manten","guide":{"catch": "街なかで星空を見上げるプラネタリウム", "enjoy": ["子ども向けの投影を楽しむ", "寝転んで星空を眺める"], "check": ["寝転べる席は人気なので早めの予約を"], "course": {"stay": "滞在は1〜2時間が目安", "steps": [{"t": "午前", "text": "まずはこの施設でたっぷり過ごす"}, {"t": "昼", "text": "施設内や周辺でランチ"}, {"t": "午後", "text": "時間と体力があれば近くへ", "spot": "サンシャイン60展望台 てんぼうパーク", "km": 0.1, "route": "https://www.google.com/maps/dir/?api=1&origin=35.7288,139.7185&destination=35.729,139.719"}, {"t": "帰り", "text": "もう1か所寄るなら", "spot": "トランポリン・パーク トランポランド東京", "km": 2.3, "route": "https://www.google.com/maps/dir/?api=1&origin=35.7288,139.7185&destination=35.7491216,139.7125633"}]}},
     "area": "豊島区・池袋",
     "lat": 35.7288,
     "lng": 139.7185,
@@ -41883,7 +41883,7 @@
   {
     "region": "千葉",
     "name": "千葉ポートタワー",
-    "slug": "chiba/chiba-chuo/chiba-port-tower","guide":{"catch":"東京湾と街を見渡すタワー","enjoy":["展望室から海と街並みを眺める","天気のよい日は富士山を探す"],"check":["偶数月の第4月曜は休館（最新は公式サイトで確認を）"]},
+    "slug": "chiba/chiba-chuo/chiba-port-tower","guide":{"catch": "東京湾と街を見渡すタワー", "enjoy": ["展望室から海と街並みを眺める", "天気のよい日は富士山を探す"], "check": ["偶数月の第4月曜は休館（最新は公式サイトで確認を）"], "course": {"stay": "時間に余裕をもって回るのがおすすめ", "steps": [{"t": "午前", "text": "まずはこの施設でたっぷり過ごす"}, {"t": "昼", "text": "施設内や周辺でランチ"}, {"t": "午後", "text": "時間と体力があれば近くへ", "spot": "千葉ポートパーク", "km": 0.2, "route": "https://www.google.com/maps/dir/?api=1&origin=35.597222,140.101389&destination=35.599078,140.100017"}, {"t": "帰り", "text": "もう1か所寄るなら", "spot": "千葉市科学館（きぼーる）", "km": 2.3, "route": "https://www.google.com/maps/dir/?api=1&origin=35.597222,140.101389&destination=35.607394,140.123113"}]}},
     "area": "千葉市中央区・千葉みなと",
     "address": "千葉県千葉市中央区中央港1",
     "lat": 35.597222,
@@ -42199,7 +42199,7 @@
   {
     "region": "東京",
     "name": "チームラボプラネッツ TOKYO（豊洲）",
-    "slug": "tokyo/koto/planets","guide":{"catch":"水と光のアートに、全身で飛び込む","enjoy":["裸足で水の中を歩く","光のアートに包まれる"],"check":["タオル・着替えがあると安心。小さい子には深く感じる場所も"]},
+    "slug": "tokyo/koto/planets","guide":{"catch": "水と光のアートに、全身で飛び込む", "enjoy": ["裸足で水の中を歩く", "光のアートに包まれる"], "check": ["タオル・着替えがあると安心。小さい子には深く感じる場所も"], "course": {"stay": "滞在は2〜2.5時間が目安", "steps": [{"t": "午前", "text": "まずはこの施設でたっぷり過ごす"}, {"t": "昼", "text": "施設内や周辺でランチ"}, {"t": "午後", "text": "時間と体力があれば近くへ", "spot": "豊洲ぐるり公園", "km": 0.5, "route": "https://www.google.com/maps/dir/?api=1&origin=35.64935,139.789789&destination=35.6477,139.7947"}, {"t": "帰り", "text": "もう1か所寄るなら", "spot": "ららぽーと豊洲キッズパーク", "km": 0.7, "route": "https://www.google.com/maps/dir/?api=1&origin=35.64935,139.789789&destination=35.655687,139.792188"}]}},
     "area": "江東区豊洲",
     "lat": 35.64935,
     "lng": 139.789789,
@@ -42305,7 +42305,7 @@
   {
     "region": "東京",
     "name": "ナンジャタウン（サンシャインシティ）",
-    "slug": "tokyo/toshima/namja","guide":{"catch":"屋内で一日遊べるテーマパーク","enjoy":["猫の街「ニャンジャタウン」を楽しむ","忍者の街を冒険する"]},
+    "slug": "tokyo/toshima/namja","guide":{"catch": "屋内で一日遊べるテーマパーク", "enjoy": ["猫の街「ニャンジャタウン」を楽しむ", "忍者の街を冒険する"], "course": {"stay": "滞在は2〜3時間が目安", "steps": [{"t": "午前", "text": "まずはこの施設でたっぷり過ごす"}, {"t": "昼", "text": "施設内や周辺でランチ"}, {"t": "午後", "text": "時間と体力があれば近くへ", "spot": "サンシャイン60展望台 てんぼうパーク", "km": 0.1, "route": "https://www.google.com/maps/dir/?api=1&origin=35.7295,139.7191&destination=35.729,139.719"}, {"t": "帰り", "text": "もう1か所寄るなら", "spot": "コニカミノルタプラネタリウム“満天” in Sunshine City", "km": 0.1, "route": "https://www.google.com/maps/dir/?api=1&origin=35.7295,139.7191&destination=35.7288,139.7185"}], "rain": {"t": "雨の日", "text": "屋内の施設に切り替えるなら", "spot": "トランポリン・パーク トランポランド東京", "km": 2.3, "route": "https://www.google.com/maps/dir/?api=1&origin=35.7295,139.7191&destination=35.7491216,139.7125633"}}},
     "area": "豊島区・池袋",
     "lat": 35.7295,
     "lng": 139.7191,
@@ -43869,7 +43869,7 @@
   {
     "region": "福島",
     "name": "アクアマリンふくしま",
-    "slug": "fukushima/iwaki/aquamarine","guide":{"catch":"海の出会いを体感する大きな水族館","enjoy":["親潮と黒潮の大水槽を眺める","屋外の「はじまりの森」で自然にふれる"]},
+    "slug": "fukushima/iwaki/aquamarine","guide":{"catch": "海の出会いを体感する大きな水族館", "enjoy": ["親潮と黒潮の大水槽を眺める", "屋外の「はじまりの森」で自然にふれる"], "course": {"stay": "水族館は3〜4時間が目安", "steps": [{"t": "午前", "text": "大水槽から回る"}, {"t": "昼", "text": "施設内や周辺でランチ"}, {"t": "午後", "text": "屋外の体験エリアへ"}, {"t": "帰り", "text": "移動が長いので早めに出発"}], "rain": {"t": "雨の日", "text": "屋内の展示を中心に過ごす"}}},
     "area": "いわき市小名浜",
     "lat": 36.942908,
     "lng": 140.90136,
@@ -45882,7 +45882,7 @@
   {
     "region": "静岡",
     "name": "伊豆シャボテン動物公園",
-    "slug": "shizuoka/ito/izushaboten","guide":{"catch":"カピバラやリスザルと近くで会える","enjoy":["放し飼いの動物とふれあう","いろいろな形のサボテンを見る","冬はカピバラの露天風呂を眺める"]},
+    "slug": "shizuoka/ito/izushaboten","guide":{"catch": "カピバラやリスザルと近くで会える", "enjoy": ["放し飼いの動物とふれあう", "いろいろな形のサボテンを見る", "冬はカピバラの露天風呂を眺める"], "course": {"stay": "園内は2〜3時間が目安", "steps": [{"t": "午前", "text": "温室と動物を見て回る"}, {"t": "昼", "text": "施設内や周辺でランチ"}, {"t": "午後", "text": "リフトで大室山へ（天候を確認）", "spot": "大室山登山リフト", "km": 0.4, "route": "https://www.google.com/maps/dir/?api=1&origin=34.907306,139.100682&destination=34.907628,139.096752"}, {"t": "帰り", "text": "屋内の展示を見て帰る", "spot": "伊豆テディベア・ミュージアム", "km": 3.4, "route": "https://www.google.com/maps/dir/?api=1&origin=34.907306,139.100682&destination=34.877732,139.111591"}], "rain": {"t": "雨の日", "text": "午後は屋内の展示へ", "spot": "伊豆テディベア・ミュージアム", "km": 3.4, "route": "https://www.google.com/maps/dir/?api=1&origin=34.907306,139.100682&destination=34.877732,139.111591"}}},
     "area": "伊東市富戸",
     "lat": 34.907306,
     "lng": 139.100682,
@@ -47178,7 +47178,7 @@
   {
     "region": "静岡",
     "name": "伊豆ぐらんぱる公園",
-    "slug": "shizuoka/ito/granpal","guide":{"catch":"広い公園で、冒険気分","enjoy":["ジップラインや立体迷路に挑戦する","恐竜エリアをゴーカートで走る","無料の遊具エリアで遊ぶ"],"check":["夜のイルミネーションは別料金"]},
+    "slug": "shizuoka/ito/granpal","guide":{"catch": "広い公園で、冒険気分", "enjoy": ["ジップラインや立体迷路に挑戦する", "恐竜エリアをゴーカートで走る", "無料の遊具エリアで遊ぶ"], "check": ["夜のイルミネーションは別料金"], "course": {"stay": "滞在は3〜5時間が目安", "steps": [{"t": "午前", "text": "まずはこの施設でたっぷり過ごす"}, {"t": "昼", "text": "施設内や周辺でランチ"}, {"t": "午後", "text": "時間と体力があれば近くへ", "spot": "伊豆シャボテン動物公園", "km": 1.9, "route": "https://www.google.com/maps/dir/?api=1&origin=34.905392,139.121587&destination=34.907306,139.100682"}, {"t": "帰り", "text": "もう1か所寄るなら", "spot": "大室山登山リフト", "km": 2.3, "route": "https://www.google.com/maps/dir/?api=1&origin=34.905392,139.121587&destination=34.907628,139.096752"}], "rain": {"t": "雨の日", "text": "屋内の施設に切り替えるなら", "spot": "伊豆テディベア・ミュージアム", "km": 3.2, "route": "https://www.google.com/maps/dir/?api=1&origin=34.905392,139.121587&destination=34.877732,139.111591"}}},
     "area": "伊東市富戸",
     "lat": 34.905392,
     "lng": 139.121587,
@@ -48903,7 +48903,7 @@
   {
     "region": "静岡",
     "name": "伊豆テディベア・ミュージアム",
-    "slug": "shizuoka/ito/teddynet","guide":{"catch":"歴史あるテディベアに会える","enjoy":["アンティークベアを鑑賞する","お気に入りのテディベアを探す"]},
+    "slug": "shizuoka/ito/teddynet","guide":{"catch": "歴史あるテディベアに会える", "enjoy": ["アンティークベアを鑑賞する", "お気に入りのテディベアを探す"], "course": {"stay": "滞在は1〜2時間が目安", "steps": [{"t": "午前", "text": "まずはこの施設でたっぷり過ごす"}, {"t": "昼", "text": "施設内や周辺でランチ"}, {"t": "午後", "text": "時間と体力があれば近くへ", "spot": "プレジャーアリーナ（伊豆赤沢温泉）", "km": 2.2, "route": "https://www.google.com/maps/dir/?api=1&origin=34.877732,139.111591&destination=34.861062,139.097813"}]}},
     "area": "伊東市八幡野",
     "lat": 34.877732,
     "lng": 139.111591,
@@ -49962,7 +49962,7 @@
   {
     "region": "栃木",
     "name": "那須の森の空中アスレチック NOZARU",
-    "slug": "tochigi/nasu/nozaru","guide":{"catch":"森の上を進む、空中アスレチック","enjoy":["木の上のアクティビティに挑戦する","ジップラインで森を駆け抜ける"],"check":["身長制限あり。事前に公式サイトで確認を"]},
+    "slug": "tochigi/nasu/nozaru","guide":{"catch": "森の上を進む、空中アスレチック", "enjoy": ["木の上のアクティビティに挑戦する", "ジップラインで森を駆け抜ける"], "check": ["身長制限あり。事前に公式サイトで確認を"], "course": {"stay": "滞在は2〜3時間が目安", "steps": [{"t": "午前", "text": "まずはこの施設でたっぷり過ごす"}, {"t": "昼", "text": "施設内や周辺でランチ"}, {"t": "午後", "text": "時間と体力があれば近くへ", "spot": "パワーショベルパーク", "km": 2.6, "route": "https://www.google.com/maps/dir/?api=1&origin=37.065643,139.966779&destination=37.042687,139.960562"}], "rain": {"t": "雨の日", "text": "屋内の施設に切り替えるなら", "spot": "那須ステンドグラス美術館", "km": 5.3, "route": "https://www.google.com/maps/dir/?api=1&origin=37.065643,139.966779&destination=37.065522,140.024889"}}},
     "area": "那須郡那須町高久乙",
     "lat": 37.065643,
     "lng": 139.966779,
@@ -50541,7 +50541,7 @@
   {
     "region": "神奈川",
     "name": "箱根園水族館",
-    "slug": "kanagawa/hakone/hakonenavi","guide":{"catch":"富士山と湖を望む、高原の水族館","enjoy":["バイカルアザラシのショーを見る","いろいろな魚を観察する"]},
+    "slug": "kanagawa/hakone/hakonenavi","guide":{"catch": "富士山と湖を望む、高原の水族館", "enjoy": ["バイカルアザラシのショーを見る", "いろいろな魚を観察する"], "course": {"stay": "滞在は1〜1.5時間が目安", "steps": [{"t": "午前", "text": "まずはこの施設でたっぷり過ごす"}, {"t": "昼", "text": "施設内や周辺でランチ"}, {"t": "午後", "text": "時間と体力があれば近くへ", "spot": "箱根町立 森のふれあい館", "km": 2.7, "route": "https://www.google.com/maps/dir/?api=1&origin=35.212255,139.00913&destination=35.189062,139.017188"}]}},
     "area": "足柄下郡箱根町元箱根",
     "lat": 35.212255,
     "lng": 139.00913,
@@ -53937,7 +53937,7 @@
   {
     "region": "山梨",
     "name": "忍野 しのびの里",
-    "slug": "yamanashi/oshino/oshino-shinobinosato","guide":{"catch":"忍者になりきって修行の旅","enjoy":["忍者ショーを見る","アスレチックや手裏剣に挑戦する","からくり屋敷を探検する"]},
+    "slug": "yamanashi/oshino/oshino-shinobinosato","guide":{"catch": "忍者になりきって修行の旅", "enjoy": ["忍者ショーを見る", "アスレチックや手裏剣に挑戦する", "からくり屋敷を探検する"], "course": {"stay": "滞在は3〜5時間が目安", "steps": [{"t": "午前", "text": "まずはこの施設でたっぷり過ごす"}, {"t": "昼", "text": "施設内や周辺でランチ"}, {"t": "午後", "text": "時間と体力があれば近くへ", "spot": "山梨県立富士湧水の里水族館", "km": 0.5, "route": "https://www.google.com/maps/dir/?api=1&origin=35.457077,138.818467&destination=35.455569,138.824003"}, {"t": "帰り", "text": "もう1か所寄るなら", "spot": "ふじさんのぬく森 キポキポ", "km": 2.3, "route": "https://www.google.com/maps/dir/?api=1&origin=35.457077,138.818467&destination=35.4550883,138.7933296"}]}},
     "area": "南都留郡忍野村",
     "lat": 35.457077,
     "lng": 138.818467,
@@ -60547,7 +60547,7 @@
   {
     "region": "埼玉",
     "name": "キッズランドUS 埼玉熊谷店",
-    "slug": "saitama/kumagaya/kidsland-us","guide":{"catch":"雨の日も体を動かせる屋内キッズパーク","enjoy":["巨大ジャングルジムに挑戦する","ボールプールやトランポリンで遊ぶ","メリーゴーランドに乗る"]},
+    "slug": "saitama/kumagaya/kidsland-us","guide":{"catch": "雨の日も体を動かせる屋内キッズパーク", "enjoy": ["巨大ジャングルジムに挑戦する", "ボールプールやトランポリンで遊ぶ", "メリーゴーランドに乗る"], "course": {"stay": "滞在は1.5〜2.5時間が目安", "steps": [{"t": "午前", "text": "まずはこの施設でたっぷり過ごす"}, {"t": "昼", "text": "施設内や周辺でランチ"}, {"t": "午後", "text": "時間と体力があれば近くへ", "spot": "荒川総合運動公園", "km": 2.2, "route": "https://www.google.com/maps/dir/?api=1&origin=36.146259,139.378683&destination=36.147,139.355"}]}},
     "area": "熊谷市本石",
     "lat": 36.146259,
     "lng": 139.378683,
@@ -61771,7 +61771,7 @@
   {
     "region": "神奈川",
     "name": "フォレストアドベンチャー・よこはま",
-    "slug": "kanagawa/yokohama-aoba/foret-aventure","guide":{"catch":"木の上を進むアスレチック","enjoy":["樹上のアクティビティに挑戦する","小さい子はキッズコースへ"],"check":["身長・年齢制限あり。予約前に確認を"]},
+    "slug": "kanagawa/yokohama-aoba/foret-aventure","guide":{"catch": "木の上を進むアスレチック", "enjoy": ["樹上のアクティビティに挑戦する", "小さい子はキッズコースへ"], "check": ["身長・年齢制限あり。予約前に確認を"], "course": {"stay": "滞在は2〜3時間が目安", "steps": [{"t": "午前", "text": "まずはこの施設でたっぷり過ごす"}, {"t": "昼", "text": "施設内や周辺でランチ"}, {"t": "午後", "text": "時間と体力があれば近くへ", "spot": "よこはま動物園ズーラシア", "km": 1.2, "route": "https://www.google.com/maps/dir/?api=1&origin=35.504562,139.523063&destination=35.4942,139.5273"}, {"t": "帰り", "text": "もう1か所寄るなら", "spot": "四季の森公園", "km": 1.3, "route": "https://www.google.com/maps/dir/?api=1&origin=35.504562,139.523063&destination=35.5027,139.5369"}], "rain": {"t": "雨の日", "text": "屋内の施設に切り替えるなら", "spot": "上白根大池公園こどもログハウス「おおいけらんど」", "km": 1.3, "route": "https://www.google.com/maps/dir/?api=1&origin=35.504562,139.523063&destination=35.494894,139.530994"}}},
     "area": "横浜市旭区",
     "lat": 35.504562,
     "lng": 139.523063,
@@ -61899,7 +61899,7 @@
   {
     "region": "神奈川",
     "name": "フォレストアドベンチャー・小田原",
-    "slug": "kanagawa/odawara/foret-aventure","guide":{"catch":"自然の中で、樹上の冒険","enjoy":["ジップラインで風を切る","樹上のアスレチックに挑戦する"],"check":["身長・年齢制限あり。動きやすい服と靴で"]},
+    "slug": "kanagawa/odawara/foret-aventure","guide":{"catch": "自然の中で、樹上の冒険", "enjoy": ["ジップラインで風を切る", "樹上のアスレチックに挑戦する"], "check": ["身長・年齢制限あり。動きやすい服と靴で"], "course": {"stay": "滞在は2〜3時間が目安", "steps": [{"t": "午前", "text": "まずはこの施設でたっぷり過ごす"}, {"t": "昼", "text": "施設内や周辺でランチ"}, {"t": "午後", "text": "時間と体力があれば近くへ", "spot": "小田原こどもの森公園わんぱくらんど", "km": 0.6, "route": "https://www.google.com/maps/dir/?api=1&origin=35.258938,139.121563&destination=35.259596,139.127605"}, {"t": "帰り", "text": "もう1か所寄るなら", "spot": "鈴廣かまぼこ博物館", "km": 1.7, "route": "https://www.google.com/maps/dir/?api=1&origin=35.258938,139.121563&destination=35.245308,139.128916"}], "rain": {"t": "雨の日", "text": "屋内の施設に切り替えるなら", "spot": "あそびパークPLUS namco小田原ダイナシティ店", "km": 6.4, "route": "https://www.google.com/maps/dir/?api=1&origin=35.258938,139.121563&destination=35.283312,139.185313"}}},
     "area": "小田原市",
     "lat": 35.258938,
     "lng": 139.121563,
@@ -62143,7 +62143,7 @@
   {
     "region": "茨城",
     "name": "フォレストアドベンチャー・つくば",
-    "slug": "ibaraki/tsukuba/foret-aventure","guide":{"catch":"筑波山のふもとで樹上アスレチック","enjoy":["家族向けの「キャノピーコース」に挑戦する","ジップラインを楽しむ"],"check":["身長・年齢の条件はコースごとに確認を"]},
+    "slug": "ibaraki/tsukuba/foret-aventure","guide":{"catch": "筑波山のふもとで樹上アスレチック", "enjoy": ["家族向けの「キャノピーコース」に挑戦する", "ジップラインを楽しむ"], "check": ["身長・年齢の条件はコースごとに確認を"], "course": {"stay": "滞在は2〜3時間が目安", "steps": [{"t": "午前", "text": "まずはこの施設でたっぷり過ごす"}, {"t": "昼", "text": "施設内や周辺でランチ"}, {"t": "午後", "text": "時間と体力があれば近くへ", "spot": "つくばわんわんランド", "km": 1.7, "route": "https://www.google.com/maps/dir/?api=1&origin=36.212927,140.090318&destination=36.203914,140.075236"}]}},
     "area": "つくば市",
     "address": "茨城県つくば市沼田1688",
     "lat": 36.212927,
@@ -66001,7 +66001,7 @@
   {
     "region": "神奈川",
     "name": "ツリークロスアドベンチャー 厚木・七沢",
-    "slug": "kanagawa/atsugi/treecross-advtr","guide":{"catch":"樹の上の難関に挑む森の冒険","enjoy":["谷越えのジップラインに挑戦する","小さい子は体験コースやトランポリンへ"],"check":["中学生以下は保護者同伴"]},
+    "slug": "kanagawa/atsugi/treecross-advtr","guide":{"catch": "樹の上の難関に挑む森の冒険", "enjoy": ["谷越えのジップラインに挑戦する", "小さい子は体験コースやトランポリンへ"], "check": ["中学生以下は保護者同伴"], "course": {"stay": "滞在は2〜2.5時間が目安", "steps": [{"t": "午前", "text": "まずはこの施設でたっぷり過ごす"}, {"t": "昼", "text": "施設内や周辺でランチ"}, {"t": "午後", "text": "時間と体力があれば近くへ", "spot": "七沢森林公園", "km": 1.3, "route": "https://www.google.com/maps/dir/?api=1&origin=35.448437,139.288313&destination=35.445922,139.302384"}], "rain": {"t": "雨の日", "text": "屋内の施設に切り替えるなら", "spot": "伊勢原市立子ども科学館", "km": 5.5, "route": "https://www.google.com/maps/dir/?api=1&origin=35.448437,139.288313&destination=35.403937,139.313938"}}},
     "area": "厚木市七沢",
     "lat": 35.448437,
     "lng": 139.288313,
@@ -67459,7 +67459,7 @@
   {
     "region": "埼玉",
     "name": "あそびのせかい コクーンシティさいたま新都心店",
-    "slug": "saitama/saitama-omiya/kidokid","guide":{"catch":"裸足で思いきり遊ぶ屋内あそび場","enjoy":["ボールプールやトランポリンで遊ぶ","小さい子はやさしい遊具でじっくり"]},
+    "slug": "saitama/saitama-omiya/kidokid","guide":{"catch": "裸足で思いきり遊ぶ屋内あそび場", "enjoy": ["ボールプールやトランポリンで遊ぶ", "小さい子はやさしい遊具でじっくり"], "course": {"stay": "滞在は1.5〜2.5時間が目安", "steps": [{"t": "午前", "text": "まずはこの施設でたっぷり過ごす"}, {"t": "昼", "text": "施設内や周辺でランチ"}, {"t": "午後", "text": "時間と体力があれば近くへ", "spot": "大宮第二公園", "km": 1.4, "route": "https://www.google.com/maps/dir/?api=1&origin=35.906,139.635&destination=35.917716,139.640925"}, {"t": "帰り", "text": "もう1か所寄るなら", "spot": "鉄道博物館", "km": 2.2, "route": "https://www.google.com/maps/dir/?api=1&origin=35.906,139.635&destination=35.920556,139.618333"}]}},
     "area": "さいたま市大宮区吉敷町",
     "lat": 35.906,
     "lng": 139.635,
@@ -75546,7 +75546,7 @@
   {
     "region": "東京",
     "name": "リトルプラネット ダイバーシティ東京 プラザ",
-    "slug": "tokyo/koto/little-planet-divercity-tokyo-plaza","guide":{"catch":"光と映像の中で遊ぶデジタル遊び場","enjoy":["お絵かきや砂遊びをデジタル演出で楽しむ","ボールプールで体を動かす"]},
+    "slug": "tokyo/koto/little-planet-divercity-tokyo-plaza","guide":{"catch": "光と映像の中で遊ぶデジタル遊び場", "enjoy": ["お絵かきや砂遊びをデジタル演出で楽しむ", "ボールプールで体を動かす"], "course": {"stay": "滞在は1.5〜2.5時間が目安", "steps": [{"t": "午前", "text": "まずはこの施設でたっぷり過ごす"}, {"t": "昼", "text": "施設内や周辺でランチ"}, {"t": "午後", "text": "時間と体力があれば近くへ", "spot": "うんこミュージアム TOKYO", "km": 0.2, "route": "https://www.google.com/maps/dir/?api=1&origin=35.6255,139.7755&destination=35.627,139.7745"}, {"t": "帰り", "text": "もう1か所寄るなら", "spot": "HADO ARENA お台場店", "km": 0.3, "route": "https://www.google.com/maps/dir/?api=1&origin=35.6255,139.7755&destination=35.628063,139.774563"}]}},
     "area": "江東区青海",
     "lat": 35.6255,
     "lng": 139.7755,
@@ -76021,7 +76021,7 @@
   {
     "region": "神奈川",
     "name": "ボーネルンドあそびのせかい たまプラーザ テラス店",
-    "slug": "kanagawa/yokohama-aoba/bornelund-asobi-no-sekai-tama-plaza-terrace","guide":{"catch":"赤ちゃんから遊べる駅直結の遊び場","enjoy":["「アクティブオーシャン」で体を動かす","ごっこ遊びや組み立て遊びに熱中","赤ちゃんは専用エリアでのんびり"]},
+    "slug": "kanagawa/yokohama-aoba/bornelund-asobi-no-sekai-tama-plaza-terrace","guide":{"catch": "赤ちゃんから遊べる駅直結の遊び場", "enjoy": ["「アクティブオーシャン」で体を動かす", "ごっこ遊びや組み立て遊びに熱中", "赤ちゃんは専用エリアでのんびり"], "course": {"stay": "滞在は1.5〜2.5時間が目安", "steps": [{"t": "午前", "text": "まずはこの施設でたっぷり過ごす"}, {"t": "昼", "text": "施設内や周辺でランチ"}, {"t": "午後", "text": "時間と体力があれば近くへ", "spot": "美しが丘公園こどもログハウス", "km": 0.4, "route": "https://www.google.com/maps/dir/?api=1&origin=35.57836853,139.5575511&destination=35.58202,139.557588"}]}},
     "area": "横浜市青葉区美しが丘",
     "lat": 35.57836853,
     "lng": 139.5575511,
@@ -80465,7 +80465,7 @@
   {
     "region": "神奈川",
     "name": "湘南あそびマーレ",
-    "slug": "kanagawa/hiratsuka/湘南あそびマーレ","guide":{"catch":"一年中雪あそびができる室内遊園地","enjoy":["「スノータウン」でそり遊び","ボールプールやボルダリングで体を動かす"]},
+    "slug": "kanagawa/hiratsuka/湘南あそびマーレ","guide":{"catch": "一年中雪あそびができる室内遊園地", "enjoy": ["「スノータウン」でそり遊び", "ボールプールやボルダリングで体を動かす"], "course": {"stay": "滞在は1.5〜2.5時間が目安", "steps": [{"t": "午前", "text": "まずはこの施設でたっぷり過ごす"}, {"t": "昼", "text": "施設内や周辺でランチ"}, {"t": "午後", "text": "時間と体力があれば近くへ", "spot": "いきもの探検隊 OSC湘南シティ店", "km": 0.0, "route": "https://www.google.com/maps/dir/?api=1&origin=35.3285,139.3585&destination=35.3284109,139.358787"}, {"t": "帰り", "text": "もう1か所寄るなら", "spot": "平塚市総合公園", "km": 2.2, "route": "https://www.google.com/maps/dir/?api=1&origin=35.3285,139.3585&destination=35.34205,139.34134"}]}},
     "area": "平塚市代官町",
     "address": "神奈川県平塚市代官町33-1 OSC湘南シティC棟1階",
     "lat": 35.3285,
@@ -80730,7 +80730,7 @@
   {
     "region": "神奈川",
     "name": "横浜釣り堀王国",
-    "slug": "kanagawa/yokohama-kanazawa/yokohama-tsuribori-okoku","guide":{"catch":"屋内で釣りと縁日を楽しむ","enjoy":["タイやヒラメ釣りに挑戦する","縁日ゲームで遊ぶ","宝探しに挑戦する"],"check":["料金は魚種やコースで変わります"]},
+    "slug": "kanagawa/yokohama-kanazawa/yokohama-tsuribori-okoku","guide":{"catch": "屋内で釣りと縁日を楽しむ", "enjoy": ["タイやヒラメ釣りに挑戦する", "縁日ゲームで遊ぶ", "宝探しに挑戦する"], "check": ["料金は魚種やコースで変わります"], "course": {"stay": "滞在は1.5〜2.5時間が目安", "steps": [{"t": "午前", "text": "まずはこの施設でたっぷり過ごす"}, {"t": "昼", "text": "施設内や周辺でランチ"}, {"t": "午後", "text": "時間と体力があれば近くへ", "spot": "Muchu Planet ユニクロパーク 横浜ベイサイド", "km": 0.5, "route": "https://www.google.com/maps/dir/?api=1&origin=35.3808,139.6406&destination=35.379951,139.646271"}, {"t": "帰り", "text": "もう1か所寄るなら", "spot": "UNIQLO PARK 横浜ベイサイド店", "km": 0.5, "route": "https://www.google.com/maps/dir/?api=1&origin=35.3808,139.6406&destination=35.379951,139.646271"}], "rain": {"t": "雨の日", "text": "屋内の施設に切り替えるなら", "spot": "富岡八幡公園こどもログハウス", "km": 1.0, "route": "https://www.google.com/maps/dir/?api=1&origin=35.3808,139.6406&destination=35.372563,139.635562"}}},
     "area": "横浜市金沢区鳥浜町",
     "address": "神奈川県横浜市金沢区鳥浜町3-5",
     "lat": 35.3808,
@@ -83456,7 +83456,7 @@
   {
     "region": "千葉",
     "name": "カンドゥー幕張",
-    "slug": "chiba/chiba-mihama/makuhari","guide":{"catch":"約30種類の仕事になりきる","enjoy":["警察官やパイロットの仕事に挑戦する","気になる仕事を次々と体験する"],"check":["第1部・第2部の入替制"]},
+    "slug": "chiba/chiba-mihama/makuhari","guide":{"catch": "約30種類の仕事になりきる", "enjoy": ["警察官やパイロットの仕事に挑戦する", "気になる仕事を次々と体験する"], "check": ["第1部・第2部の入替制"], "course": {"stay": "滞在は1.5〜2.5時間が目安", "steps": [{"t": "午前", "text": "まずはこの施設でたっぷり過ごす"}, {"t": "昼", "text": "施設内や周辺でランチ"}, {"t": "午後", "text": "時間と体力があれば近くへ", "spot": "ちきゅうのにわ 幕張新都心店", "km": 0.0, "route": "https://www.google.com/maps/dir/?api=1&origin=35.6459,140.0328&destination=35.6459,140.0328"}, {"t": "帰り", "text": "もう1か所寄るなら", "spot": "トンデミ幕張 イオンモール幕張新都心店", "km": 0.0, "route": "https://www.google.com/maps/dir/?api=1&origin=35.6459,140.0328&destination=35.6459,140.0328"}], "rain": {"t": "雨の日", "text": "屋内の施設に切り替えるなら", "spot": "しまぐるランド幕張新都心", "km": 1.3, "route": "https://www.google.com/maps/dir/?api=1&origin=35.6459,140.0328&destination=35.6573,140.0339"}}},
     "area": "千葉市美浜区・イオンモール幕張新都心",
     "lat": 35.6459,
     "lng": 140.0328,
@@ -83711,7 +83711,7 @@
   {
     "region": "千葉",
     "name": "トンデミ幕張 イオンモール幕張新都心店",
-    "slug": "chiba/chiba-mihama/トンデミ幕張-イオンモール幕張新都心店","guide":{"catch":"全身で跳んで登る屋内アスレチック","enjoy":["トランポリンで思いきり跳ぶ","クライミングウォールやロープウォークに挑戦する"],"check":["動きやすい服と靴で。会員登録料が別途必要"]},
+    "slug": "chiba/chiba-mihama/トンデミ幕張-イオンモール幕張新都心店","guide":{"catch": "全身で跳んで登る屋内アスレチック", "enjoy": ["トランポリンで思いきり跳ぶ", "クライミングウォールやロープウォークに挑戦する"], "check": ["動きやすい服と靴で。会員登録料が別途必要"], "course": {"stay": "滞在は2〜3.5時間が目安", "steps": [{"t": "午前", "text": "まずはこの施設でたっぷり過ごす"}, {"t": "昼", "text": "施設内や周辺でランチ"}, {"t": "午後", "text": "時間と体力があれば近くへ", "spot": "ちきゅうのにわ 幕張新都心店", "km": 0.0, "route": "https://www.google.com/maps/dir/?api=1&origin=35.6459,140.0328&destination=35.6459,140.0328"}, {"t": "帰り", "text": "もう1か所寄るなら", "spot": "カンドゥー幕張", "km": 0.0, "route": "https://www.google.com/maps/dir/?api=1&origin=35.6459,140.0328&destination=35.6459,140.0328"}]}},
     "area": "千葉市美浜区・イオンモール幕張新都心",
     "lat": 35.6459,
     "lng": 140.0328,
@@ -85527,7 +85527,7 @@
   {
     "region": "東京",
     "name": "トンデミ平和島",
-    "slug": "tokyo/ota/トンデミ平和島","guide":{"catch":"跳ねて遊ぶ、大きなトランポリン場","enjoy":["トランポリンで跳びはねる","エア障害物のコースに挑戦する"]},
+    "slug": "tokyo/ota/トンデミ平和島","guide":{"catch": "跳ねて遊ぶ、大きなトランポリン場", "enjoy": ["トランポリンで跳びはねる", "エア障害物のコースに挑戦する"], "course": {"stay": "滞在は1.5〜2.5時間が目安", "steps": [{"t": "午前", "text": "まずはこの施設でたっぷり過ごす"}, {"t": "昼", "text": "施設内や周辺でランチ"}, {"t": "午後", "text": "時間と体力があれば近くへ", "spot": "平和島公園", "km": 0.7, "route": "https://www.google.com/maps/dir/?api=1&origin=35.5765,139.7407&destination=35.582312,139.742562"}, {"t": "帰り", "text": "もう1か所寄るなら", "spot": "東京都立野鳥公園", "km": 0.7, "route": "https://www.google.com/maps/dir/?api=1&origin=35.5765,139.7407&destination=35.572,139.746"}]}},
     "area": "大田区・平和島",
     "lat": 35.5765,
     "lng": 139.7407,
@@ -87516,7 +87516,7 @@
   {
     "region": "東京",
     "name": "東京都江戸東京博物館",
-    "slug": "tokyo/sumida/東京都江戸東京博物館","guide":{"catch":"江戸から今の東京まで歩いて学ぶ","enjoy":["実物資料や復元模型を見る","原寸大の服部時計店を見上げる"],"check":["特別展は別料金・会期限定"]},
+    "slug": "tokyo/sumida/東京都江戸東京博物館","guide":{"catch": "江戸から今の東京まで歩いて学ぶ", "enjoy": ["実物資料や復元模型を見る", "原寸大の服部時計店を見上げる"], "check": ["特別展は別料金・会期限定"], "course": {"stay": "滞在は1.5〜3時間が目安", "steps": [{"t": "午前", "text": "まずはこの施設でたっぷり過ごす"}, {"t": "昼", "text": "施設内や周辺でランチ"}, {"t": "午後", "text": "時間と体力があれば近くへ", "spot": "キッズランドUS mini 東京浅草店", "km": 1.6, "route": "https://www.google.com/maps/dir/?api=1&origin=35.6964028,139.7961028&destination=35.711,139.799"}, {"t": "帰り", "text": "もう1か所寄るなら", "spot": "深川江戸資料館", "km": 1.7, "route": "https://www.google.com/maps/dir/?api=1&origin=35.6964028,139.7961028&destination=35.681311,139.800539"}]}},
     "area": "墨田区・両国",
     "lat": 35.6964028,
     "lng": 139.7961028,
@@ -99294,7 +99294,7 @@
   {
     "region": "神奈川",
     "name": "EcoArtis（エコアーティス）",
-    "slug": "kanagawa/kamakura/EcoArtis（エコアーティス）","guide":{"catch":"鎌倉で、世界にひとつの作品づくり","enjoy":["陶芸の手びねりに挑戦する","バッグやサンダルに絵を描く"]},
+    "slug": "kanagawa/kamakura/EcoArtis（エコアーティス）","guide":{"catch": "鎌倉で、世界にひとつの作品づくり", "enjoy": ["陶芸の手びねりに挑戦する", "バッグやサンダルに絵を描く"], "course": {"stay": "滞在は1〜1.5時間が目安", "steps": [{"t": "午前", "text": "まずはこの施設でたっぷり過ごす"}, {"t": "昼", "text": "施設内や周辺でランチ"}, {"t": "午後", "text": "時間と体力があれば近くへ", "spot": "鎌倉海浜公園", "km": 2.4, "route": "https://www.google.com/maps/dir/?api=1&origin=35.322572,139.553974&destination=35.308062,139.533938"}, {"t": "帰り", "text": "もう1か所寄るなら", "spot": "鎌倉中央公園", "km": 2.6, "route": "https://www.google.com/maps/dir/?api=1&origin=35.322572,139.553974&destination=35.334298,139.52943"}], "rain": {"t": "雨の日", "text": "屋内の施設に切り替えるなら", "spot": "桂山公園こどもログハウス「ロッキー」", "km": 3.6, "route": "https://www.google.com/maps/dir/?api=1&origin=35.322572,139.553974&destination=35.353078,139.567554"}}},
     "area": "鎌倉市雪ノ下",
     "lat": 35.322572,
     "lng": 139.553974,
@@ -105048,7 +105048,7 @@
   {
     "region": "東京",
     "name": "東京ガラス工芸研究所",
-    "slug": "tokyo/ota/東京ガラス工芸研究所","guide":{"catch":"吹きガラスに挑戦する工房","enjoy":["グラスや小鉢を自分で作る"],"check":["作品は後日郵送（送料別）。対象年齢は予約時に確認を"]},
+    "slug": "tokyo/ota/東京ガラス工芸研究所","guide":{"catch": "吹きガラスに挑戦する工房", "enjoy": ["グラスや小鉢を自分で作る"], "check": ["作品は後日郵送（送料別）。対象年齢は予約時に確認を"], "course": {"stay": "滞在は1〜2時間が目安", "steps": [{"t": "午前", "text": "まずはこの施設でたっぷり過ごす"}, {"t": "昼", "text": "施設内や周辺でランチ"}, {"t": "午後", "text": "時間と体力があれば近くへ", "spot": "道塚南公園", "km": 0.3, "route": "https://www.google.com/maps/dir/?api=1&origin=35.55284367423767,139.70553397280946&destination=35.554688,139.707688"}, {"t": "帰り", "text": "もう1か所寄るなら", "spot": "西六郷公園（タイヤ公園）", "km": 0.6, "route": "https://www.google.com/maps/dir/?api=1&origin=35.55284367423767,139.70553397280946&destination=35.553312,139.711687"}], "rain": {"t": "雨の日", "text": "屋内の施設に切り替えるなら", "spot": "ラゾーナ川崎プラザ あそびパークPLUS", "km": 2.6, "route": "https://www.google.com/maps/dir/?api=1&origin=35.55284367423767,139.70553397280946&destination=35.5308,139.696"}}},
     "area": "大田区",
     "lat": 35.55284367423767,
     "lng": 139.70553397280946,
@@ -107661,7 +107661,7 @@
   {
     "region": "静岡",
     "name": "ちびまる子ちゃんランド",
-    "slug": "shizuoka/shizuoka-city/chibimaruko-land","guide":{"catch":"まる子の世界に入り込む","enjoy":["さくら家のお茶の間や教室を訪ねる","まる子たちと記念撮影する"]},
+    "slug": "shizuoka/shizuoka-city/chibimaruko-land","guide":{"catch": "まる子の世界に入り込む", "enjoy": ["さくら家のお茶の間や教室を訪ねる", "まる子たちと記念撮影する"], "course": {"stay": "滞在は1〜2時間が目安", "steps": [{"t": "午前", "text": "まずはこの施設でたっぷり過ごす"}, {"t": "昼", "text": "施設内や周辺でランチ"}, {"t": "午後", "text": "時間と体力があれば近くへ", "spot": "フェルケール博物館", "km": 0.3, "route": "https://www.google.com/maps/dir/?api=1&origin=35.01058,138.49292&destination=35.007562,138.493437"}, {"t": "帰り", "text": "もう1か所寄るなら", "spot": "ビバしみず（JR清水駅西口 子どものあそびば まなびば）", "km": 1.2, "route": "https://www.google.com/maps/dir/?api=1&origin=35.01058,138.49292&destination=35.020563,138.487687"}], "rain": {"t": "雨の日", "text": "屋内の施設に切り替えるなら", "spot": "みほしるべ（三保松原文化創造センター）", "km": 3.2, "route": "https://www.google.com/maps/dir/?api=1&origin=35.01058,138.49292&destination=34.995438,138.522813"}}},
     "area": "静岡市清水区入船町（エスパルスドリームプラザ3階）",
     "lat": 35.01058,
     "lng": 138.49292,
@@ -107886,7 +107886,7 @@
   {
     "region": "静岡",
     "name": "静岡市立日本平動物園",
-    "slug": "shizuoka/shizuoka-city/nihondaira-zoo","guide":{"catch":"ホッキョクグマもレッサーパンダも会える","enjoy":["「猛獣館299」の動物を観察する","大きな鳥のケージを歩く","ふれあい動物園に立ち寄る"]},
+    "slug": "shizuoka/shizuoka-city/nihondaira-zoo","guide":{"catch": "ホッキョクグマもレッサーパンダも会える", "enjoy": ["「猛獣館299」の動物を観察する", "大きな鳥のケージを歩く", "ふれあい動物園に立ち寄る"], "course": {"stay": "滞在は1〜2時間が目安", "steps": [{"t": "午前", "text": "まずはこの施設でたっぷり過ごす"}, {"t": "昼", "text": "施設内や周辺でランチ"}, {"t": "午後", "text": "時間と体力があれば近くへ", "spot": "清水船越堤公園", "km": 1.9, "route": "https://www.google.com/maps/dir/?api=1&origin=35.0019,138.4458&destination=34.997937,138.466062"}], "rain": {"t": "雨の日", "text": "屋内の施設に切り替えるなら", "spot": "MARK IS 静岡", "km": 3.8, "route": "https://www.google.com/maps/dir/?api=1&origin=35.0019,138.4458&destination=34.9843,138.40946"}}},
     "area": "静岡市駿河区池田",
     "lat": 35.0019,
     "lng": 138.4458,
@@ -114018,7 +114018,7 @@
   {
     "region": "神奈川",
     "name": "いきもの探検隊 OSC湘南シティ店",
-    "slug": "kanagawa/hiratsuka/ikimono-tankentai","guide":{"catch":"いきものを見て触ってエサやり","enjoy":["海・陸・空のいきものとふれあう","エサやりを体験する"],"check":["店内にトイレがないとの口コミあり。先に済ませて"]},
+    "slug": "kanagawa/hiratsuka/ikimono-tankentai","guide":{"catch": "いきものを見て触ってエサやり", "enjoy": ["海・陸・空のいきものとふれあう", "エサやりを体験する"], "check": ["店内にトイレがないとの口コミあり。先に済ませて"], "course": {"stay": "滞在は1〜2時間が目安", "steps": [{"t": "午前", "text": "まずはこの施設でたっぷり過ごす"}, {"t": "昼", "text": "施設内や周辺でランチ"}, {"t": "午後", "text": "時間と体力があれば近くへ", "spot": "湘南あそびマーレ", "km": 0.0, "route": "https://www.google.com/maps/dir/?api=1&origin=35.3284109,139.358787&destination=35.3285,139.3585"}, {"t": "帰り", "text": "もう1か所寄るなら", "spot": "平塚市総合公園", "km": 2.2, "route": "https://www.google.com/maps/dir/?api=1&origin=35.3284109,139.358787&destination=35.34205,139.34134"}], "rain": {"t": "雨の日", "text": "屋内の施設に切り替えるなら", "spot": "水道記念館", "km": 5.2, "route": "https://www.google.com/maps/dir/?api=1&origin=35.3284109,139.358787&destination=35.371563,139.379688"}}},
     "area": "平塚市代官町",
     "address": "神奈川県平塚市代官町33-1 OSC湘南シティ2F",
     "lat": 35.3284109,
@@ -114453,7 +114453,7 @@
   {
     "region": "東京",
     "name": "PLAY! PARK ERIC CARLE",
-    "slug": "tokyo/setagaya/play-park-eric-carle","guide":{"catch":"絵本の世界に入り込む遊び場","enjoy":["アートの部屋で創作する","生け垣の迷路やすべり台で遊ぶ","月と星の空間を楽しむ"]},
+    "slug": "tokyo/setagaya/play-park-eric-carle","guide":{"catch": "絵本の世界に入り込む遊び場", "enjoy": ["アートの部屋で創作する", "生け垣の迷路やすべり台で遊ぶ", "月と星の空間を楽しむ"], "course": {"stay": "滞在は1.5〜2.5時間が目安", "steps": [{"t": "午前", "text": "まずはこの施設でたっぷり過ごす"}, {"t": "昼", "text": "施設内や周辺でランチ"}, {"t": "午後", "text": "時間と体力があれば近くへ", "spot": "兵庫島公園", "km": 0.4, "route": "https://www.google.com/maps/dir/?api=1&origin=35.6123325,139.6284626&destination=35.611687,139.624688"}, {"t": "帰り", "text": "もう1か所寄るなら", "spot": "世田谷区立等々力渓谷公園", "km": 1.9, "route": "https://www.google.com/maps/dir/?api=1&origin=35.6123325,139.6284626&destination=35.603938,139.646187"}]}},
     "area": "世田谷区玉川（二子玉川）",
     "address": "東京都世田谷区玉川2-21-1 二子玉川ライズ・ショッピングセンター Town Front",
     "lat": 35.6123325,
@@ -114681,7 +114681,7 @@
   {
     "region": "神奈川",
     "name": "VS PARK 横浜ワールドポーターズ店",
-    "slug": "kanagawa/yokohama-naka/vs-park-world-porters","guide":{"catch":"テレビ番組のような体感ゲーム","enjoy":["動物と競走する","的を狙うゲームに挑戦する"],"check":["着替えがあると安心"]},
+    "slug": "kanagawa/yokohama-naka/vs-park-world-porters","guide":{"catch": "テレビ番組のような体感ゲーム", "enjoy": ["動物と競走する", "的を狙うゲームに挑戦する"], "check": ["着替えがあると安心"], "course": {"stay": "滞在は1.5〜2.5時間が目安", "steps": [{"t": "午前", "text": "まずはこの施設でたっぷり過ごす"}, {"t": "昼", "text": "施設内や周辺でランチ"}, {"t": "午後", "text": "時間と体力があれば近くへ", "spot": "カップヌードルミュージアム横浜", "km": 0.1, "route": "https://www.google.com/maps/dir/?api=1&origin=35.4544425,139.6379093&destination=35.455438,139.638813"}, {"t": "帰り", "text": "もう1か所寄るなら", "spot": "アニタッチみなとみらい", "km": 0.2, "route": "https://www.google.com/maps/dir/?api=1&origin=35.4544425,139.6379093&destination=35.45356,139.63994"}]}},
     "area": "横浜市中区新港（横浜ワールドポーターズ）",
     "address": "神奈川県横浜市中区新港2-2-1 横浜ワールドポーターズ4F",
     "lat": 35.4544425,
@@ -115146,7 +115146,7 @@
   {
     "region": "神奈川",
     "name": "キッズランドUS 横浜希望が丘店",
-    "slug": "kanagawa/yokohama-asahi/kidsland-us","guide":{"catch":"室内で一日たっぷり遊ぶ","enjoy":["ボールプールで遊ぶ","乗り物やゲームを楽しむ"],"check":["休日はオープン直後が混みやすい"]},
+    "slug": "kanagawa/yokohama-asahi/kidsland-us","guide":{"catch": "室内で一日たっぷり遊ぶ", "enjoy": ["ボールプールで遊ぶ", "乗り物やゲームを楽しむ"], "check": ["休日はオープン直後が混みやすい"], "course": {"stay": "滞在は1.5〜2.5時間が目安", "steps": [{"t": "午前", "text": "まずはこの施設でたっぷり過ごす"}, {"t": "昼", "text": "施設内や周辺でランチ"}, {"t": "午後", "text": "時間と体力があれば近くへ", "spot": "横浜市こども自然公園（大池公園）", "km": 2.6, "route": "https://www.google.com/maps/dir/?api=1&origin=35.4601454,139.5098124&destination=35.45034,139.53555"}]}},
     "area": "横浜市旭区中希望が丘",
     "address": "神奈川県横浜市旭区中希望が丘177-1 K1ショッピングセンター3F",
     "lat": 35.4601454,
@@ -115263,7 +115263,7 @@
   {
     "region": "千葉",
     "name": "キッズランドUS 千葉柏店",
-    "slug": "chiba/kashiwa/kidsland-us","guide":{"catch":"赤ちゃんも小学生も遊べる室内遊園地","enjoy":["0〜3歳向けスペースでのんびり","ジャングルジムや乗り物で遊ぶ"]},
+    "slug": "chiba/kashiwa/kidsland-us","guide":{"catch": "赤ちゃんも小学生も遊べる室内遊園地", "enjoy": ["0〜3歳向けスペースでのんびり", "ジャングルジムや乗り物で遊ぶ"], "course": {"stay": "滞在は1.5〜2.5時間が目安", "steps": [{"t": "午前", "text": "まずはこの施設でたっぷり過ごす"}, {"t": "昼", "text": "施設内や周辺でランチ"}, {"t": "午後", "text": "時間と体力があれば近くへ", "spot": "旧吉田家住宅歴史公園", "km": 2.1, "route": "https://www.google.com/maps/dir/?api=1&origin=35.8822046,139.9591994&destination=35.8963089,139.974147"}, {"t": "帰り", "text": "もう1か所寄るなら", "spot": "千葉県立柏の葉公園", "km": 2.5, "route": "https://www.google.com/maps/dir/?api=1&origin=35.8822046,139.9591994&destination=35.8964042,139.9380337"}]}},
     "area": "柏市十余二",
     "address": "千葉県柏市十余二249-5 M.E.M柏店2F",
     "lat": 35.8822046,
@@ -115377,7 +115377,7 @@
   {
     "region": "千葉",
     "name": "キッズランドUS 松戸常盤平店",
-    "slug": "chiba/matsudo/kidsland-us","guide":{"catch":"買い物ついでに室内遊び","enjoy":["ボールプールやジャングルジムで遊ぶ","乗り物に乗る"]},
+    "slug": "chiba/matsudo/kidsland-us","guide":{"catch": "買い物ついでに室内遊び", "enjoy": ["ボールプールやジャングルジムで遊ぶ", "乗り物に乗る"], "course": {"stay": "滞在は1.5〜2.5時間が目安", "steps": [{"t": "午前", "text": "まずはこの施設でたっぷり過ごす"}, {"t": "昼", "text": "施設内や周辺でランチ"}, {"t": "午後", "text": "時間と体力があれば近くへ", "spot": "トランポリンパークMr.JUMP 松戸店", "km": 2.9, "route": "https://www.google.com/maps/dir/?api=1&origin=35.8019546,139.9515097&destination=35.8168,139.9251"}, {"t": "帰り", "text": "もう1か所寄るなら", "spot": "松戸市21世紀の森と広場", "km": 3.0, "route": "https://www.google.com/maps/dir/?api=1&origin=35.8019546,139.9515097&destination=35.7847,139.9264"}]}},
     "area": "松戸市常盤平",
     "address": "千葉県松戸市常盤平3-11-1 西友常盤平4F",
     "lat": 35.8019546,
@@ -119406,7 +119406,7 @@
   {
     "region": "神奈川",
     "name": "Muchu Planet ユニクロパーク 横浜ベイサイド",
-    "slug": "kanagawa/yokohama-kanazawa/muchu-planet-uniqlo-park-yokohama-bayside","guide":{"catch":"本とデジタル遊びの屋内パーク","enjoy":["描いた乗り物でレースする","光と音のボールプールで遊ぶ","地形が変わる砂遊びに熱中する"],"check":["利用には会員登録が必要（年会費あり）"]},
+    "slug": "kanagawa/yokohama-kanazawa/muchu-planet-uniqlo-park-yokohama-bayside","guide":{"catch": "本とデジタル遊びの屋内パーク", "enjoy": ["描いた乗り物でレースする", "光と音のボールプールで遊ぶ", "地形が変わる砂遊びに熱中する"], "check": ["利用には会員登録が必要（年会費あり）"], "course": {"stay": "滞在は1.5〜3時間が目安", "steps": [{"t": "午前", "text": "まずはこの施設でたっぷり過ごす"}, {"t": "昼", "text": "施設内や周辺でランチ"}, {"t": "午後", "text": "時間と体力があれば近くへ", "spot": "UNIQLO PARK 横浜ベイサイド店", "km": 0.0, "route": "https://www.google.com/maps/dir/?api=1&origin=35.379951,139.646271&destination=35.379951,139.646271"}, {"t": "帰り", "text": "もう1か所寄るなら", "spot": "富岡八幡公園こどもログハウス", "km": 1.3, "route": "https://www.google.com/maps/dir/?api=1&origin=35.379951,139.646271&destination=35.372563,139.635562"}]}},
     "area": "横浜市金沢区白帆",
     "address": "神奈川県横浜市金沢区白帆6-5 UNIQLO PARK 横浜ベイサイド 3F",
     "lat": 35.379951,
@@ -119868,7 +119868,7 @@
   {
     "region": "埼玉",
     "name": "キッズランドUS MAX 川越南古谷店",
-    "slug": "saitama/kawagoe/kidsland-us-max-minamifuruya","guide":{"catch":"広いフロアで思いきり遊ぶ","enjoy":["二階建ての大きなジャングルジムに挑戦する","40種類以上の遊具を試す"],"check":["昼食は持参が安心（口コミ）"]},
+    "slug": "saitama/kawagoe/kidsland-us-max-minamifuruya","guide":{"catch": "広いフロアで思いきり遊ぶ", "enjoy": ["二階建ての大きなジャングルジムに挑戦する", "40種類以上の遊具を試す"], "check": ["昼食は持参が安心（口コミ）"], "course": {"stay": "滞在は2〜4時間が目安", "steps": [{"t": "午前", "text": "まずはこの施設でたっぷり過ごす"}, {"t": "昼", "text": "施設内や周辺でランチ"}, {"t": "午後", "text": "時間と体力があれば近くへ", "spot": "SkyWalker7058（南古谷）", "km": 1.3, "route": "https://www.google.com/maps/dir/?api=1&origin=35.904687,139.511938&destination=35.9088,139.4991"}]}},
     "area": "川越市南古谷",
     "lat": 35.904687,
     "lng": 139.511938,
@@ -120415,7 +120415,7 @@
   {
     "region": "東京",
     "name": "KAWAII MONSTER LAND - HARAJUKU -",
-    "slug": "tokyo/shibuya/kawaii-monster-land-harajuku","guide":{"catch":"原宿の「KAWAII」の世界へ","enjoy":["ショーや音楽を楽しむ","ティーカップのライドに乗る","デコ体験に挑戦する"],"check":["60分入替制。時間指定チケットを事前に購入"]},
+    "slug": "tokyo/shibuya/kawaii-monster-land-harajuku","guide":{"catch": "原宿の「KAWAII」の世界へ", "enjoy": ["ショーや音楽を楽しむ", "ティーカップのライドに乗る", "デコ体験に挑戦する"], "check": ["60分入替制。時間指定チケットを事前に購入"], "course": {"stay": "滞在は1〜1.5時間が目安", "steps": [{"t": "午前", "text": "まずはこの施設でたっぷり過ごす"}, {"t": "昼", "text": "施設内や周辺でランチ"}, {"t": "午後", "text": "時間と体力があれば近くへ", "spot": "新宿中央公園", "km": 2.4, "route": "https://www.google.com/maps/dir/?api=1&origin=35.671188,139.704312&destination=35.689312,139.689938"}, {"t": "帰り", "text": "もう1か所寄るなら", "spot": "べるべるパーク新宿本店", "km": 2.6, "route": "https://www.google.com/maps/dir/?api=1&origin=35.671188,139.704312&destination=35.6947,139.702"}], "rain": {"t": "雨の日", "text": "屋内の施設に切り替えるなら", "spot": "しゅみの森 東新宿店", "km": 3.0, "route": "https://www.google.com/maps/dir/?api=1&origin=35.671188,139.704312&destination=35.697605,139.708923"}}},
     "area": "渋谷区神宮前",
     "address": "東京都渋谷区神宮前1-16-4 竹下通りスクエア地下1階",
     "lat": 35.671188,
@@ -121577,7 +121577,7 @@
   {
     "region": "神奈川",
     "name": "キッズランドUS 神奈川厚木店",
-    "slug": "kanagawa/atsugi/kidsland-us","guide":{"catch":"遊びがぎゅっと詰まった室内遊園地","enjoy":["スーパージャングルジムに挑戦する","エアートランポリンで跳ぶ","卓球やカラオケで盛り上がる"]},
+    "slug": "kanagawa/atsugi/kidsland-us","guide":{"catch": "遊びがぎゅっと詰まった室内遊園地", "enjoy": ["スーパージャングルジムに挑戦する", "エアートランポリンで跳ぶ", "卓球やカラオケで盛り上がる"], "course": {"stay": "滞在は2〜4時間が目安", "steps": [{"t": "午前", "text": "まずはこの施設でたっぷり過ごす"}, {"t": "昼", "text": "施設内や周辺でランチ"}, {"t": "午後", "text": "時間と体力があれば近くへ", "spot": "厚木市子ども科学館", "km": 0.1, "route": "https://www.google.com/maps/dir/?api=1&origin=35.4421816,139.3666588&destination=35.440976,139.366517"}, {"t": "帰り", "text": "もう1か所寄るなら", "spot": "海老名運動公園", "km": 1.8, "route": "https://www.google.com/maps/dir/?api=1&origin=35.4421816,139.3666588&destination=35.429167,139.378278"}]}},
     "area": "厚木市中町",
     "address": "神奈川県厚木市中町1-5-10 厚木ガーデンシティー6F",
     "lat": 35.4421816,
@@ -122029,7 +122029,7 @@
   {
     "region": "神奈川",
     "name": "ザキッズ 横浜ノースポートモール店",
-    "slug": "kanagawa/yokohama-tsuzuki/the-kids-northport-mall","guide":{"catch":"0歳から遊べる室内の遊び場","enjoy":["巨大ジャングルジムで遊ぶ","ボールプールや乗り物を楽しむ"],"check":["休日や雨の日は混みやすい（口コミ）"]},
+    "slug": "kanagawa/yokohama-tsuzuki/the-kids-northport-mall","guide":{"catch": "0歳から遊べる室内の遊び場", "enjoy": ["巨大ジャングルジムで遊ぶ", "ボールプールや乗り物を楽しむ"], "check": ["休日や雨の日は混みやすい（口コミ）"], "course": {"stay": "滞在は1.5〜3時間が目安", "steps": [{"t": "午前", "text": "まずはこの施設でたっぷり過ごす"}, {"t": "昼", "text": "施設内や周辺でランチ"}, {"t": "午後", "text": "時間と体力があれば近くへ", "spot": "鴨池公園こどもログハウス「かもいけランド」", "km": 1.8, "route": "https://www.google.com/maps/dir/?api=1&origin=35.552062,139.579438&destination=35.543515,139.56288"}, {"t": "帰り", "text": "もう1か所寄るなら", "spot": "崎陽軒横浜工場見学", "km": 1.9, "route": "https://www.google.com/maps/dir/?api=1&origin=35.552062,139.579438&destination=35.535,139.575"}]}},
     "area": "横浜市都筑区中川中央",
     "address": "神奈川県横浜市都筑区中川中央1-25-1 ノースポート・モール 3F",
     "lat": 35.552062,
@@ -122147,7 +122147,7 @@
   {
     "region": "東京",
     "name": "HADO ARENA お台場店",
-    "slug": "tokyo/minato/hado-arena-odaiba","guide":{"catch":"エナジーボールを撃ち合うARスポーツ","enjoy":["親子チームで対戦する","体を動かしてボールを撃つ"],"check":["予約制"]},
+    "slug": "tokyo/minato/hado-arena-odaiba","guide":{"catch": "エナジーボールを撃ち合うARスポーツ", "enjoy": ["親子チームで対戦する", "体を動かしてボールを撃つ"], "check": ["予約制"], "course": {"stay": "滞在は1〜2時間が目安", "steps": [{"t": "午前", "text": "まずはこの施設でたっぷり過ごす"}, {"t": "昼", "text": "施設内や周辺でランチ"}, {"t": "午後", "text": "時間と体力があれば近くへ", "spot": "ザキッズ お台場デックス東京ビーチ店", "km": 0.1, "route": "https://www.google.com/maps/dir/?api=1&origin=35.628063,139.774563&destination=35.629,139.774"}, {"t": "帰り", "text": "もう1か所寄るなら", "spot": "うんこミュージアム TOKYO", "km": 0.1, "route": "https://www.google.com/maps/dir/?api=1&origin=35.628063,139.774563&destination=35.627,139.7745"}]}},
     "area": "港区台場",
     "address": "東京都港区台場1-7-1 アクアシティお台場 東エリア5F",
     "lat": 35.628063,
@@ -122373,7 +122373,7 @@
   {
     "region": "東京",
     "name": "JOYPOLIS SPORTS X",
-    "slug": "tokyo/minato/joypolis-sports-x","guide":{"catch":"光と映像の中で体を動かす","enjoy":["デジタルスポーツに挑戦する","家族で得点を競う"],"check":["再入場はできません"]},
+    "slug": "tokyo/minato/joypolis-sports-x","guide":{"catch": "光と映像の中で体を動かす", "enjoy": ["デジタルスポーツに挑戦する", "家族で得点を競う"], "check": ["再入場はできません"], "course": {"stay": "滞在は2〜3時間が目安", "steps": [{"t": "午前", "text": "まずはこの施設でたっぷり過ごす"}, {"t": "昼", "text": "施設内や周辺でランチ"}, {"t": "午後", "text": "時間と体力があれば近くへ", "spot": "動物たちが暮らす森 アニミル お台場店", "km": 0.0, "route": "https://www.google.com/maps/dir/?api=1&origin=35.6290767,139.7758997&destination=35.6290905,139.775797"}, {"t": "帰り", "text": "もう1か所寄るなら", "spot": "レゴランド・ディスカバリーセンター東京", "km": 0.0, "route": "https://www.google.com/maps/dir/?api=1&origin=35.6290767,139.7758997&destination=35.629188,139.775938"}], "rain": {"t": "雨の日", "text": "屋内の施設に切り替えるなら", "spot": "HADO ARENA お台場店", "km": 0.2, "route": "https://www.google.com/maps/dir/?api=1&origin=35.6290767,139.7758997&destination=35.628063,139.774563"}}},
     "area": "港区台場",
     "address": "東京都港区台場1-6-1 デックス東京ビーチ アイランドモール 5F",
     "lat": 35.6290767,
@@ -122484,7 +122484,7 @@
   {
     "region": "神奈川",
     "name": "THE MOVEUM YOKOHAMA",
-    "slug": "kanagawa/yokohama-naka/the-moveum-yokohama","guide":{"catch":"映像と音楽に包まれるアート体験","enjoy":["360度の映像に包まれる","大きな画面で名画の世界を味わう"],"check":["上映作品と時間は公式サイトで確認を"]},
+    "slug": "kanagawa/yokohama-naka/the-moveum-yokohama","guide":{"catch": "映像と音楽に包まれるアート体験", "enjoy": ["360度の映像に包まれる", "大きな画面で名画の世界を味わう"], "check": ["上映作品と時間は公式サイトで確認を"], "course": {"stay": "滞在は1〜2時間が目安", "steps": [{"t": "午前", "text": "まずはこの施設でたっぷり過ごす"}, {"t": "昼", "text": "施設内や周辺でランチ"}, {"t": "午後", "text": "時間と体力があれば近くへ", "spot": "山下公園", "km": 0.8, "route": "https://www.google.com/maps/dir/?api=1&origin=35.4500792,139.6575824&destination=35.4453,139.6503"}, {"t": "帰り", "text": "もう1か所寄るなら", "spot": "アニタッチみなとみらい", "km": 1.7, "route": "https://www.google.com/maps/dir/?api=1&origin=35.4500792,139.6575824&destination=35.45356,139.63994"}]}},
     "area": "横浜市中区山下町",
     "address": "神奈川県横浜市中区山下町279-9 山下ふ頭4号上屋",
     "lat": 35.4500792,
@@ -123149,7 +123149,7 @@
   {
     "region": "千葉",
     "name": "トランポランドTOKYO BAYSIDE",
-    "slug": "chiba/urayasu/trampoland-tokyo-bayside","guide":{"catch":"思いきり跳べるトランポリンパーク","enjoy":["ビッグトランポリンで跳ぶ","壁を駆け上がるように跳ぶ","小さい子は「園児さんエリア」へ"],"check":["専用ソックスが必須"]},
+    "slug": "chiba/urayasu/trampoland-tokyo-bayside","guide":{"catch": "思いきり跳べるトランポリンパーク", "enjoy": ["ビッグトランポリンで跳ぶ", "壁を駆け上がるように跳ぶ", "小さい子は「園児さんエリア」へ"], "check": ["専用ソックスが必須"], "course": {"stay": "滞在は1〜2時間が目安", "steps": [{"t": "午前", "text": "まずはこの施設でたっぷり過ごす"}, {"t": "昼", "text": "施設内や周辺でランチ"}, {"t": "午後", "text": "時間と体力があれば近くへ", "spot": "浦安市高洲海浜公園", "km": 1.4, "route": "https://www.google.com/maps/dir/?api=1&origin=35.6418552,139.9307746&destination=35.631829,139.920743"}, {"t": "帰り", "text": "もう1か所寄るなら", "spot": "浦安市交通公園", "km": 2.2, "route": "https://www.google.com/maps/dir/?api=1&origin=35.6418552,139.9307746&destination=35.6484,139.9083"}]}},
     "area": "浦安市日の出",
     "address": "〒279-0013 千葉県浦安市日の出5-7-7 マリナガーデン新浦安内",
     "lat": 35.6418552,
@@ -123380,7 +123380,7 @@
   {
     "region": "東京",
     "name": "ASOBono!（アソボーノ）",
-    "slug": "tokyo/bunkyo/asobono-tokyo-dome-city","guide":{"catch":"赤ちゃんから遊べる大型の室内施設","enjoy":["約4万個のボールプールで遊ぶ","おままごとの街でごっこ遊び","プラレールに熱中する"],"check":["受付は閉館の70分前まで"]},
+    "slug": "tokyo/bunkyo/asobono-tokyo-dome-city","guide":{"catch": "赤ちゃんから遊べる大型の室内施設", "enjoy": ["約4万個のボールプールで遊ぶ", "おままごとの街でごっこ遊び", "プラレールに熱中する"], "check": ["受付は閉館の70分前まで"], "course": {"stay": "滞在は1〜2時間が目安", "steps": [{"t": "午前", "text": "まずはこの施設でたっぷり過ごす"}, {"t": "昼", "text": "施設内や周辺でランチ"}, {"t": "午後", "text": "時間と体力があれば近くへ", "spot": "Space Travelium TeNQ（スペーストラベリウム テンキュー）", "km": 0.3, "route": "https://www.google.com/maps/dir/?api=1&origin=35.703938,139.754688&destination=35.7056,139.7519"}, {"t": "帰り", "text": "もう1か所寄るなら", "spot": "印刷博物館", "km": 1.4, "route": "https://www.google.com/maps/dir/?api=1&origin=35.703938,139.754688&destination=35.709331,139.741354"}]}},
     "area": "文京区後楽",
     "address": "東京都文京区後楽1-3-61 東京ドームシティ内",
     "lat": 35.703938,
@@ -124106,7 +124106,7 @@
   {
     "region": "東京",
     "name": "東京メガイルミ",
-    "slug": "tokyo/shinagawa/tokyo-mega-illumi","guide":{"catch":"冬の夜を彩る大きなイルミネーション","enjoy":["光のトンネルを歩く","噴水ショーを見る","ポニーとふれあう"],"check":["営業日がとびとび。公式カレンダーで確認を"]},
+    "slug": "tokyo/shinagawa/tokyo-mega-illumi","guide":{"catch": "冬の夜を彩る大きなイルミネーション", "enjoy": ["光のトンネルを歩く", "噴水ショーを見る", "ポニーとふれあう"], "check": ["営業日がとびとび。公式カレンダーで確認を"], "course": {"stay": "滞在は1〜2時間が目安", "steps": [{"t": "午前", "text": "まずはこの施設でたっぷり過ごす"}, {"t": "昼", "text": "施設内や周辺でランチ"}, {"t": "午後", "text": "時間と体力があれば近くへ", "spot": "しながわ区民公園", "km": 0.3, "route": "https://www.google.com/maps/dir/?api=1&origin=35.5926918,139.7419243&destination=35.592062,139.739062"}, {"t": "帰り", "text": "もう1か所寄るなら", "spot": "しながわ水族館", "km": 0.6, "route": "https://www.google.com/maps/dir/?api=1&origin=35.5926918,139.7419243&destination=35.588588,139.737265"}], "rain": {"t": "雨の日", "text": "屋内の施設に切り替えるなら", "spot": "IKUMOやしお", "km": 1.0, "route": "https://www.google.com/maps/dir/?api=1&origin=35.5926918,139.7419243&destination=35.596687,139.752063"}}},
     "area": "品川区勝島",
     "address": "東京都品川区勝島2-1-2（大井競馬場）",
     "lat": 35.5926918,
@@ -144232,7 +144232,7 @@
   {
     "region": "東京",
     "name": "京王れーるランド",
-    "slug": "tokyo/hino/keio-rail-land","guide":{"catch":"電車好きの子が夢中になる施設","enjoy":["運転シミュレーターに挑戦する","ジオラマや実車を眺める","屋外のミニ電車に乗る"],"check":["専用駐車場はありません"]},
+    "slug": "tokyo/hino/keio-rail-land","guide":{"catch": "電車好きの子が夢中になる施設", "enjoy": ["運転シミュレーターに挑戦する", "ジオラマや実車を眺める", "屋外のミニ電車に乗る"], "check": ["専用駐車場はありません"], "course": {"stay": "滞在は1.5〜3時間が目安", "steps": [{"t": "午前", "text": "まずはこの施設でたっぷり過ごす"}, {"t": "昼", "text": "施設内や周辺でランチ"}, {"t": "午後", "text": "時間と体力があれば近くへ", "spot": "日野中央公園", "km": 2.6, "route": "https://www.google.com/maps/dir/?api=1&origin=35.648938,139.404562&destination=35.6705761,139.3940592"}, {"t": "帰り", "text": "もう1か所寄るなら", "spot": "東京あそびマーレ", "km": 2.8, "route": "https://www.google.com/maps/dir/?api=1&origin=35.648938,139.404562&destination=35.6236,139.4001"}], "rain": {"t": "雨の日", "text": "屋内の施設に切り替えるなら", "spot": "BOOTVERSE（ブートバース）多摩センター新丘の上パティオ店", "km": 3.5, "route": "https://www.google.com/maps/dir/?api=1&origin=35.648938,139.404562&destination=35.62289,139.426361"}}},
     "area": "日野市程久保（多摩動物公園駅前）",
     "address": "東京都日野市程久保3-36-39",
     "lat": 35.648938,
