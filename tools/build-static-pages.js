@@ -357,7 +357,7 @@ function facilityPage(row) {
   h = h.replace('</head>', toApp + '</head>');
   const g = s.guide || {};
   const sgList = a => `<ul class="sg-list">${a.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
-  if (s.guide) h = h.replace('</head>', '<style>.sg-pick{border:2px solid #E8A33D;border-radius:14px;padding:12px;margin:12px 0;font-size:13px;line-height:1.7}.sg-pick h2{font-size:14px;margin:0 0 4px}.sg-pick summary{font-weight:700;cursor:pointer;padding:6px 0}.sg-pick small{color:#6b6259}.sg-ticket{margin:10px 0}.sg-ticket .dg-ticket{display:flex;width:100%;box-sizing:border-box;justify-content:center;min-height:48px;align-items:center}.sg-catch{font-size:16px;font-weight:700;line-height:1.6;margin:12px 0 6px}.sg-list{margin:4px 0 8px;padding-left:1.3em;line-height:1.7;font-size:13px}.sg-h{font-size:14px;margin:8px 0 2px}.sg-row{font-size:13px;line-height:1.6;margin-top:6px}</style>\n</head>');
+  if (s.guide) h = h.replace('</head>', '<style>.sg-course{border:1px solid #E7DFCF;border-radius:12px;padding:8px 12px;margin:12px 0;font-size:13px;line-height:1.7}.sg-course summary{font-weight:700;font-size:14px;cursor:pointer;padding:6px 0}.sg-step{margin:8px 0}.sg-pick{border:2px solid #E8A33D;border-radius:14px;padding:12px;margin:12px 0;font-size:13px;line-height:1.7}.sg-pick h2{font-size:14px;margin:0 0 4px}.sg-pick summary{font-weight:700;cursor:pointer;padding:6px 0}.sg-pick small{color:#6b6259}.sg-ticket{margin:10px 0}.sg-ticket .dg-ticket{display:flex;width:100%;box-sizing:border-box;justify-content:center;min-height:48px;align-items:center}.sg-catch{font-size:16px;font-weight:700;line-height:1.6;margin:12px 0 6px}.sg-list{margin:4px 0 8px;padding-left:1.3em;line-height:1.7;font-size:13px}.sg-h{font-size:14px;margin:8px 0 2px}.sg-row{font-size:13px;line-height:1.6;margin-top:6px}</style>\n</head>');
   h += `<nav class="breadcrumb">
   <a href="${BASE}">おでかけナビ</a> ／ <a href="${BASE}${row.prefSlug}/">${esc(row.prefFull)}</a> ／ <a href="${BASE}${row.prefSlug}/${row.citySlug}/">${esc(row.city)}</a> ／ ${esc(s.name)}
 </nav>
@@ -395,6 +395,10 @@ function facilityPage(row) {
   const fam = [['兄弟で', g.siblings], ['屋内・屋外', g.place]].filter(r => r[1]);
   if (fam.length) parts.push(block('🧒 兄弟・屋内外', fam.map(r => `<p>${r[0]}：${esc(r[1])}</p>`).join('')));
   if (g.check) parts.push(block('📝 行く前に確認したいこと', sgList(g.check)));
+  if (g.course) {
+    const c = g.course, row = x => `<div class="sg-step"><b>${esc(x.t)}</b>　${esc(x.text)}${x.spot ? `<br><a href="${BASE}?spot=${encodeURIComponent(x.spot)}">${esc(x.spot)}</a>${x.km ? `（直線約${x.km}km・<a href="${esc(x.route)}" rel="noopener">経路と時間</a>）` : ''}` : ''}</div>`;
+    parts.push(`<details class="sg-course"><summary>🗺 1日モデルコース（周辺スポット）</summary><p>${esc(c.stay)}</p>${c.steps.map(row).join('')}${row(c.rain)}<small>移動時間は経路で確認してください。周辺施設の営業日も事前にご確認を。</small></details>`);
+  }
   h += parts.join('');
   const BK = { asoview: 'あそびゅー！', jalan: 'じゃらん' };
   const bl = s.bookingLinks ? Object.keys(s.bookingLinks).filter(k => BK[k] && s.bookingLinks[k]) : [];
