@@ -397,7 +397,7 @@ function facilityPage(row) {
   if (g.check) parts.push(block('📝 行く前に確認したいこと', sgList(g.check)));
   if (g.course) {
     const c = g.course, row = x => `<div class="sg-step"><b>${esc(x.t)}</b>　${esc(x.text)}${x.spot ? `<br><a href="${BASE}?spot=${encodeURIComponent(x.spot)}">${esc(x.spot)}</a>${x.km ? `（直線約${x.km}km・<a href="${esc(x.route)}" rel="noopener">経路と時間</a>）` : ''}` : ''}</div>`;
-    parts.push(`<details class="sg-course"><summary>🗺 1日モデルコース（周辺スポット）</summary><p>${esc(c.stay)}</p>${c.steps.map(row).join('')}${row(c.rain)}<small>移動時間は経路で確認してください。周辺施設の営業日も事前にご確認を。</small></details>`);
+    parts.push(`<details class="sg-course"><summary>🗺 1日モデルコース（周辺スポット）</summary><p>${esc(c.stay)}</p>${c.steps.map(row).join('')}${c.rain ? row(c.rain) : ''}<small>移動時間は経路で確認してください。周辺施設の営業日も事前にご確認を。</small></details>`);
   }
   h += parts.join('');
   const BK = { asoview: 'あそびゅー！', jalan: 'じゃらん' };
