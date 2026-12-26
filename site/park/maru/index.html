@@ -73,6 +73,11 @@ h1{margin:0;font-size:clamp(22px,6.4vw,30px);font-weight:900;letter-spacing:.04e
 @media (prefers-reduced-motion:reduce){.drawer,#scrim{transition:none}}
 
 .scr.c{align-items:center}
+.note{margin:0;text-align:center;font-size:clamp(12px,3.5vw,14px);font-weight:900;line-height:1.5;white-space:nowrap}
+.hand{flex:none;width:min(100%,380px);display:flex;gap:8px}
+.hand .btn{height:88px;padding:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.hand b{height:52px;display:grid;place-items:center}
+.hand .btn.on{background:var(--paper2);outline:4px solid var(--sky)}
 #board{flex:none;width:min(100%,380px);display:grid;grid-template-columns:repeat(3,1fr);padding:6px;background:var(--white);border:3px solid var(--edge);border-radius:22px;box-shadow:0 5px 0 var(--edge)}
 .cell{aspect-ratio:1;display:grid;place-items:center;padding:0;border:0;border-radius:12px;background:transparent;font:inherit;font-size:clamp(48px,16vw,72px);font-weight:900;line-height:1;cursor:pointer}
 .cell:nth-child(3n+1),.cell:nth-child(3n+2){border-right:6px solid var(--edge);border-top-right-radius:0;border-bottom-right-radius:0}
@@ -82,6 +87,14 @@ h1{margin:0;font-size:clamp(22px,6.4vw,30px);font-weight:900;letter-spacing:.04e
 .cell.w{background:var(--paper2)}
 @media (prefers-reduced-motion:reduce){.cell.m0,.cell.m1{animation:none}}
 
+.pc{display:grid;place-items:center;aspect-ratio:1;border-radius:50%;border:3px solid var(--edge);line-height:1}
+.pc.p0{background:var(--sky)}.pc.p1{background:var(--tomato)}
+.cell .pc.s1{width:58%;font-size:clamp(26px,8.5vw,38px)}
+.cell .pc.s2{width:74%;font-size:clamp(36px,12vw,54px)}
+.cell .pc.s3{width:92%;font-size:clamp(48px,16vw,72px)}
+.hand .pc.s1{width:32px;font-size:19px}
+.hand .pc.s2{width:42px;font-size:26px}
+.hand .pc.s3{width:52px;font-size:34px}
 </style>
 </head>
 <body data-game="maru">
@@ -95,6 +108,11 @@ h1{margin:0;font-size:clamp(22px,6.4vw,30px);font-weight:900;letter-spacing:.04e
       <button class="chip sel" data-first="1">さきに</button>
       <button class="chip" data-first="0">あとで</button>
     </div>
+    <div class="chips2" id="rule">
+      <button class="chip sel" data-kb="0">ふつう</button>
+      <button class="chip" data-kb="1">ぱくっ！</button>
+    </div>
+    <p class="note" id="note" hidden>🦁＞🐱＞🐭でかぶせて、同じ色を3つならべよう</p>
     <button class="btn big" style="background:var(--mint)" data-mode="cpu" data-lv="0">🐣 やさしい</button>
     <button class="btn big" style="background:var(--paper2)" data-mode="cpu" data-lv="1">🦊 ふつう</button>
     <button class="btn big" style="background:var(--tomato);color:#fff" data-mode="cpu" data-lv="2">🐲 つよい</button>
@@ -103,6 +121,7 @@ h1{margin:0;font-size:clamp(22px,6.4vw,30px);font-weight:900;letter-spacing:.04e
   <div class="scr c" id="play" hidden>
     <div class="msg" id="msg" role="status" aria-live="polite"></div>
     <div id="board"></div>
+    <div class="hand" id="hand" hidden></div>
   </div>
 </main>
 <div class="ren" id="result"><div class="rbox">
@@ -124,7 +143,9 @@ function $(id) { return document.getElementById(id); }
   var L = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
   var MK = ["○", "×"];
   // turn 0 = ○（さきに）, turn 1 = ×
-  var S = { mode: "cpu", lv: 1, first: true, b: [], turn: 0, busy: true, human: 0 };
+  var S = { mode: "cpu", lv: 1, first: true, b: [], turn: 0, busy: true, human: 0, kb: false, sz: [], hand: [], sel: 0 };
+  var NM = ["", "ねずみ", "ねこ", "ライオン"], AN = ["", "🐭", "🐱", "🦁"], TM = ["あお", "あか"];
+  function piece(t, s) { return '<span class="pc p' + t + ' s' + s + '" aria-hidden="true">' + AN[s] + '</span>'; }
   var timer = 0, bd = $("board");
 
   function win(b) {
@@ -182,6 +203,74 @@ function $(id) { return document.getElementById(id); }
     return pick(c);
   }
 
+  // ぱくっ！モード：b=持ち主, z=大きさ, h=手持ち[だれ][大きさ]
+  function moves(b, z, h, who) {
+    var m = [];
+    for (var s = 3; s >= 1; s--) if (h[who][s]) for (var i = 0; i < 9; i++) if (z[i] < s) m.push([i, s]);
+    return m;
+  }
+  function score(b, z, me) {
+    var v = 0;
+    for (var i = 0; i < 8; i++) {
+      var a = 0, c = 0;
+      for (var j = 0; j < 3; j++) { var k = L[i][j]; if (b[k] === me) a++; else if (b[k] != null) c++; }
+      if (!c) v += a * a;
+      if (!a) v -= c * c;
+    }
+    return v;
+  }
+  // m を打ったときの who から見た点数（先読み）
+  function look(b, z, h, who, m, d, al, be) {
+    var i = m[0], s = m[1], ob = b[i], oz = z[i], v;
+    b[i] = who; z[i] = s; h[who][s]--;
+    if (win(b)) v = 1000 + d;
+    else if (!d) v = score(b, z, who);
+    else {
+      var n = moves(b, z, h, 1 - who);
+      if (!n.length) v = score(b, z, who);
+      else {
+        var best = -9999, lo = -be;
+        for (var k = 0; k < n.length && best < -al; k++) {
+          best = Math.max(best, look(b, z, h, 1 - who, n[k], d - 1, Math.max(lo, best), -al));
+        }
+        v = -best;
+      }
+    }
+    b[i] = ob; z[i] = oz; h[who][s]++;
+    return v;
+  }
+  function cpuKb() {
+    var me = S.turn, m = moves(S.b, S.sz, S.hand, me);
+    if (S.lv === 0 || (S.lv === 1 && Math.random() < 0.3)) return pick(m);
+    var d = S.lv === 1 ? 1 : 3, best = -99999, c = [];
+    for (var i = 0; i < m.length; i++) {
+      var v = look(S.b, S.sz, S.hand, me, m[i], d, -99999, 99999);
+      if (v > best) { best = v; c = [m[i]]; } else if (v === best) c.push(m[i]);
+    }
+    return pick(c);
+  }
+  function drawHand() {
+    var t = S.turn, h = S.hand[t], html = "";
+    if (!h[S.sel]) S.sel = h[3] ? 3 : h[2] ? 2 : 1;
+    for (var s = 3; s >= 1; s--) {
+      html += '<button type="button" class="btn' + (S.sel === s && !S.busy ? " on" : "") + '" data-s="' + s + '"' +
+        (h[s] && !S.busy ? "" : " disabled") + ' aria-pressed="' + (S.sel === s) + '"><b>' + piece(t, s) + '</b><span>' + NM[s] + ' ×' + h[s] + '</span></button>';
+    }
+    $("hand").innerHTML = html;
+  }
+  function placeKb(i, s) {
+    var t = S.turn, c = bd.children[i];
+    S.b[i] = t; S.sz[i] = s; S.hand[t][s]--;
+    c.innerHTML = piece(t, s);
+    c.className = "cell"; void c.offsetWidth; c.className = "cell m" + t;
+    c.setAttribute("aria-label", "マス" + (i + 1) + " " + TM[t] + "の" + NM[s]);
+    var w = win(S.b);
+    if (w) { drawHand(); finish(w); return; }
+    if (moves(S.b, S.sz, S.hand, 1 - t).length) S.turn = 1 - t;
+    else if (!moves(S.b, S.sz, S.hand, t).length) { finish(null); return; }
+    next();
+  }
+
   function msg(t) { $("msg").textContent = t; }
 
   function build() {
@@ -189,6 +278,10 @@ function $(id) { return document.getElementById(id); }
     var h = "";
     for (var i = 0; i < 9; i++) h += '<button class="cell" type="button" data-i="' + i + '" aria-label="マス' + (i + 1) + '"></button>';
     bd.innerHTML = h;
+    S.sz = [0, 0, 0, 0, 0, 0, 0, 0, 0];
+    S.hand = [[0, 2, 2, 2], [0, 2, 2, 2]];
+    S.sel = 3;
+    $("hand").hidden = !S.kb;
   }
 
   function place(i) {
@@ -205,9 +298,13 @@ function $(id) { return document.getElementById(id); }
   function next() {
     if (S.mode === "cpu" && S.turn !== S.human) {
       S.busy = true; msg("🤔 …");
-      timer = setTimeout(function () { place(cpuPick()); }, 650);
+      if (S.kb) drawHand();
+      timer = setTimeout(function () {
+        if (S.kb) { var m = cpuKb(); placeKb(m[0], m[1]); } else place(cpuPick());
+      }, 650);
     } else {
-      S.busy = false; msg((S.turn ? "🟠 " : "🔵 ") + MK[S.turn] + " の ばん");
+      S.busy = false; msg(S.kb ? (S.turn ? "🔴 " : "🔵 ") + TM[S.turn] + " の ばん" : (S.turn ? "🟠 " : "🔵 ") + MK[S.turn] + " の ばん");
+      if (S.kb) drawHand();
     }
   }
 
@@ -218,7 +315,7 @@ function $(id) { return document.getElementById(id); }
       for (var j = 0; j < 3; j++) bd.children[w[j]].className += " w";
       var who = S.b[w[0]];
       if (S.mode === "cpu") { em = who === S.human ? "🎉" : "😢"; t = who === S.human ? "かち！" : "まけ…"; }
-      else { em = "🎉"; t = MK[who] + " の かち！"; }
+      else { em = "🎉"; t = (S.kb ? TM[who] : MK[who]) + " の かち！"; }
     } else { em = "🤝"; t = "ひきわけ"; }
     timer = setTimeout(function () {
       $("rEm").textContent = em; $("rT").textContent = t;
@@ -243,6 +340,7 @@ function $(id) { return document.getElementById(id); }
     var c = e.target.closest ? e.target.closest(".cell") : null;
     if (!c || S.busy) return;
     var i = +c.getAttribute("data-i");
+    if (S.kb) { if (S.sz[i] < S.sel) placeKb(i, S.sel); return; }
     if (S.b[i] != null) return;
     place(i);
   };
@@ -252,6 +350,20 @@ function $(id) { return document.getElementById(id); }
     order[i].onclick = function () {
       S.first = this.getAttribute("data-first") === "1";
       for (var j = 0; j < order.length; j++) order[j].className = "chip" + (order[j] === this ? " sel" : "");
+    };
+  }
+  $("hand").onclick = function (e) {
+    var c = e.target.closest("[data-s]");
+    if (!c || S.busy) return;
+    S.sel = +c.getAttribute("data-s");
+    drawHand();
+  };
+  var rules = $("rule").querySelectorAll(".chip");
+  for (var r = 0; r < rules.length; r++) {
+    rules[r].onclick = function () {
+      S.kb = this.getAttribute("data-kb") === "1";
+      $("note").hidden = !S.kb;
+      for (var j = 0; j < rules.length; j++) rules[j].className = "chip" + (rules[j] === this ? " sel" : "");
     };
   }
   var modes = document.querySelectorAll("[data-mode]");
