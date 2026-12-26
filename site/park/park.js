@@ -139,8 +139,34 @@
     }, { passive: false });
   }
 
+  /* オフライン対応：パークのどのページを開いても、全ゲームを まとめて保存する */
+  function offline() {
+    if (!("serviceWorker" in navigator)) return;
+    var note = null, lead = document.querySelector(".ah-lead");
+    if (lead) {
+      note = document.createElement("p");
+      note.setAttribute("role", "status");
+      note.style.fontSize = "13px";
+      lead.parentNode.appendChild(note);
+    }
+    function say(t) { if (note) note.textContent = t; }
+
+    navigator.serviceWorker.register(new URL("sw.js", ROOT).href).then(function () {
+      return navigator.serviceWorker.ready;
+    }).then(function (reg) {
+      if (!navigator.onLine) { say("📴 オフラインで あそんでいます"); return; }
+      say("⏳ オフライン用に ほぞん中…");
+      var ch = new MessageChannel();
+      ch.port1.onmessage = function (e) {
+        say(e.data.failed.length ? "⚠️ 一部を ほぞんできませんでした" : "✅ オフラインでも あそべます");
+      };
+      reg.active.postMessage({ type: "precache", pages: [ROOT].concat(GAMES.map(gameUrl)) }, [ch.port2]);
+    }).catch(function () {});
+  }
+
   noZoom();
   renderHub();
   fillDrawer();
   shareUrl();
+  offline();
 })();
