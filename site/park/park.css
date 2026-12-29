@@ -86,3 +86,14 @@
   background:var(--coral);border:2.5px solid var(--edge);box-shadow:0 4px 0 var(--edge);color:#fff;font-size:15px;font-weight:900;text-decoration:none;
   transition:transform .08s,box-shadow .08s}
 .park-hub .ps-btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--edge)}
+
+/* ---- ゲーム一覧：2列のタイル（数が増えても見わたしやすい） ---- */
+.park-hub #games{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}
+.park-hub #games .ah-card{flex-direction:column;justify-content:center;gap:8px;min-height:126px;padding:12px 8px;text-align:center}
+.park-hub #games .ah-ic{width:66px;height:66px;font-size:38px}
+.park-hub #games .ah-tx{flex:none;width:100%}
+.park-hub #games .ah-tx b{font-size:14.5px;line-height:1.35}
+.park-hub #games .ah-tx span,.park-hub #games .ah-go{display:none}
+.park-hub #games .ah-soon{grid-column:1/-1;flex-direction:row;min-height:0}
+.park-hub #games .ah-soon .ah-ic{width:36px;height:36px;font-size:20px}
+.park-hub #games .ah-soon .ah-tx{width:auto}

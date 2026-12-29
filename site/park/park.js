@@ -6,6 +6,14 @@
 
   var GAMES = [
     {
+      id: "guragura",
+      path: "guragura/",
+      icon: "🏝️",
+      tint: "#D5F0FF",
+      name: "ぐらぐら島！",
+      desc: "どうぶつを 島に つんでいこう！ どこまで つめるかな？"
+    },
+    {
       id: "kao",
       path: "kao/",
       icon: "🙂",
@@ -34,8 +42,8 @@
       path: "meiro/",
       icon: "🐥",
       tint: "#CDEFE2",
-      name: "めいろ",
-      desc: "ゆびで なぞって ゴールへ！ タイムも はかれるよ"
+      name: "はこべ！ふしぎなボール",
+      desc: "ゆびで かぜを おくって ボールを ゴールへ！"
     },
     {
       id: "maru",
