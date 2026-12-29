@@ -6,28 +6,12 @@
 
   var GAMES = [
     {
-      id: "guragura",
-      path: "guragura/",
-      icon: "🏝️",
-      tint: "#D5F0FF",
-      name: "ぐらぐら島！",
-      desc: "どうぶつを 島に つんでいこう！ どこまで つめるかな？"
-    },
-    {
       id: "kao",
       path: "kao/",
       icon: "🙂",
       tint: "#FFE3A8",
       name: "へんがおメーカー",
       desc: "ばんごうを おすだけ！ さいごに かおが わかるよ。ハズレが でると おもしろがおに！"
-    },
-    {
-      id: "oekaki",
-      path: "oekaki/",
-      icon: "🖍️",
-      tint: "#FFE0F0",
-      name: "おえかき",
-      desc: "じゆうがき・ぬりえ・なぞりがき。かいた え は のこせるよ！"
     },
     {
       id: "camera",
@@ -38,12 +22,28 @@
       desc: "カメラで ミラーや へんがおに へんしん！"
     },
     {
+      id: "oekaki",
+      path: "oekaki/",
+      icon: "🖍️",
+      tint: "#FFE0F0",
+      name: "おえかき",
+      desc: "じゆうがき・ぬりえ・なぞりがき。かいた え は のこせるよ！"
+    },
+    {
       id: "meiro",
       path: "meiro/",
       icon: "🐥",
       tint: "#CDEFE2",
       name: "はこべ！ふしぎなボール",
       desc: "ゆびで かぜを おくって ボールを ゴールへ！"
+    },
+    {
+      id: "guragura",
+      path: "guragura/",
+      icon: "🏝️",
+      tint: "#D5F0FF",
+      name: "ぐらぐら島！",
+      desc: "どうぶつを 島に つんでいこう！ どこまで つめるかな？"
     },
     {
       id: "maru",
