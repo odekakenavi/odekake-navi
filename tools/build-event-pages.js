@@ -143,6 +143,7 @@ const EVENTS = {
     groupChips: [],
     order: [],
     ctaText: '🧭 おでかけナビでいちご狩りスポットを探す', ctaParam: 'ichigo-gari',
+    farmInfo: true, // 園ごとの料金・予約などの欄と、いちご狩り用の絞り込み
     top5: true, // 子連れTOP5（spots.json の ichigoRecommend.rank を持つ施設から作る）
   },
   // ------------------------------------------------------------ 来年用の例年枠（日程は未発表）。下書きに戻す時は draft: true を付ける。
@@ -250,6 +251,20 @@ function descNote(spot) {
   for (const s of sentences) { if ((out + s).length > 110 && out) break; out += s + '。'; }
   return out.length > 130 ? out.slice(0, 128) + '…' : out;
 }
+// いちご狩り：園ごとの情報。データに無い項目は推測せず「公式サイトで確認」にする
+function farmInfo(s) {
+  const z = s.ichigoSeason || {}, cur = z['2027'] || {}, old = z['2026'] || {};
+  // 今季の値を優先。昨季の値を使うときは「昨季」と明記する
+  const pick = k => cur[k] ? cur[k] : old[k] ? `【昨季の情報】${old[k]}` : '';
+  const text = JSON.stringify([cur.style || old.style, cur.booking || old.booking, (s.ichigoRecommend || {}).meta, s.price]);
+  const need = /要予約|予約制|予約のみ|予約必須/.test(text), free = /予約不要|予約なしで/.test(text);
+  const booking = need && !free ? '必要' : free && !need ? '不要' : (need && free ? '条件により異なる' : /予約優先/.test(text) ? '予約優先' : '');
+  const price = cur.prices || (/^要確認/.test(s.price || '') ? pick('prices') : s.price);
+  const stroller = { ok: 'OK', partial: '一部OK' }[s.strollerOk] || '';
+  const rows = [['時期', pick('period')], ['料金', price], ['予約', booking && !cur.booking && old.booking ? `${booking}（今季は要確認）` : booking], ['受付', pick('hours')], ['ベビーカー', stroller]];
+  return { noreserve: booking === '不要', stroller: s.strollerOk === 'ok', rain: (s.weather || []).includes('雨'), current: !!z['2027'],
+    html: `<span class="farm">${rows.map(([k, v]) => `<span><b>${k}</b><span>${esc(v || '公式サイトで確認')}</span></span>`).join('')}</span>` };
+}
 // index.html から SLUG_OVERRIDES（施設名→URL）を取り出す（整形版・圧縮版どちらでも読める）
 function loadSlugOverrides(indexPath) {
   const html = fs.readFileSync(indexPath, 'utf8');
@@ -268,6 +283,10 @@ function loadSlugOverrides(indexPath) {
 }
 
 const CSS = `
+  .farm{display:block; margin:8px 0; font-size:12.5px; line-height:1.6; font-weight:400;}
+  .farm>span{display:flex; gap:8px; border-top:1px dashed #E7DFCF; padding:3px 0;}
+  .farm b{flex:0 0 5.8em;}
+  .farm>span>span{min-width:0; overflow-wrap:anywhere;}
   body{font-family:"Noto Sans JP",sans-serif; background:#FBF7EF; color:#2B2620; margin:0; padding:0; line-height:1.7;}
   [hidden]{display:none !important;}
   .wrap{max-width:640px; margin:0 auto; padding:20px 18px 60px;}
@@ -360,6 +379,8 @@ const CSS = `
   .toc ul{list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:8px;}
   .toc a{display:block; background:#fff; border:1px solid #eadfca; border-radius:10px; padding:8px 12px; text-decoration:none; color:#2B2620; font-size:13px; font-weight:700;}
   .toc a small{display:block; font-weight:400; font-size:11.5px; color:#A34700;}
+  .filter-pref{display:block; font-size:13px; font-weight:700; margin:0 0 10px;}
+  .filter-pref select{font-family:inherit; font-size:16px; min-height:40px; margin-left:8px; padding:4px 10px; border-radius:10px; border:1px solid #eadfca; background:#fff; color:#2B2620;}
   .filter-count{font-size:13px; font-weight:700; color:#A34700; margin:0 0 10px;}
   footer{font-size:12px; color:#928a7c; text-align:center; padding:24px 18px 40px;}
   footer a{color:#3E8FB0;}
@@ -372,9 +393,14 @@ const JS = `(function(){
   var bar=document.getElementById('filterBar');
   if(!chips.length||!bar)return;
   bar.hidden=false;
+  var multi=bar.getAttribute('data-multi')==='1',pref=document.getElementById('filterPref'),on={};
+  function match(li,key){return key==='all'||(/^g\\d+$/.test(key)?li.getAttribute('data-g')===key.slice(1):li.getAttribute('data-'+key)==='1');}
   function apply(key){
+    if(multi){if(key==='all'){on={};if(pref)pref.value='';}else if(key)on[key]=!on[key];}
+    var keys=Object.keys(on).filter(function(k){return on[k];}),p=pref?pref.value:'';
+    var all=multi?!keys.length&&!p:key==='all';
     var shown=0;
-    items.forEach(function(li){var ok=key==='all'||(/^g\\d+$/.test(key)?li.getAttribute('data-g')===key.slice(1):li.getAttribute('data-'+key)==='1');li.hidden=!ok;if(ok)shown++;});
+    items.forEach(function(li){var ok=multi?(!p||li.getAttribute('data-pref')===p)&&keys.every(function(k){return match(li,k);}):match(li,key);li.hidden=!ok;if(ok)shown++;});
     blocks.forEach(function(b){
       var n=b.querySelectorAll('li:not([hidden])').length;
       b.hidden=!n;
@@ -384,11 +410,12 @@ const JS = `(function(){
       if(t&&document.querySelector('.toc')){if(!t.getAttribute('data-base')){t.setAttribute('data-base',t.textContent.replace(/（\d+件）\s*$/,''));}t.textContent=t.getAttribute('data-base')+'（'+n+'件）';}
     });
     var ce=document.getElementById('filterCount');
-    if(ce)ce.textContent=key==='all'?('全'+items.length+'件'):('該当 '+shown+'件（全'+items.length+'件中）');
+    if(ce)ce.textContent=all?('全'+items.length+'件'):('該当 '+shown+'件（全'+items.length+'件中）');
     empty.hidden=shown>0;
-    chips.forEach(function(c){c.setAttribute('aria-pressed',c.getAttribute('data-filter')===key?'true':'false');});
+    chips.forEach(function(c){var f=c.getAttribute('data-filter');c.setAttribute('aria-pressed',(multi?(f==='all'?all:!!on[f]):f===key)?'true':'false');});
   }
   chips.forEach(function(c){c.addEventListener('click',function(){apply(c.getAttribute('data-filter'));});});
+  if(pref){pref.addEventListener('change',function(){apply('');});apply('');}
 })();`;
 
 // ------------------------------------------------------------------ 1イベント分のページを作る
@@ -432,6 +459,10 @@ function buildPage(cfg, spots, SLUGS) {
   items.sort((a, b) => {
     if (tent(a) !== tent(b)) return tent(a) - tent(b);
     const ia = cfg.order.indexOf(a.spot.name), ib = cfg.order.indexOf(b.spot.name);
+    if (cfg.farmInfo) {
+      const cur = r => (r.spot.ichigoSeason || {})['2027'] ? 0 : 1;
+      if (cur(a) !== cur(b)) return cur(a) - cur(b);
+    }
     return (ia < 0 ? 999 : ia) - (ib < 0 ? 999 : ib);
   });
   if (!items.length) throw new Error(`${cfg.key} の施設が見つかりません`);
@@ -460,7 +491,7 @@ function buildPage(cfg, spots, SLUGS) {
 
   const card = r => {
     const s = r.spot, i = infoOf(r);
-    const { note, warn } = splitWarning(i.note || descNote(s));
+    const { note, warn } = splitWarning((i.note || descNote(s)).replace(cfg.farmInfo ? /\s*営業期間・予約の要否・料金は園ごとに異なるため、今年の営業は公式サイトで確認を。/ : /$^/, ''));
     const badges = [];
     const al = ageLabel(s);
     if (al) badges.push(`<span class="badge">👶 ${esc(al)}</span>`);
@@ -468,6 +499,8 @@ function buildPage(cfg, spots, SLUGS) {
     const baby = (s.ages || []).includes('0-1歳') ? '1' : '0';
     const parking = s.parking === 'yes' ? '1' : '0';
     let fa = '';
+    const farm = cfg.farmInfo ? farmInfo(s) : null;
+    if (farm) fa = ` data-noreserve="${+farm.noreserve}" data-stroller="${+farm.stroller}" data-rain="${+farm.rain}"`;
     if (cfg.cuts) {
       const f = k => (FS[k].has(r.slug) ? '1' : '0');
       fa = ` data-santa="${f('santa')}" data-market="${f('market')}" data-illumi="${f('illumi')}"`;
@@ -475,7 +508,7 @@ function buildPage(cfg, spots, SLUGS) {
       if (f('market') === '1') badges.push('<span class="badge">🎪 マーケット</span>');
       if (f('illumi') === '1') badges.push('<span class="badge">✨ イルミ</span>');
     }
-    return `<li data-g="${groupIdx(r)}" data-parking="${parking}" data-baby="${baby}"${fa}><a href="${BASE}${r.slug}/">${esc(s.name)}<span class="fa-area">${esc(s.area)}</span><span class="ev-period${i.tentative ? ' ev-tentative' : ''}">${cfg.emoji} ${i.tentative ? (cfg.tentativeLabel || '例年開催・今年の日程は発表待ち') : esc((cfg.until && i.end > cfg.until && i.start) ? `${md(i.start)}〜${md(cfg.until)}（以降も開催）` : (i.periodLabel || ''))}</span><span class="badges">${badges.join('')}</span><span class="ev-note">${esc(note)}</span>${warn ? `<span class="ev-warn">⚠️ ${esc(warn)}</span>` : ''}</a></li>`;
+    return `<li data-g="${groupIdx(r)}" data-parking="${parking}" data-baby="${baby}"${cfg.farmInfo ? ` data-pref="${esc(s.region)}"` : ''}${fa}><a href="${BASE}${r.slug}/">${esc(s.name)}<span class="fa-area">${esc(s.area)}</span><span class="ev-period${i.tentative ? ' ev-tentative' : ''}">${cfg.emoji} ${i.tentative ? (cfg.tentativeLabel || '例年開催・今年の日程は発表待ち') : esc((cfg.until && i.end > cfg.until && i.start) ? `${md(i.start)}〜${md(cfg.until)}（以降も開催）` : (i.periodLabel || ''))}</span><span class="badges">${badges.join('')}</span>${farm ? farm.html : ''}<span class="ev-note">${esc(note)}</span>${warn ? `<span class="ev-warn">⚠️ ${esc(warn)}</span>` : ''}</a></li>`;
   };
 
   // ---- 見どころ別セクション（一覧より先に出す）
@@ -526,13 +559,14 @@ function buildPage(cfg, spots, SLUGS) {
   // 並び順はアプリのメニューと同じ（1月のイベントから）。下書き（draft）の特集は、そのページ自身のとき以外は出さない
   const nav = EVENT_NAV.filter(([slug]) => !bySlug[slug] || !bySlug[slug].draft || bySlug[slug] === cfg)
     .map(([slug, label]) => `<a class="season-nav-item${bySlug[slug] === cfg ? ' current' : ''}" href="${BASE}event/${slug}/">${label}</a>`).join('') + `<a class="season-nav-item" href="${BASE}${cfg.seasonLink[1]}">${cfg.seasonLink[0]}</a>`;
-  const chips = [['all', 'すべて'], ...cfg.groupChips.map(c => ['g' + c.g, c.label]), ...(cfg.cuts ? [['santa', '🎅 サンタ'], ['market', '🎪 マーケット'], ['illumi', '✨ イルミネーション']] : []), ['parking', '🚗 駐車場あり'], ['baby', '👶 0〜1歳から']]
+  const chips = [['all', 'すべて'], ...cfg.groupChips.map(c => ['g' + c.g, c.label]), ...(cfg.cuts ? [['santa', '🎅 サンタ'], ['market', '🎪 マーケット'], ['illumi', '✨ イルミネーション']] : []), ['parking', '🚗 駐車場あり'], ...(cfg.farmInfo ? [['noreserve', '📅 予約不要'], ['stroller', '🍼 ベビーカーOK'], ['rain', '☔ 雨でもOK']] : [['baby', '👶 0〜1歳から']])]
     .map(([k, l]) => `<button type="button" data-filter="${k}" aria-pressed="${k === 'all' ? 'true' : 'false'}">${l}</button>`).join('');
 
-  const filterBarHtml = `<div id="filterBar" hidden>
-<div class="filter-label">条件でしぼる</div>
+  const filterBarHtml = `<div id="filterBar"${cfg.farmInfo ? ' data-multi="1"' : ''} hidden>
+<div class="filter-label">${cfg.farmInfo ? '条件でしぼる（組み合わせできます）' : '条件でしぼる'}</div>
+${cfg.farmInfo ? `<label class="filter-pref">都県<select id="filterPref"><option value="">すべて</option>${prefs.map(p => `<option value="${p}">${prefName(p)}（${items.filter(r => r.spot.region === p).length}件）</option>`).join('')}</select></label>` : ''}
 <div class="filter-chips">${chips}</div>
-${cfg.cuts ? '<p class="filter-count" id="filterCount" aria-live="polite"></p>' : ''}<p class="filter-empty" id="filterEmpty" hidden>この条件に合う施設は今のところありません。</p>
+${cfg.cuts || cfg.farmInfo ? '<p class="filter-count" id="filterCount" aria-live="polite"></p>' : ''}<p class="filter-empty" id="filterEmpty" hidden>この条件に合う施設は今のところありません。</p>
 </div>`;
   const html = `<!DOCTYPE html>
 <html lang="ja">
