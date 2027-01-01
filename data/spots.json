@@ -35368,10 +35368,16 @@
         "tel": "0470-33-4611",
         "note": "いちご狩りの料金は今回確認できず"
       },
-      "2027": null,
-      "checkedAt": "2026年12月6日",
+      "2027": {
+        "period": "2027年1月1日〜5月5日（木曜休園、祝日は翌日）",
+        "prices": "30分食べ放題 6歳以上：1月2,400円・2月2,300円・3月2,200円・4〜5月2,100円／3〜5歳は各200円引き",
+        "booking": "予約優先（混雑時は予約なしだと入れない場合あり）",
+        "hours": "10:00〜12:00／13:00〜15:00"
+      },
+      "checkedAt": "2027年1月1日",
       "sourceUrls": [
-        "https://maruchiba.jp/spot/detail_15293.html"
+        "https://maruchiba.jp/spot/detail_15293.html",
+        "https://maruchiba.jp/feature/detail_31.html"
       ]
     }
   },
@@ -41442,7 +41448,7 @@
       ],
       "checkedAt": "2026年12月2日",
       "sourceUrl": "http://www.harada-nouen.com/"
-    }
+    }, "ichigoSeason": {"2026": {"booking": "要予約"}, "sourceUrls": ["https://www.walkerplus.com/spot/ar0310s151474/map.html"]}
   },
   {
     "region": "栃木",
@@ -41578,10 +41584,15 @@
         "parking": "無料 120台",
         "closed": "無休"
       },
-      "2027": null,
-      "checkedAt": "2026年12月6日",
+      "2027": {
+        "period": "初物：2026年11月24日〜12月31日／通常：2027年1月1日〜5月5日",
+        "prices": "40分食べ放題 初物：小学生以上 平日2,420円・土日祝2,530円（当日現金）／3歳〜未就学児1,650円／0〜2歳無料（1月以降は公式サイトで確認）",
+        "booking": "完全予約制"
+      },
+      "checkedAt": "2027年1月1日",
       "sourceUrls": [
-        "https://rurubu.jp/andmore/spot/80007047/ichigo"
+        "https://rurubu.jp/andmore/spot/80007047/ichigo",
+        "https://kyounoko.jp/article/ichigogari-tochigi-kodzure"
       ]
     }
   },
@@ -42664,7 +42675,7 @@
       "sourceUrl": "https://www.romannomori.co.jp/"
     },
     "address": "〒292-1179 千葉県君津市豊英659-1",
-    "businessHoursNote": "10:00〜17:00。園内施設ごとに休園日・休業日が異なる（公式の2026年11月30日更新の休園日案内を確認）。遊びランドは火・水曜休業（祝日は営業）"
+    "businessHoursNote": "10:00〜17:00。園内施設ごとに休園日・休業日が異なる（公式の2026年11月30日更新の休園日案内を確認）。遊びランドは火・水曜休業（祝日は営業）", "ichigoSeason": {"2026": {"booking": "予約優先（土日祝は事前予約推奨）"}, "sourceUrls": ["https://rurubu.jp/andmore/spot/80009877/ichigo"]}
   },
   {
     "region": "茨城",
@@ -42935,7 +42946,7 @@
       "冬",
       "春"
     ],
-    "price": "いちご狩り：大人1,700円〜・小学生1,400円〜・幼児800円〜・0〜2歳無料。2026年シーズンは終了。料金は時期・曜日・コースで変動。2026〜2027年シーズンの確定料金としては未発表",
+    "price": "いちご狩り（2027年・予約なしの当日料金、時間無制限）：1/15〜2/28 平日大人2,280円・小学生1,880円・幼児（3歳〜）1,280円／土日祝2,480円・2,080円・1,480円。3/1〜4/4 平日2,080円・1,780円・1,180円／土日祝2,280円・1,980円・1,380円。4/5〜5/6 平日1,880円・1,580円・980円／土日祝2,080円・1,780円・1,280円。中学生以上が大人、0〜2歳無料。予約料金は異なります",
     "parking": "yes",
     "access": "北関東自動車道「鉾田IC」から車で約20分",
     "baby": "授乳室・おむつ替えは公式情報なし（未確認）",
@@ -42950,10 +42961,10 @@
     "desc": "茨城いちごグランプリ金賞受賞歴もある人気のいちご農園。予約不要・時間無制限食べ放題で、1月中旬〜4月に楽しめる。メロン・さつまいもなど他の農産物の直売所や季節のスイーツ店も併設。",
     "tip": "予約不要・時間無制限が魅力だが、赤いいちごがなくなり次第当日受付が早期終了することがあるので午前中の来園がおすすめ。",
     "familyPrice": {
-      "yen": 7000,
+      "yen": 9600,
       "type": "calc",
-      "note": "大人1,700円×2＋小学生1,400円×2＋幼児800円×1（最低料金。幼児料金あり）",
-      "officialUrl": "https://www.fukasaku-ichigo.com/"
+      "note": "大人2,280円×2＋小学生1,880円×2＋幼児1,280円×1（1/15〜2/28の平日当日料金）",
+      "officialUrl": "https://www.fukasaku-ichigo.com/system/"
     },
     "events": [
       "いちご狩り"
@@ -42965,7 +42976,7 @@
         "tentative": true
       }
     },
-    "verifiedAt": "2026年10月14日",
+    "verifiedAt": "2027年1月1日",
     "food": {
       "lunch": "直売所での軽食程度。",
       "nearbyLunch": [
@@ -43046,8 +43057,16 @@
         "prices": "大人1,700円〜・小学生1,400円〜・幼児800円〜・0〜2歳無料（時期・曜日・コースで変動）",
         "hours": "直売所9:00〜17:00"
       },
-      "2027": null,
-      "checkedAt": "2026年12月6日"
+      "2027": {
+        "period": "2027年1月15日〜",
+        "prices": "時間無制限 1/15〜2/28 平日：大人2,280円・小学生1,880円・3歳〜未就学児1,280円／土日祝は各200円増／0〜2歳無料",
+        "booking": "予約不要（予約すると優先案内）",
+        "hours": "当日受付9:00〜15:00"
+      },
+      "checkedAt": "2027年1月1日",
+      "sourceUrls": [
+        "https://kyounoko.jp/article/ichigogari-ibaraki-kodzure"
+      ]
     }
   },
   {
@@ -43194,9 +43213,21 @@
         ]
       ],
       "priceNote": "2026〜27年シーズン（〜4/4）の料金。4/5以降は値下がりします（金額は公式サイトで確認）",
-      "meta": "40分食べ放題／要予約／受付 9:30〜14:20",
+      "meta": "40分食べ放題／昼の部は予約不要／受付 9:30〜14:20",
       "pick": [
         "雨でも行きたい"
+      ]
+    },
+    "ichigoSeason": {
+      "2027": {
+        "period": "2026年12月5日〜2027年5月下旬（12/31・1/1休み）",
+        "prices": "〜4/4 平日：大人2,700円・小学生2,000円・3歳以上1,500円／土日祝：大人3,000円・小学生2,300円・3歳以上1,800円（以降は公式サイトで確認）",
+        "booking": "昼の部は予約不要（先着順）。夜の部・プレミアムは完全予約制"
+      },
+      "checkedAt": "2027年1月1日",
+      "sourceUrls": [
+        "https://granberry-ichigo.jp/",
+        "https://ichigo.walkerplus.com/list/ar0300/"
       ]
     }
   },
@@ -43342,7 +43373,7 @@
       ],
       "checkedAt": "2026年12月2日",
       "sourceUrl": "https://www.mogitore.jp/"
-    }
+    }, "ichigoSeason": {"2026": {"booking": "予約不要（10名以上の団体は事前連絡）"}, "sourceUrls": ["https://rurubu.jp/andmore/spot/80008391/ichigo"]}
   },
   {
     "region": "神奈川",
@@ -49143,7 +49174,7 @@
       ],
       "checkedAt": "2026年12月2日",
       "sourceUrl": "https://www.komatsuzawa.co.jp/"
-    }
+    }, "ichigoSeason": {"2026": {"booking": "予約不要（20名以上の団体は事前連絡）"}, "sourceUrls": ["https://rurubu.jp/andmore/spot/80009069/ichigo"]}
   },
   {
     "region": "千葉",
@@ -51142,9 +51173,10 @@
       ],
       "checkedAt": "2026年12月2日",
       "sourceUrl": "https://maruchiba.jp/feature/detail_31.html"
-    }
+    },
+    "ichigoSeason": {"2027": {"period": "2027年1月9日〜5月上旬（火・金曜定休）", "prices": "40分食べ放題 1/9〜4/5：中学生以上3,100円・小学生2,800円・4〜6歳2,300円・2〜3歳1,000円・2歳未満無料（4/6以降は値下げ）"}, "checkedAt": "2027年1月1日", "sourceUrls": ["https://maruchiba.jp/feature/detail_31.html"], "2026": {"booking": "要予約"}}
   },
-  {"region": "神奈川", "name": "the BERRY YOKOHAMA", "slug": "kanagawa/yokohama-totsuka/the-berry-yokohama", "guide": {"catch": "横浜でいちご狩り", "enjoy": ["いちごの香りと味を楽しむ", "赤く熟した実を親子で探す"], "check": ["月・水・金は定休"]}, "area": "横浜市戸塚区汲沢町", "lat": 35.3941, "lng": 139.5055, "genre": "果物狩り・収穫体験", "ages": ["2-3歳", "4-6歳", "低学年", "高学年"], "weather": ["晴れ"], "duration": ["半日"], "seasons": ["冬", "春"], "price": "2026〜2027年シーズンのWEB予約料金は12月中旬〜4月4日、平日大人・小学生以上3,000円／休日3,500円、園児1,800円／2,300円、0〜2歳無料。70歳以上2,000円／2,500円", "parking": "yes", "access": "横浜市戸塚区内、車でのアクセス推奨", "baby": "トイレあり", "officialUrl": "https://mkt.green-farm.co.jp/the_berry-yokohama", "bookingLinks": {"asoview": "https://www.asoview.com/base/163431/"}, "stayTime": {"minMinutes": 60, "maxMinutes": 90}, "desc": "香りと味にこだわったいちごを栽培する観光農園。横浜市内という都市近郊の立地で、遠出せずにいちご狩りを楽しみたい家族に向く。", "tip": "営業は月・水・金定休のため、訪問前に営業日を確認するのがおすすめ。", "familyPrice": {"yen": 13800, "type": "calc", "note": "大人3,000円×2＋小学生3,000円×2＋幼児1,800円×1（前シーズンの最低料金。幼児は3〜6歳料金）", "officialUrl": "https://theberry.yokohama/"}, "events": ["いちご狩り"], "eventInfo": {"いちご狩り": {"type": "spot", "note": "香りと味にこだわったいちごを栽培する観光農園。横浜市内という都市近郊の立地で、遠出せずにいちご狩りを楽しみたい家族に向く。 営業期間・予約の要否・料金は園ごとに異なるため、今年の営業は公式サイトで確認を。", "tentative": true}}, "food": {"bento": "ask", "bentoNote": "公式サイトでいちご狩りの案内はあるが、弁当持ち込み可否は確認できず。来園前に公式サイトで確認してください。", "source": "official", "checkedAt": "2026年11月10日", "sourceUrl": "https://mkt.green-farm.co.jp/the_berry-yokohama/"}, "businessHours": {"mon": "09:00-15:00", "tue": "09:00-15:00", "wed": "09:00-15:00", "thu": "09:00-15:00", "fri": "09:00-15:00", "sat": "09:00-15:00", "sun": "09:00-15:00", "holiday": "09:00-15:00"}, "closedDays": ["月・水・金曜日"], "businessHoursNote": "いちご狩りは火・木・土・日・祝日営業。事前予約制。開催期間は生育状況による", "strollerOk": "ok", "shop": {"status": "unknown", "note": null, "source": null}, "restaurant": {"status": "unknown", "note": null, "source": null}, "kidsToiletNote": "いちご狩り会場に仮設トイレあり", "parkingDetail": {"type": "店舗共用駐車場", "location": "農園から徒歩約3分の受付店舗と共用", "note": "農園専用駐車場ではない。受付はグリーンファーム戸塚深谷店。料金・台数は未確認", "available": true, "sourceUrl": "https://mkt.green-farm.co.jp/the_berry-yokohama/", "sourceLabel": "施設公式", "checkedAt": "2026-11-14"}, "strollerDetail": {"useNote": "ベビーカー・車いすで来園可能", "checkedAt": "2026年11月14日", "sourceUrl": "https://mkt.green-farm.co.jp/the_berry-yokohama/"}, "congestion": {"weekdayAM": "○ 普通", "weekdayPM": "○ 普通", "holidayAM": "△ やや混雑", "holidayPM": "△ やや混雑"}, "congestionInfo": {"basis": "C", "note": "一般的な傾向。都市近郊のいちご狩り施設で、休日は予約・体験利用が集中しやすい", "sourceUrl": "https://mkt.green-farm.co.jp/the_berry_yokohama", "checkedAt": "2026-11-16"}, "walkMinutesEst": null, "comfort": {"hot": null, "cold": 3, "confidence": "低", "source": "estimate", "basis": ["果物狩り・収穫体験", "ハウス内の温度管理・冷暖房・休憩場所は未確認", "夏季（暑い時期）は営業していない／見頃でないため、暑さは評価外"], "checkedAt": "2026年12月2日"}, "verifiedAt": "2026年12月24日"},
+  {"region": "神奈川", "name": "the BERRY YOKOHAMA", "slug": "kanagawa/yokohama-totsuka/the-berry-yokohama", "guide": {"catch": "横浜でいちご狩り", "enjoy": ["いちごの香りと味を楽しむ", "赤く熟した実を親子で探す"], "check": ["月・水・金は定休"]}, "area": "横浜市戸塚区汲沢町", "lat": 35.3941, "lng": 139.5055, "genre": "果物狩り・収穫体験", "ages": ["2-3歳", "4-6歳", "低学年", "高学年"], "weather": ["晴れ"], "duration": ["半日"], "seasons": ["冬", "春"], "price": "2026〜2027年シーズンのWEB予約料金は12月中旬〜4月4日、平日大人・小学生以上3,000円／休日3,500円、園児1,800円／2,300円、0〜2歳無料。70歳以上2,000円／2,500円", "parking": "yes", "access": "横浜市戸塚区内、車でのアクセス推奨", "baby": "トイレあり", "officialUrl": "https://mkt.green-farm.co.jp/the_berry-yokohama", "bookingLinks": {"asoview": "https://www.asoview.com/base/163431/"}, "stayTime": {"minMinutes": 60, "maxMinutes": 90}, "desc": "香りと味にこだわったいちごを栽培する観光農園。横浜市内という都市近郊の立地で、遠出せずにいちご狩りを楽しみたい家族に向く。", "tip": "営業は月・水・金定休のため、訪問前に営業日を確認するのがおすすめ。", "familyPrice": {"yen": 13800, "type": "calc", "note": "大人3,000円×2＋小学生3,000円×2＋幼児1,800円×1（前シーズンの最低料金。幼児は3〜6歳料金）", "officialUrl": "https://theberry.yokohama/"}, "events": ["いちご狩り"], "eventInfo": {"いちご狩り": {"type": "spot", "note": "香りと味にこだわったいちごを栽培する観光農園。横浜市内という都市近郊の立地で、遠出せずにいちご狩りを楽しみたい家族に向く。 営業期間・予約の要否・料金は園ごとに異なるため、今年の営業は公式サイトで確認を。", "tentative": true}}, "food": {"bento": "ask", "bentoNote": "公式サイトでいちご狩りの案内はあるが、弁当持ち込み可否は確認できず。来園前に公式サイトで確認してください。", "source": "official", "checkedAt": "2026年11月10日", "sourceUrl": "https://mkt.green-farm.co.jp/the_berry-yokohama/"}, "businessHours": {"mon": "09:00-15:00", "tue": "09:00-15:00", "wed": "09:00-15:00", "thu": "09:00-15:00", "fri": "09:00-15:00", "sat": "09:00-15:00", "sun": "09:00-15:00", "holiday": "09:00-15:00"}, "closedDays": ["月・水・金曜日"], "businessHoursNote": "いちご狩りは火・木・土・日・祝日営業。事前予約制。開催期間は生育状況による", "strollerOk": "ok", "shop": {"status": "unknown", "note": null, "source": null}, "restaurant": {"status": "unknown", "note": null, "source": null}, "kidsToiletNote": "いちご狩り会場に仮設トイレあり", "parkingDetail": {"type": "店舗共用駐車場", "location": "農園から徒歩約3分の受付店舗と共用", "note": "農園専用駐車場ではない。受付はグリーンファーム戸塚深谷店。料金・台数は未確認", "available": true, "sourceUrl": "https://mkt.green-farm.co.jp/the_berry-yokohama/", "sourceLabel": "施設公式", "checkedAt": "2026-11-14"}, "strollerDetail": {"useNote": "ベビーカー・車いすで来園可能", "checkedAt": "2026年11月14日", "sourceUrl": "https://mkt.green-farm.co.jp/the_berry-yokohama/"}, "congestion": {"weekdayAM": "○ 普通", "weekdayPM": "○ 普通", "holidayAM": "△ やや混雑", "holidayPM": "△ やや混雑"}, "congestionInfo": {"basis": "C", "note": "一般的な傾向。都市近郊のいちご狩り施設で、休日は予約・体験利用が集中しやすい", "sourceUrl": "https://mkt.green-farm.co.jp/the_berry_yokohama", "checkedAt": "2026-11-16"}, "walkMinutesEst": null, "comfort": {"hot": null, "cold": 3, "confidence": "低", "source": "estimate", "basis": ["果物狩り・収穫体験", "ハウス内の温度管理・冷暖房・休憩場所は未確認", "夏季（暑い時期）は営業していない／見頃でないため、暑さは評価外"], "checkedAt": "2026年12月2日"}, "verifiedAt": "2026年12月24日", "ichigoSeason": {"2027": {"period": "2026年12月下旬〜2027年5月末頃（予定）", "prices": "〜4/4のWEB予約 平日3,000円・休日3,500円／3〜6歳の園児1,800円・2,300円／0〜2歳無料（12/31〜1/3は1人500円加算）", "booking": "予約制（受付は前日23時まで）"}, "checkedAt": "2027年1月1日", "sourceUrls": ["https://kanagawa-ippin.jp/yokohama-ichigo/"]}},
   {
     "region": "神奈川",
     "name": "永島農園",
@@ -51732,7 +51764,7 @@
       "2026": null,
       "2027": {
         "period": "2027年1月9日〜5月9日",
-        "style": "30分食べ放題・予約制",
+        "style": "30分食べ放題・予約優先（予約なしでも利用可）",
         "prices": "大人(中学生以上)平日2,580円・土日祝2,980円／子ども(小学生以下)平日1,580円・土日祝1,800円／3歳以下無料"
       },
       "checkedAt": "2026年12月6日"
@@ -51889,6 +51921,16 @@
       "caution": "駐車場はありません。車では行けません",
       "pick": [
         "電車で行きたい"
+      ]
+    },
+    "ichigoSeason": {
+      "2027": {
+        "prices": "食べ放題ではありません（いちご約200g付き・90分）小学生以上：平日1,700円・土日祝2,000円／3歳〜未就学児：1,400円・1,700円",
+        "booking": "完全予約制"
+      },
+      "checkedAt": "2027年1月1日",
+      "sourceUrls": [
+        "https://www.kurashireview.com/2724/"
       ]
     }
   },
@@ -72229,7 +72271,8 @@
       ],
       "checkedAt": "2026年12月2日",
       "sourceUrl": "https://hamamatsu-fp.co.jp/"
-    }
+    },
+    "ichigoSeason": {"2027": {"period": "2027年1月1日〜5月30日", "prices": "大人1,300〜3,000円・小学生1,000〜2,500円・幼児800〜2,000円（別途入園料）", "hours": "9:30〜15:00（なくなり次第終了）"}, "checkedAt": "2027年1月1日", "sourceUrls": ["https://www.hamamatsu-pippi.net/event/eventinfo/138120.html", "https://www.walkerplus.com/event/ar0622e328569/data.html"], "2026": {"booking": "予約不要（前日までのネット予約も可）"}}
   },
   {
     "region": "神奈川",
@@ -73907,11 +73950,15 @@
         "prices": "1/3〜3/29 小学生以上2,700円・4〜6歳2,200円・2〜3歳800円／3/30〜5/6 2,100円・1,700円・800円／5/7〜5月下旬 1,400円・1,000円・500円／2歳未満無料",
         "note": "毎月第4土曜にナイター営業（要予約）。高設栽培1,500坪、駐車場10台無料"
       },
-      "2027": null,
-      "checkedAt": "2026年12月6日",
+      "2027": {
+        "period": "2027年1月3日〜5月下旬（不定休）",
+        "hours": "9:00〜なくなり次第終了"
+      },
+      "checkedAt": "2027年1月1日",
       "sourceUrls": [
         "https://www.walkerplus.com/event/ar0312e403217/price.html",
-        "https://rurubu.jp/andmore/spot/80009209/ichigo"
+        "https://rurubu.jp/andmore/spot/80009209/ichigo",
+        "https://maruchiba.jp/feature/detail_31.html"
       ]
     }
   },
@@ -74062,18 +74109,7 @@
       "reason": "約10戸の農園が集まる大型センター。2027年料金確定",
       "checkedAt": "2026年12月6日"
     },
-    "ichigoSeason": {
-      "2026": {
-        "period": "2026年1月2日〜5月6日"
-      },
-      "2027": {
-        "period": "2027年1月2日〜5月5日",
-        "style": "30分食べ放題",
-        "prices": "1/2〜2/28 6歳以上2,400円・3〜5歳1,900円／3月 2,200円・1,700円／4/1〜5/5 2,000円・1,500円",
-        "hours": "9:00〜15:00（なくなり次第終了）"
-      },
-      "checkedAt": "2026年12月6日"
-    }
+    "ichigoSeason": {"2026": {"period": "2026年1月2日〜5月6日"}, "2027": {"period": "2027年1月2日〜5月5日", "style": "30分食べ放題", "prices": "1/2〜2/28 6歳以上2,400円・3〜5歳1,900円／3月 2,200円・1,700円／4/1〜5/5 2,000円・1,500円", "hours": "9:00〜15:00（なくなり次第終了）", "booking": "予約優先（事前予約がおすすめ）"}, "checkedAt": "2026年12月6日", "sourceUrls": ["https://maruchiba.jp/feature/detail_31.html"]}
   },
   {
     "region": "神奈川",
@@ -74351,8 +74387,15 @@
         "prices": "土日 大人3,500円・3歳〜小学生未満2,200円／平日 3,200円・1,900円／3歳未満無料",
         "hours": "水曜13:00・14:00／土日10:30・11:30の回制"
       },
-      "2027": null,
-      "checkedAt": "2026年12月6日"
+      "2027": {
+        "period": "例年1月上旬〜5月下旬（営業は水・土・日）",
+        "prices": "30分食べ放題 小学生以上：平日3,300円・土日祝3,800円／3歳〜未就学児：2,000円・2,400円／3歳未満無料",
+        "booking": "完全予約制（ネットのみ）"
+      },
+      "checkedAt": "2027年1月1日",
+      "sourceUrls": [
+        "https://www.kurashireview.com/2724/"
+      ]
     }
   },
   {
@@ -74534,7 +74577,7 @@
       "pick": [
         "時間を気にせず"
       ]
-    }
+    }, "ichigoSeason": {"2026": {"booking": "要予約"}, "sourceUrls": ["https://www.fujipa.orepa.jp/fruit/strawberry.html"]}
   },
   {
     "region": "埼玉",
@@ -74796,6 +74839,17 @@
         "夏季（暑い時期）は営業していない／見頃でないため、暑さは評価外"
       ],
       "checkedAt": "2026年12月2日"
+    },
+    "ichigoSeason": {
+      "2027": {
+        "period": "2026年12月26日〜2027年5月5日（料金表の掲載期間）",
+        "prices": "食べ比べプラン 1/6〜3/22：中学生以上2,500円・小学生1,900円・3歳以上1,300円・2歳以下無料（他の期間は異なる）",
+        "booking": "予約制"
+      },
+      "checkedAt": "2027年1月1日",
+      "sourceUrls": [
+        "https://select-type.com/rsv/?id=lRw-YZJpZWE"
+      ]
     }
   },
   {
@@ -75503,7 +75557,17 @@
   {
     "region": "神奈川",
     "name": "イチゴス横浜",
-    "slug": "kanagawa/yokohama-totsuka/イチゴス横浜","guide":{"catch":"立ったまま摘める「空中いちご狩り」","enjoy":["白いいちごも食べ比べる","目の高さの実を親子で摘む"],"check":["完全予約制。専用駐車場はありません"]},
+    "slug": "kanagawa/yokohama-totsuka/イチゴス横浜",
+    "guide": {
+      "catch": "立ったまま摘める「空中いちご狩り」",
+      "enjoy": [
+        "白いいちごも食べ比べる",
+        "目の高さの実を親子で摘む"
+      ],
+      "check": [
+        "完全予約制。専用駐車場はありません"
+      ]
+    },
     "area": "横浜市戸塚区",
     "lat": 35.386009680264216,
     "lng": 139.50032761564998,
@@ -75630,6 +75694,17 @@
       ],
       "checkedAt": "2026年12月2日",
       "sourceUrl": "https://ichigos.jp/faq/"
+    },
+    "ichigoSeason": {
+      "2027": {
+        "period": "2026年12月20日〜2027年5月末頃",
+        "prices": "45分食べ放題 16歳以上：平日4,500円・土日祝4,900円（繁忙期5,400円）／6〜11歳：3,500円・3,900円／3〜5歳：2,000円・2,400円／0〜2歳無料",
+        "booking": "完全予約制"
+      },
+      "checkedAt": "2027年1月1日",
+      "sourceUrls": [
+        "https://www.kurashireview.com/2724/"
+      ]
     }
   },
   {
@@ -75755,10 +75830,15 @@
         "days": "土日祝。2月以降は火・水・木の11:00回もあり",
         "booking": "予約優先"
       },
-      "2027": null,
-      "checkedAt": "2026年12月6日",
+      "2027": {
+        "period": "2027年シーズン（開始日は12/27時点で告知待ち）",
+        "prices": "小学生以上3,300円・3歳〜未就学児1,700円・3歳未満無料",
+        "booking": "予約制"
+      },
+      "checkedAt": "2027年1月1日",
       "sourceUrls": [
-        "https://www.walkerplus.com/event/ar0314e379797/price.html"
+        "https://www.walkerplus.com/event/ar0314e379797/price.html",
+        "https://kanagawa-ippin.jp/yokohama-ichigo/"
       ]
     }
   },
@@ -75890,7 +75970,7 @@
       ],
       "checkedAt": "2026年12月2日",
       "sourceUrl": "https://www.slowfarm.jp/"
-    }
+    }, "ichigoSeason": {"2026": {"booking": "予約制"}}
   },
   {
     "region": "神奈川",
@@ -76035,11 +76115,15 @@
         "booking": "公式サイトまたは電話 080-7571-7592。1月分の予約は例年12/1開始",
         "note": "雨でも開催"
       },
-      "2027": null,
-      "checkedAt": "2026年12月6日",
+      "2027": {
+        "period": "2027年1月9日〜（土日祝）",
+        "booking": "予約制（ネットから事前予約。1月分は12月1日受付開始）"
+      },
+      "checkedAt": "2027年1月1日",
       "sourceUrls": [
         "https://www.walkerplus.com/spot/ar0314s36757/data.html",
-        "https://rurubu.jp/andmore/spot/80014262/ichigo"
+        "https://rurubu.jp/andmore/spot/80014262/ichigo",
+        "https://strawberryhouse-ebina.com/"
       ]
     },
     "ichigoRecommend": {
@@ -76200,6 +76284,18 @@
       ],
       "checkedAt": "2026年12月2日",
       "sourceUrl": "https://maruchiba.jp/spot/detail_15238.html"
+    },
+    "ichigoSeason": {
+      "2027": {
+        "period": "2026年12月上旬〜2027年5月末（定休日は公式サイトで確認）",
+        "prices": "50分食べ放題 中学生以上：平日3,500円・土日祝3,700円／小学生2,200円／4〜6歳800円／3歳以下無料",
+        "booking": "要予約",
+        "hours": "8:45〜16:00（1月末までは15:00まで）"
+      },
+      "checkedAt": "2027年1月1日",
+      "sourceUrls": [
+        "https://maruchiba.jp/feature/detail_31.html"
+      ]
     }
   },
   {
@@ -76362,8 +76458,15 @@
         "prices": "大人2,000〜2,500円／小学生未満1,100〜1,300円（時期により変動）",
         "hours": "土日祝9:00〜(1月は10:00〜)／平日10:00〜"
       },
-      "2027": null,
-      "checkedAt": "2026年12月6日"
+      "2027": {
+        "period": "2027年1月3日〜5月30日",
+        "prices": "小学生以上：〜4/4 3,300円・4/5〜5/5 2,800円・5/6〜 2,000円／4歳〜未就学児：1,500円・1,300円・1,100円／4歳未満無料",
+        "booking": "予約制（ネット予約。2月分は12月25日受付開始）"
+      },
+      "checkedAt": "2027年1月1日",
+      "sourceUrls": [
+        "https://ichigomirai.co.jp/"
+      ]
     }
   },
   {
@@ -76630,6 +76733,18 @@
       ],
       "checkedAt": "2026年12月2日",
       "sourceUrl": "https://itigogari.com/faq/"
+    },
+    "ichigoSeason": {
+      "2027": {
+        "period": "2026年11月21日〜",
+        "prices": "30分食べ放題 〜4/6 小学生以上：平日2,600円・土日祝2,700円／3歳以上の未就学児1,200円",
+        "booking": "予約優先（ネットは会員登録が必要）",
+        "hours": "11〜2月 9:30〜12:00／13:00〜15:00"
+      },
+      "checkedAt": "2027年1月1日",
+      "sourceUrls": [
+        "https://kyounoko.jp/article/ichigogari-tochigi-kodzure"
+      ]
     }
   },
   {
@@ -76748,7 +76863,7 @@
         "夏季（暑い時期）は営業していない／見頃でないため、暑さは評価外"
       ],
       "checkedAt": "2026年12月2日"
-    }
+    }, "ichigoSeason": {"2027": {"period": "2026年12月上旬〜2027年5月中旬", "booking": "予約優先（団体は事前予約）"}, "checkedAt": "2027年1月1日", "sourceUrls": ["https://www.pref.tochigi.lg.jp/g05/documents/20261211171733.pdf"]}
   },
   {
     "region": "群馬",
@@ -76775,7 +76890,7 @@
       "冬",
       "春"
     ],
-    "price": "要確認",
+    "price": "【2026年シーズンの予約サイト・情報誌掲載料金。今季は要確認】いちご狩り：大人（中学生以上）2,500円・小学生1,500円・幼児（3歳以上）800円・2歳以下無料",
     "parking": "yes",
     "access": "要確認",
     "baby": "授乳室・おむつ替えは公式情報なし（未確認）",
@@ -77106,7 +77221,7 @@
       "冬",
       "春"
     ],
-    "price": "要確認",
+    "price": "いちご狩り30分食べ放題（2027年）：〜1/7 小学生以上2,500円・未就学児（3〜6歳）1,900円／1/8〜 2,500円・1,600円／3/1〜 2,200円・1,400円／4/8〜 2,000円・1,200円／5/8〜 1,400円・1,000円。60分食べ比べコースは別料金",
     "parking": "yes",
     "access": "要確認",
     "baby": "授乳室・おむつ替えは公式情報なし（未確認）",
@@ -77117,13 +77232,13 @@
       "source": "official",
       "checkedAt": "2026年11月10日"
     },
-    "officialUrl": null,
+    "officialUrl": "http://www.isawaichigo.com/",
     "bookingLinks": {
       "jalan": "https://www.jalan.net/kankou/spt_guide189086/"
     },
     "businessHoursNote": "いちご狩りは冬〜春の季節営業。2026-27年シーズンの詳細は要確認",
     "closedDays": null,
-    "verifiedAt": "2026年10月3日",
+    "verifiedAt": "2027年1月1日",
     "stayTime": {
       "minMinutes": 60,
       "maxMinutes": 120
@@ -77131,9 +77246,10 @@
     "desc": "石和温泉の近くにある観光農園で、いちご狩りと直売を行っている。",
     "tip": "料金は日程やコースによって変わる。無料駐車場あり（20台）。石和温泉駅からタクシーで約10分。",
     "familyPrice": {
-      "yen": null,
-      "type": "official",
-      "note": "料金の目安は出せません。公式サイトが不明のため、予約サイト（じゃらん）で料金をご確認ください"
+      "yen": 11600,
+      "type": "calc",
+      "note": "大人2,500円×2＋小学生2,500円×2＋幼児1,600円×1（1/8〜2月の30分食べ放題）",
+      "officialUrl": "http://www.isawaichigo.com/s_pri/"
     },
     "events": [
       "いちご狩り"
@@ -77188,6 +77304,17 @@
         "夏季（暑い時期）は営業していない／見頃でないため、暑さは評価外"
       ],
       "checkedAt": "2026年12月2日"
+    },
+    "ichigoSeason": {
+      "2027": {
+        "period": "2027年1月8日〜（料金表の開始日）",
+        "prices": "30分食べ放題 1/8〜：小学生〜大人2,500円・3〜6歳1,600円（3/1以降は値下げ）",
+        "booking": "予約制"
+      },
+      "checkedAt": "2027年1月1日",
+      "sourceUrls": [
+        "http://www.isawaichigo.com/s_pri/"
+      ]
     }
   },
   {
@@ -77215,7 +77342,7 @@
       "冬",
       "春"
     ],
-    "price": "要確認",
+    "price": "いちご狩り45分食べ放題：開園〜1/12 小学生以上2,900円・3〜6歳1,800円／1/13〜2月末 2,600円・1,500円／3/1〜4/19 2,400円・1,300円／4/20〜 2,200円・1,100円。3歳未満無料。60分への延長は1人300円（公式サイト掲載料金。対象年の記載なし）",
     "parking": "yes",
     "access": "中央自動車道・甲府南ICから約3km（石和温泉から車で約15分）",
     "baby": "授乳室・おむつ替えは公式情報なし（未確認）",
@@ -77232,7 +77359,7 @@
     "closedDays": [
       "木曜日"
     ],
-    "verifiedAt": "2026年11月10日",
+    "verifiedAt": "2027年1月1日",
     "stayTime": {
       "minMinutes": 60,
       "maxMinutes": 120
@@ -77240,9 +77367,10 @@
     "desc": "笛吹市石和町東油川にある農園で、いちご狩りができる。ドッグランもある。",
     "tip": "駐車場あり（40台）。",
     "familyPrice": {
-      "yen": null,
-      "type": "official",
-      "note": "料金の目安は出せません。公式サイトが不明のため、現地や電話でご確認ください"
+      "yen": 11900,
+      "type": "calc",
+      "note": "大人2,600円×2＋小学生2,600円×2＋幼児1,500円×1（1/13〜2月末）",
+      "officialUrl": "http://www.komazawafarm.com/itigogari.html"
     },
     "events": [
       "いちご狩り"
@@ -79067,7 +79195,7 @@
         "空調は未確認"
       ],
       "checkedAt": "2026年12月2日"
-    }
+    }, "ichigoSeason": {"2026": {"booking": "予約制"}}
   },
   {
     "region": "山梨",
@@ -79655,8 +79783,15 @@
         "style": "30分食べ放題",
         "prices": "小学生以上 開園〜2月2,200円・3月2,000円・4月〜5月上旬1,700円・5月上旬〜終了1,400円／3歳以上 1,800円・1,600円・1,300円・1,000円／3歳未満無料"
       },
-      "2027": null,
-      "checkedAt": "2026年12月6日"
+      "2027": {
+        "period": "2027年1月中旬〜5月頃（1〜2月は水・金曜休園）",
+        "prices": "30分 開園〜2月：小学生以上2,500円・3歳以上1,800円・3歳未満無料（3月以降は値下げ）",
+        "hours": "9:30〜14:30（受付14:00まで）"
+      },
+      "checkedAt": "2027年1月1日",
+      "sourceUrls": [
+        "https://maruchiba.jp/feature/detail_31.html"
+      ]
     }
   },
   {
@@ -81060,7 +81195,7 @@
         "冬季（寒い時期）は営業していない／見頃でないため、寒さは評価外"
       ],
       "checkedAt": "2026年12月2日"
-    }
+    }, "ichigoSeason": {"2026": {"booking": "予約制"}, "sourceUrls": ["https://www.yamanashi-kankou.jp/special/ichigogari_osusumenouen.html"]}
   },
   {"region": "東京", "name": "東京ガラス工芸研究所", "slug": "tokyo/ota/東京ガラス工芸研究所", "guide": {"catch": "吹きガラスに挑戦する工房", "enjoy": ["グラスや小鉢を自分で作る"], "check": ["作品は後日郵送（送料別）。対象年齢は予約時に確認を"], "course": {"stay": "滞在は1〜2時間が目安", "steps": [{"t": "午前", "text": "まずはこの施設でたっぷり過ごす"}, {"t": "昼", "text": "施設内や周辺でランチ"}, {"t": "午後", "text": "時間と体力があれば近くへ", "spot": "道塚南公園", "km": 0.3, "route": "https://www.google.com/maps/dir/?api=1&origin=35.55284367423767,139.70553397280946&destination=35.554688,139.707688"}, {"t": "帰り", "text": "もう1か所寄るなら", "spot": "西六郷公園（タイヤ公園）", "km": 0.6, "route": "https://www.google.com/maps/dir/?api=1&origin=35.55284367423767,139.70553397280946&destination=35.553312,139.711687"}], "rain": {"t": "雨の日", "text": "屋内の施設に切り替えるなら", "spot": "ラゾーナ川崎プラザ あそびパークPLUS", "km": 2.6, "route": "https://www.google.com/maps/dir/?api=1&origin=35.55284367423767,139.70553397280946&destination=35.5308,139.696"}}}, "area": "大田区", "lat": 35.55284367423767, "lng": 139.70553397280946, "address": "東京都大田区東六郷1-26-13", "genre": "ものづくり体験", "ages": ["低学年", "高学年"], "weather": ["晴れ", "雨"], "duration": ["半日"], "seasons": ["春", "夏", "秋", "冬"], "price": "江戸切子・サンドブラスト・はし置き＆アクセサリー・とんぼ玉：各3300円／吹きガラス：4400円。体験ごとに対象年齢・曜日・所要時間が異なる。現在、新規体験教室の予約受付を停止中", "parking": "unknown", "access": "京急本線「雑色」駅から徒歩約5分／JR蒲田駅東口からバス約9分「東六郷一丁目」下車徒歩約2分", "baby": "授乳室・おむつ替えは公式情報なし（未確認）", "officialUrl": "https://www.tokyo-glass.jp/", "bookingLinks": {"asoview": "https://www.asoview.com/base/1670/"}, "businessHoursNote": "要確認", "closedDays": null, "verifiedAt": "2026年12月24日", "stayTime": {"minMinutes": 60, "maxMinutes": 120}, "desc": "ガラスの技法をひと通り学べるガラス工芸の教育機関で、一般向けの体験コースも開いている。吹きガラス体験では、グラス・小鉢・一輪挿しから1つを選んで作れる。", "tip": "吹きガラスの作品は冷ますのに日数がかかるため、後日郵送（送料別）。作業場は高温になるので動きやすい服装で。参加できる年齢は予約時に確認を。雑色駅から徒歩約5分。", "familyPrice": {"yen": null, "type": "official", "note": "料金の目安は出せません。最新の料金は公式サイトでご確認ください", "officialUrl": "https://www.tokyo-glass.jp/"}, "food": {"lunch": "要確認", "bento": "ask", "bentoNote": "体験施設の飲食持ち込みルールを確認できず。来園前に公式サイトで確認してください。", "source": "official", "checkedAt": "2026年11月10日", "sourceUrl": "https://www.tokyo-glass.jp/corporate/"}, "strollerOk": "ask", "babyFacility": {"nursingRoom": "ask", "diaperChange": "ask", "note": "公式情報で乳幼児設備を確認できず。", "status": "ask", "basis": "公式根拠不足", "checkedAt": "2026年11月11日"}, "shop": {"status": "unknown", "note": null, "source": null}, "restaurant": {"status": "unknown", "note": null, "source": null}, "stationEst": "雑色", "walkMinutesEst": 14, "comfort": {"hot": 5, "cold": 5, "confidence": "高", "source": "estimate", "basis": ["ものづくり体験"]}},
   {
@@ -115784,5 +115919,350 @@
         "tentative": true
       }
     }
+  },
+  {
+    "region": "茨城",
+    "name": "森ファーム",
+    "slug": "ibaraki/koga/mori-farm-ichigo",
+    "area": "古河市上片田",
+    "address": "茨城県古河市上片田1224-2",
+    "lat": null,
+    "lng": null,
+    "genre": "果物狩り・収穫体験",
+    "ages": [
+      "2-3歳",
+      "4-6歳",
+      "低学年",
+      "高学年"
+    ],
+    "weather": [
+      "晴れ"
+    ],
+    "duration": [
+      "半日"
+    ],
+    "seasons": [
+      "冬",
+      "春"
+    ],
+    "parking": "yes",
+    "price": "40分食べ放題（2027年・WEB予約・平日）1/9〜4/6：中学生以上2,300円・小学生1,800円・3歳〜1,300円／4/9〜5/31：1,800円・1,500円・1,000円。土日祝は各200円増、電話・来店予約は各100円増（公式）。2歳以下無料",
+    "access": "JR野木駅からタクシー約15分／圏央道「五霞IC」から車で約25分",
+    "desc": "高設栽培で3品種を食べ比べできる農園。駐車場はハウスの目の前。",
+    "tip": "予約制（WEBは前日まで、当日は電話）。",
+    "officialUrl": "https://www.morifarm.co.jp/itigo/",
+    "familyPrice": {
+      "yen": 9500,
+      "type": "calc",
+      "note": "大人2,300円×2＋小学生1,800円×2＋幼児1,300円×1（4/6まで・WEB平日）",
+      "officialUrl": "https://www.morifarm.co.jp/itigo/"
+    },
+    "stayTime": {
+      "minMinutes": 60,
+      "maxMinutes": 90
+    },
+    "events": [
+      "いちご狩り"
+    ],
+    "eventInfo": {
+      "いちご狩り": {
+        "type": "spot",
+        "note": "高設栽培で3品種を食べ比べできる農園。駐車場はハウスの目の前。 営業期間・予約の要否・料金は園ごとに異なるため、今年の営業は公式サイトで確認を。",
+        "tentative": true
+      }
+    },
+    "ichigoSeason": {
+      "2026": null,
+      "2027": {
+        "period": "2027年1月9日〜5月31日（予定）",
+        "style": "40分食べ放題・予約制",
+        "prices": "40分食べ放題（2027年・WEB予約・平日）1/9〜4/6：中学生以上2,300円・小学生1,800円・3歳〜1,300円／4/9〜5/31：1,800円・1,500円・1,000円。土日祝は各200円増、電話・来店予約は各100円増（公式）。2歳以下無料",
+        "hours": "10時〜13時の各回／第1水曜と木曜休み（祝日の木曜は開催）"
+      },
+      "checkedAt": "2027年1月1日",
+      "sourceUrls": [
+        "https://www.morifarm.co.jp/itigo/"
+      ]
+    },
+    "strollerOk": "ask",
+    "verifiedAt": "2027年1月1日",
+    "bookingLinks": {
+      "asoview": "https://www.asoview.com/item/activity/pln3000039264/"
+    }
+  },
+  {
+    "region": "茨城",
+    "name": "やすださん家のスィーツ園",
+    "slug": "ibaraki/omitama/yasuda-sweets-ichigo",
+    "area": "小美玉市部室",
+    "address": "茨城県小美玉市部室174",
+    "lat": null,
+    "lng": null,
+    "genre": "果物狩り・収穫体験",
+    "ages": [
+      "2-3歳",
+      "4-6歳",
+      "低学年",
+      "高学年"
+    ],
+    "weather": [
+      "晴れ"
+    ],
+    "duration": [
+      "半日"
+    ],
+    "seasons": [
+      "冬",
+      "春"
+    ],
+    "parking": "yes",
+    "price": "30分食べ放題（2026〜2027年・12月中旬〜1月末）：13歳以上2,800円〜・4〜12歳2,300円〜・1〜3歳500円（全期間）・0歳無料。2月以降は要確認",
+    "access": "常磐道「岩間IC」から車で約7分／JR羽鳥駅から車で7分",
+    "desc": "ベビーカーで入れる（入口舗装・ハウス内スロープ）いちご園。1歳から料金がかかる。",
+    "tip": "予約優先。現金前払い。",
+    "officialUrl": "https://yasudafarm.com/",
+    "familyPrice": {
+      "yen": 10700,
+      "type": "calc",
+      "note": "大人2,800円×2＋子ども2,300円×2＋幼児（1〜3歳）500円×1（1月末までの目安）",
+      "officialUrl": "https://yasudafarm.com/"
+    },
+    "stayTime": {
+      "minMinutes": 60,
+      "maxMinutes": 90
+    },
+    "events": [
+      "いちご狩り"
+    ],
+    "eventInfo": {
+      "いちご狩り": {
+        "type": "spot",
+        "note": "ベビーカーで入れる（入口舗装・ハウス内スロープ）いちご園。1歳から料金がかかる。 営業期間・予約の要否・料金は園ごとに異なるため、今年の営業は公式サイトで確認を。",
+        "tentative": true
+      }
+    },
+    "ichigoSeason": {
+      "2026": null,
+      "2027": {
+        "period": "2026年12月6日〜",
+        "style": "30分食べ放題・予約優先",
+        "prices": "30分食べ放題（2026〜2027年・12月中旬〜1月末）：13歳以上2,800円〜・4〜12歳2,300円〜・1〜3歳500円（全期間）・0歳無料。2月以降は要確認",
+        "hours": "9時〜16時（受付15時半まで）／休みは要確認"
+      },
+      "checkedAt": "2027年1月1日",
+      "sourceUrls": [
+        "https://kyounoko.jp/article/ichigogari-ibaraki-kodzure"
+      ]
+    },
+    "verifiedAt": "2027年1月1日",
+    "bookingLinks": {
+      "jalan": "https://www.jalan.net/kankou/spt_guide000000208875/"
+    },
+    "strollerOk": "ok"
+  },
+  {
+    "region": "茨城",
+    "name": "いちごパレットひたちなか",
+    "slug": "ibaraki/hitachinaka/ichigo-palette",
+    "area": "ひたちなか市部田野",
+    "address": "茨城県ひたちなか市部田野128",
+    "lat": null,
+    "lng": null,
+    "genre": "果物狩り・収穫体験",
+    "ages": [
+      "2-3歳",
+      "4-6歳",
+      "低学年",
+      "高学年"
+    ],
+    "weather": [
+      "晴れ"
+    ],
+    "duration": [
+      "半日"
+    ],
+    "seasons": [
+      "冬",
+      "春"
+    ],
+    "parking": "yes",
+    "price": "40分食べ放題（〜2027年5月9日）：中学生以上2,700円・小学生2,300円・3歳〜未就学児1,700円・2歳以下無料。5月10日以降は2,100円・1,700円・1,100円",
+    "access": "ひたちなかICから車で約5分",
+    "desc": "2026年12月にICHIGO HOUSE.ひたちなかから名称を変えて開園したいちご園。",
+    "tip": "通路は不整地でベビーカー不可。抱っこひもがおすすめ。",
+    "officialUrl": "https://www.ichigo-palette.com/",
+    "familyPrice": {
+      "yen": 11700,
+      "type": "calc",
+      "note": "大人2,700円×2＋小学生2,300円×2＋幼児1,700円×1（5月9日まで）",
+      "officialUrl": "https://www.ichigo-palette.com/"
+    },
+    "stayTime": {
+      "minMinutes": 60,
+      "maxMinutes": 90
+    },
+    "events": [
+      "いちご狩り"
+    ],
+    "eventInfo": {
+      "いちご狩り": {
+        "type": "spot",
+        "note": "2026年12月にICHIGO HOUSE.ひたちなかから名称を変えて開園したいちご園。 営業期間・予約の要否・料金は園ごとに異なるため、今年の営業は公式サイトで確認を。",
+        "tentative": true
+      }
+    },
+    "ichigoSeason": {
+      "2026": null,
+      "2027": {
+        "period": "2026年12月25日〜2027年5月（予定）",
+        "style": "40分食べ放題・予約優先",
+        "prices": "40分食べ放題（〜2027年5月9日）：中学生以上2,700円・小学生2,300円・3歳〜未就学児1,700円・2歳以下無料。5月10日以降は2,100円・1,700円・1,100円",
+        "hours": "9:00〜15:30／月曜休み"
+      },
+      "checkedAt": "2027年1月1日",
+      "sourceUrls": [
+        "https://kyounoko.jp/article/ichigogari-ibaraki-kodzure",
+        "https://report.iko-yo.net/articles/36693"
+      ]
+    },
+    "verifiedAt": "2027年1月1日",
+    "strollerOk": "ng"
+  },
+  {
+    "region": "茨城",
+    "name": "沼田農園",
+    "slug": "ibaraki/kasumigaura/numata-ichigo",
+    "area": "かすみがうら市上佐谷",
+    "address": "茨城県かすみがうら市上佐谷1186",
+    "lat": null,
+    "lng": null,
+    "genre": "果物狩り・収穫体験",
+    "ages": [
+      "2-3歳",
+      "4-6歳",
+      "低学年",
+      "高学年"
+    ],
+    "weather": [
+      "晴れ"
+    ],
+    "duration": [
+      "半日"
+    ],
+    "seasons": [
+      "冬",
+      "春"
+    ],
+    "parking": "yes",
+    "price": "30分食べ放題（2027年・じゃらん予約プラン）：中学生以上1,600円〜・2歳未満無料。小学生・幼児の料金は予約ページで要確認",
+    "access": "常磐道「千代田石岡IC」から車で約6分",
+    "desc": "有機栽培のとちおとめを楽しめるいちご園。",
+    "tip": "練乳の提供はありません。",
+    "officialUrl": "https://ameblo.jp/numata-ichigoen/",
+    "familyPrice": {
+      "yen": null,
+      "type": "official",
+      "note": "料金の目安は出せません。予約サイト（じゃらん）でご確認ください",
+      "officialUrl": "https://ameblo.jp/numata-ichigoen/"
+    },
+    "stayTime": {
+      "minMinutes": 60,
+      "maxMinutes": 90
+    },
+    "events": [
+      "いちご狩り"
+    ],
+    "eventInfo": {
+      "いちご狩り": {
+        "type": "spot",
+        "note": "有機栽培のとちおとめを楽しめるいちご園。 営業期間・予約の要否・料金は園ごとに異なるため、今年の営業は公式サイトで確認を。",
+        "tentative": true
+      }
+    },
+    "ichigoSeason": {
+      "2026": null,
+      "2027": {
+        "period": "2027年シーズン（期間は要確認）",
+        "style": "30分食べ放題",
+        "prices": "30分食べ放題（2027年・じゃらん予約プラン）：中学生以上1,600円〜・2歳未満無料。小学生・幼児の料金は予約ページで要確認",
+        "hours": "9:30〜16:00（いちごがなくなり次第終了）"
+      },
+      "checkedAt": "2027年1月1日",
+      "sourceUrls": [
+        "https://www.jalan.net/kankou/spt_guide000000208063/"
+      ]
+    },
+    "strollerOk": "ask",
+    "verifiedAt": "2027年1月1日",
+    "bookingLinks": {
+      "jalan": "https://www.jalan.net/kankou/spt_guide000000208063/"
+    }
+  },
+  {
+    "region": "茨城",
+    "name": "藤戸いちご園",
+    "slug": "ibaraki/tokai/fujito-ichigo",
+    "area": "那珂郡東海村村松",
+    "address": "茨城県那珂郡東海村村松870-2",
+    "lat": null,
+    "lng": null,
+    "genre": "果物狩り・収穫体験",
+    "ages": [
+      "2-3歳",
+      "4-6歳",
+      "低学年",
+      "高学年"
+    ],
+    "weather": [
+      "晴れ"
+    ],
+    "duration": [
+      "半日"
+    ],
+    "seasons": [
+      "冬",
+      "春"
+    ],
+    "parking": "yes",
+    "price": "30分食べ放題（公式サイト掲載・対象年の記載なし）1月〜4/5：中学生以上1,900円・小学生1,600円・3歳〜未就学児1,000円／4/6〜5/31：1,800円・1,500円・900円。0〜2歳無料",
+    "access": "JR東海駅東口からタクシー約5分／常磐道「東海スマートIC」から車で約10分",
+    "desc": "30分食べ放題の小さないちご園。",
+    "tip": "電話予約（090-8057-0593）。",
+    "officialUrl": "https://fujitotk.net/",
+    "familyPrice": {
+      "yen": 8000,
+      "type": "calc",
+      "note": "大人1,900円×2＋小学生1,600円×2＋幼児1,000円×1（4/5まで）",
+      "officialUrl": "https://fujitotk.net/"
+    },
+    "stayTime": {
+      "minMinutes": 60,
+      "maxMinutes": 90
+    },
+    "events": [
+      "いちご狩り"
+    ],
+    "eventInfo": {
+      "いちご狩り": {
+        "type": "spot",
+        "note": "30分食べ放題の小さないちご園。 営業期間・予約の要否・料金は園ごとに異なるため、今年の営業は公式サイトで確認を。",
+        "tentative": true
+      }
+    },
+    "ichigoSeason": {
+      "2026": null,
+      "2027": {
+        "period": "1月〜5月",
+        "style": "30分食べ放題",
+        "prices": "30分食べ放題（公式サイト掲載・対象年の記載なし）1月〜4/5：中学生以上1,900円・小学生1,600円・3歳〜未就学児1,000円／4/6〜5/31：1,800円・1,500円・900円。0〜2歳無料",
+        "hours": "開園10:00"
+      },
+      "checkedAt": "2027年1月1日",
+      "sourceUrls": [
+        "https://fujitotk.net/"
+      ]
+    },
+    "strollerOk": "ask",
+    "verifiedAt": "2027年1月1日"
   }
 ]
